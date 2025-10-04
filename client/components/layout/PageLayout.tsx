@@ -12,7 +12,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className={cn("flex-1 pt-24", mainClassName)}>{children}</main>
+      <main className={cn("flex-1 pt-[74px]", mainClassName)}>{children}</main>
       <Footer />
     </div>
   );
