@@ -7,7 +7,7 @@ export const Footer = () => {
         <div>
           <p className="font-display text-xl tracking-wide">Bleu Provence</p>
           <p className="mt-1 text-sm text-brand-cream/80">
-            Famille Cariot · Depuis 1999
+            Cariot Family · Since 1999
           </p>
         </div>
         <div className="grid gap-3 text-sm text-brand-cream/80">
@@ -32,7 +32,7 @@ export const Footer = () => {
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-brand-cream/60">
-        © {new Date().getFullYear()} Bleu Provence. Tous droits réservés.
+        © {new Date().getFullYear()} Bleu Provence. All rights reserved.
       </div>
     </footer>
   );

@@ -139,7 +139,7 @@ export default function Index() {
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
             <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90">
               <Sparkles className="h-5 w-5" aria-hidden="true" />
-              Famille Cariot · Depuis 1999
+              Cariot Family · Since 1999
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </Reveal>
             <Reveal
@@ -191,7 +191,7 @@ export default function Index() {
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
-                Notre Histoire
+                Our Story
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">
                 A French family restaurant rooted in authenticity and warmth
@@ -226,7 +226,7 @@ export default function Index() {
             <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
               <Reveal className="space-y-6">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
-                  Notre Philosophie
+                  Our Philosophy
                 </p>
                 <h2 className="text-3xl text-brand-navy md:text-4xl">
                   Simple, refined, and flavorful cuisine crafted from fresh
@@ -322,7 +322,7 @@ export default function Index() {
           <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 md:flex-row md:items-center md:px-8">
             <Reveal className="space-y-6 md:w-3/5">
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
-                Notre Cave à Vins
+                Our Wine Cellar
               </p>
               <h2 className="text-3xl md:text-4xl">
                 Our passion for wine celebrates artisan winemakers and terroir
@@ -402,7 +402,7 @@ export default function Index() {
           <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
             <Reveal className="mx-auto flex max-w-2xl flex-col gap-4">
               <p className="inline-flex items-center gap-2 self-center text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
-                Réservation
+                Reservation
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">
                 Ready to Experience Bleu Provence?
