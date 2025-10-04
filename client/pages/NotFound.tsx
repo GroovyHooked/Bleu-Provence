@@ -1,0 +1,35 @@
+import { useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { Reveal } from "@/components/Reveal";
+
+const NotFound = () => {
+  useEffect(() => {
+    document.title = "Page Not Found | Bleu Provence";
+  }, []);
+
+  return (
+    <PageLayout mainClassName="flex items-center justify-center bg-brand-cream/80">
+      <section className="mx-auto max-w-xl px-4 py-20 text-center md:px-0">
+        <Reveal as="h1" className="text-5xl text-brand-navy">
+          404
+        </Reveal>
+        <Reveal delay={0.1} className="mt-4 text-lg text-brand-navy/80">
+          The page you are looking for does not exist. Discover the flavors of
+          Bleu Provence instead.
+        </Reveal>
+        <Reveal delay={0.2}>
+          <a
+            href="/"
+            className="mt-10 inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Return Home
+          </a>
+        </Reveal>
+      </section>
+    </PageLayout>
+  );
+};
+
+export default NotFound;

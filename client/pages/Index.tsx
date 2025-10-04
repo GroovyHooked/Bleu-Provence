@@ -1,0 +1,515 @@
+import { useEffect } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Instagram,
+  Mail,
+  MapPin,
+  Phone,
+  Sparkles,
+  Wine,
+} from "lucide-react";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { Reveal } from "@/components/Reveal";
+import { cn } from "@/lib/utils";
+
+const heroImage =
+  "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80";
+const familyImage =
+  "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
+const produceImage =
+  "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=80";
+const platingImage =
+  "https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=900&q=80";
+const herbsImage =
+  "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=900&q=80";
+const wineParallaxImage =
+  "https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?auto=format&fit=crop&w=1920&q=80";
+
+const buttonPrimary =
+  "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
+const buttonSecondary =
+  "inline-flex items-center gap-2 rounded-full border border-brand-gold px-6 py-3 font-semibold text-brand-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
+
+export default function Index() {
+  useEffect(() => {
+    const previousTitle = document.title;
+    const description =
+      "Bleu Provence is a French family restaurant in Nice offering Provence cuisine, terroir wines, and farm-to-table dining since 1999.";
+    const keywords =
+      "family restaurant, French bistro, Provence cuisine, fine wines, farm-to-table, terroir wines";
+
+    const ensureMeta = (name: string) => {
+      let element = document.querySelector<HTMLMetaElement>(
+        `meta[name="${name}"]`,
+      );
+      let created = false;
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute("name", name);
+        document.head.appendChild(element);
+        created = true;
+      }
+      return { element, created };
+    };
+
+    const descriptionMeta = ensureMeta("description");
+    const keywordsMeta = ensureMeta("keywords");
+
+    const previousDescription = descriptionMeta.element.getAttribute("content");
+    const previousKeywords = keywordsMeta.element.getAttribute("content");
+
+    document.title = "Bleu Provence | French Family Restaurant & Wine Cellar";
+    descriptionMeta.element.setAttribute("content", description);
+    keywordsMeta.element.setAttribute("content", keywords);
+
+    return () => {
+      document.title = previousTitle;
+      if (previousDescription) {
+        descriptionMeta.element.setAttribute("content", previousDescription);
+      } else if (descriptionMeta.created) {
+        descriptionMeta.element.remove();
+      } else {
+        descriptionMeta.element.removeAttribute("content");
+      }
+
+      if (previousKeywords) {
+        keywordsMeta.element.setAttribute("content", previousKeywords);
+      } else if (keywordsMeta.created) {
+        keywordsMeta.element.remove();
+      } else {
+        keywordsMeta.element.removeAttribute("content");
+      }
+    };
+  }, []);
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    name: "Bleu Provence",
+    image: heroImage,
+    description:
+      "Bleu Provence is a family-owned French bistro in Nice, serving Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "11 Rue Princesse Alice",
+      addressLocality: "Nice",
+      postalCode: "06300",
+      addressCountry: "FR",
+    },
+    url: "https://bleuprovencenice.fr",
+    telephone: "+33 4 93 76 00 00",
+    priceRange: "€€€",
+    servesCuisine: ["French", "Provence", "Farm-to-table"],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "12:00",
+        closes: "23:00",
+      },
+    ],
+    sameAs: ["https://www.instagram.com", "https://www.facebook.com"],
+  };
+
+  return (
+    <>
+      <PageLayout>
+        <section
+          id="home"
+          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden"
+        >
+          <div className="absolute inset-0">
+            <img
+              src={heroImage}
+              alt="Elegant dining room at Bleu Provence with warm lighting"
+              className="h-full w-full object-cover"
+              loading="eager"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
+          </div>
+          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
+            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+              Famille Cariot · Depuis 1999
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            </Reveal>
+            <Reveal
+              as="h1"
+              delay={0.1}
+              className="mt-6 text-4xl leading-tight md:text-6xl"
+            >
+              Bleu Provence – Family Bistro Since 1999
+            </Reveal>
+            <Reveal
+              delay={0.2}
+              className="mt-6 text-lg text-brand-cream/90 md:text-xl"
+            >
+              Authentic cuisine, fine wines, and the spirit of Provence. A
+              refined French bistro where craftsmanship meets warm hospitality.
+            </Reveal>
+            <Reveal delay={0.3}>
+              <a href="#our-story" className={buttonPrimary}>
+                Discover Our Story
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Reveal>
+            <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
+              {[
+                "Authentic Provence cuisine",
+                "Farm-to-table ingredients",
+                "Fine wines & terroir cellar",
+              ].map((highlight, index) => (
+                <Reveal
+                  key={highlight}
+                  delay={0.35 + index * 0.1}
+                  className="flex items-center gap-3 rounded-3xl bg-white/10 px-6 py-4 backdrop-blur"
+                >
+                  <CheckCircle2
+                    className="h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm font-medium uppercase tracking-wider text-brand-cream/90">
+                    {highlight}
+                  </span>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background/95 to-transparent" />
+        </section>
+
+        <section id="our-story" className="bg-brand-cream/60 py-20">
+          <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
+            <Reveal className="space-y-6">
+              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+                Notre Histoire
+              </p>
+              <h2 className="text-3xl text-brand-navy md:text-4xl">
+                A French family restaurant rooted in authenticity and warmth
+              </h2>
+              <p className="text-base leading-relaxed text-brand-navy/80">
+                Since 1999, Bleu Provence has been a family-owned institution
+                founded by Jacques and Lysielle Cariot. Today, the second
+                generation, Clément and Kévin Cariot, proudly carry on the
+                tradition with the same passion.
+              </p>
+              <p className="text-base leading-relaxed text-brand-navy/80">
+                A family restaurant where authenticity, warmth, and know-how are
+                passed down from generation to generation. Our elegant French
+                bistro celebrates Provence cuisine, artisanal savoir-faire, and
+                the stories shared around the table.
+              </p>
+            </Reveal>
+            <Reveal delay={0.2} className="relative">
+              <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
+              <img
+                src={familyImage}
+                alt="The Cariot family at Bleu Provence with smiles and warmth"
+                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0"
+                loading="lazy"
+              />
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="philosophy" className="bg-brand-cream py-20">
+          <div className="mx-auto max-w-6xl px-4 md:px-8">
+            <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+              <Reveal className="space-y-6">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+                  Notre Philosophie
+                </p>
+                <h2 className="text-3xl text-brand-navy md:text-4xl">
+                  Simple, refined, and flavorful cuisine crafted from fresh
+                  Provence ingredients
+                </h2>
+                <p className="text-base leading-relaxed text-brand-navy/80">
+                  Bleu Provence embodies the true spirit of the French bistro:
+                  simple, refined, and flavorful cuisine made from fresh, raw,
+                  and unprocessed ingredients. Many of our products come
+                  directly from our own farm, ensuring unmatched freshness and
+                  quality.
+                </p>
+                <p className="text-base leading-relaxed text-brand-navy/80">
+                  Every dish tells the story of homemade flavor and authentic
+                  terroir. From sun-drenched produce to delicate herbs, our
+                  Provence cuisine celebrates tradition and excellence.
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    "Farm-to-table excellence",
+                    "Seasonal Provence recipes",
+                    "Handcrafted sauces & desserts",
+                    "Sustainable sourcing",
+                  ].map((value, index) => (
+                    <Reveal
+                      key={value}
+                      delay={0.2 + index * 0.08}
+                      className="flex items-center gap-3 rounded-2xl border border-brand-gold/30 bg-white/60 px-5 py-4"
+                    >
+                      <Sparkles
+                        className="h-5 w-5 text-brand-gold"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-semibold text-brand-navy/80">
+                        {value}
+                      </span>
+                    </Reveal>
+                  ))}
+                </div>
+              </Reveal>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Reveal
+                  delay={0.2}
+                  className="rounded-3xl bg-white/60 p-4 shadow-lg"
+                >
+                  <img
+                    src={platingImage}
+                    alt="Fine dining dish plated with precision at Bleu Provence"
+                    className="h-full w-full rounded-2xl object-cover"
+                    loading="lazy"
+                  />
+                </Reveal>
+                <Reveal
+                  delay={0.3}
+                  className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg"
+                >
+                  <img
+                    src={produceImage}
+                    alt="Fresh produce harvested for Bleu Provence cuisine"
+                    className="h-full w-full rounded-2xl object-cover"
+                    loading="lazy"
+                  />
+                </Reveal>
+                <Reveal
+                  delay={0.4}
+                  className="rounded-3xl bg-white/40 p-4 shadow-lg"
+                >
+                  <img
+                    src={herbsImage}
+                    alt="Fresh herbs used in Bleu Provence dishes"
+                    className="h-full w-full rounded-2xl object-cover"
+                    loading="lazy"
+                  />
+                </Reveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="wine"
+          className="relative overflow-hidden bg-brand-navy py-24 text-brand-cream"
+        >
+          <div
+            className="absolute inset-0 opacity-70"
+            style={{
+              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${wineParallaxImage})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundAttachment: "fixed",
+            }}
+          />
+          <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 md:flex-row md:items-center md:px-8">
+            <Reveal className="space-y-6 md:w-3/5">
+              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
+                Notre Cave à Vins
+              </p>
+              <h2 className="text-3xl md:text-4xl">
+                Our passion for wine celebrates artisan winemakers and terroir
+                excellence
+              </h2>
+              <p className="text-base leading-relaxed text-brand-cream/80">
+                Our wine list features over 3,000 carefully selected references.
+                A tribute to artisan winemakers, devoted to their craft and
+                their land. Authentic terroir wines, chosen to elevate every
+                dish and every moment.
+              </p>
+              <div className="grid gap-6 sm:grid-cols-2">
+                <Reveal
+                  delay={0.1}
+                  className="rounded-3xl border border-white/20 bg-white/5 p-6"
+                >
+                  <div className="flex items-center gap-4">
+                    <Wine
+                      className="h-10 w-10 text-brand-gold"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="text-2xl font-semibold text-brand-gold">
+                        3,000+
+                      </p>
+                      <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
+                        Wine references
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+                <Reveal
+                  delay={0.2}
+                  className="rounded-3xl border border-white/20 bg-white/5 p-6"
+                >
+                  <div className="flex items-center gap-4">
+                    <Sparkles
+                      className="h-10 w-10 text-brand-gold"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="text-2xl font-semibold text-brand-gold">
+                        Artisan Domaines
+                      </p>
+                      <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
+                        Curated terroirs
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </Reveal>
+            <Reveal delay={0.3} className="md:w-2/5">
+              <div className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
+                <h3 className="text-xl font-semibold text-brand-gold">
+                  Sommelier&apos;s Note
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-brand-cream/80">
+                  Discover rare vintages and organic Provence selections. Our
+                  sommeliers guide you through food and wine pairings that
+                  honour the essence of our cuisine and the soul of each
+                  vineyard.
+                </p>
+                <a
+                  href="#reservation"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-gold"
+                >
+                  Reserve a tasting
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="reservation" className="bg-brand-cream/70 py-24">
+          <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
+            <Reveal className="mx-auto flex max-w-2xl flex-col gap-4">
+              <p className="inline-flex items-center gap-2 self-center text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
+                Réservation
+              </p>
+              <h2 className="text-3xl text-brand-navy md:text-4xl">
+                Ready to Experience Bleu Provence?
+              </h2>
+              <p className="text-base leading-relaxed text-brand-navy/80">
+                Reserve your table to savour farm-to-table Provence cuisine, or
+                explore our cellar of terroir wines to elevate every
+                celebration. We look forward to welcoming you in the heart of
+                Nice.
+              </p>
+            </Reveal>
+            <Reveal
+              delay={0.2}
+              className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
+            >
+              <a href="tel:+33493760000" className={buttonPrimary}>
+                Book a Table
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#wine"
+                className={cn(
+                  buttonSecondary,
+                  "text-brand-navy border-brand-gold",
+                )}
+              >
+                Explore Our Wines
+              </a>
+            </Reveal>
+            <Reveal
+              delay={0.3}
+              className="mt-12 grid gap-8 text-left sm:grid-cols-3"
+            >
+              <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
+                  Visit
+                </h3>
+                <p className="flex items-start gap-2 text-sm text-brand-navy/80">
+                  <MapPin
+                    className="mt-1 h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />{" "}
+                  11 Rue Princesse Alice, 06300 Nice, France
+                </p>
+              </div>
+              <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
+                  Hours
+                </h3>
+                <p className="flex items-start gap-2 text-sm text-brand-navy/80">
+                  <Clock
+                    className="mt-1 h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />
+                  Tuesday – Sunday: 12:00 – 14:30 · 18:30 – 23:00
+                </p>
+                <p className="ml-7 text-sm text-brand-navy/60">
+                  Closed on Mondays
+                </p>
+              </div>
+              <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
+                  Contact
+                </h3>
+                <a
+                  href="tel:+33493760000"
+                  className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
+                >
+                  <Phone
+                    className="h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />{" "}
+                  +33 (0)4 93 76 00 00
+                </a>
+                <a
+                  href="mailto:reservation@bleuprovencenice.fr"
+                  className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
+                >
+                  <Mail
+                    className="h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />{" "}
+                  reservation@bleuprovencenice.fr
+                </a>
+                <a
+                  href="https://www.instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
+                >
+                  <Instagram
+                    className="h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />{" "}
+                  @bleuprovencenice
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </PageLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusinessSchema),
+        }}
+      />
+    </>
+  );
+}
