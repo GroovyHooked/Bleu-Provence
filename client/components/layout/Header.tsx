@@ -83,7 +83,11 @@ export const Header = () => {
             <a
               key={item.href}
               href={item.href}
-              className="group relative transition duration-300 hover:text-brand-gold"
+              className={cn("group relative transition duration-300 hover:text-brand-gold", 
+                 isScrolled
+            ? "text-brand-cream"
+            : "text-navy"
+              )}
             >
               {item.label}
               <span className="absolute inset-x-0 -bottom-1 h-px scale-x-0 bg-brand-gold transition duration-300 group-hover:scale-x-100" />
