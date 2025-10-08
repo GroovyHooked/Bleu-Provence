@@ -12,22 +12,21 @@ export const Footer = () => {
         </div>
         <div className="grid gap-3 text-sm text-brand-cream/80">
           <a
-            href="tel:+33493760000"
+            href="tel:+12392618239"
             className="flex items-center gap-2 hover:text-brand-gold"
           >
-            <Phone className="h-4 w-4" aria-hidden="true" /> +33 (0)4 93 76 00
-            00
+            <Phone className="h-4 w-4" aria-hidden="true" /> +1 (239) 261-8239
           </a>
           <a
-            href="mailto:reservation@bleuprovencenice.fr"
+            href="mailto:bleuprovencenaples@hotmail.com"
             className="flex items-center gap-2 hover:text-brand-gold"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />{" "}
-            reservation@bleuprovencenice.fr
+            bleuprovencenaples@hotmail.com
           </a>
           <p className="flex items-start gap-2">
             <MapPin className="mt-1 h-4 w-4" aria-hidden="true" />
-            11 Rue Princesse Alice, 06300 Nice, France
+            1234 8th Street South, Naples, FL 34102
           </p>
         </div>
       </div>

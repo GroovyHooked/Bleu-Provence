@@ -98,14 +98,15 @@ export default function Index() {
       postalCode: "06300",
       addressCountry: "FR",
     },
-    url: "https://bleuprovencenice.fr",
-    telephone: "+33 4 93 76 00 00",
+    url: "https://bleuprovencenaples.com",
+    telephone: "+1 (239) 261-8239",
     priceRange: "€€€",
     servesCuisine: ["French", "Provence", "Farm-to-table"],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: [
+          "Monday",
           "Tuesday",
           "Wednesday",
           "Thursday",
@@ -142,16 +143,10 @@ export default function Index() {
               Cariot Family · Since 1999
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </Reveal>
-            <Reveal
-              as="h1"
-
-              className="mt-6 text-4xl leading-tight md:text-6xl"
-            >
+            <Reveal as="h1" className="mt-6 text-4xl leading-tight md:text-6xl">
               Bleu Provence – Family Bistro Since 1999
             </Reveal>
-            <Reveal
-              className="mt-6 text-lg text-brand-cream/90 md:text-xl"
-            >
+            <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
               Authentic cuisine, fine wines, and the spirit of Provence. A
               refined French bistro where craftsmanship meets warm hospitality.
             </Reveal>
@@ -295,9 +290,7 @@ export default function Index() {
                 </div>
               </Reveal>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Reveal
-                  className="rounded-3xl bg-white/60 p-4 shadow-lg"
-                >
+                <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
                   <img
                     src={platingImage}
                     alt="Fine dining dish plated with precision at Bleu Provence"
@@ -305,9 +298,7 @@ export default function Index() {
                     loading="lazy"
                   />
                 </Reveal>
-                <Reveal
-                  className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg"
-                >
+                <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
                   <img
                     src={produceImage}
                     alt="Fresh produce harvested for Bleu Provence cuisine"
@@ -315,9 +306,7 @@ export default function Index() {
                     loading="lazy"
                   />
                 </Reveal>
-                <Reveal
-                  className="rounded-3xl bg-white/40 p-4 shadow-lg"
-                >
+                <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
                   <img
                     src={herbsImage}
                     alt="Fresh herbs used in Bleu Provence dishes"
@@ -359,9 +348,7 @@ export default function Index() {
                 dish and every moment.
               </p>
               <div className="grid gap-6 sm:grid-cols-2">
-                <Reveal
-                  className="rounded-3xl border border-white/20 bg-white/5 p-6"
-                >
+                <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
                   <div className="flex items-center gap-4">
                     <Wine
                       className="h-10 w-10 text-brand-gold"
@@ -377,9 +364,7 @@ export default function Index() {
                     </div>
                   </div>
                 </Reveal>
-                <Reveal
-                  className="rounded-3xl border border-white/20 bg-white/5 p-6"
-                >
+                <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
                   <div className="flex items-center gap-4">
                     <Sparkles
                       className="h-10 w-10 text-brand-gold"
@@ -436,10 +421,8 @@ export default function Index() {
                 Nice.
               </p>
             </Reveal>
-            <Reveal
-              className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
-            >
-              <a href="tel:+33493760000" className={buttonPrimary}>
+            <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a href="tel:+12392618239" className={buttonPrimary}>
                 Book a Table
                 <Phone className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -453,9 +436,7 @@ export default function Index() {
                 Explore Our Wines
               </a>
             </Reveal>
-            <Reveal
-              className="mt-12 grid gap-8 text-left sm:grid-cols-3"
-            >
+            <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
                 <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
                   Visit
@@ -465,7 +446,7 @@ export default function Index() {
                     className="mt-1 h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  11 Rue Princesse Alice, 06300 Nice, France
+                  1234 8th Street South, Naples, FL 34102
                 </p>
               </div>
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
@@ -477,35 +458,33 @@ export default function Index() {
                     className="mt-1 h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />
-                  Tuesday – Sunday: 12:00 – 14:30 · 18:30 – 23:00
+                  Monday – Sunday: 5pm – 11pm
                 </p>
-                <p className="ml-7 text-sm text-brand-navy/60">
-                  Closed on Mondays
-                </p>
+                <p className="ml-7 text-sm text-brand-navy/60">Open all week</p>
               </div>
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
                 <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
                   Contact
                 </h3>
                 <a
-                  href="tel:+33493760000"
+                  href="tel:+12392618239"
                   className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
                 >
                   <Phone
                     className="h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  +33 (0)4 93 76 00 00
+                  +1 (239) 261-8239
                 </a>
                 <a
-                  href="mailto:reservation@bleuprovencenice.fr"
+                  href="mailto:bleuprovencenaples@hotmail.com"
                   className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
                 >
                   <Mail
                     className="h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  reservation@bleuprovencenice.fr
+                  bleuprovencenaples@hotmail.com
                 </a>
                 <a
                   href="https://www.instagram.com"
@@ -517,7 +496,7 @@ export default function Index() {
                     className="h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  @bleuprovencenice
+                  @bleuprovencenaples
                 </a>
               </div>
             </Reveal>
