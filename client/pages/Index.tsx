@@ -13,9 +13,10 @@ import {
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import jacquesAndWine from "/public/images/Jacques.jpg";
+import bouillabaisse from "/public/images/Bouillabaisse.jpg";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80";
+const heroImage = bouillabaisse;
 const familyImage =
   "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
 const produceImage =
@@ -24,8 +25,7 @@ const platingImage =
   "https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=900&q=80";
 const herbsImage =
   "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=900&q=80";
-const wineParallaxImage =
-  "https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?auto=format&fit=crop&w=1920&q=80";
+const wineParallaxImage = jacquesAndWine;
 
 const buttonPrimary =
   "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
