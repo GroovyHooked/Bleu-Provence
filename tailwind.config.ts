@@ -66,47 +66,40 @@ export default {
           gold: "hsl(var(--brand-gold))",
           beige: "hsl(var(--brand-beige))",
           cream: "hsl(var(--brand-cream))",
+          header: "#5776B3",
+        },
+
+        // 🎨 Palette additionnelle Bleu Provence
+        bleuProvence: {
+          navy: "#1E3A8A",
+          gold: "#B8860B",
+          beige: "#F5F0E6",
+          cream: "#FAF9F7",
         },
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+
+      // ✨ Styles de texte personnalisés
+      fontWeight: {
+        emphasis: "600",
+        highlight: "700",
       },
+
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
         "fade-up": {
-          from: {
-            opacity: "0",
-            transform: "translateY(24px)",
-          },
-          to: {
-            opacity: "1",
-            transform: "translateY(0)",
-          },
+          from: { opacity: "0", transform: "translateY(24px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
         "fade-in": {
-          from: {
-            opacity: "0",
-          },
-          to: {
-            opacity: "1",
-          },
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
       },
       animation: {
@@ -117,5 +110,31 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+
+    // 🧩 Plugin pour classes utilitaires personnalisées
+    function ({ addUtilities }) {
+      const newUtilities = {
+        ".text-primary": {
+          color: "#1E3A8A",
+          fontWeight: "600",
+        },
+        ".text-accent": {
+          color: "#B8860B",
+          fontWeight: "600",
+        },
+        ".text-highlight": {
+          color: "#B8860B",
+          fontWeight: "700",
+          letterSpacing: "0.02em",
+        },
+        ".text-neutral": {
+          color: "#1F2937",
+          fontWeight: "600",
+        },
+      };
+      addUtilities(newUtilities, ["responsive", "hover"]);
+    },
+  ],
 } satisfies Config;
