@@ -50,10 +50,10 @@ export const Header = () => {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-500 h-[75px]",
         isScrolled
-          ? "bg-brand-navy/95 shadow-xl"
-          : "bg-brand-navy/40 backdrop-blur-lg",
+          ? "bg-brand-header/40 backdrop-blur-lg"
+          : "bg-brand-header",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
@@ -72,7 +72,7 @@ export const Header = () => {
           </button>
           <a
             href="#home"
-            className="font-display text-xl tracking-wide text-brand-cream"
+            className="font-[900] font-display text-2xl tracking-wide text-brand-cream"
           >
             Bleu Provence
           </a>
@@ -83,10 +83,9 @@ export const Header = () => {
             <a
               key={item.href}
               href={item.href}
-              className={cn("group relative transition duration-300 hover:text-brand-gold", 
-                 isScrolled
-            ? "text-brand-cream"
-            : "text-navy"
+              className={cn(
+                "font-2xl group relative transition duration-300 hover:text-brand-gold",
+                isScrolled ? "text-brand-header" : "text-header",
               )}
             >
               {item.label}
@@ -100,7 +99,7 @@ export const Header = () => {
             href="#reservation"
             className={cn(
               buttonBase,
-              "bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5",
+              "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
             )}
           >
             Book a Table
@@ -120,7 +119,7 @@ export const Header = () => {
           href="#reservation"
           className={cn(
             buttonBase,
-            "bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/40 hover:-translate-y-0.5 md:hidden",
+            "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/40 hover:-translate-y-0.5 md:hidden",
           )}
         >
           Book a Table
@@ -135,7 +134,7 @@ export const Header = () => {
             : "pointer-events-none invisible opacity-0",
         )}
       >
-        <div className="space-y-6 bg-brand-navy/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500">
+        <div className="space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500">
           <nav className="flex flex-col space-y-4 text-lg">
             {navItems.map((item, index) => (
               <a
@@ -153,7 +152,7 @@ export const Header = () => {
             <a
               href="#reservation"
               onClick={closeMenu}
-              className={cn(buttonBase, "bg-brand-gold text-brand-navy")}
+              className={cn(buttonBase, "bg-brand-gold text-brand-header")}
             >
               Book a Table
             </a>

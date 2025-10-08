@@ -144,20 +144,22 @@ export default function Index() {
             </Reveal>
             <Reveal
               as="h1"
-              delay={0.1}
+
               className="mt-6 text-4xl leading-tight md:text-6xl"
             >
               Bleu Provence – Family Bistro Since 1999
             </Reveal>
             <Reveal
-              delay={0.2}
               className="mt-6 text-lg text-brand-cream/90 md:text-xl"
             >
               Authentic cuisine, fine wines, and the spirit of Provence. A
               refined French bistro where craftsmanship meets warm hospitality.
             </Reveal>
-            <Reveal delay={0.3}>
-              <a href="#our-story" className={buttonPrimary}>
+            <Reveal>
+              <a
+                href="#our-story"
+                className={`${buttonPrimary} mt-6 hover:text-white`}
+              >
                 Discover Our Story
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -165,12 +167,11 @@ export default function Index() {
             <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
               {[
                 "Authentic Provence cuisine",
-                "Farm-to-table ingredients",
+                "Authentic Ingredients, Locally Sourced",
                 "Fine wines & terroir cellar",
               ].map((highlight, index) => (
                 <Reveal
                   key={highlight}
-                  delay={0.35 + index * 0.1}
                   className="flex items-center gap-3 rounded-3xl bg-white/10 px-6 py-4 backdrop-blur"
                 >
                   <CheckCircle2
@@ -194,22 +195,49 @@ export default function Index() {
                 Our Story
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">
-                A French family restaurant rooted in authenticity and warmth
+                A <strong>French family</strong> restaurant rooted in
+                <strong> authenticity</strong> and <strong>warmth</strong>
               </h2>
               <p className="text-base leading-relaxed text-brand-navy/80">
-                Since 1999, Bleu Provence has been a family-owned institution
-                founded by Jacques and Lysielle Cariot. Today, the second
-                generation, Clément and Kévin Cariot, proudly carry on the
-                tradition with the same passion.
+                Since <span className="text-primary">1999</span>,
+                <span className="text-primary"> Bleu Provence</span> has been a
+                <span className="text-neutral"> family-owned institution</span>{" "}
+                founded by
+                <span className="text-neutral">
+                  Jacques and Lysielle Cariot
+                </span>
+                . Today, the{" "}
+                <span className="text-primary">second generation</span>,
+                <span className="text-neutral"> Clément and Kevin Cariot</span>,
+                proudly
+                <span className="text-highlight">
+                  {" "}
+                  carry on the tradition
+                </span>{" "}
+                with the same
+                <span className="text-accent"> passion</span>.
               </p>
               <p className="text-base leading-relaxed text-brand-navy/80">
-                A family restaurant where authenticity, warmth, and know-how are
-                passed down from generation to generation. Our elegant French
-                bistro celebrates Provence cuisine, artisanal savoir-faire, and
-                the stories shared around the table.
+                A <span className="text-neutral">family restaurant</span> where
+                <span className="text-highlight"> authenticity</span>,
+                <span className="text-highlight"> warmth</span>, and
+                <span className="text-highlight"> know-how</span> are passed
+                down from generation to generation. Our
+                <span className="text-primary">
+                  {" "}
+                  elegant French bistro
+                </span>{" "}
+                celebrates
+                <span className="text-accent"> Provence cuisine</span>,
+                <span className="text-accent"> artisanal savoir-faire</span>,
+                and the{" "}
+                <span className="text-highlight">
+                  stories shared around the table
+                </span>
+                .
               </p>
             </Reveal>
-            <Reveal delay={0.2} className="relative">
+            <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
               <img
                 src={familyImage}
@@ -230,7 +258,7 @@ export default function Index() {
                 </p>
                 <h2 className="text-3xl text-brand-navy md:text-4xl">
                   Simple, refined, and flavorful cuisine crafted from fresh
-                  Provence ingredients
+                  local ingredients
                 </h2>
                 <p className="text-base leading-relaxed text-brand-navy/80">
                   Bleu Provence embodies the true spirit of the French bistro:
@@ -246,14 +274,13 @@ export default function Index() {
                 </p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {[
-                    "Farm-to-table excellence",
+                    "Where Freshness Meets Excellence",
                     "Seasonal Provence recipes",
                     "Handcrafted sauces & desserts",
                     "Sustainable sourcing",
                   ].map((value, index) => (
                     <Reveal
                       key={value}
-                      delay={0.2 + index * 0.08}
                       className="flex items-center gap-3 rounded-2xl border border-brand-gold/30 bg-white/60 px-5 py-4"
                     >
                       <Sparkles
@@ -269,7 +296,6 @@ export default function Index() {
               </Reveal>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Reveal
-                  delay={0.2}
                   className="rounded-3xl bg-white/60 p-4 shadow-lg"
                 >
                   <img
@@ -280,7 +306,6 @@ export default function Index() {
                   />
                 </Reveal>
                 <Reveal
-                  delay={0.3}
                   className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg"
                 >
                   <img
@@ -291,7 +316,6 @@ export default function Index() {
                   />
                 </Reveal>
                 <Reveal
-                  delay={0.4}
                   className="rounded-3xl bg-white/40 p-4 shadow-lg"
                 >
                   <img
@@ -336,7 +360,6 @@ export default function Index() {
               </p>
               <div className="grid gap-6 sm:grid-cols-2">
                 <Reveal
-                  delay={0.1}
                   className="rounded-3xl border border-white/20 bg-white/5 p-6"
                 >
                   <div className="flex items-center gap-4">
@@ -355,7 +378,6 @@ export default function Index() {
                   </div>
                 </Reveal>
                 <Reveal
-                  delay={0.2}
                   className="rounded-3xl border border-white/20 bg-white/5 p-6"
                 >
                   <div className="flex items-center gap-4">
@@ -375,7 +397,7 @@ export default function Index() {
                 </Reveal>
               </div>
             </Reveal>
-            <Reveal delay={0.3} className="md:w-2/5">
+            <Reveal className="md:w-2/5">
               <div className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
                 <h3 className="text-xl font-semibold text-brand-gold">
                   Sommelier&apos;s Note
@@ -415,7 +437,6 @@ export default function Index() {
               </p>
             </Reveal>
             <Reveal
-              delay={0.2}
               className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
             >
               <a href="tel:+33493760000" className={buttonPrimary}>
@@ -433,7 +454,6 @@ export default function Index() {
               </a>
             </Reveal>
             <Reveal
-              delay={0.3}
               className="mt-12 grid gap-8 text-left sm:grid-cols-3"
             >
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
