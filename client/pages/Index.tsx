@@ -13,19 +13,14 @@ import {
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
-import jacquesAndWine from "/public/images/Jacques.jpg";
-import bouillabaisse from "/public/images/Bouillabaisse.jpg";
+import jacquesAndWineImage from "/public/images/Jacques.jpg";
+import heroImage from "/public/images/Bouillabaisse.jpg";
+import aperitifImage from "/public/images/aperitif.jpg";
+import escargotImage from "/public/images/Escargot.jpg";
+import loupImage from "/public/images/Loup.jpg";
 
-const heroImage = bouillabaisse;
 const familyImage =
   "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
-const produceImage =
-  "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=80";
-const platingImage =
-  "https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=900&q=80";
-const herbsImage =
-  "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=900&q=80";
-const wineParallaxImage = jacquesAndWine;
 
 const buttonPrimary =
   "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
@@ -292,7 +287,7 @@ export default function Index() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
                   <img
-                    src={platingImage}
+                    src={loupImage}
                     alt="Fine dining dish plated with precision at Bleu Provence"
                     className="h-full w-full rounded-2xl object-cover"
                     loading="lazy"
@@ -300,7 +295,7 @@ export default function Index() {
                 </Reveal>
                 <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
                   <img
-                    src={produceImage}
+                    src={aperitifImage}
                     alt="Fresh produce harvested for Bleu Provence cuisine"
                     className="h-full w-full rounded-2xl object-cover"
                     loading="lazy"
@@ -308,7 +303,7 @@ export default function Index() {
                 </Reveal>
                 <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
                   <img
-                    src={herbsImage}
+                    src={escargotImage}
                     alt="Fresh herbs used in Bleu Provence dishes"
                     className="h-full w-full rounded-2xl object-cover"
                     loading="lazy"
