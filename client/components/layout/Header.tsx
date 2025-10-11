@@ -107,7 +107,8 @@ export const Header = () => {
             Book a Table
           </a>
           <a
-            href="#wine"
+            href="https://www.bleuprovencefinewines.com/"
+            target="_blank"
             className={cn(
               buttonBase,
               "border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
@@ -163,7 +164,8 @@ export const Header = () => {
               Book a Table
             </a>
             <a
-              href="#wine"
+              href="https://www.bleuprovencefinewines.com/"
+              target="_blank"
               onClick={closeMenu}
               className={cn(
                 buttonBase,

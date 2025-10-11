@@ -394,7 +394,8 @@ export default function Index() {
                   vineyard.
                 </p>
                 <a
-                  href="#reservation"
+                  href="https://siteinsider.com/wine-home"
+                  target="_blank"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-gold"
                 >
                   Reserve a tasting
