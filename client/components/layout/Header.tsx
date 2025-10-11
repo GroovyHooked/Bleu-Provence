@@ -96,7 +96,9 @@ export const Header = () => {
 
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href="#reservation"
+            href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+            target="_blank"
+            id="resyButton-CMCviHKoTuhiAdDmshZJu"
             className={cn(
               buttonBase,
               "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
@@ -116,7 +118,9 @@ export const Header = () => {
         </div>
 
         <a
-          href="#reservation"
+          href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+          target="_blank"
+          id="resyButton-CMCviHKoTuhiAdDmshZJu"
           className={cn(
             buttonBase,
             "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/40 hover:-translate-y-0.5 md:hidden",
@@ -150,7 +154,9 @@ export const Header = () => {
           </nav>
           <div className="flex flex-col gap-3">
             <a
-              href="#reservation"
+              href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+              target="_blank"
+              id="resyButton-CMCviHKoTuhiAdDmshZJu"
               onClick={closeMenu}
               className={cn(buttonBase, "bg-brand-gold text-brand-header")}
             >

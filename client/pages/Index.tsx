@@ -422,7 +422,12 @@ export default function Index() {
               </p>
             </Reveal>
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a href="tel:+12392618239" className={buttonPrimary}>
+              <a
+                href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+                target="_blank"
+                id="resyButton-CMCviHKoTuhiAdDmshZJu"
+                className={buttonPrimary}
+              >
                 Book a Table
                 <Phone className="h-4 w-4" aria-hidden="true" />
               </a>
