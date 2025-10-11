@@ -404,14 +404,15 @@ export default function Index() {
             </Reveal>
             <Reveal className="md:w-2/5">
               <div className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
-                <h3 className="text-xl font-semibold text-brand-gold">
-                  Sommelier&apos;s Note
+                <h3 className="text-3xl font-semibold text-brand-gold">
+                  Wine Award Legacy
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-brand-cream/80">
-                  Discover rare vintages and organic Provence selections. Our
-                  sommeliers guide you through food and wine pairings that
-                  honour the essence of our cuisine and the soul of each
-                  vineyard.
+                  For 20 years since 2005, our restaurant has been honored with
+                  prestigious wine awards, celebrating our curated selection of
+                  rare vintages and organic Provence wines. Our sommeliers craft
+                  exquisite food and wine pairings that elevate the essence of
+                  our cuisine.
                 </p>
                 <a
                   href="https://siteinsider.com/wine-home"
