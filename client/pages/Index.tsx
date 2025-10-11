@@ -247,20 +247,45 @@ export default function Index() {
                   Our Philosophy
                 </p>
                 <h2 className="text-3xl text-brand-navy md:text-4xl">
-                  Simple, refined, and flavorful cuisine crafted from fresh
-                  local ingredients
+                  <strong>Simple, refined, and flavorful</strong> cuisine
+                  crafted from
+                  <strong> fresh local ingredients</strong>
                 </h2>
                 <p className="text-base leading-relaxed text-brand-navy/80">
-                  Bleu Provence embodies the true spirit of the French bistro:
-                  simple, refined, and flavorful cuisine made from fresh, raw,
-                  and unprocessed ingredients. Many of our products come
-                  directly from our own farm, ensuring unmatched freshness and
-                  quality.
+                  <span className="text-primary">Bleu Provence</span> embodies
+                  the true spirit of the
+                  <span className="text-neutral"> French bistro</span>:
+                  <span className="text-highlight">
+                    {" "}
+                    simple, refined, and flavorful cuisine
+                  </span>{" "}
+                  made from
+                  <span className="text-accent">
+                    {" "}
+                    fresh, raw, and unprocessed ingredients
+                  </span>
+                  . Many of our products come directly from our{" "}
+                  <span className="text-primary">own farm</span>, ensuring
+                  <span className="text-highlight">
+                    {" "}
+                    unmatched freshness and quality
+                  </span>
+                  .
                 </p>
                 <p className="text-base leading-relaxed text-brand-navy/80">
-                  Every dish tells the story of homemade flavor and authentic
-                  terroir. From sun-drenched produce to delicate herbs, our
-                  Provence cuisine celebrates tradition and excellence.
+                  Every dish tells the story of
+                  <span className="text-highlight"> homemade flavor</span> and
+                  <span className="text-highlight"> authentic terroir</span>.
+                  From
+                  <span className="text-accent"> sun-drenched produce</span> to
+                  <span className="text-accent"> delicate herbs</span>, our
+                  <span className="text-primary"> Provence cuisine</span>{" "}
+                  celebrates
+                  <span className="text-highlight">
+                    {" "}
+                    tradition and excellence
+                  </span>
+                  .
                 </p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {[
