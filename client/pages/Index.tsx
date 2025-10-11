@@ -9,6 +9,7 @@ import {
   Phone,
   Sparkles,
   Wine,
+  SquareArrowOutUpRight,
 } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -232,7 +233,7 @@ export default function Index() {
               <img
                 src={familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
-                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0"
+                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/3]"
                 loading="lazy"
               />
             </Reveal>
@@ -346,7 +347,7 @@ export default function Index() {
           <div
             className="absolute inset-0 opacity-70"
             style={{
-              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${wineParallaxImage})`,
+              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jacquesAndWineImage})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundAttachment: "fixed",
@@ -419,8 +420,11 @@ export default function Index() {
                   target="_blank"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-gold"
                 >
-                  Reserve a tasting
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Check our wine list
+                  <SquareArrowOutUpRight
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </Reveal>
@@ -451,7 +455,7 @@ export default function Index() {
                 className={buttonPrimary}
               >
                 Book a Table
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="#wine"

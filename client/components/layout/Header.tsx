@@ -11,7 +11,7 @@ const navItems = [
 ];
 
 const buttonBase =
-  "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex items-center justify-center rounded-full px-4 py-2 md:px-4 lg:px-5 md:py-2 lg:py-2.5 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -50,13 +50,10 @@ export const Header = () => {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-500 h-[75px]",
-        isScrolled
-          ? "bg-brand-header/40 backdrop-blur-lg"
-          : "bg-brand-header",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-500 h-[75px] bg-brand-header",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-4 lg:px-8">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -78,14 +75,14 @@ export const Header = () => {
           </a>
         </div>
 
-        <nav className="hidden items-center gap-10 text-sm font-medium text-brand-cream md:flex">
+        <nav className="hidden items-center gap-4 lg:gap-10 text-sm font-medium text-brand-cream md:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               className={cn(
                 "font-2xl group relative transition duration-300 hover:text-brand-gold",
-                isScrolled ? "text-brand-header" : "text-header",
+                isScrolled ? "text-white" : "text-header",
               )}
             >
               {item.label}
@@ -94,7 +91,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 lg:gap-3 md:flex">
           <a
             href="https://resy.com/cities/naples-fl/venues/bleu-provence"
             target="_blank"
@@ -114,7 +111,9 @@ export const Header = () => {
               "border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
             )}
           >
-            Shop Wine Online
+            <span className="hidden md:inline lg:hidden">Wine</span>
+            <span className="hidden lg:inline">Shop Wine Online</span>
+            <span className="md:hidden">Wine</span>
           </a>
         </div>
 
@@ -139,7 +138,14 @@ export const Header = () => {
             : "pointer-events-none invisible opacity-0",
         )}
       >
-        <div className="space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500">
+        <div
+          className={cn(
+            "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header",
+            // isScrolled
+            //   ? "bg-brand-header/60 backdrop-blur-lg"
+            //   : "bg-brand-header",
+          )}
+        >
           <nav className="flex flex-col space-y-4 text-lg">
             {navItems.map((item, index) => (
               <a
