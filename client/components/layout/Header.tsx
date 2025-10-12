@@ -118,22 +118,44 @@ export const Header = () => {
           </a>
         </div>
 
+        {/* ========== Menu DESKTOP =========== */}
         <nav className="hidden items-center gap-4 lg:gap-10 text-sm font-medium text-brand-cream md:flex">
-          {navItems.map((item) => (
-            <Link
+          {navItems.map((item, index) => (
+            <a
               key={item.href}
-              to={item.href}
-              className={cn(
-                "font-2xl group relative transition duration-300 text-white hover:text-brand-gold",
-                // isScrolled ? "text-white" : "text-brand-headerText",
-              )}
+              href={item.href}
+              onClick={(e) => {
+                window.location.pathname === "/" ? e.preventDefault() : ""; // TODO: quand present impossible de revenir sur page principale depuis la page giftcard
+                // Handle navigation with offset for hash links
+                if (item.href.includes("#")) {
+                  const sectionId = item.href.split("#")[1];
+
+                  const element = document.getElementById(sectionId);
+                  if (element) {
+                    // Calculate position with 75px offset
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const offsetPosition =
+                      elementPosition + window.pageYOffset - 75;
+
+                    window.scrollTo({
+                      top: offsetPosition,
+                      behavior: "smooth",
+                    });
+                  }
+                } else {
+                  console.log("DEBUG");
+
+                  // For non-hash links, use regular navigation
+                  window.location.href = item.href;
+                }
+              }}
+              className="transition duration-300 hover:text-brand-gold text-white"
+              style={{ transitionDelay: `${index * 80}ms` }}
             >
               {item.label}
-              <span className="absolute inset-x-0 -bottom-1 h-px scale-x-0 bg-brand-gold transition duration-300 group-hover:scale-x-100" />
-            </Link>
+            </a>
           ))}
         </nav>
-
         <div className="hidden items-center gap-2 lg:gap-3 md:flex">
           <a
             href="https://resy.com/cities/naples-fl/venues/bleu-provence"
