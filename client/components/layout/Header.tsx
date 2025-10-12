@@ -21,7 +21,32 @@ export const Header = () => {
   const { hash, pathname } = useLocation();
 
   useEffect(() => {
-    if (hash) {
+    // Check if we have a stored section to scroll to (from another page)
+    const storedSection = localStorage.getItem("scrollToSection");
+    
+    if (storedSection) {
+      // Clear the stored section immediately to prevent future unwanted scrolls
+      localStorage.removeItem("scrollToSection");
+      
+      // Find the element and scroll to it
+      const element = document.getElementById(storedSection);
+      if (element) {
+        // Small timeout to ensure the page is fully loaded
+        setTimeout(() => {
+          // Calculate position with appropriate offset
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - 75;
+          const lessOffsetPosition = elementPosition + window.pageYOffset - 30;
+          
+          window.scrollTo({
+            top: storedSection === "home" || storedSection === "wine"
+              ? offsetPosition
+              : lessOffsetPosition,
+            behavior: "smooth",
+          });
+        }, 100);
+      }
+    } else if (hash) {
       // Si une ancre existe (ex. : #wine), défiler vers la section correspondante
       const sectionId = hash.replace("#", "");
       const element = document.getElementById(sectionId);
@@ -125,10 +150,18 @@ export const Header = () => {
               key={item.href}
               href={item.href}
               onClick={(e) => {
-                window.location.pathname === "/" ? e.preventDefault() : ""; // TODO: quand present impossible de revenir sur page principale depuis la page giftcard
+                e.preventDefault(); // Always prevent default to avoid anchor in URL
+                
                 // Handle navigation with offset for hash links
                 if (item.href.includes("#")) {
                   const sectionId = item.href.split("#")[1];
+                  
+                  // If we're not on the main page, store the section ID and navigate to main page
+                  if (window.location.pathname !== "/") {
+                    localStorage.setItem("scrollToSection", sectionId);
+                    window.location.href = "/";
+                    return;
+                  }
 
                   const element = document.getElementById(sectionId);
                   if (element) {
@@ -143,8 +176,6 @@ export const Header = () => {
                     });
                   }
                 } else {
-                  console.log("DEBUG");
-
                   // For non-hash links, use regular navigation
                   window.location.href = item.href;
                 }
@@ -210,13 +241,19 @@ export const Header = () => {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => {
-                  window.location.pathname === "/" ? e.preventDefault() : ""; // TODO: quand present impossible de revenir sur page principale depuis la page giftcard
+                  e.preventDefault(); // Always prevent default to avoid anchor in URL
                   closeMenu();
 
                   // Handle navigation with offset for hash links
                   if (item.href.includes("#")) {
                     const sectionId = item.href.split("#")[1];
-                    console.log({ sectionId, location });
+                    
+                    // If we're not on the main page, store the section ID and navigate to main page
+                    if (window.location.pathname !== "/") {
+                      localStorage.setItem("scrollToSection", sectionId);
+                      window.location.href = "/";
+                      return;
+                    }
 
                     const element = document.getElementById(sectionId);
                     if (element) {
@@ -237,8 +274,6 @@ export const Header = () => {
                       });
                     }
                   } else {
-                    console.log("DEBUG");
-
                     // For non-hash links, use regular navigation
                     window.location.href = item.href;
                   }
