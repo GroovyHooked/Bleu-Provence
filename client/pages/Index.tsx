@@ -24,7 +24,7 @@ const familyImage =
   "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
 
 const buttonPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
+  "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold hover:text-white";
 const buttonSecondary =
   "inline-flex items-center gap-2 rounded-full border border-brand-gold px-6 py-3 font-semibold text-brand-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
 
@@ -191,7 +191,7 @@ export default function Index() {
               ))}
             </div>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background/95 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
         </section>
 
         <section id="our-story" className="bg-brand-cream/60 py-20">
@@ -357,7 +357,7 @@ export default function Index() {
 
         <section
           id="wine"
-          className="relative overflow-hidden bg-brand-navy py-24 text-brand-cream"
+          className="relative overflow-hidden bg-brand-navy py-24 md:py-30 lg:py-40 text-brand-cream"
         >
           <div
             className="absolute inset-0 opacity-70"
@@ -433,11 +433,11 @@ export default function Index() {
                 <a
                   href="https://siteinsider.com/wine-home"
                   target="_blank"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-gold"
+                  className="mt-6 inline-flex items-center gap-2 text-xl font-semibold text-brand-gold"
                 >
                   Check our wine list
                   <SquareArrowOutUpRight
-                    className="h-4 w-4"
+                    className="h-5 w-5"
                     aria-hidden="true"
                   />
                 </a>
@@ -473,13 +473,15 @@ export default function Index() {
                 <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="#wine"
+                href="https://siteinsider.com/wine-home"
+                target="_blank"
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",
                 )}
               >
                 Explore Our Wines
+                <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </Reveal>
             <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">
