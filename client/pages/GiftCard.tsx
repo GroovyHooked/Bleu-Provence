@@ -111,8 +111,8 @@ export default function GiftCard() {
         </div>
         <div className="relative mx-auto max-w-6xl px-4 md:px-8">
           <div className="grid gap-16 md:grid-cols-[1.05fr_0.95fr] md:items-center">
-            <div className="space-y-8">
-              <Reveal className="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.3em] uppercase text-brand-gold/90">
+            <div className="space-y-8 flex flex-col items-center md:items-start">
+              <Reveal className="inline-flex gap-2 rounded-full border border-brand-gold/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.3em] uppercase text-brand-gold/90 w-[230px]">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 Bleu Provence
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -121,8 +121,8 @@ export default function GiftCard() {
                 Gift Cards
               </Reveal>
               <Reveal className="text-lg leading-relaxed text-brand-cream/90 md:text-xl">
-                Delight your loved ones with a Bleu Provence Gift Card—the perfect
-                gift for any occasion, any time of year!
+                Delight your loved ones with a Bleu Provence Gift Card—the
+                perfect gift for any occasion, any time of year!
               </Reveal>
               <div className="grid gap-4 md:grid-cols-2">
                 {bulletPoints.map((point) => (
@@ -133,7 +133,9 @@ export default function GiftCard() {
                     <div className="mt-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand-gold/20 text-brand-gold">
                       <Gift className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <span className="text-sm font-medium text-brand-cream/90">{point}</span>
+                    <span className="text-sm font-medium text-brand-cream/90">
+                      {point}
+                    </span>
                   </Reveal>
                 ))}
               </div>
@@ -146,7 +148,10 @@ export default function GiftCard() {
                   href="https://www.toasttab.com/bleu-provence/giftcards"
                   target="_blank"
                   rel="noreferrer"
-                  className={cn(buttonPrimary, "w-full justify-center sm:w-auto")}
+                  className={cn(
+                    buttonPrimary,
+                    "w-full justify-center sm:w-auto hover:text-white",
+                  )}
                 >
                   Purchase Digital Gift Card Now
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -233,7 +238,7 @@ export default function GiftCard() {
                 Visit Bleu Provence
               </p>
               <p className="text-lg font-medium text-brand-navy">
-                1234 Fifth Avenue South, Naples, Florida 34102
+                1234 8th Avenue South, Naples, Florida 34102
               </p>
               <p className="text-sm leading-relaxed text-brand-navy/70">
                 Make an evening of it—pair your gift card with a reservation and

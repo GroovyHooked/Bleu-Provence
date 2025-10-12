@@ -19,6 +19,7 @@ import heroImage from "/public/images/Bouillabaisse.jpg";
 import aperitifImage from "/public/images/aperitif.jpg";
 import escargotImage from "/public/images/Escargot.jpg";
 import loupImage from "/public/images/Loup.jpg";
+import logoImage from "/public/images/logo_bleu_provence.png";
 
 const familyImage =
   "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
@@ -122,7 +123,7 @@ export default function Index() {
       <PageLayout>
         <section
           id="home"
-          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden"
+          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pb-0"
         >
           <div className="absolute inset-0">
             <img
@@ -134,13 +135,21 @@ export default function Index() {
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90">
+            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
               <Sparkles className="h-5 w-5" aria-hidden="true" />
               Cariot Family · Since 1999
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </Reveal>
+            <Reveal className="md:mb-2">
+              <img
+                src={logoImage}
+                alt="Fresh herbs used in Bleu Provence dishes"
+                className="h-24 w-42 md:h-48 md:w-100 rounded-2xl object-cover"
+                loading="lazy"
+              />
+            </Reveal>
             <Reveal as="h1" className="mt-6 text-4xl leading-tight md:text-6xl">
-              Bleu Provence – Family Bistro Since 1999
+              Family Bistro Since 1999
             </Reveal>
             <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
               Authentic cuisine, fine wines, and the spirit of Provence. A
@@ -156,7 +165,7 @@ export default function Index() {
                     // Calculate position with 75px offset
                     const elementPosition = element.getBoundingClientRect().top;
                     const offsetPosition =
-                      elementPosition + window.pageYOffset - 75;
+                      elementPosition + window.pageYOffset - 30;
 
                     window.scrollTo({
                       top: offsetPosition,
@@ -173,7 +182,7 @@ export default function Index() {
             <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
               {[
                 "Authentic Provence cuisine",
-                "Authentic Ingredients, Locally Sourced",
+                "Genuine Ingredients, Locally Sourced",
                 "Fine wines & terroir cellar",
               ].map((highlight, index) => (
                 <Reveal
@@ -325,31 +334,45 @@ export default function Index() {
                   ))}
                 </div>
               </Reveal>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
-                  <img
-                    src={loupImage}
-                    alt="Fine dining dish plated with precision at Bleu Provence"
-                    className="h-full w-full rounded-2xl object-cover"
-                    loading="lazy"
-                  />
+              <div className="flex flex-col md:flex-col-reverse items-center">
+                <Reveal className="mb-8 md:mt-12">
+                  <a
+                    href="#philosophy"
+                    // target="_blank"
+                    className={cn(
+                      buttonSecondary,
+                      "text-brand-navy border-brand-gold",
+                    )}
+                  >
+                    Explore Our Menu
+                  </a>
                 </Reveal>
-                <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
-                  <img
-                    src={aperitifImage}
-                    alt="Fresh produce harvested for Bleu Provence cuisine"
-                    className="h-full w-full rounded-2xl object-cover"
-                    loading="lazy"
-                  />
-                </Reveal>
-                <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
-                  <img
-                    src={escargotImage}
-                    alt="Fresh herbs used in Bleu Provence dishes"
-                    className="h-full w-full rounded-2xl object-cover"
-                    loading="lazy"
-                  />
-                </Reveal>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
+                    <img
+                      src={loupImage}
+                      alt="Fine dining dish plated with precision at Bleu Provence"
+                      className="h-full w-full rounded-2xl object-cover"
+                      loading="lazy"
+                    />
+                  </Reveal>
+                  <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
+                    <img
+                      src={aperitifImage}
+                      alt="Fresh produce harvested for Bleu Provence cuisine"
+                      className="h-full w-full rounded-2xl object-cover"
+                      loading="lazy"
+                    />
+                  </Reveal>
+                  <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
+                    <img
+                      src={escargotImage}
+                      alt="Fresh herbs used in Bleu Provence dishes"
+                      className="h-full w-full rounded-2xl object-cover"
+                      loading="lazy"
+                    />
+                  </Reveal>
+                </div>
               </div>
             </div>
           </div>
@@ -431,13 +454,24 @@ export default function Index() {
                   our cuisine.
                 </p>
                 <a
+                  href="https://www.bleuprovencefinewines.com/"
+                  target="_blank"
+                  className="mt-6 flex items-center gap-2 text-xl font-semibold text-brand-gold"
+                >
+                  Shop Wine Online
+                  <SquareArrowOutUpRight
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
                   href="https://siteinsider.com/wine-home"
                   target="_blank"
                   className="mt-6 inline-flex items-center gap-2 text-xl font-semibold text-brand-gold"
                 >
-                  Check our wine list
+                  Check Our Wine List
                   <SquareArrowOutUpRight
-                    className="h-5 w-5"
+                    className="h-4 w-4"
                     aria-hidden="true"
                   />
                 </a>
@@ -526,25 +560,15 @@ export default function Index() {
                 </a>
                 <a
                   href="mailto:bleuprovencenaples@hotmail.com"
-                  className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
+                  className="flex items-start gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
                 >
                   <Mail
-                    className="h-5 w-5 text-brand-gold"
+                    className="h-5 w-5 flex-shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  bleuprovencenaples@hotmail.com
-                </a>
-                <a
-                  href="https://www.instagram.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
-                >
-                  <Instagram
-                    className="h-5 w-5 text-brand-gold"
-                    aria-hidden="true"
-                  />{" "}
-                  @bleuprovencenaples
+                  <span className="break-all">
+                    bleuprovencenaples@hotmail.com
+                  </span>
                 </a>
               </div>
             </Reveal>
