@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Our Story", href: "#our-story" },
-  { label: "Philosophy", href: "#philosophy" },
-  { label: "Wine", href: "#wine" },
-  { label: "Reservation", href: "#reservation" },
+  { label: "Home", href: "/#home" },
+  { label: "Our Story", href: "/#our-story" },
+  { label: "Philosophy", href: "/#philosophy" },
+  { label: "Wine", href: "/#wine" },
+  { label: "Gift Cards", href: "/giftcard" },
 ];
 
 const buttonBase =
@@ -16,6 +17,29 @@ const buttonBase =
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { hash, pathname } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      // Si une ancre existe (ex. : #wine), défiler vers la section correspondante
+      const sectionId = hash.replace("#", "");
+      const element = document.getElementById(sectionId);
+      if (element) {
+        // Calculer la position avec un décalage de 75px vers le bas
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - 75;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth",
+        });
+      }
+    } else {
+      // Si pas d'ancre (ex. : /giftcard), défiler en haut de la page
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [hash, pathname]); // Dépendances : hash et pathname pour réagir aux changements de route
 
   useEffect(() => {
     const onScroll = () => {
@@ -69,6 +93,25 @@ export const Header = () => {
           </button>
           <a
             href="#home"
+            onClick={(e) => {
+              window.location.pathname === "/" ? e.preventDefault() : "";
+              const element = document.getElementById("home");
+              console.log({ test: window.location.pathname === "/" });
+              closeMenu();
+              if (element && window.location.pathname === "/") {
+                // Calculate position with 75px offset
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition =
+                  elementPosition + window.pageYOffset - 75;
+
+                window.scrollTo({
+                  top: offsetPosition,
+                  behavior: "smooth",
+                });
+              } else {
+                window.location.href = "/";
+              }
+            }}
             className="font-[900] font-display text-2xl tracking-wide text-brand-cream"
           >
             Bleu Provence
@@ -77,17 +120,17 @@ export const Header = () => {
 
         <nav className="hidden items-center gap-4 lg:gap-10 text-sm font-medium text-brand-cream md:flex">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={item.href}
+              to={item.href}
               className={cn(
-                "font-2xl group relative transition duration-300 hover:text-brand-gold",
-                isScrolled ? "text-white" : "text-header",
+                "font-2xl group relative transition duration-300 text-white hover:text-brand-gold",
+                // isScrolled ? "text-white" : "text-brand-headerText",
               )}
             >
               {item.label}
               <span className="absolute inset-x-0 -bottom-1 h-px scale-x-0 bg-brand-gold transition duration-300 group-hover:scale-x-100" />
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -111,9 +154,9 @@ export const Header = () => {
               "border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
             )}
           >
-            <span className="hidden md:inline lg:hidden">Wine</span>
+            <span className="hidden md:inline lg:hidden">Shop Wine</span>
             <span className="hidden lg:inline">Shop Wine Online</span>
-            <span className="md:hidden">Wine</span>
+            <span className="md:hidden">Shop Wine</span>
           </a>
         </div>
 
@@ -151,8 +194,41 @@ export const Header = () => {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={closeMenu}
-                className="transition duration-300 hover:text-brand-gold"
+                onClick={(e) => {
+                  window.location.pathname === "/" ? e.preventDefault() : ""; // TODO: quand present impossible de revenir sur page principale depuis la page giftcard
+                  closeMenu();
+
+                  // Handle navigation with offset for hash links
+                  if (item.href.includes("#")) {
+                    const sectionId = item.href.split("#")[1];
+                    console.log({ sectionId, location });
+
+                    const element = document.getElementById(sectionId);
+                    if (element) {
+                      // Calculate position with 75px offset
+                      const elementPosition =
+                        element.getBoundingClientRect().top;
+                      const offsetPosition =
+                        elementPosition + window.pageYOffset - 75;
+                      const lessOffsetPosition =
+                        elementPosition + window.pageYOffset - 30;
+
+                      window.scrollTo({
+                        top:
+                          sectionId === "home" || sectionId === "wine"
+                            ? offsetPosition
+                            : lessOffsetPosition,
+                        behavior: "smooth",
+                      });
+                    }
+                  } else {
+                    console.log('DEBUG');
+                    
+                    // For non-hash links, use regular navigation
+                    window.location.href = item.href;
+                  }
+                }}
+                className="transition duration-300 hover:text-brand-gold text-white"
                 style={{ transitionDelay: `${index * 80}ms` }}
               >
                 {item.label}
