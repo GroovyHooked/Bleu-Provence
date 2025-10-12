@@ -149,7 +149,22 @@ export default function Index() {
             <Reveal>
               <a
                 href="#our-story"
-                className={`${buttonPrimary} mt-6 hover:text-white`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const element = document.getElementById("our-story");
+                  if (element) {
+                    // Calculate position with 75px offset
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const offsetPosition =
+                      elementPosition + window.pageYOffset - 75;
+
+                    window.scrollTo({
+                      top: offsetPosition,
+                      behavior: "smooth",
+                    });
+                  }
+                }}
+                className={`${buttonPrimary} mt-6`}
               >
                 Discover Our Story
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
