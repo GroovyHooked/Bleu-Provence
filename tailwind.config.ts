@@ -67,6 +67,7 @@ export default {
           beige: "hsl(var(--brand-beige))",
           cream: "hsl(var(--brand-cream))",
           header: "#5776B3",
+          headerText: "#bccbf4",
         },
 
         // 🎨 Palette additionnelle Bleu Provence
