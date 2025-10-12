@@ -181,20 +181,20 @@ export const Header = () => {
             <span className="md:hidden">Shop Wine</span>
           </a>
         </div>
-
         <a
           href="https://resy.com/cities/naples-fl/venues/bleu-provence"
           target="_blank"
           id="resyButton-CMCviHKoTuhiAdDmshZJu"
           className={cn(
             buttonBase,
-            "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/40 hover:-translate-y-0.5 md:hidden",
+            "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/40 hover:-translate-y-0.5 md:hidden hover:text-white",
           )}
         >
           Book a Table
         </a>
       </div>
 
+      {/* ========== Menu MOBILE =========== */}
       <div
         className={cn(
           "md:hidden",
@@ -203,14 +203,7 @@ export const Header = () => {
             : "pointer-events-none invisible opacity-0",
         )}
       >
-        <div
-          className={cn(
-            "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header",
-            // isScrolled
-            //   ? "bg-brand-header/60 backdrop-blur-lg"
-            //   : "bg-brand-header",
-          )}
-        >
+        <div className="space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header">
           <nav className="flex flex-col space-y-4 text-lg">
             {navItems.map((item, index) => (
               <a
@@ -244,8 +237,8 @@ export const Header = () => {
                       });
                     }
                   } else {
-                    console.log('DEBUG');
-                    
+                    console.log("DEBUG");
+
                     // For non-hash links, use regular navigation
                     window.location.href = item.href;
                   }
@@ -263,7 +256,10 @@ export const Header = () => {
               target="_blank"
               id="resyButton-CMCviHKoTuhiAdDmshZJu"
               onClick={closeMenu}
-              className={cn(buttonBase, "bg-brand-gold text-brand-header")}
+              className={cn(
+                buttonBase,
+                "bg-brand-gold text-brand-header hover:text-white",
+              )}
             >
               Book a Table
             </a>
