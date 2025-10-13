@@ -29,18 +29,20 @@ const buttonPrimary =
 const buttonSecondary =
   "inline-flex items-center gap-2 rounded-full border border-brand-gold px-6 py-3 font-semibold text-brand-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
 
-export default function Index() {
+function useDocumentHead({
+  title,
+  description,
+  keywords,
+}: {
+  title: string;
+  description?: string;
+  keywords?: string;
+}) {
   useEffect(() => {
     const previousTitle = document.title;
-    const description =
-      "Bleu Provence is a French family restaurant in Nice offering Provence cuisine, terroir wines, and farm-to-table dining since 1999.";
-    const keywords =
-      "family restaurant, French bistro, Provence cuisine, fine wines, farm-to-table, terroir wines";
 
     const ensureMeta = (name: string) => {
-      let element = document.querySelector<HTMLMetaElement>(
-        `meta[name="${name}"]`,
-      );
+      let element = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
       let created = false;
       if (!element) {
         element = document.createElement("meta");
@@ -57,13 +59,18 @@ export default function Index() {
     const previousDescription = descriptionMeta.element.getAttribute("content");
     const previousKeywords = keywordsMeta.element.getAttribute("content");
 
-    document.title = "Bleu Provence | French Family Restaurant & Wine Cellar";
+    document.title = title;
+    if (description !== undefined) {
     descriptionMeta.element.setAttribute("content", description);
+    }
+    if (keywords !== undefined) {
     keywordsMeta.element.setAttribute("content", keywords);
+    }
 
     return () => {
       document.title = previousTitle;
-      if (previousDescription) {
+
+      if (previousDescription !== null) {
         descriptionMeta.element.setAttribute("content", previousDescription);
       } else if (descriptionMeta.created) {
         descriptionMeta.element.remove();
@@ -71,7 +78,7 @@ export default function Index() {
         descriptionMeta.element.removeAttribute("content");
       }
 
-      if (previousKeywords) {
+      if (previousKeywords !== null) {
         keywordsMeta.element.setAttribute("content", previousKeywords);
       } else if (keywordsMeta.created) {
         keywordsMeta.element.remove();
@@ -79,6 +86,9 @@ export default function Index() {
         keywordsMeta.element.removeAttribute("content");
       }
     };
+  }, [title, description, keywords]);
+}
+
   // Hook personnalisé pour détecter si l'appareil est mobile
   const useIsMobile = () => {
     const [isMobile, setIsMobile] = useState(false);
@@ -112,6 +122,14 @@ export default function Index() {
     return isMobile;
   };
   const isMobile = useIsMobile();
+
+  useDocumentHead({
+    title: "Bleu Provence | French Family Restaurant & Wine Cellar",
+    description:
+      "Bleu Provence is a French family restaurant in Nice offering Provence cuisine, terroir wines, and farm-to-table dining since 1999.",
+    keywords:
+      "family restaurant, French bistro, Provence cuisine, fine wines, farm-to-table, terroir wines",
+  });
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
