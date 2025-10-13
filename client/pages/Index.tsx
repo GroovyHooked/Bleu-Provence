@@ -144,7 +144,7 @@ export default function Index() {
               <img
                 src={logoImage}
                 alt="Fresh herbs used in Bleu Provence dishes"
-                className="h-24 w-42 md:h-48 md:w-100 rounded-2xl object-cover"
+                className="h-40 w-full md:h-48 rounded-2xl object-cover"
                 loading="lazy"
               />
             </Reveal>

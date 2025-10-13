@@ -150,7 +150,7 @@ export default function GiftCard() {
                   rel="noreferrer"
                   className={cn(
                     buttonPrimary,
-                    "w-full justify-center sm:w-auto hover:text-white",
+                    "w-full justify-center sm:w-auto hover:text-white text-center",
                   )}
                 >
                   Purchase Digital Gift Card Now
@@ -162,7 +162,7 @@ export default function GiftCard() {
                   rel="noreferrer"
                   className={cn(
                     buttonSecondary,
-                    "w-full justify-center sm:w-auto",
+                    "w-full justify-center sm:w-auto text-center",
                   )}
                 >
                   Check Balance / Add Funds
