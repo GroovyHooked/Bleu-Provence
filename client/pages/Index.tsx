@@ -201,14 +201,9 @@ export default function Index() {
                   e.preventDefault();
                   const element = document.getElementById("our-story");
                   if (element) {
-                    // Calculate position with 75px offset
-                    const elementPosition = element.getBoundingClientRect().top;
-                    const offsetPosition =
-                      elementPosition + window.pageYOffset - 30;
-
-                    window.scrollTo({
-                      top: offsetPosition,
+                    element.scrollIntoView({
                       behavior: "smooth",
+                      block: "start",
                     });
                   }
                 }}
@@ -242,7 +237,10 @@ export default function Index() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
         </section>
 
-        <section id="our-story" className="bg-brand-cream/60 py-20">
+        <section
+          id="our-story"
+          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream/60 py-20"
+        >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
