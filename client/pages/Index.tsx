@@ -87,13 +87,13 @@ export default function Index() {
     name: "Bleu Provence",
     image: heroImage,
     description:
-      "Bleu Provence is a family-owned French bistro in Nice, serving Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
+      "Bleu Provence is a family-owned French bistro in Naples Florida, serving Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "11 Rue Princesse Alice",
-      addressLocality: "Nice",
-      postalCode: "06300",
-      addressCountry: "FR",
+      streetAddress: "1234 8th street south",
+      addressLocality: "Naples",
+      postalCode: "34102",
+      addressCountry: "US",
     },
     url: "https://bleuprovencenaples.com",
     telephone: "+1 (239) 261-8239",
@@ -111,11 +111,11 @@ export default function Index() {
           "Saturday",
           "Sunday",
         ],
-        opens: "12:00",
+        opens: "17:00",
         closes: "23:00",
       },
     ],
-    sameAs: ["https://www.instagram.com", "https://www.facebook.com"],
+    sameAs: ["https://www.instagram.com", "https://www.facebook.com"], // TODO: add real social networks link 
   };
 
   return (
