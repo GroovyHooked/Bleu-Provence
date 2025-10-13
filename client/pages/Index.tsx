@@ -14,12 +14,12 @@ import {
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
-import jacquesAndWineImage from "/public/images/Jacques.jpg";
-import heroImage from "/public/images/Bouillabaisse.jpg";
-import aperitifImage from "/public/images/aperitif.jpg";
-import escargotImage from "/public/images/Escargot.jpg";
-import loupImage from "/public/images/Loup.jpg";
-import logoImage from "/public/images/logo_bleu_provence.png";
+import jacquesAndWineImage from "/client/assets/images/Jacques.jpg";
+import heroImage from "/client/assets/images/Bouillabaisse.jpg";
+import aperitifImage from "/client/assets/images/aperitif.jpg";
+import escargotImage from "/client/assets/images/Escargot.jpg";
+import loupImage from "/client/assets/images/Loup.jpg";
+import logoImage from "/client/assets/images/logo_bleu_provence.png";
 
 const familyImage =
   "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
