@@ -14,6 +14,7 @@ import {
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 import jacquesAndWineImage from "/client/assets/images/Jacques.jpg";
 import heroImage from "/client/assets/images/Bouillabaisse.jpg";
 import aperitifImage from "/client/assets/images/aperitif.jpg";
@@ -89,23 +90,6 @@ function useDocumentHead({
   }, [title, description, keywords]);
 }
 
-  // Hook personnalisé pour détecter si l'appareil est mobile
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768); // 768px comme seuil pour mobile
-    };
-
-    checkMobile(); // Vérifie au chargement
-    window.addEventListener("resize", checkMobile); // Met à jour lors du redimensionnement
-
-    return () => window.removeEventListener("resize", checkMobile); // Nettoyage
-  }, []);
-
-  return isMobile;
-};
 export default function Index() {
 
   const isMobile = useIsMobile();
@@ -160,7 +144,7 @@ export default function Index() {
       <PageLayout>
         <section
           id="home"
-          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0"
+          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
             <img
