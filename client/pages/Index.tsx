@@ -90,22 +90,22 @@ function useDocumentHead({
 }
 
   // Hook personnalisé pour détecter si l'appareil est mobile
-  const useIsMobile = () => {
-    const [isMobile, setIsMobile] = useState(false);
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(false);
 
-    useEffect(() => {
-      const checkMobile = () => {
-        setIsMobile(window.innerWidth <= 768); // 768px comme seuil pour mobile
-      };
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768); // 768px comme seuil pour mobile
+    };
 
-      checkMobile(); // Vérifie au chargement
-      window.addEventListener("resize", checkMobile); // Met à jour lors du redimensionnement
+    checkMobile(); // Vérifie au chargement
+    window.addEventListener("resize", checkMobile); // Met à jour lors du redimensionnement
 
-      return () => window.removeEventListener("resize", checkMobile); // Nettoyage
+    return () => window.removeEventListener("resize", checkMobile); // Nettoyage
   }, []);
 
-    return isMobile;
-  };
+  return isMobile;
+};
 export default function Index() {
 
   const isMobile = useIsMobile();
@@ -152,7 +152,7 @@ export default function Index() {
         closes: "23:00",
       },
     ],
-    sameAs: ["https://www.instagram.com", "https://www.facebook.com"], // TODO: add real social networks link 
+    sameAs: ["https://www.instagram.com", "https://www.facebook.com"], // TODO: add real social networks link
   };
 
   return (
@@ -160,7 +160,7 @@ export default function Index() {
       <PageLayout>
         <section
           id="home"
-          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pb-0"
+          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0"
         >
           <div className="absolute inset-0">
             <img
