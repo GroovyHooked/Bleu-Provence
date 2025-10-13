@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -79,7 +79,39 @@ export default function Index() {
         keywordsMeta.element.removeAttribute("content");
       }
     };
+  // Hook personnalisé pour détecter si l'appareil est mobile
+  const useIsMobile = () => {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+      const checkMobile = () => {
+        setIsMobile(window.innerWidth <= 768); // 768px comme seuil pour mobile
+      };
+
+      checkMobile(); // Vérifie au chargement
+      window.addEventListener("resize", checkMobile); // Met à jour lors du redimensionnement
+
+      return () => window.removeEventListener("resize", checkMobile); // Nettoyage
+  const useIsMobile = () => {
+
+    return isMobile;
+  };
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+      const checkMobile = () => {
+        setIsMobile(window.innerWidth <= 768); // 768px comme seuil pour mobile
+      };
+
+      checkMobile(); // Vérifie au chargement
+      window.addEventListener("resize", checkMobile); // Met à jour lors du redimensionnement
+
+      return () => window.removeEventListener("resize", checkMobile); // Nettoyage
   }, []);
+
+    return isMobile;
+  };
+  const isMobile = useIsMobile();
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
@@ -387,7 +419,7 @@ export default function Index() {
               backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jacquesAndWineImage})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
-              backgroundAttachment: "fixed",
+              ...(isMobile ? {} : { backgroundAttachment: "fixed" }), // Applique backgroundAttachment uniquement si ce n'est pas mobile
             }}
           />
           <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 md:flex-row md:items-center md:px-8">
