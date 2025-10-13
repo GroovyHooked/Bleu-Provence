@@ -102,25 +102,12 @@ function useDocumentHead({
       window.addEventListener("resize", checkMobile); // Met à jour lors du redimensionnement
 
       return () => window.removeEventListener("resize", checkMobile); // Nettoyage
-  const useIsMobile = () => {
-
-    return isMobile;
-  };
-    const [isMobile, setIsMobile] = useState(false);
-
-    useEffect(() => {
-      const checkMobile = () => {
-        setIsMobile(window.innerWidth <= 768); // 768px comme seuil pour mobile
-      };
-
-      checkMobile(); // Vérifie au chargement
-      window.addEventListener("resize", checkMobile); // Met à jour lors du redimensionnement
-
-      return () => window.removeEventListener("resize", checkMobile); // Nettoyage
   }, []);
 
     return isMobile;
   };
+export default function Index() {
+
   const isMobile = useIsMobile();
 
   useDocumentHead({
