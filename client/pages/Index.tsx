@@ -338,7 +338,6 @@ export default function Index() {
                 <Reveal className="mb-8 md:mt-12">
                   <a
                     href="#philosophy"
-                    // target="_blank"
                     className={cn(
                       buttonSecondary,
                       "text-brand-navy border-brand-gold",
@@ -456,22 +455,24 @@ export default function Index() {
                 <a
                   href="https://www.bleuprovencefinewines.com/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-6 flex items-center gap-2 text-xl font-semibold text-brand-gold"
                 >
                   Shop Wine Online
                   <SquareArrowOutUpRight
-                    className="h-4 w-4"
+                    className="h-4 w-4 mt-1"
                     aria-hidden="true"
                   />
                 </a>
                 <a
                   href="https://siteinsider.com/wine-home"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-2 text-xl font-semibold text-brand-gold"
                 >
                   Check Our Wine List
                   <SquareArrowOutUpRight
-                    className="h-4 w-4"
+                    className="h-4 w-4 mt-1"
                     aria-hidden="true"
                   />
                 </a>
@@ -500,6 +501,7 @@ export default function Index() {
               <a
                 href="https://resy.com/cities/naples-fl/venues/bleu-provence"
                 target="_blank"
+                rel="noopener noreferrer"
                 id="resyButton-CMCviHKoTuhiAdDmshZJu"
                 className={buttonPrimary}
               >
@@ -509,6 +511,7 @@ export default function Index() {
               <a
                 href="https://siteinsider.com/wine-home"
                 target="_blank"
+                rel="noopener noreferrer"
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",
