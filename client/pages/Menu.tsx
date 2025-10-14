@@ -3,11 +3,8 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import "/client/menu-styles.css";
-import { ArrowRight, Sparkles, Utensils, ChevronUp } from "lucide-react";
-import loupImage from "/client/assets/images/Loup.jpg";
-import escargotImage from "/client/assets/images/Escargot.jpg";
-import raspberryFlanImage from "/client/assets/images/RaspberryFlan.jpg";
-import { tr } from "date-fns/locale";
+import { Sparkles, Utensils, ChevronUp } from "lucide-react";
+
 
 // Reuse button styles from other pages
 const buttonPrimary =
@@ -26,7 +23,7 @@ const MenuSection = ({
     nameFr?: string;
     description: string;
     descriptionFr?: string;
-    price: string;
+    price: string | Array<string>;
     priceText?: boolean;
     glutenFree?: boolean;
   }[];
@@ -48,7 +45,7 @@ const MenuSection = ({
         >
           <div className="flex flex-col">
             {/* Header row with name, gluten-free label, and price */}
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex justify-between items-start mb-2">
               <div className="flex items-center flex-1 flex-wrap">
                 <h4 className="text-xl font-display text-brand-navy mr-2">
                   {item.name}
@@ -59,11 +56,17 @@ const MenuSection = ({
                   </span>
                 )}
               </div>
-              <span className="text-xl font-semibold text-brand-gold ml-2 whitespace-nowrap">
-                {item.priceText ? (
-                  <p className="text-sm font-normal text-right md:text-xl">
+              <span className="text-xl font-semibold text-brand-gold ml-2 md:whitespace-nowrap">
+                {item.priceText && typeof item.price === "string" ? (
+                  <p className="text-sm font-normal text-right md:text-xl break-words max-w-[120px] md:max-w-none">
                     {item.price}
                   </p>
+                ) : item.priceText && typeof item.price === "object" ? (
+                  item.price.map((price: string) => (
+                    <p className="text-sm font-normal text-right md:text-base break-words max-w-[120px] md:max-w-none">
+                      {price}
+                    </p>
+                  ))
                 ) : (
                   item.price
                 )}
@@ -71,7 +74,13 @@ const MenuSection = ({
             </div>
 
             {/* French name and descriptions */}
-            <div>
+            <div
+              className={
+                item?.priceText && typeof item.price === "object"
+                  ? "mt-[-15px] md:mt-[-40px]"
+                  : ""
+              }
+            >
               {item.nameFr && (
                 <p className="text-sm text-brand-navy/80 italic mt-1">
                   {item.nameFr}
@@ -604,7 +613,7 @@ export default function Menu() {
                     nameFr: "Vanille, Chocolat, Noix de Coco, Framboise",
                     description: "Vanilla, Chocolate, Coconut, Raspberry",
                     priceText: true,
-                    price: "1-Scoop $6 | 2-Scoops $11 | 3-Scoops $15.50",
+                    price: ["1 Scoop $6", "2 Scoops $11", "3 Scoops $15.50"],
                   },
                   {
                     name: "Cheese Plate",
