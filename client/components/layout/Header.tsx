@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -15,51 +15,58 @@ const buttonBase =
   "inline-flex items-center justify-center rounded-full px-4 py-2 md:px-4 lg:px-5 md:py-2 lg:py-2.5 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export const Header = () => {
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { hash, pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const scrollToId = (id: string) => {
+    const element = document.getElementById(id);
+
+     if (element) {
+       element.scrollIntoView({
+         behavior: "smooth",
+         block: "start",
+       });
+     }
+  };
+
+  const handleNav = (href: string) => {
+    if (href.includes("#")) {
+      const sectionId = href.split("#")[1];
+
+      if (pathname !== "/") {
+        localStorage.setItem("scrollToSection", sectionId);
+        navigate("/");
+        return;
+      }
+
+      scrollToId(sectionId);
+    } else {
+      navigate(href);
+    }
+  };
 
   useEffect(() => {
     // Check if we have a stored section to scroll to (from another page)
     const storedSection = localStorage.getItem("scrollToSection");
-    
+
     if (storedSection) {
       // Clear the stored section immediately to prevent future unwanted scrolls
       localStorage.removeItem("scrollToSection");
-      
-      // Find the element and scroll to it
-      const element = document.getElementById(storedSection);
-      if (element) {
-        // Small timeout to ensure the page is fully loaded
-        setTimeout(() => {
-          // Calculate position with appropriate offset
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - 75;
-          const lessOffsetPosition = elementPosition + window.pageYOffset - 30;
-          
-          window.scrollTo({
-            top: storedSection === "home" || storedSection === "wine"
-              ? offsetPosition
-              : lessOffsetPosition,
-            behavior: "smooth",
-          });
-        }, 100);
-      }
-    } else if (hash) {
-      // Si une ancre existe (ex. : #wine), défiler vers la section correspondante
-      const sectionId = hash.replace("#", "");
-      const element = document.getElementById(sectionId);
-      if (element) {
-        // Calculer la position avec un décalage de 75px vers le bas
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - 75;
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth",
-        });
-      }
+      // Small timeout to ensure the page is fully loaded
+      setTimeout(() => {
+        scrollToId(storedSection);
+      }, 100);
+    } else if (hash) {
+      // If a hash exists (e.g., #wine), scroll to the corresponding section
+      const sectionId = hash.replace("#", "");
+      setTimeout(() => {
+        scrollToId(sectionId);
+      }, 0);
     } else {
       // Si pas d'ancre (ex. : /giftcard), défiler en haut de la page
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -117,24 +124,15 @@ export const Header = () => {
             )}
           </button>
           <a
-            href="#home"
+            href="/"
             onClick={(e) => {
-              window.location.pathname === "/" ? e.preventDefault() : "";
-              const element = document.getElementById("home");
-              console.log({ test: window.location.pathname === "/" });
+              e.preventDefault();
               closeMenu();
-              if (element && window.location.pathname === "/") {
-                // Calculate position with 75px offset
-                const elementPosition = element.getBoundingClientRect().top;
-                const offsetPosition =
-                  elementPosition + window.pageYOffset - 75;
-
-                window.scrollTo({
-                  top: offsetPosition,
-                  behavior: "smooth",
-                });
+              if (pathname !== "/") {
+                localStorage.setItem("scrollToSection", "home");
+                navigate("/");
               } else {
-                window.location.href = "/";
+                scrollToId("home");
               }
             }}
             className="font-[900] font-display text-2xl tracking-wide text-brand-cream"
@@ -150,35 +148,8 @@ export const Header = () => {
               key={item.href}
               href={item.href}
               onClick={(e) => {
-                e.preventDefault(); // Always prevent default to avoid anchor in URL
-                
-                // Handle navigation with offset for hash links
-                if (item.href.includes("#")) {
-                  const sectionId = item.href.split("#")[1];
-                  
-                  // If we're not on the main page, store the section ID and navigate to main page
-                  if (window.location.pathname !== "/") {
-                    localStorage.setItem("scrollToSection", sectionId);
-                    window.location.href = "/";
-                    return;
-                  }
-
-                  const element = document.getElementById(sectionId);
-                  if (element) {
-                    // Calculate position with 75px offset
-                    const elementPosition = element.getBoundingClientRect().top;
-                    const offsetPosition =
-                      elementPosition + window.pageYOffset - 75;
-
-                    window.scrollTo({
-                      top: offsetPosition,
-                      behavior: "smooth",
-                    });
-                  }
-                } else {
-                  // For non-hash links, use regular navigation
-                  window.location.href = item.href;
-                }
+                e.preventDefault();
+                handleNav(item.href);
               }}
               className="transition duration-300 hover:text-brand-gold text-white"
               style={{ transitionDelay: `${index * 80}ms` }}
@@ -241,42 +212,9 @@ export const Header = () => {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => {
-                  e.preventDefault(); // Always prevent default to avoid anchor in URL
+                  e.preventDefault();
                   closeMenu();
-
-                  // Handle navigation with offset for hash links
-                  if (item.href.includes("#")) {
-                    const sectionId = item.href.split("#")[1];
-                    
-                    // If we're not on the main page, store the section ID and navigate to main page
-                    if (window.location.pathname !== "/") {
-                      localStorage.setItem("scrollToSection", sectionId);
-                      window.location.href = "/";
-                      return;
-                    }
-
-                    const element = document.getElementById(sectionId);
-                    if (element) {
-                      // Calculate position with 75px offset
-                      const elementPosition =
-                        element.getBoundingClientRect().top;
-                      const offsetPosition =
-                        elementPosition + window.pageYOffset - 75;
-                      const lessOffsetPosition =
-                        elementPosition + window.pageYOffset - 30;
-
-                      window.scrollTo({
-                        top:
-                          sectionId === "home" || sectionId === "wine"
-                            ? offsetPosition
-                            : lessOffsetPosition,
-                        behavior: "smooth",
-                      });
-                    }
-                  } else {
-                    // For non-hash links, use regular navigation
-                    window.location.href = item.href;
-                  }
+                  handleNav(item.href);
                 }}
                 className="transition duration-300 hover:text-brand-gold text-white"
                 style={{ transitionDelay: `${index * 80}ms` }}

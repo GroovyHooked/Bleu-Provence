@@ -144,7 +144,7 @@ export default function Index() {
       <PageLayout>
         <section
           id="home"
-          className="relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+          className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
             <img
@@ -285,7 +285,10 @@ export default function Index() {
           </div>
         </section>
 
-        <section id="philosophy" className="bg-brand-cream py-20">
+        <section
+          id="philosophy"
+          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream py-20"
+        >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
               <Reveal className="space-y-6">
@@ -400,7 +403,7 @@ export default function Index() {
 
         <section
           id="wine"
-          className="relative overflow-hidden bg-brand-navy py-24 md:py-30 lg:py-40 text-brand-cream"
+          className="scroll-mt-[75px] relative overflow-hidden bg-brand-navy py-24 md:py-30 lg:py-40 text-brand-cream"
         >
           <div
             className="absolute inset-0 opacity-70"
