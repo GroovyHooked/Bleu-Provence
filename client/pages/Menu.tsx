@@ -46,20 +46,32 @@ const MenuSection = ({
           key={index}
           className="border-b border-brand-gold/20 pb-6 last:border-0"
         >
-          <div className="flex justify-between items-start">
-            <div>
-              <h4 className="text-xl font-display text-brand-navy flex items-center">
-                {item.glutenFree ? (
-                  <p className="w-[200px] md:w-auto">{item.name}</p>
-                ) : (
-                  <p>{item.name}</p>
-                )}
+          <div className="flex flex-col">
+            {/* Header row with name, gluten-free label, and price */}
+            <div className="flex justify-between items-center mb-2">
+              <div className="flex items-center flex-1 flex-wrap">
+                <h4 className="text-xl font-display text-brand-navy mr-2">
+                  {item.name}
+                </h4>
                 {item.glutenFree && (
-                  <span className="ml-2 text-center text-xs bg-brand-gold/10 text-brand-gold px-2 py-1 rounded-full">
+                  <span className="text-center text-xs bg-brand-gold/10 text-brand-gold px-2 py-1 rounded-full whitespace-nowrap">
                     Gluten-Free
                   </span>
                 )}
-              </h4>
+              </div>
+              <span className="text-xl font-semibold text-brand-gold ml-2 whitespace-nowrap">
+                {item.priceText ? (
+                  <p className="text-sm font-normal text-right md:text-xl">
+                    {item.price}
+                  </p>
+                ) : (
+                  item.price
+                )}
+              </span>
+            </div>
+
+            {/* French name and descriptions */}
+            <div>
               {item.nameFr && (
                 <p className="text-sm text-brand-navy/80 italic mt-1">
                   {item.nameFr}
@@ -74,15 +86,6 @@ const MenuSection = ({
                 </p>
               )}
             </div>
-            <span className="text-xl font-semibold text-brand-gold ml-4">
-              {item.priceText ? (
-                <p className="text-sm font-normal text-right md:text-xl">
-                  {item.price}
-                </p>
-              ) : (
-                item.price
-              )}
-            </span>
           </div>
         </Reveal>
       ))}
