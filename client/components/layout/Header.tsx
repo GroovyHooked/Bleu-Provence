@@ -4,10 +4,11 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Home", href: "/#home" },
+  // { label: "Home", href: "/#home" },
   { label: "Our Story", href: "/#our-story" },
   { label: "Philosophy", href: "/#philosophy" },
   { label: "Wine", href: "/#wine" },
+  { label: "Menu", href: "/menu" },
   { label: "Gift Cards", href: "/giftcard" },
 ];
 

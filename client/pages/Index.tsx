@@ -361,7 +361,7 @@ export default function Index() {
               <div className="flex flex-col md:flex-col-reverse items-center">
                 <Reveal className="mb-8 md:mt-12">
                   <a
-                    href="#philosophy"
+                    href="../menu"
                     className={cn(
                       buttonSecondary,
                       "text-brand-navy border-brand-gold",
