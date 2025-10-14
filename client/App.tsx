@@ -17,12 +17,25 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter
+        future={{
+          v7_startTransition: true,
+        }}
+      >
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/">
+            <Route index element={<Index />} />
+            <Route path="" element={<Index />} />
+          </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="giftcard" element={<GiftCard />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="giftcard">
+            <Route index element={<GiftCard />} />
+            <Route path="" element={<GiftCard />} />
+          </Route>
+          <Route path="*">
+            <Route index element={<NotFound />} />
+            <Route path="" element={<NotFound />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
