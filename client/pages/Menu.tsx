@@ -62,8 +62,8 @@ const MenuSection = ({
                     {item.price}
                   </p>
                 ) : item.priceText && typeof item.price === "object" ? (
-                  item.price.map((price: string) => (
-                    <p className="text-sm font-normal text-right md:text-base break-words max-w-[120px] md:max-w-none">
+                  item.price.map((price: string, priceIndex) => (
+                    <p key={priceIndex} className="text-sm font-normal text-right md:text-base break-words max-w-[120px] md:max-w-none">
                       {price}
                     </p>
                   ))
