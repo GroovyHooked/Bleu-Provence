@@ -143,7 +143,7 @@ export const Header = () => {
         </div>
 
         {/* ========== Menu DESKTOP =========== */}
-        <nav className="hidden items-center gap-4 lg:gap-10 text-sm font-medium text-brand-cream md:flex">
+        <nav className="hidden items-center gap-4 md-lg:gap-6 lg:gap-10 text-sm font-medium text-brand-cream md:flex">
           {navItems.map((item, index) => (
             <a
               key={item.href}
