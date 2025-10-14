@@ -135,7 +135,7 @@ export const Header = () => {
                 scrollToId("home");
               }
             }}
-            className="font-[900] font-display text-2xl tracking-wide text-brand-cream"
+            className="font-[900] font-display text-xl xs:text-2xl tracking-wide text-brand-cream"
           >
             Bleu Provence
           </a>
