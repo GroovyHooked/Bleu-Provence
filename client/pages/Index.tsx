@@ -29,7 +29,7 @@ const buttonPrimary =
   "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold hover:text-white";
 const buttonSecondary =
   "inline-flex items-center gap-2 rounded-full border border-brand-gold px-6 py-3 font-semibold text-brand-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
-
+  
 function useDocumentHead({
   title,
   description,
@@ -167,7 +167,7 @@ export default function Index() {
               <img
                 src={logoImage}
                 alt="Fresh herbs used in Bleu Provence dishes"
-                className="h-40 w-full md:h-48 rounded-2xl object-cover"
+                className="h-32 w-full md:h-42 md:w-96 rounded-2xl object-cover"
                 loading="lazy"
               />
             </Reveal>
