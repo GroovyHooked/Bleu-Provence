@@ -39,7 +39,7 @@ export const Header = () => {
 
       if (pathname !== "/") {
         localStorage.setItem("scrollToSection", sectionId);
-        navigate("/");
+        navigate("../");
         return;
       }
 
@@ -130,7 +130,7 @@ export const Header = () => {
               closeMenu();
               if (pathname !== "/") {
                 localStorage.setItem("scrollToSection", "home");
-                navigate("/");
+                navigate("../");
               } else {
                 scrollToId("home");
               }
