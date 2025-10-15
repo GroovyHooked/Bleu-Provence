@@ -294,7 +294,7 @@ export const Header = () => {
                     closeMenu();
                     handleNav(item.href);
                   }}
-                  className="block text-lg font-medium text-brand-cream transition duration-300 hover:text-brand-gold py-2"
+                  className="block text-lg transition duration-300 hover:text-brand-gold text-white py-2"
                   style={{ transitionDelay: `${index * 80}ms` }}
                 >
                   {item.label}
