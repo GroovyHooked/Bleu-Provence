@@ -7,6 +7,9 @@ export default {
   theme: {
     screens: {
       'xs': '361px', // 360px
+      'xs-xs': '385px',
+      'xs-sm': '480px',
+      'sm-sm': '520px',
       'sm': '640px',
       'md': '768px',
       'md-lg': '900px',
