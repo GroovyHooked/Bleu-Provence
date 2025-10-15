@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, SquareArrowOutUpRight } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  // { label: "Home", href: "/#home" },
+  { label: "Home", href: "/#home" },
   { label: "Our Story", href: "/#our-story" },
   { label: "Philosophy", href: "/#philosophy" },
   { label: "Wine", href: "/#wine" },
   { label: "Menu", href: "/menu" },
   { label: "Gift Cards", href: "/giftcard" },
+  { label: "Farm", href: "/farm" },
 ];
 
 const buttonBase =
   "inline-flex items-center justify-center rounded-full px-4 py-2 md:px-4 lg:px-5 md:py-2 lg:py-2.5 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export const Header = () => {
-
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -26,12 +26,12 @@ export const Header = () => {
   const scrollToId = (id: string) => {
     const element = document.getElementById(id);
 
-     if (element) {
-       element.scrollIntoView({
-         behavior: "smooth",
-         block: "start",
-       });
-     }
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
   };
 
   const handleNav = (href: string) => {
@@ -112,6 +112,22 @@ export const Header = () => {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-4 lg:px-8">
         <div className="flex items-center gap-3">
+          {/* Burger button visible on tablet/desktop */}
+          <button
+            type="button"
+            onClick={toggleMenu}
+            className="rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold md:flex hidden"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          >
+            {isMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+          {/*=========== END =============== */}
+
+          {/* Burger button for mobile only */}
           <button
             type="button"
             onClick={toggleMenu}
@@ -124,6 +140,8 @@ export const Header = () => {
               <Menu className="h-5 w-5" />
             )}
           </button>
+          {/*=========== END =============== */}
+
           <a
             href="/"
             onClick={(e) => {
@@ -142,59 +160,40 @@ export const Header = () => {
           </a>
         </div>
 
-        {/* ========== Menu DESKTOP =========== */}
-        <nav className="hidden items-center gap-4 md-lg:gap-6 lg:gap-10 text-sm font-medium text-brand-cream md:flex mt-1">
-          {navItems.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNav(item.href);
-              }}
-              className="transition duration-300 hover:text-brand-gold text-white"
-              style={{ transitionDelay: `${index * 80}ms` }}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <div className="hidden items-center gap-2 lg:gap-3 md:flex">
+        <div className="hidden items-center gap-2 lg:gap-3 xs-xs:flex">
           <a
             href="https://resy.com/cities/naples-fl/venues/bleu-provence"
             target="_blank"
             id="resyButton-CMCviHKoTuhiAdDmshZJu"
             className={cn(
               buttonBase,
-              "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
+              "gap-1 bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
             )}
           >
             Book a Table
+            <SquareArrowOutUpRight
+              className="h-3 w-3 mt-0.5"
+              aria-hidden="true"
+            />
           </a>
+
           <a
             href="https://www.bleuprovencefinewines.com/"
             target="_blank"
             className={cn(
               buttonBase,
-              "border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
+              "hidden sm-sm:flex gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
             )}
           >
-            <span className="hidden md:inline lg:hidden">Shop Wine</span>
-            <span className="hidden lg:inline">Shop Wine Online</span>
-            <span className="md:hidden">Shop Wine</span>
+            {/* <span className="hidden md:inline lg:hidden">Shop Wine</span> */}
+            <span className="hidden xs-sm:inline sm:hidden">Shop Wine</span>
+            <span className="hidden xs:hidden sm:inline">Shop Wine Online</span>
+            <SquareArrowOutUpRight
+              className="h-3 w-3 mt-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
-        <a
-          href="https://resy.com/cities/naples-fl/venues/bleu-provence"
-          target="_blank"
-          id="resyButton-CMCviHKoTuhiAdDmshZJu"
-          className={cn(
-            buttonBase,
-            "bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/40 hover:-translate-y-0.5 md:hidden hover:text-white",
-          )}
-        >
-          Book a Table
-        </a>
       </div>
 
       {/* ========== Menu MOBILE =========== */}
@@ -232,10 +231,14 @@ export const Header = () => {
               onClick={closeMenu}
               className={cn(
                 buttonBase,
-                "bg-brand-gold text-brand-header hover:text-white",
+                "gap-2 bg-brand-gold text-brand-header hover:text-white",
               )}
             >
               Book a Table
+              <SquareArrowOutUpRight
+                className="h-3 w-3 mt-0.5"
+                aria-hidden="true"
+              />
             </a>
             <a
               href="https://www.bleuprovencefinewines.com/"
@@ -243,14 +246,109 @@ export const Header = () => {
               onClick={closeMenu}
               className={cn(
                 buttonBase,
-                "border border-brand-gold text-brand-cream",
+                "gap-2 border border-brand-gold text-brand-cream",
               )}
             >
               Shop Wine Online
+              <SquareArrowOutUpRight
+                className="h-3 w-3 mt-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
       </div>
+
+      {/* ========== Sidebar TABLET/DESKTOP =========== */}
+      <div
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 w-80 bg-brand-header transition-transform duration-300 md:block hidden",
+          isMenuOpen ? "translate-x-0" : "-translate-x-full",
+        )}
+      >
+        <div className="flex h-full flex-col">
+          {/* Header de la sidebar avec bouton de fermeture */}
+          <div className="flex items-center justify-between p-6 border-b border-white/10">
+            <h2 className="font-[900] font-display text-2xl text-brand-cream">
+              Menu
+            </h2>
+            <button
+              type="button"
+              onClick={closeMenu}
+              className="rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+              aria-label="Close menu"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Navigation items */}
+          <nav className="flex-1 p-6">
+            <div className="space-y-4">
+              {navItems.map((item, index) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    closeMenu();
+                    handleNav(item.href);
+                  }}
+                  className="block text-lg font-medium text-brand-cream transition duration-300 hover:text-brand-gold py-2"
+                  style={{ transitionDelay: `${index * 80}ms` }}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+
+          {/* Boutons en bas de la sidebar */}
+          <div className="p-6 border-t border-white/10">
+            <div className="space-y-3">
+              <a
+                href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+                target="_blank"
+                id="resyButton-CMCviHKoTuhiAdDmshZJu"
+                onClick={closeMenu}
+                className={cn(
+                  buttonBase,
+                  "gap-2 bg-brand-gold text-brand-header hover:text-white w-full justify-center",
+                )}
+              >
+                Book a Table
+                <SquareArrowOutUpRight
+                  className="h-3 w-3 mt-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="https://www.bleuprovencefinewines.com/"
+                target="_blank"
+                onClick={closeMenu}
+                className={cn(
+                  buttonBase,
+                  "gap-2 border border-brand-gold text-brand-cream hover:bg-brand-gold/10 w-full justify-center",
+                )}
+              >
+                Shop Wine Online
+                <SquareArrowOutUpRight
+                  className="h-3 w-3 mt-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Overlay pour fermer la sidebar au click en dehors */}
+      {isMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 md:block hidden"
+          onClick={closeMenu}
+        />
+      )}
     </header>
   );
 };
