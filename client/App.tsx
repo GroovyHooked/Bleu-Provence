@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import GiftCard from './pages/GiftCard'
 import Menu from './pages/Menu'
 import Farm from "./pages/Farm";
+import Spaces from "./pages/Spaces";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,10 @@ const App = () => (
           <Route path="farm">
             <Route index element={<Farm />} />
             <Route path="" element={<Farm />} />
+          </Route>
+          <Route path="spaces">
+            <Route index element={<Spaces />} />
+            <Route path="" element={<Spaces />} />
           </Route>
           <Route path="*">
             <Route index element={<NotFound />} />

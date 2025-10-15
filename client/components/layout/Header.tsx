@@ -11,6 +11,7 @@ const navItems = [
   { label: "Menu", href: "/menu" },
   { label: "Gift Cards", href: "/giftcard" },
   { label: "Farm", href: "/farm" },
+  { label: "Spaces", href: "/spaces" },
 ];
 
 const buttonBase =
@@ -216,7 +217,7 @@ export const Header = () => {
                   closeMenu();
                   handleNav(item.href);
                 }}
-                className="transition duration-300 hover:text-brand-gold text-white"
+                className="transition duration-300 hover:text-brand-gold text-white font-normal"
                 style={{ transitionDelay: `${index * 80}ms` }}
               >
                 {item.label}
@@ -294,7 +295,7 @@ export const Header = () => {
                     closeMenu();
                     handleNav(item.href);
                   }}
-                  className="block text-lg transition duration-300 hover:text-brand-gold text-white py-2"
+                  className="block text-lg font-normal transition duration-300 hover:text-brand-gold text-white py-2"
                   style={{ transitionDelay: `${index * 80}ms` }}
                 >
                   {item.label}
