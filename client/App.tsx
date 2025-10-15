@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import GiftCard from './pages/GiftCard'
 import Menu from './pages/Menu'
+import Farm from "./pages/Farm";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,10 @@ const App = () => (
           <Route path="menu">
             <Route index element={<Menu />} />
             <Route path="" element={<Menu />} />
+          </Route>
+          <Route path="farm">
+            <Route index element={<Farm />} />
+            <Route path="" element={<Farm />} />
           </Route>
           <Route path="*">
             <Route index element={<NotFound />} />
