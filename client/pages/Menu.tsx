@@ -11,7 +11,6 @@ import { MenuSection } from "@/components/layout/MenuSection";
 
 export default function Menu() {
   const [showBackToTop, setShowBackToTop] = useState(false);
-  console.log({ menuData: menuData.sections[0] });
   
   useDocumentHead({
     title: "Bleu Provence | Menu",

@@ -129,7 +129,7 @@ export default function Farm() {
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
               <img
                 src={chefBasket}
-                alt="Lush fields of our farm with diverse crops growing in harmony"
+                alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
                 loading="lazy"
               />

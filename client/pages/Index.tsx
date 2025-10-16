@@ -103,7 +103,7 @@ export default function Index() {
             <Reveal className="md:mb-2">
               <img
                 src={logoImage}
-                alt="Fresh herbs used in Bleu Provence dishes"
+                alt="Bleu Provence Logo"
                 className="h-32 w-full md:h-42 md:w-96 rounded-2xl object-cover"
                 loading="lazy"
               />
