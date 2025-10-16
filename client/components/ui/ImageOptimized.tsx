@@ -25,7 +25,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   sizes,
   width,
   height,
-  fetchPriority = 'auto',
+  fetchPriority, // Remove from DOM props to avoid React warning
   ...props
 }) => {
   // Vérifier si c'est une image externe (URL complète)
@@ -67,7 +67,6 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
         sizes={sizes}
         width={width}
         height={height}
-        fetchPriority={fetchPriority}
         {...props}
       />
     );
@@ -97,7 +96,6 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
         sizes={sizes}
         width={width}
         height={height}
-        fetchPriority={fetchPriority}
         {...props}
       />
     </picture>
