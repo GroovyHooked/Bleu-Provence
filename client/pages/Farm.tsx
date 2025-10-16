@@ -15,7 +15,7 @@ import farmData from "@/data/farm.json";
 import {
   FarmingPhilosophy,
   Ingredients,
-} from "@/components/layout/FarmingPhilosophy";
+} from "@/components/layout/Farming";
 
 // Images fictives - à remplacer par l'utilisateur
 const chefBasket = "/client/assets/images/chef-basket-sombre.png"; // Image temporaire
