@@ -1,0 +1,34 @@
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface BurgerButtonProps {
+  isOpen: boolean;
+  onClick: () => void;
+  className?: string;
+  ariaLabel?: string;
+}
+
+export const BurgerButton = ({ 
+  isOpen, 
+  onClick, 
+  className,
+  ariaLabel 
+}: BurgerButtonProps) => {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold",
+        className
+      )}
+      aria-label={ariaLabel || (isOpen ? "Close menu" : "Open menu")}
+    >
+      {isOpen ? (
+        <X className="h-5 w-5" />
+      ) : (
+        <Menu className="h-5 w-5" />
+      )}
+    </button>
+  );
+};

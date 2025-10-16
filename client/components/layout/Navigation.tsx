@@ -1,0 +1,155 @@
+import { cn } from "@/lib/utils";
+import { SquareArrowOutUpRight, X } from "lucide-react";
+import { buttonBase } from "@/constants/buttonStyles";
+
+const navItems = [
+  { label: "Home", href: "/#home" },
+  { label: "Our Story", href: "/#our-story" },
+  { label: "Philosophy", href: "/#philosophy" },
+  { label: "Wine", href: "/#wine" },
+  { label: "Menu", href: "/menu" },
+  { label: "Gift Cards", href: "/giftcard" },
+  { label: "Farm", href: "/farm" },
+  { label: "Spaces", href: "/spaces" },
+];
+
+interface NavigationProps {
+  isOpen: boolean;
+  onClose: () => void;
+  variant: "mobile" | "sidebar";
+  handleNav: (href: string) => void;
+}
+
+export const Navigation = ({
+  isOpen,
+  onClose,
+  variant,
+  handleNav,
+}: NavigationProps) => {
+  if (!isOpen) return null;
+
+  const isMobile = variant === "mobile";
+
+  const containerClasses = cn(
+    isMobile
+      ? "md:hidden"
+      : "fixed inset-y-0 left-0 z-50 w-80 bg-brand-header transition-transform duration-300 md:block hidden",
+    isOpen
+      ? isMobile
+        ? "pointer-events-auto visible opacity-100"
+        : "translate-x-0"
+      : isMobile
+        ? "pointer-events-none invisible opacity-0"
+        : "-translate-x-full",
+  );
+
+  const contentClasses = cn(
+    isMobile
+      ? "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header"
+      : "flex h-full flex-col",
+  );
+
+  const navClasses = cn(
+    isMobile ? "flex flex-col space-y-4 text-lg" : "flex-1 p-6",
+  );
+
+  const buttonContainerClasses = cn(
+    isMobile ? "flex flex-col gap-3" : "p-6 border-t border-white/10",
+  );
+
+  const buttonWrapperClasses = cn(
+    isMobile ? "flex flex-col gap-3" : "space-y-3",
+  );
+
+  return (
+    <div className={containerClasses}>
+      <div className={contentClasses}>
+        {/* Header pour la sidebar desktop */}
+        {!isMobile && (
+          <div className="flex items-center justify-between p-6 border-b border-white/10">
+            <h2 className="font-[900] font-display text-2xl text-brand-cream">
+              Menu
+            </h2>
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+              aria-label="Close menu"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+        )}
+
+        {/* Navigation items */}
+        <nav className={navClasses}>
+          <div className={isMobile ? "flex flex-col" : "space-y-4"}>
+            {navItems.map((item, index) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onClose();
+                  handleNav(item.href);
+                }}
+                className={cn(
+                  "py-2 ml-2",
+                  isMobile
+                    ? "transition duration-300 hover:text-brand-gold text-white font-normal"
+                    : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white py-2",
+                  isMobile &&
+                    "transition duration-300 hover:text-brand-gold text-white font-normal",
+                )}
+                style={{ transitionDelay: `${index * 80}ms` }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        {/* Boutons */}
+        <div className={buttonContainerClasses}>
+          <div className={buttonWrapperClasses}>
+            <a
+              href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+              target="_blank"
+              id="resyButton-CMCviHKoTuhiAdDmshZJu"
+              onClick={onClose}
+              className={cn(
+                buttonBase,
+                isMobile
+                  ? "gap-2 bg-brand-gold text-brand-header hover:text-white"
+                  : "gap-2 bg-brand-gold text-brand-header hover:text-white w-full justify-center",
+              )}
+            >
+              Book a Table
+              <SquareArrowOutUpRight
+                className="h-3 w-3 mt-0.5"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href="https://www.bleuprovencefinewines.com/"
+              target="_blank"
+              onClick={onClose}
+              className={cn(
+                buttonBase,
+                isMobile
+                  ? "gap-2 border border-brand-gold text-brand-cream"
+                  : "gap-2 border border-brand-gold text-brand-cream hover:bg-brand-gold/10 w-full justify-center",
+              )}
+            >
+              Shop Wine Online
+              <SquareArrowOutUpRight
+                className="h-3 w-3 mt-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
