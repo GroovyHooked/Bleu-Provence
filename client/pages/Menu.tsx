@@ -2,19 +2,24 @@ import { useEffect, useState } from "react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { buttonPrimary } from "@/constants/buttonStyles";
 import "/client/menu-styles.css";
 import { Sparkles, Utensils, ChevronUp } from "lucide-react";
 import menuData from "@/data/menu.json";
 import { MenuSection } from "@/components/layout/MenuSection";
 
-
-// Reuse button styles from other pages
-const buttonPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold hover:text-white";
-
 export default function Menu() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   console.log({ menuData: menuData.sections[0] });
+  
+  useDocumentHead({
+    title: "Bleu Provence | Menu",
+    description:
+      "Discover our seasonal menu featuring farm-to-table dishes, traditional French cuisine, and an extensive wine selection at Bleu Provence.",
+    keywords:
+      "French menu, seasonal dishes, farm-to-table, wine selection, traditional cuisine, Bleu Provence",
+  });
   
   useEffect(() => {
     // Handle scroll for back-to-top button
@@ -32,58 +37,6 @@ export default function Menu() {
       behavior: "smooth",
     });
   };
-  
-  useEffect(() => {
-    const previousTitle = document.title;
-
-    const ensureMeta = (name: string) => {
-      let element = document.querySelector<HTMLMetaElement>(
-        `meta[name="${name}"]`,
-      );
-      let created = false;
-      if (!element) {
-        element = document.createElement("meta");
-        element.setAttribute("name", name);
-        document.head.appendChild(element);
-        created = true;
-      }
-      return { element, created };
-    };
-
-    const descriptionMeta = ensureMeta("description");
-    const keywordsMeta = ensureMeta("keywords");
-
-    const previousDescription = descriptionMeta.element.getAttribute("content");
-    const previousKeywords = keywordsMeta.element.getAttribute("content");
-
-    const description =
-      "Explore Bleu Provence's exquisite menu featuring authentic Provençal cuisine, fresh seafood, and French culinary traditions.";
-    const keywords =
-      "Bleu Provence menu, French cuisine Naples, Provençal dishes, seafood menu, fine dining Naples";
-
-    document.title = "Bleu Provence | Menu";
-    descriptionMeta.element.setAttribute("content", description);
-    keywordsMeta.element.setAttribute("content", keywords);
-
-    return () => {
-      document.title = previousTitle;
-      if (previousDescription) {
-        descriptionMeta.element.setAttribute("content", previousDescription);
-      } else if (descriptionMeta.created) {
-        descriptionMeta.element.remove();
-      } else {
-        descriptionMeta.element.removeAttribute("content");
-      }
-
-      if (previousKeywords) {
-        keywordsMeta.element.setAttribute("content", previousKeywords);
-      } else if (keywordsMeta.created) {
-        keywordsMeta.element.remove();
-      } else {
-        keywordsMeta.element.removeAttribute("content");
-      }
-    };
-  }, []);
 
   return (
     <>

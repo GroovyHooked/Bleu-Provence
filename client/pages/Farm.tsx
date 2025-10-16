@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -16,77 +15,14 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 
 // Images fictives - à remplacer par l'utilisateur
 const farmHeroImage = "/client/assets/images/aperitif.jpg"; // Image temporaire
 const chefBasket = "/client/assets/images/chef-basket-sombre.png"; // Image temporaire
 const farmProduceImage = "/client/assets/images/Loup.jpg"; // Image temporaire
 const cariotFamily = "/client/assets/images/CariotFamily_TSG_2020.jpg"; // Image temporaire
-
-const buttonPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold hover:text-white";
-const buttonSecondary =
-  "inline-flex items-center gap-2 rounded-full border border-brand-gold px-6 py-3 font-semibold text-brand-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
-
-function useDocumentHead({
-  title,
-  description,
-  keywords,
-}: {
-  title: string;
-  description?: string;
-  keywords?: string;
-}) {
-  useEffect(() => {
-    const previousTitle = document.title;
-
-    const ensureMeta = (name: string) => {
-      let element = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-      let created = false;
-      if (!element) {
-        element = document.createElement("meta");
-        element.setAttribute("name", name);
-        document.head.appendChild(element);
-        created = true;
-      }
-      return { element, created };
-    };
-
-    const descriptionMeta = ensureMeta("description");
-    const keywordsMeta = ensureMeta("keywords");
-
-    const previousDescription = descriptionMeta.element.getAttribute("content");
-    const previousKeywords = keywordsMeta.element.getAttribute("content");
-
-    document.title = title;
-    if (description !== undefined) {
-      descriptionMeta.element.setAttribute("content", description);
-    }
-    if (keywords !== undefined) {
-      keywordsMeta.element.setAttribute("content", keywords);
-    }
-
-    return () => {
-      document.title = previousTitle;
-
-      if (previousDescription !== null) {
-        descriptionMeta.element.setAttribute("content", previousDescription);
-      } else if (descriptionMeta.created) {
-        descriptionMeta.element.remove();
-      } else {
-        descriptionMeta.element.removeAttribute("content");
-      }
-
-      if (previousKeywords !== null) {
-        keywordsMeta.element.setAttribute("content", previousKeywords);
-      } else if (keywordsMeta.created) {
-        keywordsMeta.element.remove();
-      } else {
-        keywordsMeta.element.removeAttribute("content");
-      }
-    };
-  }, [title, description, keywords]);
-}
 
 export default function Farm() {
   const isMobile = useIsMobile();

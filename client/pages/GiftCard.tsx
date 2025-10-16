@@ -1,17 +1,13 @@
-import { useEffect } from "react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ArrowRight, Clock, Gift, MapPin, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import giftcardsImage from "/client/assets/images/gift-cards.png";
 import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
 import giftcardsCardImage from "/client/assets/images/gift-cards-card.png";
-
-const buttonPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 font-semibold text-brand-navy shadow-lg shadow-brand-gold/40 transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
-const buttonSecondary =
-  "inline-flex items-center gap-2 rounded-full border border-brand-gold px-6 py-3 font-semibold text-brand-cream transition duration-300 hover:-translate-y-0.5 hover:bg-brand-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
 
 const giftCardImage = giftcardPaperImage;
 
@@ -46,57 +42,13 @@ const highlightCards: {
 ];
 
 export default function GiftCard() {
-  useEffect(() => {
-    const previousTitle = document.title;
-
-    const ensureMeta = (name: string) => {
-      let element = document.querySelector<HTMLMetaElement>(
-        `meta[name="${name}"]`,
-      );
-      let created = false;
-      if (!element) {
-        element = document.createElement("meta");
-        element.setAttribute("name", name);
-        document.head.appendChild(element);
-        created = true;
-      }
-      return { element, created };
-    };
-
-    const descriptionMeta = ensureMeta("description");
-    const keywordsMeta = ensureMeta("keywords");
-
-    const previousDescription = descriptionMeta.element.getAttribute("content");
-    const previousKeywords = keywordsMeta.element.getAttribute("content");
-
-    const description =
-      "Bleu Provence gift cards capture the spirit of Provence with flexible digital and physical options for every celebration.";
-    const keywords =
-      "Bleu Provence gift cards, digital gift card, physical gift card, Naples dining gift, French bistro gift";
-
-    document.title = "Bleu Provence | Gift Cards";
-    descriptionMeta.element.setAttribute("content", description);
-    keywordsMeta.element.setAttribute("content", keywords);
-
-    return () => {
-      document.title = previousTitle;
-      if (previousDescription) {
-        descriptionMeta.element.setAttribute("content", previousDescription);
-      } else if (descriptionMeta.created) {
-        descriptionMeta.element.remove();
-      } else {
-        descriptionMeta.element.removeAttribute("content");
-      }
-
-      if (previousKeywords) {
-        keywordsMeta.element.setAttribute("content", previousKeywords);
-      } else if (keywordsMeta.created) {
-        keywordsMeta.element.remove();
-      } else {
-        keywordsMeta.element.removeAttribute("content");
-      }
-    };
-  }, []);
+  useDocumentHead({
+    title: "Bleu Provence | Gift Cards",
+    description:
+      "Bleu Provence gift cards capture the spirit of Provence with flexible digital and physical options for every celebration.",
+    keywords:
+      "Bleu Provence gift cards, digital gift card, physical gift card, Naples dining gift, French bistro gift",
+  });
 
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
