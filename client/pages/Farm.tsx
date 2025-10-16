@@ -14,7 +14,7 @@ import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import farmData from "@/data/farm.json";
 import {
   FarmingPhilosophy,
-  Ingredient,
+  Ingredients,
 } from "@/components/layout/FarmingPhilosophy";
 
 // Images fictives - à remplacer par l'utilisateur
@@ -162,7 +162,7 @@ export default function Farm() {
                 </p>
               </Reveal>
             </div>
-            <Ingredient />
+            <Ingredients />
           </div>
         </section>
 

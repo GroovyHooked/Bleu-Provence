@@ -11,35 +11,35 @@ const iconMap = {
 };
 
 export const FarmingPhilosophy = () => {
-  return (
-    <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-      {farmData.farmingPrinciples.map((principle, index) => {
-        // Récupérer le composant d'icône à partir du mappage
-        const IconComponent = iconMap[principle.icon];
+    return (
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {farmData.farmingPrinciples.map((principle, index) => {
+                // Récupérer le composant d'icône à partir du mappage
+                const IconComponent = iconMap[principle.icon];
 
-        return (
-          <Reveal
-            key={principle.title}
-            className="rounded-3xl border border-white/20 bg-white/5 p-8 text-center backdrop-blur"
-          >
-            <IconComponent
-              className="h-12 w-12 text-brand-gold mx-auto mb-4"
-              aria-hidden="true"
-            />
-            <h3 className="text-xl font-semibold text-brand-gold mb-3">
-              {principle.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-brand-cream/80">
-              {principle.description}
-            </p>
-          </Reveal>
-        );
-      })}
-    </div>
-  );
-};
+                return (
+                    <Reveal
+                        key={principle.title}
+                        className="rounded-3xl border border-white/20 bg-white/5 p-8 text-center backdrop-blur"
+                    >
+                        <IconComponent
+                            className="h-12 w-12 text-brand-gold mx-auto mb-4"
+                            aria-hidden="true"
+                        />
+                        <h3 className="text-xl font-semibold text-brand-gold mb-3">
+                            {principle.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-brand-cream/80">
+                            {principle.description}
+                        </p>
+                    </Reveal>
+                );
+            })}
+        </div>
+    );
+}
 
-export const Ingredient = () => {
+export const Ingredients = () => {
   return (
     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {farmData.farmProducts.map((product, index) => (
@@ -67,3 +67,4 @@ export const Ingredient = () => {
     </div>
   );
 };
+
