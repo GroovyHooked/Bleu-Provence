@@ -23,33 +23,28 @@ const App = () => (
       <BrowserRouter
         future={{
           v7_startTransition: true,
+          v7_relativeSplatPath: true,
         }}
       >
         <Routes>
           <Route path="/">
             <Route index element={<Index />} />
-            <Route path="" element={<Index />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="giftcard">
             <Route index element={<GiftCard />} />
-            <Route path="" element={<GiftCard />} />
           </Route>
           <Route path="menu">
             <Route index element={<Menu />} />
-            <Route path="" element={<Menu />} />
           </Route>
           <Route path="farm">
             <Route index element={<Farm />} />
-            <Route path="" element={<Farm />} />
           </Route>
           <Route path="spaces">
             <Route index element={<Spaces />} />
-            <Route path="" element={<Spaces />} />
           </Route>
           <Route path="*">
             <Route index element={<NotFound />} />
-            <Route path="" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>
