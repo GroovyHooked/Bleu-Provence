@@ -46,7 +46,7 @@ export default function Farm() {
               src={cariotFamily}
               alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
               className="h-full w-full object-cover"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               sizes="100vw"
             />

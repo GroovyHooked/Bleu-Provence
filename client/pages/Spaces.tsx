@@ -127,7 +127,7 @@ export default function Spaces() {
               src={mainDiningImage}
               alt="Elegant dining spaces at Bleu Provence"
               className="h-full w-full object-cover"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               sizes="100vw"
             />
