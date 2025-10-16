@@ -402,8 +402,8 @@ export default function Index() {
                 </Reveal>
               </div>
             </Reveal>
-            <Reveal className="md:w-2/5">
-              <div className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
+            <Reveal className="md:w-2/5 flex flex-col items-center">
+              <div className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur mb-8 md:mb-0">
                 <h3 className="text-3xl font-semibold text-brand-gold">
                   Wine Award Legacy
                 </h3>
@@ -414,31 +414,37 @@ export default function Index() {
                   exquisite food and wine pairings that elevate the essence of
                   our cuisine.
                 </p>
-                <a
-                  href="https://www.bleuprovencefinewines.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 flex items-center gap-2 text-xl font-semibold text-brand-gold"
-                >
-                  Shop Wine Online
-                  <SquareArrowOutUpRight
-                    className="h-4 w-4 mt-1"
-                    aria-hidden="true"
-                  />
-                </a>
-                <a
-                  href="https://siteinsider.com/wine-home"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-xl font-semibold text-brand-gold"
-                >
-                  Check Our Wine List
-                  <SquareArrowOutUpRight
-                    className="h-4 w-4 mt-1"
-                    aria-hidden="true"
-                  />
-                </a>
               </div>
+              <a
+                href="https://www.bleuprovencefinewines.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonSecondary,
+                  "text-brand-gold border-brand-gold my-5 lg:mt-10",
+                )}
+              >
+                Shop Wine Online
+                <SquareArrowOutUpRight
+                  className="h-4 w-4 mt-1"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="https://siteinsider.com/wine-home"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonSecondary,
+                  "text-brand-gold border-brand-gold",
+                )}
+              >
+                Check Our Wine List
+                <SquareArrowOutUpRight
+                  className="h-4 w-4 mt-1"
+                  aria-hidden="true"
+                />
+              </a>
             </Reveal>
           </div>
         </section>
