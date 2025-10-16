@@ -1,15 +1,9 @@
 import {
-  ArrowRight,
   CheckCircle2,
   Clock,
-  Instagram,
-  Leaf,
   MapPin,
   Phone,
   Sparkles,
-  Sun,
-  Moon,
-  Heart,
 } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -17,9 +11,10 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
+import farmData from "@/data/farm.json";
+import { FarmingPhilosophy } from "@/components/layout/FarmingPhilosophy";
 
 // Images fictives - à remplacer par l'utilisateur
-const farmHeroImage = "/client/assets/images/aperitif.jpg"; // Image temporaire
 const chefBasket = "/client/assets/images/chef-basket-sombre.png"; // Image temporaire
 const farmProduceImage = "/client/assets/images/Loup.jpg"; // Image temporaire
 const cariotFamily = "/client/assets/images/CariotFamily_TSG_2020.jpg"; // Image temporaire
@@ -34,62 +29,6 @@ export default function Farm() {
     keywords:
       "organic farm, sustainable agriculture, farm-to-table, natural farming, fresh produce, moon cycles, no pesticides",
   });
-
-  const farmProducts = [
-    {
-      name: "Papayas",
-      uses: ["Jam for foie gras", "Citrus sauce for black grouper"],
-      icon: "🍈"
-    },
-    {
-      name: "Sweet Potatoes",
-      uses: ["Crisp chips", "Seasonal side dishes"],
-      icon: "🍠"
-    },
-    {
-      name: "Berries & Fruits",
-      uses: ["Desserts", "Tartare", "Fresh garnishes"],
-      icon: "🫐"
-    },
-    {
-      name: "Tomatoes & Peppers",
-      uses: ["Ratatouille", "Sauces", "Fresh salads"],
-      icon: "🍅"
-    },
-    {
-      name: "Squash & Zucchini",
-      uses: ["Gratins", "Roasted vegetables", "Soups"],
-      icon: "🎃"
-    },
-    {
-      name: "Passionfruit",
-      uses: ["Desserts", "Sauces", "Cocktails"],
-      icon: "💛"
-    }
-  ];
-
-  const farmingPrinciples = [
-    {
-      title: "No Chemicals",
-      description: "No chemical products or pesticides are ever used",
-      icon: Leaf
-    },
-    {
-      title: "Moon Cycles",
-      description: "Everything is grown in harmony with the rhythms of the moon",
-      icon: Moon
-    },
-    {
-      title: "Natural Harmony",
-      description: "Guided by respect for the land, not control over it",
-      icon: Heart
-    },
-    {
-      title: "Seasonal Rhythm",
-      description: "Each week's harvest shapes our seasonal menus",
-      icon: Sun
-    }
-  ];
 
   return (
     <>
@@ -222,7 +161,7 @@ export default function Farm() {
             </div>
 
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {farmProducts.map((product, index) => (
+              {farmData.farmProducts.map((product, index) => (
                 <Reveal
                   key={product.name}
                   className="rounded-3xl border border-brand-gold/20 bg-white/60 p-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
@@ -276,25 +215,7 @@ export default function Farm() {
               </Reveal>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {farmingPrinciples.map((principle, index) => (
-                <Reveal
-                  key={principle.title}
-                  className="rounded-3xl border border-white/20 bg-white/5 p-8 text-center backdrop-blur"
-                >
-                  <principle.icon
-                    className="h-12 w-12 text-brand-gold mx-auto mb-4"
-                    aria-hidden="true"
-                  />
-                  <h3 className="text-xl font-semibold text-brand-gold mb-3">
-                    {principle.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-brand-cream/80">
-                    {principle.description}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
+            <FarmingPhilosophy />
 
             <Reveal className="mt-16 text-center">
               <div className="inline-block rounded-3xl border border-brand-gold/30 bg-white/10 p-8 backdrop-blur">
@@ -393,7 +314,7 @@ export default function Farm() {
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Farm Products",
-              itemListElement: farmProducts.map((product, index) => ({
+              itemListElement: farmData.farmProducts.map((product, index) => ({
                 "@type": "Offer",
                 itemOffered: {
                   "@type": "Product",

@@ -1,0 +1,57 @@
+{
+  "farmProducts": [
+    {
+      "name": "Papayas",
+      "uses": ["Jam for foie gras", "Citrus sauce for black grouper"],
+      "icon": "🍈"
+    },
+    {
+      "name": "Sweet Potatoes",
+      "uses": ["Crisp chips", "Seasonal side dishes"],
+      "icon": "🍠"
+    },
+    {
+      "name": "Berries & Fruits",
+      "uses": ["Desserts", "Tartare", "Fresh garnishes"],
+      "icon": "🫐"
+    },
+    {
+      "name": "Tomatoes & Peppers",
+      "uses": ["Ratatouille", "Sauces", "Fresh salads"],
+      "icon": "🍅"
+    },
+    {
+      "name": "Squash & Zucchini",
+      "uses": ["Gratins", "Roasted vegetables", "Soups"],
+      "icon": "🎃"
+    },
+    {
+      "name": "Passionfruit",
+      "uses": ["Desserts", "Sauces", "Cocktails"],
+      "icon": "💛"
+    }
+  ],
+  
+  "farmingPrinciples": [
+    {
+      "title": "No Chemicals",
+      "description": "No chemical products or pesticides are ever used",
+      "icon": "Leaf"
+    },
+    {
+      "title": "Moon Cycles",
+      "description": "Everything is grown in harmony with the rhythms of the moon",
+      "icon": "Moon"
+    },
+    {
+      "title": "Natural Harmony",
+      "description": "Guided by respect for the land, not control over it",
+      "icon": "Heart"
+    },
+    {
+      "title": "Seasonal Rhythm",
+      "description": "Each week's harvest shapes our seasonal menus",
+      "icon": "Sun"
+    }
+  ]
+}
