@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import farmData from "@/data/farm.json";
 import {
   FarmingPhilosophy,
@@ -42,13 +43,14 @@ export default function Farm() {
           className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
-            <img
+            <ImageOptimized
               src={cariotFamily}
               alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
               className="h-full w-full object-cover"
               loading="lazy"
               decoding="async"
               sizes="100vw"
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
@@ -127,7 +129,7 @@ export default function Farm() {
             </Reveal>
             <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-              <img
+              <ImageOptimized
                 src={chefBasket}
                 alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"

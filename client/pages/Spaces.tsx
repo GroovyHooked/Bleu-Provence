@@ -11,6 +11,7 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary } from "@/constants/buttonStyles";
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
 
 // Placeholder images - you can replace these with actual space images
 const mainDiningImage = "/client/assets/images/main-dining-room.jpg";
@@ -123,13 +124,14 @@ export default function Spaces() {
           className="scroll-mt-[75px] relative flex min-h-[70vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
-            <img
+            <ImageOptimized
               src={mainDiningImage}
               alt="Elegant dining spaces at Bleu Provence"
               className="h-full w-full object-cover"
               loading="lazy"
               decoding="async"
               sizes="100vw"
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
@@ -240,7 +242,7 @@ export default function Spaces() {
                       )}
                     >
                       <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-                      <img
+                      <ImageOptimized
                         src={space.image}
                         alt={space.name}
                         className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-80 md:h-96"

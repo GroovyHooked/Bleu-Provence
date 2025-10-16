@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import jacquesAndWineImage from "/client/assets/images/Jacques.jpg";
 import heroImage from "/client/assets/images/Bouillabaisse.jpg";
 import aperitifImage from "/client/assets/images/aperitif.jpg";
@@ -84,7 +85,7 @@ export default function Index() {
           className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
-            <img
+            <ImageOptimized
               src={heroImage}
               alt="Elegant dining room at Bleu Provence with warm lighting"
               className="h-full w-full object-cover"
@@ -101,7 +102,7 @@ export default function Index() {
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </Reveal>
             <Reveal className="md:mb-2">
-              <img
+              <ImageOptimized
                 src={logoImage}
                 alt="Bleu Provence Logo"
                 className="h-32 w-full md:h-42 md:w-96 rounded-2xl object-cover"
@@ -212,7 +213,7 @@ export default function Index() {
             </Reveal>
             <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-              <img
+              <ImageOptimized
                 src={familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/3]"
@@ -309,7 +310,7 @@ export default function Index() {
                 </Reveal>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
-                    <img
+                    <ImageOptimized
                       src={loupImage}
                       alt="Fine dining dish plated with precision at Bleu Provence"
                       className="h-full w-full rounded-2xl object-cover"
@@ -317,7 +318,7 @@ export default function Index() {
                     />
                   </Reveal>
                   <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
-                    <img
+                    <ImageOptimized
                       src={aperitifImage}
                       alt="Fresh produce harvested for Bleu Provence cuisine"
                       className="h-full w-full rounded-2xl object-cover"
@@ -325,7 +326,7 @@ export default function Index() {
                     />
                   </Reveal>
                   <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
-                    <img
+                    <ImageOptimized
                       src={escargotImage}
                       alt="Fresh herbs used in Bleu Provence dishes"
                       className="h-full w-full rounded-2xl object-cover"

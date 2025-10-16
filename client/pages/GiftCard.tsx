@@ -3,6 +3,7 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { ArrowRight, Clock, Gift, MapPin, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import giftcardsImage from "/client/assets/images/gift-cards.png";
@@ -128,7 +129,7 @@ export default function GiftCard() {
               />
               <div className="grid gap-6">
                 <figure className="relative overflow-hidden rounded-[2.5rem]">
-                  <img
+                  <ImageOptimized
                     src={giftCardImage}
                     alt="Bleu Provence Gift Cards"
                     className="h-full w-full object-cover"
@@ -136,7 +137,7 @@ export default function GiftCard() {
                   />
                 </figure>
                 <figure className="relative flex justify-center overflow-hidden rounded-[2.5rem] p-4 backdrop-blur">
-                  <img
+                  <ImageOptimized
                     src={giftcardsCardImage}
                     alt="Bleu Provence Gift Card Design"
                     // className="h-full w-full object-contain"
