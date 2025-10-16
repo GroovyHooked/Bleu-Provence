@@ -1,36 +1,121 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Facebook, Instagram, Twitter } from "lucide-react";
 
 export const Footer = () => {
   return (
     <footer className="border-t border-brand-beige/40 bg-brand-navy text-brand-cream">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-8">
-        <div>
-          <p className="font-display text-xl tracking-wide">Bleu Provence</p>
-          <p className="mt-1 text-sm text-brand-cream/80">
-            Cariot Family · Since 1999
-          </p>
-        </div>
-        <div className="grid gap-3 text-sm text-brand-cream/80">
-          <a
-            href="tel:+12392618239"
-            className="flex items-center gap-2 hover:text-brand-gold"
-          >
-            <Phone className="h-4 w-4" aria-hidden="true" /> +1 (239) 261-8239
-          </a>
-          <a
-            href="mailto:bleuprovencenaples@hotmail.com"
-            className="flex items-center gap-2 hover:text-brand-gold"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />{" "}
-            bleuprovencenaples@hotmail.com
-          </a>
-          <p className="flex items-start gap-2">
-            <MapPin className="mt-1 h-4 w-4" aria-hidden="true" />
-            1234 8th Street South, Naples, FL 34102
-          </p>
+      <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand Section */}
+          <div className="space-y-4">
+            <p className="font-display text-2xl tracking-wide">Bleu Provence</p>
+            <p className="text-sm text-brand-cream/80">
+              Cariot Family · Since 1999
+            </p>
+            <div className="flex space-x-4">
+              <a
+                href="#"
+                className="text-white hover:text-brand-gold transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a
+                href="#"
+                className="text-white hover:text-brand-gold transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+              <a
+                href="#"
+                className="text-white hover:text-brand-gold transition-colors"
+                aria-label="X (Twitter)"
+              >
+                <Twitter className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Navigation Section */}
+          <div className="space-y-4">
+            <h3 className="font-display text-lg tracking-wide">Navigation</h3>
+            <nav className="space-y-2 text-sm">
+              <a
+                href="/"
+                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+              >
+                Home
+              </a>
+              <a
+                href="/menu"
+                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+              >
+                Menu
+              </a>
+              <a
+                href="/farm"
+                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+              >
+                Farm
+              </a>
+              <a
+                href="/giftcard"
+                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+              >
+                Giftcard
+              </a>
+            </nav>
+          </div>
+
+          {/* Contact Section */}
+          <div className="space-y-4">
+            <h3 className="font-display text-lg tracking-wide">Contact</h3>
+            <div className="space-y-3 text-sm text-brand-cream/80">
+              <a
+                href="tel:+12392618239"
+                className="flex items-center gap-2 text-blue-500 hover:text-brand-gold transition-colors"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" /> +1 (239)
+                261-8239
+              </a>
+              <a
+                href="mailto:bleuprovencenaples@hotmail.com"
+                className="flex items-center gap-2 text-blue-500 hover:text-brand-gold transition-colors"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                bleuprovencenaples@hotmail.com
+              </a>
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-1 h-4 w-4" aria-hidden="true" />
+                1234 8th Street South, Naples, FL 34102
+              </p>
+            </div>
+          </div>
+
+          {/* Newsletter Section */}
+          <div className="space-y-4">
+            <h3 className="font-display text-lg tracking-wide">Newsletter</h3>
+            <p className="text-sm text-brand-cream/80">
+              Subscribe to receive updates and special offers
+            </p>
+            <form className="space-y-2">
+              <input
+                type="email"
+                placeholder="Your email address"
+                className="w-full rounded-md border border-brand-beige/30 bg-brand-navy/50 px-3 py-2 text-sm text-brand-cream placeholder-brand-cream/50 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold"
+                required
+              />
+              <button
+                type="submit"
+                className="w-full rounded-md bg-brand-gold px-4 py-2 text-sm font-medium text-brand-navy hover:bg-brand-gold/90 transition-colors"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-brand-cream/60">
+      <div className="border-t border-white/10 py-6 text-center text-sm text-brand-cream/60">
         © {new Date().getFullYear()} Bleu Provence. All rights reserved.
       </div>
     </footer>
