@@ -1,4 +1,12 @@
-import { Mail, MapPin, Phone, Facebook, Instagram, Twitter } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Phone,
+  Facebook,
+  Instagram,
+  Twitter,
+  Linkedin,
+} from "lucide-react";
 
 export const Footer = () => {
   return (
@@ -13,25 +21,40 @@ export const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a
-                href="#"
+                href="https://www.facebook.com/bleuprovencenaples"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/bleuprovencenaples/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href="https://x.com/BleuProvenceUS"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="X (Twitter)"
               >
                 <Twitter className="h-5 w-5" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-brand-gold transition-colors"
+                aria-label="X (Twitter)"
+              >
+                <Linkedin className="h-5 w-5" />
               </a>
             </div>
           </div>
@@ -63,6 +86,12 @@ export const Footer = () => {
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Giftcard
+              </a>
+              <a
+                href="/spaces"
+                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+              >
+                Spaces
               </a>
             </nav>
           </div>
