@@ -235,7 +235,7 @@ export default function Farm() {
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a
                 href="../menu"
-                className={cn(buttonPrimary, "text-brand-navy")}
+                className={cn(buttonPrimary, "text-brand-navy hover:text-white")}
               >
                 View Our Menu
               </a>

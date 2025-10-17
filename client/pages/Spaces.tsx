@@ -6,19 +6,18 @@ import {
   CheckCircle2,
   Phone,
   PartyPopper,
-  Mail
+  Mail,
 } from "lucide-react";
+import { SpaceSections } from "@/components/layout/SpaceSections";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
+import spaceData from "@/data/spaces.json";
 
-// Placeholder images - you can replace these with actual space images
 const mainDiningImage = "/client/assets/images/main-dining-room.jpg";
-const craytonRoomImage = "/client/assets/images/Crayton-Room.JPG";
-const wineCellarImage = "/client/assets/images/wine-cellar.JPEG";
 
 export default function Spaces() {
   useDocumentHead({
@@ -28,93 +27,6 @@ export default function Spaces() {
     keywords:
       "private events, wedding venue, corporate events, private dining, event spaces, Bleu Provence",
   });
-
-  const spaces = [
-    {
-      id: "main-dining",
-      name: "The Main Dining Room",
-      capacity: "Consult our team to customize the capacity",
-      description:
-        "Overlooking the serene Outdoor Garden and offering a glimpse into the bustling kitchen — the heart of Bleu Provence, the Main Dining Room combines elegance with warmth. With a capacity to accommodate up to 80 guests, it is the perfect venue for hosting private luncheons, dinner receptions, and special celebrations in an inviting and sophisticated atmosphere.",
-      image: mainDiningImage,
-      features: [
-        "Private luncheons",
-        "Dinner receptions",
-        "Special celebrations",
-        "Elegant atmosphere",
-      ],
-    },
-    {
-      id: "crayton-room",
-      name: "The Crayton Room",
-      capacity: "Consult our team to customize the capacity",
-      description:
-        "The Crayton Room presents a stunning open-air venue with sweeping views of Crayton Cove, comfortably accommodating up to 60 guests. For a more comprehensive event experience, it can be paired with the Wine Cellar—an ideal combination for hosting elegant private dinners, receptions, or special gatherings.",
-      image: craytonRoomImage,
-      features: [
-        "Open-air venue",
-        "Crayton Cove views",
-        "Private dinners",
-        "Receptions",
-      ],
-    },
-    {
-      id: "wine-cellar",
-      name: "The Wine Cellar",
-      capacity: "Consult our team to customize the capacity",
-      description:
-        "Bleu Provence's Wine Cellar offers an intimate and sophisticated setting, ideal for entertaining dinner parties of up to 24 guests. Surrounded by our internationally acclaimed Wine Spectator Grand Award-winning collection of over 7,000 bottles, the Wine Room provides a warm, elegant, and private setting. For larger gatherings, the Wine Cellar transforms into a charming reception space—perfect for welcoming guests with hors d'oeuvres and champagne before transitioning to the Crayton Room.",
-      image: wineCellarImage,
-      features: [
-        "Intimate dinners",
-        "Wine tasting events",
-        "Private gatherings",
-        "Reception space",
-      ],
-    },
-  ];
-
-  const eventTypes = [
-    "Wedding",
-    "Private Events",
-    "Birthday / Anniversary",
-    "Gala",
-    "Seminars",
-  ];
-
-  const services = [
-    {
-      title: "Service Included",
-      items: [
-        "Round tables for 6-8 to 10 guests",
-        "White tablecloths",
-        "Matching cutlery and glassware",
-        "Service provided by our team, until 1:00 AM (subject to authorization)",
-        "Your event up to 200 guests",
-      ],
-    },
-    {
-      title: "Complimentary Valet Parking",
-      items: [
-        "Available every day from November through May",
-        "From June onward, valet parking is complimentary on Fridays and Saturdays only",
-      ],
-    },
-  ];
-
-  const recommendations = [
-    "Wedding Planner",
-    "Rentals: Equipment / Dance floor / Linens",
-    "Entertainment: Musicians",
-    "Florists",
-    "Transportation services",
-  ];
-
-  const pricingOptions = [
-    "Full buyout",
-    "Partial buyout",
-    "Room privatization",
-  ];
 
   return (
     <>
@@ -179,7 +91,7 @@ export default function Spaces() {
         {/* Spaces Section */}
         <section
           id="our-spaces"
-          className="scroll-mt-[75px] bg-brand-cream/60 py-20"
+          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream/60 py-20"
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <Reveal className="text-center">
@@ -193,69 +105,8 @@ export default function Spaces() {
               </h2>
             </Reveal>
 
-            <div className="mt-16 space-y-24">
-              {spaces.map((space, index) => (
-                <Reveal key={space.id}>
-                  <div
-                    className={cn(
-                      "grid gap-12 md:grid-cols-2 md:items-center",
-                      index % 2 === 1 && "md:grid-flow-dense",
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        "space-y-6",
-                        index % 2 === 1 && "md:col-start-2",
-                      )}
-                    >
-                      <div className="space-y-4">
-                        <h3 className="text-2xl font-semibold text-brand-navy md:text-3xl">
-                          {space.name}
-                        </h3>
-                        <div className="flex items-center gap-4 text-brand-gold">
-                          <a href="#cta-section">
-                            <span className="inline-flex items-center gap-5 xs-xs:gap-2 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 md:text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold">
-                              <Users className="h-5 w-5" />
-                              {space.capacity}
-                            </span>
-                          </a>
-                        </div>
-                      </div>
-                      <p className="text-base leading-relaxed text-brand-navy/80">
-                        {space.description}
-                      </p>
-                      <div className="grid gap-3">
-                        {space.features.map((feature) => (
-                          <div
-                            key={feature}
-                            className="flex items-center gap-3"
-                          >
-                            <CheckCircle2 className="h-4 w-4 text-brand-gold" />
-                            <span className="text-sm font-medium text-brand-navy/80">
-                              {feature}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <div
-                      className={cn(
-                        "relative",
-                        index % 2 === 1 && "md:col-start-1",
-                      )}
-                    >
-                      <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-                      <ImageOptimized
-                        src={space.image}
-                        alt={space.name}
-                        className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-80 md:h-96"
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <SpaceSections />
+            
           </div>
         </section>
 
@@ -272,7 +123,7 @@ export default function Spaces() {
             </Reveal>
             <Reveal className="mt-12">
               <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-                {eventTypes.map((eventType) => (
+                {spaceData.eventTypes.map((eventType) => (
                   <div
                     key={eventType}
                     className="rounded-3xl border border-white/20 bg-white/5 p-6 text-center backdrop-blur transition duration-300 hover:bg-white/10"
@@ -302,7 +153,7 @@ export default function Spaces() {
                   </p>
                 </div>
 
-                {services.map((service) => (
+                {spaceData.services.map((service) => (
                   <div key={service.title} className="space-y-4">
                     <h3 className="text-xl font-semibold text-brand-navy">
                       {service.title}
@@ -331,7 +182,7 @@ export default function Spaces() {
                     We will be happy to connect you with our trusted partners:
                   </p>
                   <div className="grid gap-3">
-                    {recommendations.map((recommendation) => (
+                    {spaceData.recommendations.map((recommendation) => (
                       <div
                         key={recommendation}
                         className="flex items-center gap-3"
@@ -350,7 +201,7 @@ export default function Spaces() {
                     Pricing Options
                   </h3>
                   <div className="space-y-3">
-                    {pricingOptions.map((option) => (
+                    {spaceData.pricingOptions.map((option) => (
                       <div key={option} className="flex items-center gap-3">
                         <Wine className="h-4 w-4 text-brand-gold" />
                         <span className="text-sm font-medium text-brand-navy/80">

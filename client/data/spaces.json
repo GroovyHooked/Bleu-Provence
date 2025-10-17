@@ -1,0 +1,81 @@
+{
+  "spaces": [
+    {
+      "id": "main-dining",
+      "name": "The Main Dining Room",
+      "capacity": "Consult our team to customize the capacity",
+      "description": "Overlooking the serene Outdoor Garden and offering a glimpse into the bustling kitchen — the heart of Bleu Provence, the Main Dining Room combines elegance with warmth. With a capacity to accommodate up to 80 guests, it is the perfect venue for hosting private luncheons, dinner receptions, and special celebrations in an inviting and sophisticated atmosphere.",
+      "image": "mainDiningImage",
+      "features": [
+        "Private luncheons",
+        "Dinner receptions",
+        "Special celebrations",
+        "Elegant atmosphere"
+      ]
+    },
+    {
+      "id": "crayton-room",
+      "name": "The Crayton Room",
+      "capacity": "Consult our team to customize the capacity",
+      "description": "The Crayton Room presents a stunning open-air venue with sweeping views of Crayton Cove, comfortably accommodating up to 60 guests. For a more comprehensive event experience, it can be paired with the Wine Cellar—an ideal combination for hosting elegant private dinners, receptions, or special gatherings.",
+      "image": "craytonRoomImage",
+      "features": [
+        "Open-air venue",
+        "Crayton Cove views",
+        "Private dinners",
+        "Receptions"
+      ]
+    },
+    {
+      "id": "wine-cellar",
+      "name": "The Wine Cellar",
+      "capacity": "Consult our team to customize the capacity",
+      "description": "Bleu Provence's Wine Cellar offers an intimate and sophisticated setting, ideal for entertaining dinner parties of up to 24 guests. Surrounded by our internationally acclaimed Wine Spectator Grand Award-winning collection of over 7,000 bottles, the Wine Room provides a warm, elegant, and private setting. For larger gatherings, the Wine Cellar transforms into a charming reception space—perfect for welcoming guests with hors d'oeuvres and champagne before transitioning to the Crayton Room.",
+      "image": "wineCellarImage",
+      "features": [
+        "Intimate dinners",
+        "Wine tasting events",
+        "Private gatherings",
+        "Reception space"
+      ]
+    }
+  ],
+
+  "eventTypes": [
+    "Wedding",
+    "Private Events",
+    "Birthday / Anniversary",
+    "Gala",
+    "Seminars"
+  ],
+
+  "services": [
+    {
+      "title": "Service Included",
+      "items": [
+        "Round tables for 6-8 to 10 guests",
+        "White tablecloths",
+        "Matching cutlery and glassware",
+        "Service provided by our team, until 1:00 AM (subject to authorization)",
+        "Your event up to 200 guests"
+      ]
+    },
+    {
+      "title": "Complimentary Valet Parking",
+      "items": [
+        "Available every day from November through May",
+        "From June onward, valet parking is complimentary on Fridays and Saturdays only"
+      ]
+    }
+  ],
+
+  "recommendations": [
+    "Wedding Planner",
+    "Rentals: Equipment / Dance floor / Linens",
+    "Entertainment: Musicians",
+    "Florists",
+    "Transportation services"
+  ],
+
+  "pricingOptions": ["Full buyout", "Partial buyout", "Room privatization"]
+}
