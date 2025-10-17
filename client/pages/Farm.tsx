@@ -19,7 +19,7 @@ import {
 } from "@/components/layout/Farming";
 
 // Images fictives - à remplacer par l'utilisateur
-const chefBasket = "/client/assets/images/chef-basket-sombre.png"; // Image temporaire
+const chefBasket = "/client/assets/images/chef-basket-sombre.jpg"; // Image temporaire
 const farmProduceImage = "/client/assets/images/Loup.jpg"; // Image temporaire
 const cariotFamily = "/client/assets/images/CariotFamily_TSG_2020.jpg"; // Image temporaire
 
