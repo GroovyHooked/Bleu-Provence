@@ -141,7 +141,7 @@ export const Header = () => {
             id="resyButton-CMCviHKoTuhiAdDmshZJu"
             className={cn(
               buttonBase,
-              "gap-1 bg-brand-gold text-brand-header shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
+              "gap-1 bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
             )}
           >
             Book a Table

@@ -4,6 +4,7 @@ import {
   MapPin,
   Phone,
   Sparkles,
+  SquareArrowOutUpRight,
 } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -18,10 +19,9 @@ import {
   Ingredients,
 } from "@/components/layout/Farming";
 
-// Images fictives - à remplacer par l'utilisateur
-const chefBasket = "/client/assets/images/chef-basket-sombre.jpg"; // Image temporaire
-const farmProduceImage = "/client/assets/images/Loup.jpg"; // Image temporaire
-const cariotFamily = "/client/assets/images/CariotFamily_TSG_2020.jpg"; // Image temporaire
+const chefBasket = "/client/assets/images/chef-basket-sombre.jpg";
+const farmProduceImage = "/client/assets/images/Loup.jpg";
+const cariotFamily = "/client/assets/images/CariotFamily_TSG_2020.jpg";
 
 export default function Farm() {
   const isMobile = useIsMobile();
@@ -64,15 +64,15 @@ export default function Farm() {
               Where Our Flavors Grow
             </Reveal>
             <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
-              In the heart of Corkscrew Swamp lies our 10-acre farm—where the
+              In the heart of Corkscrew Swamp lies our 65-acre farm—where the
               chef comes to do his market. Each week's harvest shapes the day's
               special and our seasonal menus.
             </Reveal>
             <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
               {[
-                "100% Organic Farming",
+                "100% Organic Agriculture",
                 "Moon Cycle Harvesting",
-                "Zero Chemical Products",
+                "Sustainable Permaculture Farming",
               ].map((highlight, index) => (
                 <Reveal
                   key={highlight}
@@ -108,10 +108,11 @@ export default function Farm() {
               </h2>
               <p className="text-base leading-relaxed text-brand-navy/80">
                 Every harvest here tells a story. Every dish tells it again. Our
-                10-acre farm in Corkscrew Swamp is more than just a source of
+                65-acre farm in Corkscrew Swamp, where a portion is
+                dedicated to cultivation, is more than just a source of
                 ingredients—it's the heart of our culinary philosophy. Here, the
-                chef walks through the fields each week, letting the season's
-                bounty inspire our daily specials and seasonal menus.
+                chef visits the fields when he can, letting the season's bounty
+                inspire our daily specials and seasonal menus.
               </p>
               <p className="text-base leading-relaxed text-brand-navy/80">
                 Papayas become jam for foie gras and citrus sauce for black
@@ -158,9 +159,9 @@ export default function Farm() {
               </Reveal>
               <Reveal>
                 <p className="mt-6 max-w-2xl mx-auto text-base leading-relaxed text-brand-navy/80">
-                  Discover the seasonal treasures that make their way from our
-                  farm to your table, each ingredient carefully selected for its
-                  flavor and quality.
+                  Discover some example of seasonal treasures that make their
+                  way from our farm to your table, each ingredient carefully
+                  selected for its flavor and quality.
                 </p>
               </Reveal>
             </div>
@@ -239,13 +240,19 @@ export default function Farm() {
                 View Our Menu
               </a>
               <a
-                href="#reservation"
+                href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+                target="_blank"
+                id="resyButton-CMCviHKoTuhiAdDmshZJu"
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",
                 )}
               >
                 Make a Reservation
+                <SquareArrowOutUpRight
+                  className="h-3 w-3 mt-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </Reveal>
             <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">

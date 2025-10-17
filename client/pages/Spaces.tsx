@@ -1,23 +1,24 @@
 import {
   Users,
   Calendar,
-  MapPin,
   Wine,
   Sparkles,
   CheckCircle2,
+  Phone,
+  PartyPopper,
+  Mail
 } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
-import { buttonPrimary } from "@/constants/buttonStyles";
+import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 
 // Placeholder images - you can replace these with actual space images
 const mainDiningImage = "/client/assets/images/main-dining-room.jpg";
 const craytonRoomImage = "/client/assets/images/Crayton-Room.JPG";
 const wineCellarImage = "/client/assets/images/wine-cellar.JPEG";
-
 
 export default function Spaces() {
   useDocumentHead({
@@ -32,7 +33,7 @@ export default function Spaces() {
     {
       id: "main-dining",
       name: "The Main Dining Room",
-      capacity: "Up to 80 guests",
+      capacity: "Consult our team to customize the capacity",
       description:
         "Overlooking the serene Outdoor Garden and offering a glimpse into the bustling kitchen — the heart of Bleu Provence, the Main Dining Room combines elegance with warmth. With a capacity to accommodate up to 80 guests, it is the perfect venue for hosting private luncheons, dinner receptions, and special celebrations in an inviting and sophisticated atmosphere.",
       image: mainDiningImage,
@@ -46,7 +47,7 @@ export default function Spaces() {
     {
       id: "crayton-room",
       name: "The Crayton Room",
-      capacity: "Up to 60 guests",
+      capacity: "Consult our team to customize the capacity",
       description:
         "The Crayton Room presents a stunning open-air venue with sweeping views of Crayton Cove, comfortably accommodating up to 60 guests. For a more comprehensive event experience, it can be paired with the Wine Cellar—an ideal combination for hosting elegant private dinners, receptions, or special gatherings.",
       image: craytonRoomImage,
@@ -60,7 +61,7 @@ export default function Spaces() {
     {
       id: "wine-cellar",
       name: "The Wine Cellar",
-      capacity: "Up to 24 guests",
+      capacity: "Consult our team to customize the capacity",
       description:
         "Bleu Provence's Wine Cellar offers an intimate and sophisticated setting, ideal for entertaining dinner parties of up to 24 guests. Surrounded by our internationally acclaimed Wine Spectator Grand Award-winning collection of over 7,000 bottles, the Wine Room provides a warm, elegant, and private setting. For larger gatherings, the Wine Cellar transforms into a charming reception space—perfect for welcoming guests with hors d'oeuvres and champagne before transitioning to the Crayton Room.",
       image: wineCellarImage,
@@ -165,10 +166,10 @@ export default function Spaces() {
                     });
                   }
                 }}
-                className={`${buttonPrimary} mt-6`}
+                className={`${buttonPrimary} mt-6 hover:text-white`}
               >
                 Explore Our Spaces
-                <MapPin className="h-4 w-4" aria-hidden="true" />
+                <PartyPopper className="h-4 w-4" aria-hidden="true" />
               </a>
             </Reveal>
           </div>
@@ -212,10 +213,12 @@ export default function Spaces() {
                           {space.name}
                         </h3>
                         <div className="flex items-center gap-4 text-brand-gold">
-                          <Users className="h-5 w-5" />
-                          <span className="font-semibold">
-                            {space.capacity}
-                          </span>
+                          <a href="#cta-section">
+                            <span className="inline-flex items-center gap-5 xs-xs:gap-2 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 md:text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold">
+                              <Users className="h-5 w-5" />
+                              {space.capacity}
+                            </span>
+                          </a>
                         </div>
                       </div>
                       <p className="text-base leading-relaxed text-brand-navy/80">
@@ -371,7 +374,10 @@ export default function Spaces() {
         </section>
 
         {/* CTA Section */}
-        <section className="bg-brand-navy py-20 text-brand-cream">
+        <section
+          id="cta-section"
+          className="flex flex-col justify-center scroll-mt-[75px] bg-brand-navy py-20 text-brand-cream h-[500px]"
+        >
           <div className="mx-auto max-w-4xl px-4 text-center md:px-8">
             <Reveal>
               <h2 className="text-3xl md:text-4xl">
@@ -384,16 +390,26 @@ export default function Spaces() {
                 custom menus tailored to your special occasion.
               </p>
             </Reveal>
-            <Reveal className="mt-8">
+            <Reveal className="mt-8 flex flex-col items-center">
               <a
                 href="tel:+12392618239"
                 className={cn(
                   buttonPrimary,
-                  "bg-brand-gold text-brand-navy hover:bg-brand-gold/90",
+                  "bg-brand-gold text-brand-navy hover:bg-brand-gold/90 hover:text-white mb-2",
                 )}
               >
                 Contact Events Team
-                <Calendar className="h-4 w-4" aria-hidden="true" />
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="mailto:bleuprovencenaple.com"
+                className={cn(
+                  buttonSecondary,
+                  "text-brand-gold hover:text-white mt-2",
+                )}
+              >
+                Reach Events Team
+                <Mail className="h-4 w-4" aria-hidden="true" />
               </a>
             </Reveal>
           </div>
