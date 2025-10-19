@@ -102,71 +102,15 @@ export default function Menu() {
                   </div>
                 </div>
               </div>
+              {/* Menu Sections */}
             </Reveal>
-            {/* Soupes et Salades */}
-            <div id="soupes-salades" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[0].title}
-                subtitle={menuData.sections[0].subtitle}
-                items={menuData.sections[0].items}
-              />
-            </div>
-            {/* Entrées */}
-            <div id="appetizers" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[1].title}
-                subtitle={menuData.sections[1].subtitle}
-                items={menuData.sections[1].items}
-              />
-            </div>
-            {/* Fish and Shellfish */}
-            <div id="fish-shellfish" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[2].title}
-                subtitle={menuData.sections[2].subtitle}
-                items={menuData.sections[2].items}
-              />
-            </div>
-            {/* Slow-Cooked */}
-            <div id="slow-cooked" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[3].title}
-                subtitle={menuData.sections[3].subtitle}
-                items={menuData.sections[3].items}
-              />
-            </div>
-            {/* Sautéed and Grilled Meat */}
-            <div id="grilled-meat" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[4].title}
-                subtitle={menuData.sections[4].subtitle}
-                items={menuData.sections[4].items}
-              />
-            </div>
-            {/* Vegetarian */}
-            <div id="vegetarian" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[5].title}
-                subtitle={menuData.sections[5].subtitle}
-                items={menuData.sections[5].items}
-              />
-            </div>
-            {/* Sides */}
-            <div id="sides" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[6].title}
-                subtitle={menuData.sections[6].subtitle}
-                items={menuData.sections[6].items}
-              />
-            </div>
-            {/* Dessert */}
-            <div id="dessert" className="scroll-mt-[85px]">
-              <MenuSection
-                title={menuData.sections[7].title}
-                subtitle={menuData.sections[7].subtitle}
-                items={menuData.sections[7].items}
-              />
-            </div>
+            {menuData.sections.map((section, index) => {
+              return (
+                <div key={index} id={section.id} className="scroll-mt-[85px]">
+                  <MenuSection {...section} />
+                </div>
+              );
+            })}
             {/* Menu Footer */}
             <Reveal className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
               <div className="max-w-xl space-y-3">

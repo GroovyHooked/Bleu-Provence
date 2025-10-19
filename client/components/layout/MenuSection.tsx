@@ -1,10 +1,12 @@
 import { Reveal } from "@/components/Reveal";
 
 export const MenuSection = ({
+  id,
   title,
   subtitle,
   items,
 }: {
+  id: string;
   title: string;
   subtitle?: string;
   items: Array<{
@@ -30,7 +32,11 @@ export const MenuSection = ({
       {items.map((item, index) => (
         <Reveal
           key={index}
-          className="border-b border-brand-gold/20 pb-6 last:border-0"
+          className={
+            id === "sides"
+              ? "border-b border-brand-gold/20 pb-3 last:border-0"
+              : "border-b border-brand-gold/20 pb-6 last:border-0"
+          }
         >
           <div className="flex flex-col">
             {/* Header row with name, gluten-free label, and price */}
