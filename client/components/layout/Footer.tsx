@@ -119,6 +119,11 @@ export const Footer = () => {
                 1234 8th Street South, Naples, FL 34102
               </p>
             </div>
+            <div className="">
+              <p className="font-medium text-brand-gold">Hours</p>
+              <p>Sunday – Thursday: 5pm – 9pm</p>
+              <p>Friday – Saturday: 5pm – 10pm</p>
+            </div>
           </div>
 
           {/* Newsletter Section */}
@@ -150,3 +155,4 @@ export const Footer = () => {
     </footer>
   );
 };
+

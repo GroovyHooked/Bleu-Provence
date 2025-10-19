@@ -62,16 +62,23 @@ export default function Index() {
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: [
+          "Sunday",
           "Monday",
           "Tuesday",
           "Wednesday",
           "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
         ],
         opens: "17:00",
-        closes: "23:00",
+        closes: "21:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Friday",
+          "Saturday",
+        ],
+        opens: "17:00",
+        closes: "22:00",
       },
     ],
     sameAs: ["https://www.instagram.com", "https://www.facebook.com"], // TODO: add real social networks link
@@ -512,7 +519,8 @@ export default function Index() {
                     className="mt-1 h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />
-                  Monday – Sunday: 5pm – 11pm
+                  Sunday – Thursday: 5pm – 9pm<br />
+                  Friday – Saturday: 5pm – 10pm
                 </p>
                 <p className="ml-7 text-sm text-brand-navy/60">Open all week</p>
               </div>
