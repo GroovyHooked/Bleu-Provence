@@ -64,9 +64,10 @@ export default function Farm() {
               Where Our Flavors Grow
             </Reveal>
             <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
-              In the heart of Corkscrew Swamp lies our 65-acre farm—where the
-              chef comes to do his market. Each week's harvest shapes the day's
-              special and our seasonal menus.
+              Nestled in the heart of Corkscrew Swamp, our 65-acre farm offers a
+              serene retreat where the chef visits to gather inspiration from
+              the harvest at his leisure. Each occasional yield subtly
+              influences the day's special and our seasonal menus.
             </Reveal>
             <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
               {[
@@ -108,11 +109,11 @@ export default function Farm() {
               </h2>
               <p className="text-base leading-relaxed text-brand-navy/80">
                 Every harvest here tells a story. Every dish tells it again. Our
-                65-acre farm in Corkscrew Swamp, where a portion is
-                dedicated to cultivation, is more than just a source of
-                ingredients—it's the heart of our culinary philosophy. Here, the
-                chef visits the fields when he can, letting the season's bounty
-                inspire our daily specials and seasonal menus.
+                65-acre farm in Corkscrew Swamp, where a portion is dedicated to
+                cultivation, is more than just a source of ingredients—it's the
+                heart of our culinary philosophy. Here, the chef visits the
+                fields when he can, letting the season's bounty inspire our
+                daily specials and seasonal menus.
               </p>
               <p className="text-base leading-relaxed text-brand-navy/80">
                 Papayas become jam for foie gras and citrus sauce for black
@@ -233,10 +234,7 @@ export default function Farm() {
               </p>
             </Reveal>
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
-                href="../menu"
-                className={buttonPrimary}
-              >
+              <a href="../menu" className={buttonPrimary}>
                 View Our Menu
               </a>
               <a
