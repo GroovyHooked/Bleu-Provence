@@ -3,7 +3,6 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
-import { buttonPrimary } from "@/constants/buttonStyles";
 import "/client/menu-styles.css";
 import { Sparkles, Utensils, ChevronUp } from "lucide-react";
 import menuData from "@/data/menu.json";

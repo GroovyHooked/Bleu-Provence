@@ -78,7 +78,7 @@ export default function Spaces() {
                     });
                   }
                 }}
-                className={`${buttonPrimary} mt-6 hover:text-white`}
+                className={`${buttonPrimary} mt-6`}
               >
                 Explore Our Spaces
                 <PartyPopper className="h-4 w-4" aria-hidden="true" />
@@ -246,7 +246,7 @@ export default function Spaces() {
                 href="tel:+12392618239"
                 className={cn(
                   buttonPrimary,
-                  "bg-brand-gold text-brand-navy hover:bg-brand-gold/90 hover:text-white mb-2",
+                  "bg-brand-gold hover:bg-brand-gold/90 mb-2",
                 )}
               >
                 Contact Events Team

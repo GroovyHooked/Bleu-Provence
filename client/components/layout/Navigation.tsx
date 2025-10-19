@@ -120,8 +120,8 @@ export const Navigation = ({
               className={cn(
                 buttonBase,
                 isMobile
-                  ? "gap-2 bg-brand-gold text-brand-header hover:text-white"
-                  : "gap-2 bg-brand-gold text-brand-header hover:text-white w-full justify-center",
+                  ? "gap-2 bg-brand-gold text-brand-navy hover:text-white"
+                  : "gap-2 bg-brand-gold text-brand-navy hover:text-white w-full justify-center",
               )}
             >
               Book a Table

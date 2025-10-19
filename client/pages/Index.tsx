@@ -178,6 +178,7 @@ export default function Index() {
                 <span className="text-neutral"> family-owned institution</span>{" "}
                 founded by
                 <span className="text-neutral">
+                  {" "}
                   Jacques and Lysielle Cariot
                 </span>
                 . Today, the{" "}

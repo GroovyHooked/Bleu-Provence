@@ -6,7 +6,6 @@ import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { ArrowRight, Clock, Gift, MapPin, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import giftcardsImage from "/client/assets/images/gift-cards.png";
 import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
 import giftcardsCardImage from "/client/assets/images/gift-cards-card.png";
 
@@ -103,7 +102,7 @@ export default function GiftCard() {
                   rel="noreferrer"
                   className={cn(
                     buttonPrimary,
-                    "w-full justify-center sm:w-auto hover:text-white text-center",
+                    "w-full justify-center sm:w-auto text-center",
                   )}
                 >
                   Purchase Digital Gift Card Now
