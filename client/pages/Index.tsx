@@ -182,15 +182,15 @@ export default function Index() {
               <p className="text-base leading-relaxed text-brand-navy/80">
                 Since <span className="text-primary">1999</span>,
                 <span className="text-primary"> Bleu Provence</span> has been a
-                <span className="text-neutral"> family-owned institution</span>{" "}
+                <span className="text-header"> family-owned institution</span>{" "}
                 founded by
-                <span className="text-neutral">
+                <span className="text-header">
                   {" "}
                   Jacques and Lysielle Cariot
                 </span>
                 . Today, the{" "}
                 <span className="text-primary">second generation</span>,
-                <span className="text-neutral"> Clément and Kevin Cariot</span>,
+                <span className="text-header"> Clément and Kevin Cariot</span>,
                 proudly
                 <span className="text-highlight">
                   {" "}
@@ -200,7 +200,7 @@ export default function Index() {
                 <span className="text-accent"> passion</span>.
               </p>
               <p className="text-base leading-relaxed text-brand-navy/80">
-                A <span className="text-neutral">family restaurant</span> where
+                A <span className="text-header">family restaurant</span> where
                 <span className="text-highlight"> authenticity</span>,
                 <span className="text-highlight"> warmth</span>, and
                 <span className="text-highlight"> know-how</span> are passed
@@ -249,7 +249,7 @@ export default function Index() {
                 <p className="text-base leading-relaxed text-brand-navy/80">
                   <span className="text-primary">Bleu Provence</span> embodies
                   the true spirit of the
-                  <span className="text-neutral"> French bistro</span>:
+                  <span className="text-header"> French bistro</span>:
                   <span className="text-highlight">
                     {" "}
                     simple, refined, and flavorful cuisine
@@ -519,7 +519,8 @@ export default function Index() {
                     className="mt-1 h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />
-                  Sunday – Thursday: 5pm – 9pm<br />
+                  Sunday – Thursday: 5pm – 9pm
+                  <br />
                   Friday – Saturday: 5pm – 10pm
                 </p>
                 <p className="ml-7 text-sm text-brand-navy/60">Open all week</p>

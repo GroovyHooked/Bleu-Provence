@@ -143,9 +143,13 @@ export default {
           letterSpacing: "0.02em",
         },
         ".text-neutral": {
-          color: "#1F2937",
+          color: "#1F2937", 
           fontWeight: "600",
         },
+        ".text-header": {
+          color: "#5D83C6",
+          fontWeight: "600",
+        }
       };
       addUtilities(newUtilities, ["responsive", "hover"]);
     },
