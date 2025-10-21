@@ -502,13 +502,18 @@ export default function Index() {
                 <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
                   Visit
                 </h3>
-                <p className="flex items-start gap-2 text-sm text-brand-navy/80">
+                <a
+                  className="flex items-start gap-2 text-sm text-brand-navy/80"
+                  href="https://maps.app.goo.gl/UFajfQYDmaPytQqd9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <MapPin
                     className="mt-1 h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
                   1234 8th Street South, Naples, FL 34102
-                </p>
+                </a>
               </div>
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
                 <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
