@@ -1,4 +1,14 @@
 {
+  "menu": [
+    { "id": "soupes-salades", "name": "Soups & Salads" },
+    { "id": "appetizers", "name": "Appetizers" },
+    { "id": "fish-shellfish", "name": "Fish & Shellfish" },
+    { "id": "slow-cooked", "name": "Slow-Cooked" },
+    { "id": "grilled-meat", "name": "Grilled Meat" },
+    { "id": "vegetarian", "name": "Vegetarian" },
+    { "id": "sides", "name": "Sides" },
+    { "id": "desserts", "name": "Dessert" }
+  ],
   "sections": [
     {
       "id": "soupes-salades",

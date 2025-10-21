@@ -75,16 +75,7 @@ export default function Menu() {
 
                   {/* Scrollable container on mobile, flex-wrap on larger screens */}
                   <div className="flex md:flex-wrap md:justify-center gap-2 md:gap-3 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
-                    {[
-                      { id: "soupes-salades", name: "Soups & Salads" },
-                      { id: "appetizers", name: "Appetizers" },
-                      { id: "fish-shellfish", name: "Fish & Shellfish" },
-                      { id: "slow-cooked", name: "Slow-Cooked" },
-                      { id: "grilled-meat", name: "Grilled Meat" },
-                      { id: "vegetarian", name: "Vegetarian" },
-                      { id: "sides", name: "Sides" },
-                      { id: "dessert", name: "Dessert" },
-                    ].map((section) => (
+                    {menuData.menu.map((section) => (
                       <a
                         key={section.id}
                         href={`#${section.id}`}
