@@ -536,7 +536,7 @@ export default function Index() {
                 </h3>
                 <a
                   href="tel:+12392618239"
-                  className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
+                  className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
                 >
                   <Phone
                     className="h-5 w-5 text-brand-gold"
@@ -546,7 +546,7 @@ export default function Index() {
                 </a>
                 <a
                   href="mailto:bleuprovencenaples@hotmail.com"
-                  className="flex items-start gap-2 text-sm text-brand-navy/80 transition hover:text-brand-navy"
+                  className="flex items-start gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
                 >
                   <Mail
                     className="h-5 w-5 flex-shrink-0 text-brand-gold"
