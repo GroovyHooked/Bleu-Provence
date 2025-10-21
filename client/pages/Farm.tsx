@@ -14,10 +14,8 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import farmData from "@/data/farm.json";
-import {
-  FarmingPhilosophy,
-  Ingredients,
-} from "@/components/layout/Farming";
+import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 const chefBasket = "/client/assets/images/chef-basket-sombre.jpg";
 const farmProduceImage = "/client/assets/images/Loup.jpg";
@@ -312,6 +310,7 @@ export default function Farm() {
           }),
         }}
       />
+      <BackToTopButton />
     </>
   );
 }

@@ -8,6 +8,7 @@ import { ArrowRight, Clock, Gift, MapPin, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
 import giftcardsCardImage from "/client/assets/images/gift-cards-card.png";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 const giftCardImage = giftcardPaperImage;
 
@@ -204,6 +205,7 @@ export default function GiftCard() {
           </Reveal>
         </div>
       </section>
+      <BackToTopButton />
     </PageLayout>
   );
 }
