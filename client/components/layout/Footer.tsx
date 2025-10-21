@@ -7,7 +7,7 @@ import {
   Twitter,
   Linkedin,
 } from "lucide-react";
-
+import { XLogo } from "../ui/XLogo";
 export const Footer = () => {
   return (
     <footer className="border-t border-brand-beige/40 bg-brand-navy text-brand-cream">
@@ -27,7 +27,7 @@ export const Footer = () => {
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Facebook"
               >
-                <Facebook className="h-5 w-5" />
+                <Facebook className="h-6 w-6" />
               </a>
               <a
                 href="https://www.instagram.com/bleuprovencenaples/"
@@ -36,7 +36,7 @@ export const Footer = () => {
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Instagram"
               >
-                <Instagram className="h-5 w-5" />
+                <Instagram className="h-6 w-6" />
               </a>
               <a
                 href="https://x.com/BleuProvenceUS"
@@ -45,7 +45,7 @@ export const Footer = () => {
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="X (Twitter)"
               >
-                <Twitter className="h-5 w-5" />
+                <XLogo className="h-6 w-6" />
               </a>
               <a
                 href="https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
@@ -54,7 +54,7 @@ export const Footer = () => {
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="X (Twitter)"
               >
-                <Linkedin className="h-5 w-5" />
+                <Linkedin className="h-6 w-6" />
               </a>
             </div>
           </div>
@@ -99,17 +99,17 @@ export const Footer = () => {
           {/* Contact Section */}
           <div className="space-y-4">
             <h3 className="font-display text-lg tracking-wide">Contact</h3>
-            <div className="space-y-3 text-sm text-brand-cream/80">
+            <div className="space-y-1 text-sm text-brand-cream/80">
               <a
                 href="tel:+12392618239"
-                className="flex items-center gap-2 text-blue-500 hover:text-brand-gold transition-colors"
+                className="flex items-center gap-2 text-header hover:text-brand-gold transition-colors"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> +1 (239)
                 261-8239
               </a>
               <a
                 href="mailto:bleuprovencenaples@hotmail.com"
-                className="flex items-center gap-2 text-blue-500 hover:text-brand-gold transition-colors"
+                className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 bleuprovencenaples@hotmail.com
@@ -119,10 +119,10 @@ export const Footer = () => {
                 1234 8th Street South, Naples, FL 34102
               </p>
             </div>
-            <div className="">
-              <p className="font-medium text-brand-gold">Hours</p>
-              <p>Sunday – Thursday: 5pm – 9pm</p>
-              <p>Friday – Saturday: 5pm – 10pm</p>
+            <div className="pt-2 md:pt-0 space-y-1 text-sm text-brand-cream/80">
+              {/* <p className="font-medium text-brand-gold">Hours</p> */}
+              <p>Sunday – Thursday : 5pm – 9pm</p>
+              <p>Friday – Saturday : 5pm – 10pm</p>
             </div>
           </div>
 
