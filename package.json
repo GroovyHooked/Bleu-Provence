@@ -18,7 +18,8 @@
     "start": "node dist/server/node-build.mjs",
     "test": "vitest --run",
     "format.fix": "prettier --write .",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "ngrok": "ngrok start mon-tunnel"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

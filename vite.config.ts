@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
       allow: ["./client", "./shared", './'],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],
     },
-    allowedHosts: ["6ab54104e30f.ngrok-free.app"],
+    allowedHosts: ["semigeometrically-unluminescent-deadra.ngrok-free.dev"],
   },
   build: {
     outDir: "dist/spa",
