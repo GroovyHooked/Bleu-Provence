@@ -16,6 +16,7 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import spaceData from "@/data/spaces.json";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 const mainDiningImage = "/client/assets/images/main-dining-room.jpg";
 
@@ -29,7 +30,6 @@ export default function Spaces() {
   });
 
   return (
-    <>
       <PageLayout>
         {/* Hero Section */}
         <section
@@ -106,7 +106,6 @@ export default function Spaces() {
             </Reveal>
 
             <SpaceSections />
-            
           </div>
         </section>
 
@@ -265,7 +264,7 @@ export default function Spaces() {
             </Reveal>
           </div>
         </section>
+        <BackToTopButton />
       </PageLayout>
-    </>
   );
 }

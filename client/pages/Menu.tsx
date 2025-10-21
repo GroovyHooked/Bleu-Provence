@@ -1,16 +1,13 @@
-import { useEffect, useState } from "react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
-import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import "/client/menu-styles.css";
 import { Sparkles, Utensils, ChevronUp } from "lucide-react";
 import menuData from "@/data/menu.json";
 import { MenuSection } from "@/components/layout/MenuSection";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 export default function Menu() {
-  const [showBackToTop, setShowBackToTop] = useState(false);
-  
   useDocumentHead({
     title: "Bleu Provence | Menu",
     description:
@@ -18,26 +15,8 @@ export default function Menu() {
     keywords:
       "French menu, seasonal dishes, farm-to-table, wine selection, traditional cuisine, Bleu Provence",
   });
-  
-  useEffect(() => {
-    // Handle scroll for back-to-top button
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 300);
-    };
-    
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-  
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
 
   return (
-    <>
       <PageLayout mainClassName="bg-brand-cream/70">
         <div className="space-y-8 flex flex-col items-center mt-8">
           <Reveal className="inline-flex gap-2 rounded-full border border-brand-navy/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.3em] uppercase text-brand-gold/90 w-[230px]">
@@ -127,19 +106,7 @@ export default function Menu() {
             </Reveal>
           </div>
         </section>
+        <BackToTopButton />
       </PageLayout>
-
-      {/* Back to Top Button */}
-      <button
-        onClick={scrollToTop}
-        className={cn(
-          "fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold shadow-lg transition-all duration-300 hover:bg-brand-navy",
-          showBackToTop ? "opacity-100" : "pointer-events-none opacity-0",
-        )}
-        aria-label="Back to top"
-      >
-        <ChevronUp className="h-6 w-6 text-white" />
-      </button>
-    </>
   );
 }
