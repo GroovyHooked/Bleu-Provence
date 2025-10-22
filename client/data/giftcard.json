@@ -1,0 +1,23 @@
+{
+  "bulletPoints": [
+    "Digital Gift Card: Purchase online and instantly email a thoughtful gift to your recipient with just a click.",
+    "Physical Gift Card: Prefer a tangible gift? Contact us to have beautifully packaged card mailed directly to your recipient."
+  ],
+  "highlightCard": [
+    {
+      "title": "Elevated celebrations",
+      "description": "Mark anniversaries, birthdays, engagements, or milestones with cuisine and wine curated to delight.",
+      "icon": "Gift"
+    },
+    {
+      "title": "Flexible scheduling",
+      "description": "Plan an intimate dinner or a future getaway—our gift card never expire and are redeemable year-round.",
+      "icon": "Clock"
+    },
+    {
+      "title": "Bleu Provence experience",
+      "description": "Savor the ambiance of our award-winning cellar, Provençal dishes, and impeccable hospitality.",
+      "icon": "Sparkles"
+    }
+  ]
+}

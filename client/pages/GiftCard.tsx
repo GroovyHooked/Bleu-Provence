@@ -7,55 +7,31 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { ArrowRight, Clock, Gift, MapPin, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
-import giftcardsCardImage from "/client/assets/images/gift-cards-card.png";
+import giftcardImage from "/client/assets/images/gift-cards-card.png";
+import dataGiftCard from "@/data/giftCard.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
-const giftCardImage = giftcardPaperImage;
-
-const bulletPoints = [
-  "Digital Gift Cards: Purchase online and instantly email a thoughtful gift to your recipient with just a click.",
-  "Physical Gift Cards: Prefer a tangible gift? Contact us to have beautifully packaged cards mailed directly to your recipient.",
-];
-
-const highlightCards: {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}[] = [
-  {
-    title: "Elevated celebrations",
-    description:
-      "Mark anniversaries, birthdays, engagements, or milestones with cuisine and wine curated to delight.",
-    icon: Gift,
-  },
-  {
-    title: "Flexible scheduling",
-    description:
-      "Plan an intimate dinner or a future getaway—our gift cards never expire and are redeemable year-round.",
-    icon: Clock,
-  },
-  {
-    title: "Bleu Provence experience",
-    description:
-      "Savor the ambiance of our award-winning cellar, Provençal dishes, and impeccable hospitality.",
-    icon: Sparkles,
-  },
-];
+// Mappage des chaînes d'icônes aux composants
+const iconMap = {
+  Gift: Gift,
+  Clock: Clock,
+  Sparkles: Sparkles,
+};
 
 export default function GiftCard() {
   useDocumentHead({
-    title: "Bleu Provence | Gift Cards",
+    title: "Bleu Provence | Gift Card",
     description:
-      "Bleu Provence gift cards capture the spirit of Provence with flexible digital and physical options for every celebration.",
+      "Bleu Provence gift card capture the spirit of Provence with flexible digital and physical options for every celebration.",
     keywords:
-      "Bleu Provence gift cards, digital gift card, physical gift card, Naples dining gift, French bistro gift",
+      "Bleu Provence gift card, digital gift card, physical gift card, Naples dining gift, French bistro gift",
   });
 
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
       <section
         id="home"
-        className="relative overflow-hidden bg-brand-navy text-brand-cream py-12 md:pb-20"
+        className="relative overflow-hidden bg-brand-navy text-brand-cream py-12 md:pb-20 min-h-[100vh]"
       >
         <div className="absolute inset-0 opacity-[0.35]" aria-hidden="true">
           <div className="absolute inset-0 bg-gradient-to-br from-brand-navy via-brand-navy/95 to-brand-navy/70" />
@@ -71,14 +47,14 @@ export default function GiftCard() {
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </Reveal>
               <Reveal as="h1" className="font-display text-4xl md:text-5xl">
-                Gift Cards
+                Gift Card
               </Reveal>
               <Reveal className="text-lg leading-relaxed text-brand-cream/90 md:text-xl">
                 Delight your loved ones with a Bleu Provence Gift Card—the
                 perfect gift for any occasion, any time of year!
               </Reveal>
               <div className="grid gap-4 md:grid-cols-2">
-                {bulletPoints.map((point) => (
+                {dataGiftCard.bulletPoints.map((point) => (
                   <Reveal
                     key={point}
                     className="flex items-start gap-4 rounded-2xl bg-white/10 px-5 py-4 backdrop-blur shadow-lg shadow-black/5"
@@ -94,7 +70,7 @@ export default function GiftCard() {
               </div>
               <Reveal className="text-base leading-relaxed text-brand-cream/85 bg-white/5 rounded-2xl p-4">
                 Get Started: Click below to buy a Digital Gift Card or reach out
-                to us at (239) 261-8239 or via email for Physical Gift Cards.
+                to us at (239) 261-8239 or via email for Physical Gift Card.
               </Reveal>
               <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
@@ -130,15 +106,15 @@ export default function GiftCard() {
               <div className="grid gap-6">
                 <figure className="relative overflow-hidden rounded-[2.5rem]">
                   <ImageOptimized
-                    src={giftCardImage}
-                    alt="Bleu Provence Gift Cards"
+                    src={giftcardPaperImage}
+                    alt="Bleu Provence Gift Card"
                     className="h-full w-full object-cover"
                     loading="lazy"
                   />
                 </figure>
                 <figure className="relative flex justify-center overflow-hidden rounded-[2.5rem] p-4 backdrop-blur">
                   <ImageOptimized
-                    src={giftcardsCardImage}
+                    src={giftcardImage}
                     alt="Bleu Provence Gift Card Design"
                     // className="h-full w-full object-contain"
                     loading="lazy"
@@ -166,24 +142,27 @@ export default function GiftCard() {
             </p>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {highlightCards.map(({ title, description, icon: Icon }) => (
-              <Reveal
-                key={title}
-                className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/25 bg-white/70 p-6 text-brand-navy shadow-lg"
-              >
-                <div className="flex items-center gap-3 text-brand-gold">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/20">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
+            {dataGiftCard.highlightCard.map(({ title, description, icon }) => {
+              const IconComponent = iconMap[icon];
+              return (
+                <Reveal
+                  key={title}
+                  className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/25 bg-white/70 p-6 text-brand-navy shadow-lg"
+                >
+                  <div className="flex items-center gap-3 text-brand-gold">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/20">
+                      <IconComponent className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <span className="text-sm font-semibold uppercase tracking-[0.2em]">
+                      {title}
+                    </span>
                   </div>
-                  <span className="text-sm font-semibold uppercase tracking-[0.2em]">
-                    {title}
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed text-brand-navy/80">
-                  {description}
-                </p>
-              </Reveal>
-            ))}
+                  <p className="text-sm leading-relaxed text-brand-navy/80">
+                    {description}
+                  </p>
+                </Reveal>
+              );
+            })}
           </div>
           <Reveal className="mt-10 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
             <div className="max-w-xl space-y-3">
