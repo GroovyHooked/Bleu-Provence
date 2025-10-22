@@ -276,6 +276,7 @@ export default function Farm() {
             </Reveal>
           </div>
         </section>
+        <BackToTopButton />
       </PageLayout>
 
       <script
@@ -286,7 +287,7 @@ export default function Farm() {
             "@type": "Farm",
             name: "Bleu Provence Farm",
             description:
-              "10-acre organic farm in Corkscrew Swamp providing fresh produce for Bleu Provence restaurant using sustainable farming methods.",
+              "65-acre organic farm in Corkscrew Swamp providing fresh produce for Bleu Provence restaurant using sustainable farming methods.",
             address: {
               "@type": "PostalAddress",
               addressLocality: "Corkscrew Swamp",
@@ -310,7 +311,6 @@ export default function Farm() {
           }),
         }}
       />
-      <BackToTopButton />
     </>
   );
 }
