@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useCallback, useMemo } from "react";
 
 interface DocumentHeadOptions {
   title: string;
@@ -11,50 +11,64 @@ interface DocumentHeadOptions {
  * avec restauration automatique lors du démontage du composant
  */
 export function useDocumentHead({ title, description, keywords }: DocumentHeadOptions) {
-  useEffect(() => {
-    const previousTitle = document.title;
+  // Mémorisation de la fonction ensureMeta pour éviter la recréation à chaque rendu
+  const ensureMeta = useCallback((name: string) => {
+    let element = document.querySelector<HTMLMetaElement>(
+      `meta[name="${name}"]`,
+    );
+    let created = false;
+    if (!element) {
+      element = document.createElement("meta");
+      element.setAttribute("name", name);
+      document.head.appendChild(element);
+      created = true;
+    }
+    return { element, created };
+  }, []);
 
-    const ensureMeta = (name: string) => {
-      let element = document.querySelector<HTMLMetaElement>(
-        `meta[name="${name}"]`,
-      );
-      let created = false;
-      if (!element) {
-        element = document.createElement("meta");
-        element.setAttribute("name", name);
-        document.head.appendChild(element);
-        created = true;
-      }
-      return { element, created };
-    };
-
+  // Mémorisation des métadonnées précédentes et nouvelles
+  const metaData = useMemo(() => {
     const descriptionMeta = ensureMeta("description");
     const keywordsMeta = ensureMeta("keywords");
 
     const previousDescription = descriptionMeta.element.getAttribute("content");
     const previousKeywords = keywordsMeta.element.getAttribute("content");
 
+    return {
+      descriptionMeta,
+      keywordsMeta,
+      previousDescription,
+      previousKeywords,
+    };
+  }, [ensureMeta]);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+
+    // Application des nouvelles métadonnées
     document.title = title;
-    descriptionMeta.element.setAttribute("content", description);
-    keywordsMeta.element.setAttribute("content", keywords);
+    metaData.descriptionMeta.element.setAttribute("content", description);
+    metaData.keywordsMeta.element.setAttribute("content", keywords);
 
     return () => {
+      // Restauration des valeurs précédentes
       document.title = previousTitle;
-      if (previousDescription) {
-        descriptionMeta.element.setAttribute("content", previousDescription);
-      } else if (descriptionMeta.created) {
-        descriptionMeta.element.remove();
+      
+      if (metaData.previousDescription) {
+        metaData.descriptionMeta.element.setAttribute("content", metaData.previousDescription);
+      } else if (metaData.descriptionMeta.created) {
+        metaData.descriptionMeta.element.remove();
       } else {
-        descriptionMeta.element.removeAttribute("content");
+        metaData.descriptionMeta.element.removeAttribute("content");
       }
 
-      if (previousKeywords) {
-        keywordsMeta.element.setAttribute("content", previousKeywords);
-      } else if (keywordsMeta.created) {
-        keywordsMeta.element.remove();
+      if (metaData.previousKeywords) {
+        metaData.keywordsMeta.element.setAttribute("content", metaData.previousKeywords);
+      } else if (metaData.keywordsMeta.created) {
+        metaData.keywordsMeta.element.remove();
       } else {
-        keywordsMeta.element.removeAttribute("content");
+        metaData.keywordsMeta.element.removeAttribute("content");
       }
     };
-  }, [title, description, keywords]);
+  }, [title, description, keywords, metaData]);
 }

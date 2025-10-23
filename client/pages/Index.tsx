@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import {
   CircleParking,
   Clock,
@@ -40,40 +41,15 @@ export default function Index() {
       "French restaurant Naples, Bleu Provence, French cuisine Florida, Provence restaurant, farm-to-table Naples, wine cellar, family restaurant, fine dining Naples",
   });
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    name: "Bleu Provence",
-    image: heroImage,
-    description:
-      "Bleu Provence is a family-owned French bistro in Naples Florida, serving Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "1234 8th street south",
-      addressLocality: "Naples",
-      postalCode: "34102",
-      addressCountry: "US",
-    },
-    url: "https://bleuprovencenaples.com",
-    telephone: CONTACT_INFO.phoneFormatted,
-    priceRange: "€€€",
-    servesCuisine: ["French", "Provence", "Farm-to-table"],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-        opens: "17:00",
-        closes: "21:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Friday", "Saturday"],
-        opens: "17:00",
-        closes: "22:00",
-      },
-    ],
-    sameAs: ["https://www.instagram.com", "https://www.facebook.com"], // TODO: add real social networks link
-  };
+  const backgroundStyle = useMemo(
+    () => ({
+      backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jacquesAndWineImage})`,
+      backgroundSize: "cover" as const,
+      backgroundPosition: "center" as const,
+      ...(isMobile ? {} : { backgroundAttachment: "fixed" as const }),
+    }),
+    [isMobile, jacquesAndWineImage],
+  );
 
   return (
     <>
@@ -300,12 +276,7 @@ export default function Index() {
         >
           <div
             className="absolute inset-0 opacity-70"
-            style={{
-              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jacquesAndWineImage})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              ...(isMobile ? {} : { backgroundAttachment: "fixed" }), // Applique backgroundAttachment uniquement si ce n'est pas mobile
-            }}
+            style={backgroundStyle}
           />
           <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 md:flex-row md:items-center md:px-8">
             <Reveal className="space-y-6 md:w-3/5">
