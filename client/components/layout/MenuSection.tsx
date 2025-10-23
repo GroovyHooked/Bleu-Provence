@@ -31,7 +31,7 @@ export const MenuSection = ({
     <div className="space-y-8">
       {items.map((item, index) => (
         <Reveal
-          key={index}
+          key={`${item}-${index}`}
           className={
             id === "sides"
               ? "border-b border-brand-gold/20 pb-3 last:border-0"

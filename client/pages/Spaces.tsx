@@ -122,7 +122,7 @@ export default function Spaces() {
           </Reveal>
           <Reveal className="mt-12">
             <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-              {spaceData.eventTypes.map((eventType) => (
+              {(spaceData.eventTypes ?? []).map((eventType) => (
                 <div
                   key={eventType}
                   className="rounded-3xl border border-white/20 bg-white/5 p-6 text-center backdrop-blur transition duration-300 hover:bg-white/10"
@@ -152,14 +152,14 @@ export default function Spaces() {
                 </p>
               </div>
 
-              {spaceData.services.map((service) => (
-                <div key={service.title} className="space-y-4">
+              {(spaceData.services ?? []).map((service) => (
+                <div key={service?.title} className="space-y-4">
                   <h3 className="text-xl font-semibold text-brand-navy">
-                    {service.title}
+                    {service?.title}
                   </h3>
                   <div className="space-y-2">
-                    {service.items.map((item, index) => (
-                      <div key={index} className="flex items-start gap-3">
+                    {(service?.items ?? []).map((item) => (
+                      <div key={item} className="flex items-start gap-3">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 text-brand-gold flex-shrink-0" />
                         <span className="text-sm text-brand-navy/80">
                           {item}
@@ -181,7 +181,7 @@ export default function Spaces() {
                   We will be happy to connect you with our trusted partners:
                 </p>
                 <div className="grid gap-3">
-                  {spaceData.recommendations.map((recommendation) => (
+                  {(spaceData.recommendations ?? []).map((recommendation) => (
                     <div
                       key={recommendation}
                       className="flex items-center gap-3"
@@ -200,7 +200,7 @@ export default function Spaces() {
                   Pricing Options
                 </h3>
                 <div className="space-y-3">
-                  {spaceData.pricingOptions.map((option) => (
+                  {(spaceData.pricingOptions ?? []).map((option) => (
                     <div key={option} className="flex items-center gap-3">
                       <Wine className="h-4 w-4 text-brand-gold" />
                       <span className="text-sm font-medium text-brand-navy/80">

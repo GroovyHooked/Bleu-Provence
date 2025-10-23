@@ -73,7 +73,7 @@ export default function Farm() {
                 "100% Organic Agriculture",
                 "Moon Cycle Harvesting",
                 "Sustainable Permaculture Farming",
-              ].map((highlight, index) => (
+              ].map((highlight) => (
                 <Reveal
                   key={highlight}
                   className="flex items-center gap-3 rounded-3xl bg-white/10 px-6 py-4 backdrop-blur"
@@ -301,12 +301,12 @@ export default function Farm() {
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Farm Products",
-              itemListElement: farmData.farmProducts.map((product, index) => ({
+              itemListElement: (farmData.farmProducts ?? []).map((product) => ({
                 "@type": "Offer",
                 itemOffered: {
                   "@type": "Product",
-                  name: product.name,
-                  description: `Organic ${product.name.toLowerCase()} used in ${product.uses.join(" and ")}`,
+                  name: product?.name,
+                  description: `Organic ${product?.name.toLowerCase()} used in ${product?.uses.join(" and ")}`,
                 },
               })),
             },

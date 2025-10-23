@@ -239,7 +239,7 @@ export default function Index() {
                     "Seasonal Provence recipes",
                     "Handcrafted sauces & desserts",
                     "Sustainable sourcing",
-                  ].map((value, index) => (
+                  ].map((value) => (
                     <Reveal
                       key={value}
                       className="flex items-center gap-3 rounded-2xl border border-brand-gold/30 bg-white/60 px-5 py-4"

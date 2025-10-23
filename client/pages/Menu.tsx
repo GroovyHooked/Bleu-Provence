@@ -55,7 +55,7 @@ export default function Menu() {
 
                   {/* Scrollable container on mobile, flex-wrap on larger screens */}
                   <div className="flex md:flex-wrap md:justify-center gap-2 md:gap-3 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
-                    {menuData.menu.map((section) => (
+                    {(menuData.menu ?? []).map((section) => (
                       <a
                         key={section.id}
                         href={`#${section.id}`}
@@ -67,7 +67,7 @@ export default function Menu() {
                           });
                         }}
                       >
-                        {section.name}
+                        {section?.name}
                       </a>
                     ))}
                   </div>
@@ -75,9 +75,13 @@ export default function Menu() {
               </div>
               {/* Menu Sections */}
             </Reveal>
-            {menuData.sections.map((section, index) => {
+            {(menuData.sections ?? []).map((section) => {
               return (
-                <div key={index} id={section.id} className="scroll-mt-[85px]">
+                <div
+                  key={section?.id}
+                  id={section?.id}
+                  className="scroll-mt-[85px]"
+                >
                   <MenuSection {...section} />
                 </div>
               );

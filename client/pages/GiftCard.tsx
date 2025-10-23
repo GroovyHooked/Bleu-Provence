@@ -60,9 +60,9 @@ export default function GiftCard() {
                 perfect gift for any occasion, any time of year!
               </Reveal>
               <div className="grid gap-4 md:grid-cols-2">
-                {dataGiftCard.bulletPoints.map((point, index) => (
+                {(dataGiftCard.bulletPoints ?? []).map((point) => (
                   <Reveal
-                    key={index}
+                    key={point}
                     className="flex items-start gap-4 rounded-2xl bg-white/10 px-5 py-4 backdrop-blur shadow-lg shadow-black/5"
                   >
                     <div className="mt-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand-gold/20 text-brand-gold">
@@ -76,7 +76,8 @@ export default function GiftCard() {
               </div>
               <Reveal className="text-base leading-relaxed text-brand-cream/85 bg-white/5 rounded-2xl p-4">
                 Get Started: Click below to buy a Digital Gift Card or reach out
-                to us at {CONTACT_INFO.phoneFormatted} or via email for Physical Gift Card.
+                to us at {CONTACT_INFO.phoneFormatted} or via email for Physical
+                Gift Card.
               </Reveal>
               <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
@@ -154,27 +155,30 @@ export default function GiftCard() {
             </p>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {dataGiftCard.highlightCard.map(({ title, description, icon }) => {
-              const IconComponent = iconMap[icon];
-              return (
-                <Reveal
-                  key={title}
-                  className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/25 bg-white/70 p-6 text-brand-navy shadow-lg"
-                >
-                  <div className="flex items-center gap-3 text-brand-gold">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/20">
-                      <IconComponent className="h-6 w-6" aria-hidden="true" />
+            {(dataGiftCard.highlightCard ?? []).map(
+              ({ title, description, icon }) => {
+                const IconComponent =
+                  iconMap[icon as keyof typeof iconMap] || Sparkles;
+                return (
+                  <Reveal
+                    key={title}
+                    className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/25 bg-white/70 p-6 text-brand-navy shadow-lg"
+                  >
+                    <div className="flex items-center gap-3 text-brand-gold">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/20">
+                        <IconComponent className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <span className="text-sm font-semibold uppercase tracking-[0.2em]">
+                        {title}
+                      </span>
                     </div>
-                    <span className="text-sm font-semibold uppercase tracking-[0.2em]">
-                      {title}
-                    </span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-brand-navy/80">
-                    {description}
-                  </p>
-                </Reveal>
-              );
-            })}
+                    <p className="text-sm leading-relaxed text-brand-navy/80">
+                      {description}
+                    </p>
+                  </Reveal>
+                );
+              },
+            )}
           </div>
           <Reveal className="mt-10 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
             <div className="max-w-xl space-y-3">
