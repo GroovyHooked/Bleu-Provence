@@ -115,7 +115,6 @@ export const Navigation = ({
             <a
               href="https://resy.com/cities/naples-fl/venues/bleu-provence"
               target="_blank"
-              id="resyButton-CMCviHKoTuhiAdDmshZJu"
               onClick={onClose}
               className={cn(
                 buttonBase,

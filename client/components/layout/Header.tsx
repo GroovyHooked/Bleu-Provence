@@ -138,7 +138,6 @@ export const Header = () => {
           <a
             href="https://resy.com/cities/naples-fl/venues/bleu-provence"
             target="_blank"
-            id="resyButton-CMCviHKoTuhiAdDmshZJu"
             className={cn(
               buttonBase,
               "gap-1 bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",

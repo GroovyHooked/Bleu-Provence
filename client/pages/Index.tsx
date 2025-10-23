@@ -479,7 +479,6 @@ export default function Index() {
                 href="https://resy.com/cities/naples-fl/venues/bleu-provence"
                 target="_blank"
                 rel="noopener noreferrer"
-                id="resyButton-CMCviHKoTuhiAdDmshZJu"
                 className={buttonPrimary}
               >
                 Book a Table

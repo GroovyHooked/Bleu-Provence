@@ -238,7 +238,6 @@ export default function Farm() {
               <a
                 href="https://resy.com/cities/naples-fl/venues/bleu-provence"
                 target="_blank"
-                id="resyButton-CMCviHKoTuhiAdDmshZJu"
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",
