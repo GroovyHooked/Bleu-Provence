@@ -7,6 +7,7 @@ import {
   Clock,
   Linkedin,
 } from "lucide-react";
+import { CONTACT_INFO } from "@/constants/contact";
 import { XLogo } from "../ui/XLogo";
 export const Footer = () => {
   return (
@@ -99,20 +100,20 @@ export const Footer = () => {
           {/* Contact Section */}
           <div className="space-y-4">
             <h3 className="font-display text-lg tracking-wide">Contact</h3>
-            <div className="space-y-1 text-sm text-brand-cream/80">
+            <div className="space-y-2 text-sm text-brand-cream/80">
               <a
-                href="tel:+12392618239"
+                href={`tel:${CONTACT_INFO.phoneRaw}`}
                 className="flex items-center gap-2 text-header hover:text-brand-gold transition-colors"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" /> +1 (239)
-                261-8239
+                <Phone className="h-4 w-4" aria-hidden="true" />{" "}
+                {CONTACT_INFO.phoneFormatted}
               </a>
               <a
                 href="mailto:bleuprovencenaples@hotmail.com"
                 className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                bleuprovencenaples@hotmail.com
+                {CONTACT_INFO.email}
               </a>
               <a
                 href="https://maps.app.goo.gl/UFajfQYDmaPytQqd9"
@@ -121,7 +122,7 @@ export const Footer = () => {
                 className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
               >
                 <MapPin className="mt-1 h-4 w-4" aria-hidden="true" />
-                1234 8th Street South, Naples, FL 34102
+                {CONTACT_INFO.address}
               </a>
               <p className="flex items-start gap-2">
                 <Clock className="mt-1 h-4 w-4" aria-hidden="true" />

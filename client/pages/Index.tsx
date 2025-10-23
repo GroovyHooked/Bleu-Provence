@@ -8,6 +8,7 @@ import {
   Wine,
   SquareArrowOutUpRight,
 } from "lucide-react";
+import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -53,7 +54,7 @@ export default function Index() {
       addressCountry: "US",
     },
     url: "https://bleuprovencenaples.com",
-    telephone: "+1 (239) 261-8239",
+    telephone: CONTACT_INFO.phoneFormatted,
     priceRange: "€€€",
     servesCuisine: ["French", "Provence", "Farm-to-table"],
     openingHoursSpecification: [
@@ -463,7 +464,7 @@ export default function Index() {
                     className="mt-1 h-5 w-5 flex-shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  1234 8th Street South, Naples, FL 34102
+                  {CONTACT_INFO.address}
                 </a>
                 <div className="flex items-start gap-2 text-sm text-brand-navy/70">
                   <CircleParking
@@ -493,14 +494,14 @@ export default function Index() {
                   Contact
                 </h3>
                 <a
-                  href="tel:+12392618239"
+                  href={`tel:${CONTACT_INFO.phoneRaw}`}
                   className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
                 >
                   <Phone
                     className="h-5 w-5 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  +1 (239) 261-8239
+                  {CONTACT_INFO.phoneFormatted}
                 </a>
                 <a
                   href="mailto:bleuprovencenaples@hotmail.com"
@@ -510,9 +511,7 @@ export default function Index() {
                     className="h-5 w-5 flex-shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  <span className="break-all">
-                    bleuprovencenaples@hotmail.com
-                  </span>
+                  <span className="break-all">{CONTACT_INFO.email}</span>
                 </a>
               </div>
             </Reveal>

@@ -6,6 +6,7 @@ import {
   Sparkles,
   SquareArrowOutUpRight,
 } from "lucide-react";
+import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -256,7 +257,7 @@ export default function Farm() {
               <div className="md:flex md:justify-center">
                 <p className="flex items-start gap-2 text-sm text-brand-navy/80">
                   <MapPin className="mt-0.5 h-4 w-4 text-brand-gold" />
-                  1234 8th Street South, Naples, FL 34102
+                  {CONTACT_INFO.address}
                 </p>
               </div>
               <div className="md:flex md:justify-center">
@@ -267,11 +268,11 @@ export default function Farm() {
               </div>
               <div className="md:flex md:justify-center">
                 <a
-                  href="tel:+12392618239"
+                  href={`tel:${CONTACT_INFO.phoneRaw}`}
                   className="flex items-start gap-2 text-sm text-brand-navy/80 hover:text-brand-gold transition-colors"
                 >
                   <Phone className="mt-0.5 h-4 w-4 text-brand-gold" />
-                  +1 (239) 261-8239
+                  {CONTACT_INFO.phoneFormatted}
                 </a>
               </div>
             </Reveal>
@@ -296,7 +297,7 @@ export default function Farm() {
               addressCountry: "US",
             },
             url: "https://bleuprovencenaples.com/farm",
-            telephone: "+1 (239) 261-8239",
+            telephone: CONTACT_INFO.phoneFormatted,
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Farm Products",

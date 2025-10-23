@@ -11,9 +11,10 @@ import {
   Sparkles,
   SquareArrowOutUpRight,
 } from "lucide-react";
+import { CONTACT_INFO } from "@/constants/contact";
 import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
 import giftcardImage from "/client/assets/images/gift-cards-card.png";
-import dataGiftCard from "@/data/giftCard.json";
+import dataGiftCard from "@/data/giftcard.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 // Mappage des chaînes d'icônes aux composants
@@ -59,9 +60,9 @@ export default function GiftCard() {
                 perfect gift for any occasion, any time of year!
               </Reveal>
               <div className="grid gap-4 md:grid-cols-2">
-                {dataGiftCard.bulletPoints.map((point) => (
+                {dataGiftCard.bulletPoints.map((point, index) => (
                   <Reveal
-                    key={point}
+                    key={index}
                     className="flex items-start gap-4 rounded-2xl bg-white/10 px-5 py-4 backdrop-blur shadow-lg shadow-black/5"
                   >
                     <div className="mt-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand-gold/20 text-brand-gold">
@@ -75,13 +76,13 @@ export default function GiftCard() {
               </div>
               <Reveal className="text-base leading-relaxed text-brand-cream/85 bg-white/5 rounded-2xl p-4">
                 Get Started: Click below to buy a Digital Gift Card or reach out
-                to us at (239) 261-8239 or via email for Physical Gift Card.
+                to us at {CONTACT_INFO.phoneFormatted} or via email for Physical Gift Card.
               </Reveal>
               <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="https://www.toasttab.com/bleu-provence/giftcards"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className={cn(
                     buttonPrimary,
                     "w-full justify-center sm:w-auto text-center",
@@ -96,7 +97,7 @@ export default function GiftCard() {
                 <a
                   href="https://www.toasttab.com/bleu-provence/findcard"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className={cn(
                     buttonSecondary,
                     "w-full justify-center sm:w-auto text-center",
@@ -128,7 +129,6 @@ export default function GiftCard() {
                   <ImageOptimized
                     src={giftcardImage}
                     alt="Bleu Provence Gift Card Design"
-                    // className="h-full w-full object-contain"
                     loading="lazy"
                   />
                 </figure>
@@ -182,7 +182,7 @@ export default function GiftCard() {
                 Visit Bleu Provence
               </p>
               <p className="text-lg font-medium text-brand-navy">
-                1234 8th Avenue South, Naples, Florida 34102
+                {CONTACT_INFO.address}
               </p>
               <p className="text-sm leading-relaxed text-brand-navy/70">
                 Make an evening of it—pair your gift card with a reservation and

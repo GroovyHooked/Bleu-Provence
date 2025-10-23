@@ -7,6 +7,7 @@ import {
   PartyPopper,
   Mail,
 } from "lucide-react";
+import { CONTACT_INFO } from "@/constants/contact";
 import { SpaceSections } from "@/components/layout/SpaceSections";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -239,7 +240,7 @@ export default function Spaces() {
           </Reveal>
           <Reveal className="mt-8 flex flex-col items-center">
             <a
-              href="tel:+12392618239"
+              href={`tel:${CONTACT_INFO.phoneRaw}`}
               className={cn(
                 buttonPrimary,
                 "bg-brand-gold hover:bg-brand-gold/90 mb-2",
