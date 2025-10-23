@@ -9,7 +9,7 @@ const craytonRoomImage = "/client/assets/images/Crayton-Room.JPG";
 const wineCellarImage = "/client/assets/images/wine-cellar.JPEG";
 
 // Mappage des photos
-const iconMap = {
+const imageMap = {
   mainDiningImage: mainDiningImage,
   craytonRoomImage: craytonRoomImage,
   wineCellarImage: wineCellarImage,
@@ -18,11 +18,11 @@ const iconMap = {
 export const SpaceSections = () => {
   return (
     <div className="mt-16 space-y-24">
-      {spaceData.spaces.map((space, index) => {
-        const spaceImage = iconMap[space.image];
+      {(spaceData.spaces ?? []).map((space, index) => {
+        const spaceImage = imageMap[space.image] || mainDiningImage;
 
         return (
-          <Reveal key={space.id}>
+          <Reveal key={space?.id}>
             <div
               className={cn(
                 "grid gap-12 md:grid-cols-2 md:items-center",
@@ -34,7 +34,7 @@ export const SpaceSections = () => {
               >
                 <div className="space-y-4">
                   <h3 className="text-2xl font-semibold text-brand-navy md:text-3xl">
-                    {space.name}
+                    {space?.name}
                   </h3>
                   <div className="flex items-center gap-4 text-brand-gold">
                     <a
@@ -52,16 +52,16 @@ export const SpaceSections = () => {
                     >
                       <span className="inline-flex items-center gap-5 xs-xs:gap-2 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 md:text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold">
                         <Users className="h-5 w-5" />
-                        {space.capacity}
+                        {space?.capacity}
                       </span>
                     </a>
                   </div>
                 </div>
                 <p className="text-base leading-relaxed text-brand-navy/80">
-                  {space.description}
+                  {space?.description}
                 </p>
                 <div className="grid gap-3">
-                  {space.features.map((feature) => (
+                  {space?.features.map((feature) => (
                     <div key={feature} className="flex items-center gap-3">
                       <CheckCircle2 className="h-4 w-4 text-brand-gold" />
                       <span className="text-sm font-medium text-brand-navy/80">
@@ -77,7 +77,7 @@ export const SpaceSections = () => {
                 <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
                 <ImageOptimized
                   src={spaceImage}
-                  alt={space.name}
+                  alt={space?.name}
                   className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-80 md:h-96"
                   loading="lazy"
                 />

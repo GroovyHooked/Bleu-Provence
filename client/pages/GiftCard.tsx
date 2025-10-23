@@ -60,7 +60,7 @@ export default function GiftCard() {
                 perfect gift for any occasion, any time of year!
               </Reveal>
               <div className="grid gap-4 md:grid-cols-2">
-                {dataGiftCard.bulletPoints.map((point, index) => (
+                {(dataGiftCard.bulletPoints ?? []).map((point, index) => (
                   <Reveal
                     key={index}
                     className="flex items-start gap-4 rounded-2xl bg-white/10 px-5 py-4 backdrop-blur shadow-lg shadow-black/5"
@@ -76,7 +76,8 @@ export default function GiftCard() {
               </div>
               <Reveal className="text-base leading-relaxed text-brand-cream/85 bg-white/5 rounded-2xl p-4">
                 Get Started: Click below to buy a Digital Gift Card or reach out
-                to us at {CONTACT_INFO.phoneFormatted} or via email for Physical Gift Card.
+                to us at {CONTACT_INFO.phoneFormatted} or via email for Physical
+                Gift Card.
               </Reveal>
               <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
@@ -154,8 +155,9 @@ export default function GiftCard() {
             </p>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {dataGiftCard.highlightCard.map(({ title, description, icon }) => {
-              const IconComponent = iconMap[icon];
+            {(dataGiftCard.highlightCard ?? []).map(({ title, description, icon }) => {
+              const IconComponent =
+                iconMap[icon as keyof typeof iconMap] || Sparkles;
               return (
                 <Reveal
                   key={title}
