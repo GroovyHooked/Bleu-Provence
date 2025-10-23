@@ -27,25 +27,12 @@ const App = () => (
         }}
       >
         <Routes>
-          <Route path="/">
-            <Route index element={<Index />} />
-          </Route>
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="giftcard">
-            <Route index element={<GiftCard />} />
-          </Route>
-          <Route path="menu">
-            <Route index element={<Menu />} />
-          </Route>
-          <Route path="farm">
-            <Route index element={<Farm />} />
-          </Route>
-          <Route path="spaces">
-            <Route index element={<Spaces />} />
-          </Route>
-          <Route path="*">
-            <Route index element={<NotFound />} />
-          </Route>
+          <Route index element={<Index />} />
+          <Route path="giftcard" element={<GiftCard />} />
+          <Route path="menu" element={<Menu />} />
+          <Route path="farm" element={<Farm />} />
+          <Route path="spaces" element={<Spaces />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
