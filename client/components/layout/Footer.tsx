@@ -116,13 +116,13 @@ export const Footer = () => {
                 {CONTACT_INFO.email}
               </a>
               <a
-                href="https://maps.app.goo.gl/UFajfQYDmaPytQqd9"
+                href={CONTACT_INFO.location.mapLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
               >
                 <MapPin className="mt-1 h-4 w-4" aria-hidden="true" />
-                {CONTACT_INFO.address}
+                {CONTACT_INFO.location.address}
               </a>
               <p className="flex items-start gap-2">
                 <Clock className="mt-1 h-4 w-4" aria-hidden="true" />

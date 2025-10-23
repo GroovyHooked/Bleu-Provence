@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Navigation } from "./Navigation";
 import { BurgerButton } from "./BurgerButton";
 import { buttonBase } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -136,7 +137,7 @@ export const Header = () => {
 
         <div className="hidden items-center gap-2 lg:gap-3 xs-xs:flex">
           <a
-            href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+            href={RESY_LINK}
             target="_blank"
             className={cn(
               buttonBase,

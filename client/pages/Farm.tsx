@@ -6,7 +6,7 @@ import {
   Sparkles,
   SquareArrowOutUpRight,
 } from "lucide-react";
-import { CONTACT_INFO } from "@/constants/contact";
+import { CONTACT_INFO, RESY_LINK } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -239,7 +239,7 @@ export default function Farm() {
                 View Our Menu
               </a>
               <a
-                href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+                href={RESY_LINK}
                 target="_blank"
                 className={cn(
                   buttonSecondary,
@@ -257,7 +257,7 @@ export default function Farm() {
               <div className="md:flex md:justify-center">
                 <p className="flex items-start gap-2 text-sm text-brand-navy/80">
                   <MapPin className="mt-0.5 h-4 w-4 text-brand-gold" />
-                  {CONTACT_INFO.address}
+                  {CONTACT_INFO.location.address}
                 </p>
               </div>
               <div className="md:flex md:justify-center">

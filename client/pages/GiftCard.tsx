@@ -182,7 +182,7 @@ export default function GiftCard() {
                 Visit Bleu Provence
               </p>
               <p className="text-lg font-medium text-brand-navy">
-                {CONTACT_INFO.address}
+                {CONTACT_INFO.location.address}
               </p>
               <p className="text-sm leading-relaxed text-brand-navy/70">
                 Make an evening of it—pair your gift card with a reservation and

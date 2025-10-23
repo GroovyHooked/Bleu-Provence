@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { buttonBase } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
 const navItems = [
   { label: "Home", href: "/#home" },
@@ -113,7 +114,7 @@ export const Navigation = ({
         <div className={buttonContainerClasses}>
           <div className={buttonWrapperClasses}>
             <a
-              href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+              href={RESY_LINK}
               target="_blank"
               onClick={onClose}
               className={cn(

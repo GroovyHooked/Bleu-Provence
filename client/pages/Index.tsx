@@ -8,7 +8,7 @@ import {
   Wine,
   SquareArrowOutUpRight,
 } from "lucide-react";
-import { CONTACT_INFO } from "@/constants/contact";
+import { CONTACT_INFO, RESY_LINK, WINE_LIST_LINK } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -375,12 +375,12 @@ export default function Index() {
                 </p>
               </div>
               <a
-                href="https://siteinsider.com/wine-home"
+                href={WINE_LIST_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
                   buttonSecondary,
-                  "text-brand-gold border-brand-gold",
+                  "text-brand-gold border-brand-gold my-5 lg:mt-10",
                 )}
               >
                 Check Our Wine List
@@ -395,7 +395,7 @@ export default function Index() {
                 rel="noopener noreferrer"
                 className={cn(
                   buttonSecondary,
-                  "text-brand-gold border-brand-gold my-5 lg:mt-10",
+                  "text-brand-gold border-brand-gold",
                 )}
               >
                 Shop Wine Online
@@ -426,7 +426,7 @@ export default function Index() {
             </Reveal>
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a
-                href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+                href={RESY_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonPrimary}
@@ -435,7 +435,7 @@ export default function Index() {
                 <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="https://siteinsider.com/wine-home"
+                href={WINE_LIST_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
@@ -454,7 +454,7 @@ export default function Index() {
                 </h3>
                 <a
                   className="flex items-start gap-2 text-sm text-brand-navy/80"
-                  href="https://maps.app.goo.gl/UFajfQYDmaPytQqd9"
+                  href={CONTACT_INFO.location.mapLink}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -462,7 +462,7 @@ export default function Index() {
                     className="mt-1 h-5 w-5 flex-shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
-                  {CONTACT_INFO.address}
+                  {CONTACT_INFO.location.address}
                 </a>
                 <div className="flex items-start gap-2 text-sm text-brand-navy/70">
                   <CircleParking
