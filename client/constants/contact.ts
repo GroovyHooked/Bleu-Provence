@@ -6,8 +6,8 @@ export const CONTACT_INFO = {
     mapLink: 'https://maps.app.goo.gl/s5diN6osfNMWTeUb9'
   },
   email: "bleuprovencenaples@hotmail.com"
-};
+} as const;
 
-export const RESY_LINK = "https://resy.com/cities/naples-fl/venues/bleu-provence";
+export const RESY_LINK = "https://resy.com/cities/naples-fl/venues/bleu-provence" as const;
 
-export const WINE_LIST_LINK = "https://siteinsider.com/wine-home"
+export const WINE_LIST_LINK = "https://siteinsider.com/wine-home" as const;
