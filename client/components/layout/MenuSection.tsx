@@ -21,9 +21,9 @@ export const MenuSection = ({
 }) => (
   <div className="mb-12">
     <Reveal className="mb-6">
-      <h3 className="text-2xl font-display font-semibold text-brand-navy mb-1">
+      <h2 className="text-2xl font-display font-semibold text-brand-navy mb-1">
         {title}
-      </h3>
+      </h2>
       {subtitle && (
         <p className="text-sm text-brand-navy/70 italic">{subtitle}</p>
       )}
@@ -42,9 +42,9 @@ export const MenuSection = ({
             {/* Header row with name, gluten-free label, and price */}
             <div className="flex justify-between items-start mb-2">
               <div className="flex items-center flex-1 flex-wrap">
-                <h4 className="text-xl font-display text-brand-navy mr-2">
+                <h3 className="text-xl font-display text-brand-navy mr-2">
                   {item.name}
-                </h4>
+                </h3>
                 {item.glutenFree && (
                   <span className="text-center text-xs bg-brand-gold/10 text-brand-gold px-2 py-1 rounded-full whitespace-nowrap">
                     Gluten-Free

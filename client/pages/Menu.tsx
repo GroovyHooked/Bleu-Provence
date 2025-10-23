@@ -9,11 +9,11 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 export default function Menu() {
   useDocumentHead({
-    title: "Bleu Provence | Menu",
+    title: "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
     description:
-      "Discover our seasonal menu featuring farm-to-table dishes, traditional French cuisine, and an extensive wine selection at Bleu Provence.",
+      "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
     keywords:
-      "French menu, seasonal dishes, farm-to-table, wine selection, traditional cuisine, Bleu Provence",
+      "French restaurant menu, Provence cuisine, farm-to-table Naples, French bistro menu, seafood menu, wine pairing, traditional French dishes, Bleu Provence menu",
   });
 
   return (
@@ -24,6 +24,7 @@ export default function Menu() {
             <p className="text-brand-navy">Bleu Provence</p>
             <Sparkles className="h-4 w-4" aria-hidden="true" />
           </Reveal>
+            <h1 className="sr-only">Menu Bleu Provence - Authentic French Cuisine in Naples, Florida</h1>
         </div>
 
         {/* Menu Content */}

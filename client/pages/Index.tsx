@@ -28,15 +28,15 @@ const familyImage =
   "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
 
 export default function Index() {
-
   const isMobile = useIsMobile();
 
   useDocumentHead({
-    title: "Bleu Provence | French Family Restaurant & Wine Cellar",
+    title:
+      "Bleu Provence | French Restaurant Naples FL | Family-Owned Since 1999",
     description:
-      "Bleu Provence is a French family restaurant in Nice offering Provence cuisine, terroir wines, and farm-to-table dining since 1999.",
+      "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, farm-to-table dishes, and 3,000+ wine selections.",
     keywords:
-      "family restaurant, French bistro, Provence cuisine, fine wines, farm-to-table, terroir wines",
+      "French restaurant Naples, Bleu Provence, French cuisine Florida, Provence restaurant, farm-to-table Naples, wine cellar, family restaurant, fine dining Naples",
   });
 
   const localBusinessSchema = {
@@ -60,22 +60,13 @@ export default function Index() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Sunday",
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-        ],
+        dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
         opens: "17:00",
         closes: "21:00",
       },
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Friday",
-          "Saturday",
-        ],
+        dayOfWeek: ["Friday", "Saturday"],
         opens: "17:00",
         closes: "22:00",
       },
@@ -106,14 +97,21 @@ export default function Index() {
               <ImageOptimized
                 src={logoImage}
                 alt="Bleu Provence Logo"
-                className="w-full max-w-[600px] h-auto rounded-2xl object-cover"
+                className="w-full max-w-[600px] h-auto rounded-2xl object-cover mr-10"
                 loading="lazy"
               />
             </Reveal>
-            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90 md:mb-4">
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
-              Cariot Family · Since 1999
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            <Reveal className="mb-4">
+              <h1 className="text-2xl tracking-[0.1em]">
+                Authentic French Restaurant in Naples, FL
+              </h1>
+            </Reveal>
+            <Reveal className="flex items-center gap-4 text-sm uppercase tracking-[0.3em] md:mb-4 text-brand-gold">
+              <Sparkles />
+              <p className="text-sm uppercase tracking-[0.3em]">
+                Cariot Family · Since 1999
+              </p>
+              <Sparkles />
             </Reveal>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
@@ -302,7 +300,7 @@ export default function Index() {
 
         <section
           id="wine"
-          className="scroll-mt-[75px] relative overflow-hidden bg-brand-navy py-24 md:py-30 lg:py-40 text-brand-cream"
+          className="scroll-mt-[30px] md:scroll-mt-[75px] relative overflow-hidden bg-brand-navy py-24 md:py-30 lg:py-40 text-brand-cream"
         >
           <div
             className="absolute inset-0 opacity-70"
@@ -377,21 +375,6 @@ export default function Index() {
                 </p>
               </div>
               <a
-                href="https://www.bleuprovencefinewines.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonSecondary,
-                  "text-brand-gold border-brand-gold my-5 lg:mt-10",
-                )}
-              >
-                Shop Wine Online
-                <SquareArrowOutUpRight
-                  className="h-4 w-4 mt-1"
-                  aria-hidden="true"
-                />
-              </a>
-              <a
                 href="https://siteinsider.com/wine-home"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -401,6 +384,21 @@ export default function Index() {
                 )}
               >
                 Check Our Wine List
+                <SquareArrowOutUpRight
+                  className="h-4 w-4 mt-1"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="https://www.bleuprovencefinewines.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonSecondary,
+                  "text-brand-gold border-brand-gold my-5 lg:mt-10",
+                )}
+              >
+                Shop Wine Online
                 <SquareArrowOutUpRight
                   className="h-4 w-4 mt-1"
                   aria-hidden="true"
