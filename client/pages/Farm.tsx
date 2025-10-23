@@ -114,10 +114,12 @@ export default function Farm() {
                 daily specials and seasonal menus.
               </p>
               <p className="text-base leading-relaxed text-brand-navy/80">
-                Papayas become jam for foie gras and citrus sauce for black
-                grouper. Sweet potatoes turn into crisp chips. Berries, mangoes,
-                and passionfruit find their way into desserts and tartare, while
-                tomatoes, squash, and peppers anchor our ratatouille.
+                Depending on the farm’s harvest, papayas may become jam for foie
+                gras or citrus sauce for black grouper. Sweet potatoes might
+                turn into crisp chips, while berries, mangoes, or passionfruit
+                could inspire desserts or tartare. Tomatoes, squash, and peppers
+                often anchor our ratatouille, reflecting the chef’s creative use
+                of fresh, seasonal ingredients.
               </p>
               <p className="text-base leading-relaxed text-brand-navy/80">
                 No chemical products or pesticides are ever used. Everything is
