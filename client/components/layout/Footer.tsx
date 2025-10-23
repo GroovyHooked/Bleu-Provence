@@ -53,7 +53,7 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
-                aria-label="X (Twitter)"
+                aria-label="Linkedin"
               >
                 <Linkedin className="h-6 w-6" />
               </a>
