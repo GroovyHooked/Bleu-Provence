@@ -1,6 +1,6 @@
 import {
   CheckCircle2,
-  Clock,
+  CircleParking,
   MapPin,
   Phone,
   Sparkles,
@@ -261,8 +261,8 @@ export default function Farm() {
               </div>
               <div className="md:flex md:justify-center">
                 <p className="flex items-start gap-2 text-sm text-brand-navy/80">
-                  <Clock className="mt-0.5 h-4 w-4 text-brand-gold" />
-                  Open Daily: 5:00 PM - 11:00 PM
+                  <CircleParking className="mt-0.5 h-4 w-4 text-brand-gold" />
+                  Complimentary Valet Parking
                 </p>
               </div>
               <div className="md:flex md:justify-center">

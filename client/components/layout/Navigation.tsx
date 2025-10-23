@@ -8,7 +8,7 @@ const navItems = [
   { label: "Philosophy", href: "/#philosophy" },
   { label: "Wine", href: "/#wine" },
   { label: "Menu", href: "/menu" },
-  { label: "Gift Cards", href: "/giftcard" },
+  { label: "Gift Card", href: "/giftcard" },
   { label: "Farm", href: "/farm" },
   { label: "Spaces", href: "/spaces" },
 ];
@@ -76,7 +76,7 @@ export const Navigation = ({
               className="rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
               aria-label="Close menu"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5 hover:text-brand-gold" />
             </button>
           </div>
         )}

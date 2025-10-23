@@ -4,8 +4,13 @@ import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { ArrowRight, Clock, Gift, MapPin, Sparkles } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import {
+  Clock,
+  Gift,
+  MapPin,
+  Sparkles,
+  SquareArrowOutUpRight,
+} from "lucide-react";
 import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
 import giftcardImage from "/client/assets/images/gift-cards-card.png";
 import dataGiftCard from "@/data/giftCard.json";
@@ -31,7 +36,7 @@ export default function GiftCard() {
     <PageLayout mainClassName="bg-brand-cream/70">
       <section
         id="home"
-        className="relative overflow-hidden bg-brand-navy text-brand-cream py-12 md:pb-20 min-h-[100vh]"
+        className="relative overflow-hidden bg-brand-navy text-brand-cream py-12 md:pb-20"
       >
         <div className="absolute inset-0 opacity-[0.35]" aria-hidden="true">
           <div className="absolute inset-0 bg-gradient-to-br from-brand-navy via-brand-navy/95 to-brand-navy/70" />
@@ -83,7 +88,10 @@ export default function GiftCard() {
                   )}
                 >
                   Purchase Digital Gift Card Now
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <SquareArrowOutUpRight
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
                 </a>
                 <a
                   href="https://www.toasttab.com/bleu-provence/findcard"
@@ -95,6 +103,10 @@ export default function GiftCard() {
                   )}
                 >
                   Check Balance / Add Funds
+                  <SquareArrowOutUpRight
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
                 </a>
               </Reveal>
             </div>

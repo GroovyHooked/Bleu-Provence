@@ -4,7 +4,7 @@ import {
   Phone,
   Facebook,
   Instagram,
-  Twitter,
+  Clock,
   Linkedin,
 } from "lucide-react";
 import { XLogo } from "../ui/XLogo";
@@ -114,15 +114,20 @@ export const Footer = () => {
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 bleuprovencenaples@hotmail.com
               </a>
-              <p className="flex items-start gap-2">
+              <a
+                href="https://maps.app.goo.gl/UFajfQYDmaPytQqd9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
+              >
                 <MapPin className="mt-1 h-4 w-4" aria-hidden="true" />
                 1234 8th Street South, Naples, FL 34102
+              </a>
+              <p className="flex items-start gap-2">
+                <Clock className="mt-1 h-4 w-4" aria-hidden="true" />
+                Sunday – Thursday : 5pm – 9pm <br />
+                Friday – Saturday : 5pm – 10pm
               </p>
-            </div>
-            <div className="pt-2 md:pt-0 space-y-1 text-sm text-brand-cream/80">
-              {/* <p className="font-medium text-brand-gold">Hours</p> */}
-              <p>Sunday – Thursday : 5pm – 9pm</p>
-              <p>Friday – Saturday : 5pm – 10pm</p>
             </div>
           </div>
 

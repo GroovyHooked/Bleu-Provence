@@ -1,9 +1,6 @@
-import { useState } from "react";
 import {
-  ArrowRight,
-  CheckCircle2,
+  CircleParking,
   Clock,
-  Instagram,
   Mail,
   MapPin,
   Phone,
@@ -103,66 +100,20 @@ export default function Index() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
-          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
+          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 mt-[-100px]">
+            <Reveal className="">
+              <ImageOptimized
+                src={logoImage}
+                alt="Bleu Provence Logo"
+                className="w-full max-w-[600px] h-auto rounded-2xl object-cover"
+                loading="lazy"
+              />
+            </Reveal>
+            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90 md:mb-4">
               <Sparkles className="h-5 w-5" aria-hidden="true" />
               Cariot Family · Since 1999
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </Reveal>
-            <Reveal className="md:mb-2">
-              <ImageOptimized
-                src={logoImage}
-                alt="Bleu Provence Logo"
-                className="h-32 w-full md:h-42 md:w-96 rounded-2xl object-cover"
-                loading="lazy"
-              />
-            </Reveal>
-            <Reveal as="h1" className="mt-6 text-4xl leading-tight md:text-6xl">
-              Family Bistro Since 1999
-            </Reveal>
-            <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
-              Authentic cuisine, fine wines, and the spirit of Provence. A
-              refined French bistro where craftsmanship meets warm hospitality.
-            </Reveal>
-            <Reveal>
-              <a
-                href="#our-story"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const element = document.getElementById("our-story");
-                  if (element) {
-                    element.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }
-                }}
-                className={`${buttonPrimary} mt-6`}
-              >
-                Discover Our Story
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </Reveal>
-            <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
-              {[
-                "Authentic Provence cuisine",
-                "Genuine Ingredients, Locally Sourced",
-                "Fine wines & terroir cellar",
-              ].map((highlight, index) => (
-                <Reveal
-                  key={highlight}
-                  className="flex items-center gap-3 rounded-3xl bg-white/10 px-6 py-4 backdrop-blur"
-                >
-                  <CheckCircle2
-                    className="h-5 w-5 text-brand-gold"
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm font-medium uppercase tracking-wider text-brand-cream/90">
-                    {highlight}
-                  </span>
-                </Reveal>
-              ))}
-            </div>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
         </section>
@@ -471,7 +422,7 @@ export default function Index() {
                 Reserve your table to savour farm-to-table Provence cuisine, or
                 explore our cellar of terroir wines to elevate every
                 celebration. We look forward to welcoming you in the heart of
-                Nice.
+                Naples.
               </p>
             </Reveal>
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -509,11 +460,18 @@ export default function Index() {
                   rel="noopener noreferrer"
                 >
                   <MapPin
-                    className="mt-1 h-5 w-5 text-brand-gold"
+                    className="mt-1 h-5 w-5 flex-shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />{" "}
                   1234 8th Street South, Naples, FL 34102
                 </a>
+                <div className="flex items-start gap-2 text-sm text-brand-navy/70">
+                  <CircleParking
+                    className="h-5 w-5 flex-shrink-0 text-brand-gold"
+                    aria-hidden="true"
+                  />
+                  Complimentary valet parking available nightly
+                </div>
               </div>
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
                 <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
@@ -521,7 +479,7 @@ export default function Index() {
                 </h3>
                 <p className="flex items-start gap-2 text-sm text-brand-navy/80">
                   <Clock
-                    className="mt-1 h-5 w-5 text-brand-gold"
+                    className="mt-1 h-5 w-5 flex-shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />
                   Sunday – Thursday: 5pm – 9pm

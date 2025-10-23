@@ -106,14 +106,14 @@ export const Header = () => {
           <BurgerButton
             isOpen={isMenuOpen}
             onClick={toggleMenu}
-            className="md:flex hidden"
+            className="md:flex hidden hover:text-brand-gold"
           />
 
           {/* Burger button for mobile */}
           <BurgerButton
             isOpen={isMenuOpen}
             onClick={toggleMenu}
-            className="md:hidden"
+            className="md:hidden hover:text-brand-gold"
           />
 
           <a
