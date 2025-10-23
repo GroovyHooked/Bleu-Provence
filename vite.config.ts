@@ -16,6 +16,15 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     outDir: "dist/spa",
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ["react", "react-dom"],
+          utils: ["clsx", "tailwind-merge", "class-variance-authority"]
+        }
+      }
+    },
+    minify: "terser",
   },
   plugins: [react(), expressPlugin()],
   resolve: {
