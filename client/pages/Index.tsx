@@ -10,7 +10,7 @@ import {
   SquareArrowOutUpRight,
 } from "lucide-react";
 import { CONTACT_INFO, RESY_LINK, WINE_LIST_LINK } from "@/constants/contact";
-import { localBusinessSchema, PHILOSOPHY_VALUES } from "@/constants/index";
+import { businessSchema, PHILOSOPHY_VALUES } from "@/constants/index";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -31,6 +31,8 @@ const familyImage =
 
 export default function Index() {
   const isMobile = useIsMobile();
+
+  const localBusinessSchema = useMemo(() => businessSchema, [heroImage]);
 
   useDocumentHead({
     title:
