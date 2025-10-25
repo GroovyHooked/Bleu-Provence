@@ -1,4 +1,5 @@
 import { defineConfig, Plugin } from "vite";
+import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { createServer } from "./server";
@@ -8,25 +9,42 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 3000,
+    publicDir: "public",
     fs: {
-      allow: ["./client", "./shared", './'],
+      allow: ["./client", "./shared", "./"],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],
     },
     allowedHosts: ["semigeometrically-unluminescent-deadra.ngrok-free.dev"],
   },
   build: {
     outDir: "dist/spa",
+    assetsInclude: ["**/*.jpg", "**/*.png", "**/*.webp", "**/*.svg"],
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ["react", "react-dom"],
-          utils: ["clsx", "tailwind-merge", "class-variance-authority"]
-        }
-      }
+          utils: ["clsx", "tailwind-merge", "class-variance-authority"],
+        },
+      },
     },
     minify: "terser",
   },
-  plugins: [react(), expressPlugin()],
+  plugins: [
+    react(),
+    expressPlugin(),
+    ViteImageOptimizer({
+      jpg: {
+        quality: 80, // Lower quality to reduce size
+        progressive: true, // Enable progressive JPEGs
+      },
+      webp: {
+        quality: 80,
+      },
+      png: {
+        quality: 80,
+      },
+    }),
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./client"),
