@@ -17,10 +17,13 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import farmData from "@/data/farm.json";
 import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import chefBasket from "../assets/images/chef-basket-sombre.jpg"
+import chefBasketWepb from "../assets/images/chef-basket-sombre.webp"
+import farmProduceImage from "../assets/images/Loup.jpg"
+import farmProduceImageWebp from "../assets/images/Loup.webp"
+import cariotFamily from "../assets/images/CariotFamily_TSG_2020.jpg"
+import cariotFamilyWebp from "../assets/images/CariotFamily_TSG_2020.webp"
 
-const chefBasket = "/client/assets/images/chef-basket-sombre.jpg";
-const farmProduceImage = "/client/assets/images/Loup.jpg";
-const cariotFamily = "/client/assets/images/CariotFamily_TSG_2020.jpg";
 
 export default function Farm() {
   const isMobile = useIsMobile();
@@ -43,7 +46,8 @@ export default function Farm() {
         >
           <div className="absolute inset-0">
             <ImageOptimized
-              src={cariotFamily}
+              src={cariotFamilyWebp}
+              fallbackSrc={cariotFamily}
               alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
               className="h-full w-full object-cover"
               loading="lazy"
@@ -133,7 +137,8 @@ export default function Farm() {
             <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
               <ImageOptimized
-                src={chefBasket}
+                src={chefBasketWepb}
+                fallbackSrc={chefBasket}
                 alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
                 loading="lazy"
@@ -179,7 +184,7 @@ export default function Farm() {
           <div
             className="absolute inset-0 opacity-70"
             style={{
-              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${farmProduceImage})`,
+              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${farmProduceImageWebp}), url(${farmProduceImage})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               ...(isMobile ? {} : { backgroundAttachment: "fixed" }),

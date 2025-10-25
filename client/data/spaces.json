@@ -6,6 +6,7 @@
       "capacity": "Consult our team to customize the capacity",
       "description": "Overlooking the serene Outdoor Garden and offering a glimpse into the bustling kitchen — the heart of Bleu Provence, the Main Dining Room combines elegance with warmth. With a capacity to accommodate up to 80 guests, it is the perfect venue for hosting private luncheons, dinner receptions, and special celebrations in an inviting and sophisticated atmosphere.",
       "image": "mainDiningImage",
+      "imageWebp": "mainDiningImageWebp",
       "features": [
         "Private luncheons",
         "Dinner receptions",
@@ -19,6 +20,7 @@
       "capacity": "Consult our team to customize the capacity",
       "description": "The Crayton Room presents a stunning open-air venue with sweeping views of Crayton Cove, comfortably accommodating up to 60 guests. For a more comprehensive event experience, it can be paired with the Wine Cellar—an ideal combination for hosting elegant private dinners, receptions, or special gatherings.",
       "image": "craytonRoomImage",
+      "imageWebp": "craytonRoomImageWebp",
       "features": [
         "Open-air venue",
         "Crayton Cove views",
@@ -32,6 +34,7 @@
       "capacity": "Consult our team to customize the capacity",
       "description": "Bleu Provence's Wine Cellar offers an intimate and sophisticated setting, ideal for entertaining dinner parties of up to 24 guests. Surrounded by our internationally acclaimed Wine Spectator Grand Award-winning collection of over 7,000 bottles, the Wine Room provides a warm, elegant, and private setting. For larger gatherings, the Wine Cellar transforms into a charming reception space—perfect for welcoming guests with hors d'oeuvres and champagne before transitioning to the Crayton Room.",
       "image": "wineCellarImage",
+      "imageWebp": "wineCellarImageWebp",
       "features": [
         "Intimate dinners",
         "Wine tasting events",

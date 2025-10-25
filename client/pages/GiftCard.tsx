@@ -13,7 +13,9 @@ import {
 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
 import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
+import giftcardPaperImageWebp from "/client/assets/images/gift-cards-paper.webp";
 import giftcardImage from "/client/assets/images/gift-cards-card.png";
+import giftcardImageWebp from "/client/assets/images/gift-cards-card.webp";
 import dataGiftCard from "@/data/giftcard.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
@@ -120,7 +122,8 @@ export default function GiftCard() {
               <div className="grid gap-6">
                 <figure className="relative overflow-hidden rounded-[2.5rem]">
                   <ImageOptimized
-                    src={giftcardPaperImage}
+                    src={giftcardPaperImageWebp}
+                    fallbackSrc={giftcardPaperImage}
                     alt="Bleu Provence Gift Card"
                     className="h-full w-full object-cover"
                     loading="lazy"
@@ -128,7 +131,8 @@ export default function GiftCard() {
                 </figure>
                 <figure className="relative flex justify-center overflow-hidden rounded-[2.5rem] p-4 backdrop-blur">
                   <ImageOptimized
-                    src={giftcardImage}
+                    src={giftcardImageWebp}
+                    fallbackSrc={giftcardImage}
                     alt="Bleu Provence Gift Card Design"
                     loading="lazy"
                   />
