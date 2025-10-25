@@ -18,14 +18,21 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import jacquesAndWineImage from "/client/assets/images/Jacques.jpg";
-import heroImage from "/client/assets/images/Bouillabaisse.jpg";
-import aperitifImage from "/client/assets/images/aperitif.jpg";
-import escargotImage from "/client/assets/images/Escargot.jpg";
-import loupImage from "/client/assets/images/Loup.jpg";
-import logoImage from "/client/assets/images/logo_bleu_provence.png";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import familyImage from "/client/assets/images/Kevin_Clement.jpg";
+import jacquesAndWineImage from "../assets/images/Jacques.jpg";
+import jacquesAndWineImageWebP from "../assets/images/Jacques.webp";
+import heroImage from "../assets/images/Bouillabaisse.jpg";
+import heroImageWebP from "../assets/images/Bouillabaisse.webp";
+import aperitifImage from "../assets/images/aperitif.jpg";
+import aperitifImageWebP from "../assets/images/aperitif.webp";
+import escargotImage from "../assets/images/Escargot.jpg";
+import escargotImageWebP from "../assets/images/Escargot.webp";
+import loupImage from "../assets/images/Loup.jpg";
+import loupImageWebP from "../assets/images/Loup.webp";
+import logoImage from "../assets/images/logo_bleu_provence.png";
+import logoImageWebP from "../assets/images/logo_bleu_provence.webp";
+import familyImage from "../assets/images/Kevin_Clement.jpg";
+import familyImageWebP from "../assets/images/Kevin_Clement.webp";
 
 export default function Index() {
   const isMobile = useIsMobile();
@@ -41,15 +48,15 @@ export default function Index() {
       "French restaurant Naples, Bleu Provence, French cuisine Florida, Provence restaurant, farm-to-table Naples, wine cellar, family restaurant, fine dining Naples",
   });
 
-  const backgroundStyle = useMemo(
-    () => ({
-      backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jacquesAndWineImage})`,
-      backgroundSize: "cover" as const,
-      backgroundPosition: "center" as const,
-      ...(isMobile ? {} : { backgroundAttachment: "fixed" as const }),
-    }),
-    [isMobile, jacquesAndWineImage],
-  );
+ const backgroundStyle = useMemo(
+   () => ({
+     backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jacquesAndWineImageWebP}), url(${jacquesAndWineImage})`,
+     backgroundSize: "cover" as const,
+     backgroundPosition: "center" as const,
+     ...(isMobile ? {} : { backgroundAttachment: "fixed" as const }),
+   }),
+   [isMobile, jacquesAndWineImageWebP, jacquesAndWineImage],
+ );
 
   return (
     <>
@@ -60,7 +67,8 @@ export default function Index() {
         >
           <div className="absolute inset-0">
             <ImageOptimized
-              src={heroImage}
+              src={heroImageWebP}
+              fallbackSrc={heroImage}
               alt="Elegant dining room at Bleu Provence with warm lighting"
               className="h-full w-full object-cover"
               loading="eager"
@@ -72,7 +80,8 @@ export default function Index() {
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 mt-[-100px]">
             <Reveal className="">
               <ImageOptimized
-                src={logoImage}
+                src={logoImageWebP}
+                fallbackSrc={logoImage}
                 alt="Bleu Provence Logo"
                 className="w-full max-w-[600px] h-auto rounded-2xl object-cover mr-10"
                 loading="lazy"
@@ -150,7 +159,8 @@ export default function Index() {
             <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
               <ImageOptimized
-                src={familyImage}
+                src={familyImageWebP}
+                fallbackSrc={familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/3]"
                 loading="lazy"
@@ -242,7 +252,8 @@ export default function Index() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
                     <ImageOptimized
-                      src={loupImage}
+                      src={loupImageWebP}
+                      fallbackSrc={loupImage}
                       alt="Fine dining dish plated with precision at Bleu Provence"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
@@ -250,7 +261,8 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={aperitifImage}
+                      src={aperitifImageWebP}
+                      fallbackSrc={aperitifImage}
                       alt="Fresh produce harvested for Bleu Provence cuisine"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
@@ -258,7 +270,8 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={escargotImage}
+                      src={escargotImageWebP}
+                      fallbackSrc={escargotImage}
                       alt="Fresh herbs used in Bleu Provence dishes"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"

@@ -4,9 +4,12 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { cn } from "@/lib/utils";
 import { Users, CheckCircle2 } from "lucide-react";
 
-const mainDiningImage = "/client/assets/images/main-dining-room.jpg";
-const craytonRoomImage = "/client/assets/images/Crayton-Room.JPG";
-const wineCellarImage = "/client/assets/images/wine-cellar.JPEG";
+import mainDiningImage from "../../assets/images/main-dining-room.jpg";
+import mainDiningImageWebp from "../../assets/images/main-dining-room.webp";
+import craytonRoomImage from "../../assets/images/Crayton-Room.jpg"
+import craytonRoomImageWebp from "../../assets/images/Crayton-Room.webp";
+import wineCellarImage from "../../assets/images/wine-cellar.jpeg";
+import wineCellarImageWebp from "../../assets/images/wine-cellar.webp";
 
 // Mappage des photos
 const imageMap = {
@@ -15,11 +18,18 @@ const imageMap = {
   wineCellarImage: wineCellarImage,
 };
 
+const imageWebpMap = {
+  mainDiningImageWebp: mainDiningImageWebp,
+  craytonRoomImageWebp: craytonRoomImageWebp,
+  wineCellarImageWebp: wineCellarImageWebp
+};
+
 export const SpaceSections = () => {
   return (
     <div className="mt-16 space-y-24">
       {(spaceData.spaces ?? []).map((space, index) => {
         const spaceImage = imageMap[space.image] || mainDiningImage;
+        const spaceImageWepb = imageWebpMap[space.imageWebp] || mainDiningImageWebp;
 
         return (
           <Reveal key={space?.id}>
@@ -76,7 +86,8 @@ export const SpaceSections = () => {
               >
                 <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
                 <ImageOptimized
-                  src={spaceImage}
+                  src={spaceImageWepb}
+                  fallbackSrc={spaceImage}
                   alt={space?.name}
                   className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-80 md:h-96"
                   loading="lazy"

@@ -17,8 +17,8 @@ import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import spaceData from "@/data/spaces.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-
-const mainDiningImage = "/client/assets/images/main-dining-room.jpg";
+import mainDiningImage from "../assets/images/main-dining-room.jpg"
+import mainDiningImageWebp from "../assets/images/main-dining-room.webp"
 
 export default function Spaces() {
   useDocumentHead({
@@ -38,7 +38,8 @@ export default function Spaces() {
       >
         <div className="absolute inset-0">
           <ImageOptimized
-            src={mainDiningImage}
+            src={mainDiningImageWebp}
+            fallbackSrc={mainDiningImage}
             alt="Elegant dining spaces at Bleu Provence"
             className="h-full w-full object-cover"
             loading="lazy"
