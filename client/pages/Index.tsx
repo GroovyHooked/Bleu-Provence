@@ -25,9 +25,7 @@ import escargotImage from "/client/assets/images/Escargot.jpg";
 import loupImage from "/client/assets/images/Loup.jpg";
 import logoImage from "/client/assets/images/logo_bleu_provence.png";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-
-const familyImage =
-  "https://cdn.builder.io/api/v1/image/assets%2Fcc06dbfc6300499ebe233be76649296d%2F74664ba0877740b5ba0dab1b2563f997";
+import familyImage from "/client/assets/images/Kevin_Clement.jpg";
 
 export default function Index() {
   const isMobile = useIsMobile();
