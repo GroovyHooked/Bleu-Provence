@@ -17,7 +17,9 @@ export default defineConfig(({ mode }) => ({
     allowedHosts: ["semigeometrically-unluminescent-deadra.ngrok-free.dev"],
   },
   build: {
-    outDir: "dist/spa",
+    outDir: "dist",
+    assetsDir: "assets",
+    manifest: true,
     assetsInclude: ["**/*.jpg", "**/*.png", "**/*.webp", "**/*.svg"],
     rollupOptions: {
       output: {
