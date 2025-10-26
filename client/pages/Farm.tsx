@@ -50,7 +50,7 @@ export default function Farm() {
               fallbackSrc={cariotFamily}
               alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
               className="h-full w-full object-cover"
-              loading="lazy"
+              loading="eager"
               decoding="async"
               sizes="100vw"
               fetchPriority="high"
@@ -321,3 +321,4 @@ export default function Farm() {
     </>
   );
 }
+

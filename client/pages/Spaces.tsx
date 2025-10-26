@@ -42,7 +42,7 @@ export default function Spaces() {
             fallbackSrc={mainDiningImage}
             alt="Elegant dining spaces at Bleu Provence"
             className="h-full w-full object-cover"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             sizes="100vw"
             fetchPriority="high"
