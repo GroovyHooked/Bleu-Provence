@@ -15,7 +15,7 @@ function postBuildOptimizeCss(): Plugin {
       if (fs.existsSync(indexPath)) {
         let html = fs.readFileSync(indexPath, "utf-8");
 
-        // 1️⃣ Trouve la balise CSS bloquante
+        // Find the blocking CSS tag
         html = html.replace(
           /<link rel="stylesheet"[^>]*href="([^"]+index-[^"]+\.css)"[^>]*>/,
           (_, href) => `
@@ -24,9 +24,43 @@ function postBuildOptimizeCss(): Plugin {
           <noscript><link rel="stylesheet" href="${href}"></noscript>`,
         );
 
-        // 2️⃣ Écrit le fichier modifié
+        // Writes the modified file
         fs.writeFileSync(indexPath, html, "utf-8");
         console.log("✅ post-build: CSS transformé pour non-blocking render");
+      }
+    },
+  };
+}
+
+function postBuildPreloadJs(): Plugin {
+  return {
+    name: "post-build-preload-js",
+    apply: "build",
+    closeBundle() {
+      const indexPath = path.resolve(__dirname, "dist/index.html");
+
+      if (fs.existsSync(indexPath)) {
+        let html = fs.readFileSync(indexPath, "utf-8");
+
+        // Find the main Vite script (e.g., index-B8AW_0NB.js)
+        const match = html.match(
+          /<script type="module"[^>]*src="([^"]+index-[^"]+\.js)"[^>]*><\/script>/,
+        );
+
+        if (match && match[1]) {
+          const jsPath = match[1];
+
+          // Add the <link rel="modulepreload"> just before the <script> tag.
+          html = html.replace(
+            match[0],
+            `<link rel="modulepreload" href="${jsPath}">\n${match[0]}`,
+          );
+
+          fs.writeFileSync(indexPath, html, "utf-8");
+          console.log(`✅ post-build: ajout de modulepreload pour ${jsPath}`);
+        } else {
+          console.warn("⚠️ Aucun fichier JS principal trouvé dans index.html");
+        }
       }
     },
   };
@@ -75,6 +109,7 @@ export default defineConfig(({ mode }) => ({
       },
     }),
     postBuildOptimizeCss(),
+    postBuildPreloadJs(),
   ],
   resolve: {
     alias: {
