@@ -19,11 +19,14 @@
     "test": "vitest --run",
     "format.fix": "prettier --write .",
     "typecheck": "tsc",
-    "ngrok": "ngrok start mon-tunnel"
+    "ngrok": "ngrok start mon-tunnel",
+    "newsletter:dev": "tsx server/newsletter.ts",
+    "newsletter:start": "node server/newsletter.js"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
     "sharp": "^0.34.4",

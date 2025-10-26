@@ -12,6 +12,7 @@ const navItems = [
   { label: "Gift Card", href: "/giftcard" },
   { label: "Farm", href: "/farm" },
   { label: "Spaces", href: "/spaces" },
+  { label: "Newsletter", href: "/newsletter" },
 ];
 
 interface NavigationProps {

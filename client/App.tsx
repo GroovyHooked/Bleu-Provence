@@ -11,6 +11,7 @@ import GiftCard from './pages/GiftCard'
 import Menu from './pages/Menu'
 import Farm from "./pages/Farm";
 import Spaces from "./pages/Spaces";
+import Newsletter from "./pages/Newsletter";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="menu" element={<Menu />} />
           <Route path="farm" element={<Farm />} />
           <Route path="spaces" element={<Spaces />} />
+          <Route path="newsletter" element={<Newsletter />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
