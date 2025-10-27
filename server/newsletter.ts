@@ -1,9 +1,56 @@
-import express, { Request, Response } from "express";
-import fetch from "node-fetch";
+import express, { Request, Response as ExpressResponse } from "express";
 import fs from "fs";
 import dotenv from "dotenv";
 
+// Add type declaration for global state
+declare global {
+  var oauthState: string;
+  // Add fetch type declarations for Node.js
+  function fetch(input: string | URL, init?: FetchOptions): Promise<Response>;
+}
+
+// Fetch types
+type FetchOptions = {
+  method?: string;
+  headers?: Record<string, string>;
+  body?: string | URLSearchParams;
+  signal?: AbortSignal;
+};
+
+// Add Response interface for fetch
+interface Response {
+  ok: boolean;
+  status: number;
+  statusText: string;
+  text(): Promise<string>;
+  json(): Promise<any>;
+}
+
 // Interfaces pour le typage
+interface ContactResponse {
+  contact_id: string;
+  email_address: {
+    address: string;
+    permission_to_send: string;
+  };
+  first_name: string;
+  last_name: string;
+  create_source: string;
+  phone_numbers?: Array<{
+    phone_number: string;
+    phone_number_id?: string;
+    kind?: string;
+    created_at?: string;
+    updated_at?: string;
+  }>;
+}
+
+interface OAuthResponse {
+  access_token: string;
+  refresh_token: string;
+  expires_in: number;
+}
+
 interface Tokens {
   access_token: string | null;
   refresh_token: string | null;
@@ -21,6 +68,62 @@ dotenv.config();
 
 const app = express();
 app.use(express.json());
+
+// --- 🔹 Utility function for fetch with timeout and retry logic ---
+async function fetchWithRetry(
+  url: string,
+  options: FetchOptions,
+  retries = 3,
+  timeout = 30000,
+): Promise<any> {
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      console.log(`🌐 Fetch attempt ${attempt}/${retries} to ${url}`);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => {
+        controller.abort();
+        console.error(`⏰ Request timeout after ${timeout}ms`);
+      }, timeout);
+
+      const response = await fetch(url, {
+        ...options,
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      // Log response status
+      if (!response.ok) {
+        console.error(`❌ Request failed with status ${response.status}`);
+        if (attempt < retries) {
+          const errorText = await response.text();
+          console.error("Response error:", errorText);
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+      }
+
+      return response;
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error(`❌ Fetch attempt ${attempt} failed:`, errorMessage);
+
+      if (attempt === retries) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        throw new Error(
+          `Failed to fetch after ${retries} attempts: ${errorMessage}`,
+        );
+      }
+
+      // Wait before retrying (exponential backoff)
+      const backoffTime = Math.min(1000 * Math.pow(2, attempt), 30000);
+      console.log(`⏳ Waiting ${backoffTime}ms before retry...`);
+      await new Promise((resolve) => setTimeout(resolve, backoffTime));
+    }
+  }
+
+  throw new Error("Unexpected end of fetchWithRetry");
+}
 
 const TOKEN_FILE = "./tokens.json";
 let tokens: Tokens = loadTokens();
@@ -40,59 +143,64 @@ function saveTokens(data: Tokens): void {
 }
 
 // --- 1️⃣ Route pour rediriger vers Constant Contact ---
-app.get("/oauth/authorize", (req: Request, res: Response) => {
+app.get("/oauth/authorize", (req: Request, res: ExpressResponse) => {
   const clientId = process.env.CONSTANT_CONTACT_CLIENT_ID;
   const redirectUri = process.env.CONSTANT_CONTACT_REDIRECT_URI;
 
   console.log(`Client ID: ${clientId}`);
   console.log(`Redirect URI: ${redirectUri}`);
-  
+
   if (!clientId || !redirectUri) {
     return res.status(500).send("Configuration OAuth manquante");
   }
-  
+
   // Generate a random state value for security
   const state = Math.random().toString(36).substring(7);
-  
+
   // Store the state in the session or a temporary storage
   // This should be validated in the callback
-  global.oauthState = state;
-  
-  const authUrl = new URL("https://authz.constantcontact.com/oauth2/default/v1/authorize");
+  (global as any).oauthState = state;
+
+  const authUrl = new URL(
+    "https://authz.constantcontact.com/oauth2/default/v1/authorize",
+  );
   authUrl.searchParams.append("client_id", clientId);
   authUrl.searchParams.append("response_type", "code");
   authUrl.searchParams.append("redirect_uri", redirectUri);
-  authUrl.searchParams.append("scope", "contact_data campaign_data offline_access");
+  authUrl.searchParams.append(
+    "scope",
+    "contact_data campaign_data offline_access",
+  );
   authUrl.searchParams.append("state", state);
-  
+
   console.log(`🔐 Redirecting to auth URL: ${authUrl.toString()}`);
   res.redirect(authUrl.toString());
 });
 
 // --- 2️⃣ Callback OAuth pour échanger le code contre des tokens ---
-app.get("/oauth/callback", async (req: Request, res: Response) => {
-  console.log('📥 OAuth callback received');
-  console.log('Query params:', req.query);
-  
+app.get("/oauth/callback", async (req: Request, res: ExpressResponse) => {
+  console.log("📥 OAuth callback received");
+  console.log("Query params:", req.query);
+
   const { code, state } = req.query;
-  
+
   // Validate state to prevent CSRF attacks
-  if (!state || state !== global.oauthState) {
-    console.error('❌ Invalid state parameter');
+  if (!state || state !== (global as any).oauthState) {
+    console.error("❌ Invalid state parameter");
     return res.status(400).send("État OAuth invalide");
   }
-  
+
   if (!code) {
-    console.error('❌ No OAuth code received in callback');
+    console.error("❌ No OAuth code received in callback");
     return res.status(400).send("Code OAuth manquant");
   }
-  
-  if (typeof code !== 'string') {
-    console.error('❌ Invalid OAuth code format:', code);
+
+  if (typeof code !== "string") {
+    console.error("❌ Invalid OAuth code format:", code);
     return res.status(400).send("Format du code OAuth invalide");
   }
 
-  console.log('✅ OAuth code received:', code);
+  console.log("✅ OAuth code received:", code);
 
   const clientId = process.env.CONSTANT_CONTACT_CLIENT_ID;
   const clientSecret = process.env.CONSTANT_CONTACT_CLIENT_SECRET;
@@ -102,17 +210,15 @@ app.get("/oauth/callback", async (req: Request, res: Response) => {
     return res.status(500).send("Configuration OAuth manquante");
   }
 
-  const response = await fetch(
-    "https://idfed.constantcontact.com/as/token.oauth2",
+  const response = await fetchWithRetry(
+    "https://authz.constantcontact.com/oauth2/default/v1/token",
     {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization:
           "Basic " +
-          Buffer.from(
-            `${clientId}:${clientSecret}`,
-          ).toString("base64"),
+          Buffer.from(`${clientId}:${clientSecret}`).toString("base64"),
       },
       body: new URLSearchParams({
         grant_type: "authorization_code",
@@ -120,9 +226,35 @@ app.get("/oauth/callback", async (req: Request, res: Response) => {
         redirect_uri: redirectUri,
       }),
     },
+    3, // retry attempts
+    30000, // increased timeout to 30 seconds
   );
 
-  const data = await response.json();
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.error("❌ Token exchange failed:", response.status, errorText);
+    return res
+      .status(response.status)
+      .send(`Échec de l'échange de token: ${errorText}`);
+  }
+
+  let data: OAuthResponse;
+  try {
+    const responseData = await response.json();
+    data = responseData as OAuthResponse;
+    if (
+      !data.access_token ||
+      !data.refresh_token ||
+      typeof data.expires_in !== "number"
+    ) {
+      throw new Error("Invalid OAuth response format");
+    }
+  } catch (error) {
+    console.error("❌ Failed to parse token response:", error);
+    return res
+      .status(500)
+      .send("Réponse invalide du serveur d'authentification");
+  }
   console.log("OAuth tokens reçus :", data);
 
   if (data.access_token && data.refresh_token) {
@@ -154,7 +286,7 @@ async function refreshAccessToken(): Promise<string | null> {
 
   console.log("♻️ Rafraîchissement du access_token...");
 
-  const response = await fetch(
+  const response = await fetchWithRetry(
     "https://idfed.constantcontact.com/as/token.oauth2",
     {
       method: "POST",
@@ -162,18 +294,34 @@ async function refreshAccessToken(): Promise<string | null> {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization:
           "Basic " +
-          Buffer.from(
-            `${clientId}:${clientSecret}`,
-          ).toString("base64"),
+          Buffer.from(`${clientId}:${clientSecret}`).toString("base64"),
       },
       body: new URLSearchParams({
         grant_type: "refresh_token",
         refresh_token: tokens.refresh_token,
       }),
     },
+    3, // retry attempts
+    30000, // increased timeout to 30 seconds
   );
 
-  const data = await response.json();
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.error("❌ Token refresh failed:", response.status, errorText);
+    return null;
+  }
+
+  let data: OAuthResponse;
+  try {
+    const responseData = await response.json();
+    data = responseData as OAuthResponse;
+    if (!data.access_token || typeof data.expires_in !== "number") {
+      throw new Error("Invalid OAuth response format");
+    }
+  } catch (error) {
+    console.error("❌ Failed to parse refresh token response:", error);
+    return null;
+  }
 
   if (data.access_token) {
     saveTokens({
@@ -191,66 +339,87 @@ async function refreshAccessToken(): Promise<string | null> {
 
 // --- 4️⃣ Fonction utilitaire pour obtenir un access_token valide ---
 async function getValidAccessToken(): Promise<string | null> {
-  if (!tokens.access_token || !tokens.expires_in || Date.now() > tokens.expires_in) {
+  if (
+    !tokens.access_token ||
+    !tokens.expires_in ||
+    Date.now() > tokens.expires_in
+  ) {
     return await refreshAccessToken();
   }
   return tokens.access_token;
 }
 
 // --- 5️⃣ Route pour ajouter un contact ---
-app.post("/api/newsletter", async (req: Request<{}, {}, ContactData>, res: Response) => {
-  try {
-    const { email, firstName, lastName, phone } = req.body;
-    if (!email || !firstName || !lastName) {
-      return res
-        .status(400)
-        .json({ error: "Email, prénom et nom sont requis" });
-    }
+app.post(
+  "/api/newsletter",
+  async (req: Request, res: ExpressResponse) => {
+    try {
+      const { email, firstName, lastName, phone }: ContactData = req.body;
 
-    const accessToken = await getValidAccessToken();
-    if (!accessToken) {
-      return res
-        .status(401)
-        .json({ error: "Impossible d'obtenir un access_token" });
-    }
+      if (!email || !firstName || !lastName) {
+        return res
+          .status(400)
+          .json({ error: "Email, prénom et nom sont requis" });
+      }
 
-    const contactData = {
-      email_address: { address: email, permission_to_send: "implicit" },
-      first_name: firstName,
-      last_name: lastName,
-      create_source: "Contact",
-      phone_numbers: phone ? [{ phone_number: phone }] : [],
-    };
+      const accessToken = await getValidAccessToken();
+      if (!accessToken) {
+        return res
+          .status(401)
+          .json({ error: "Impossible d'obtenir un access_token" });
+      }
 
-    const response = await fetch(
-      "https://api.cc.email/v3/contacts/sign_up_form",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
+      const contactData = {
+        email_address: { address: email, permission_to_send: "implicit" },
+        first_name: firstName,
+        last_name: lastName,
+        create_source: "Contact",
+        phone_numbers: phone ? [{ phone_number: phone, kind: "home" }] : [],
+      };
+
+      const response = await fetchWithRetry(
+        "https://api.cc.email/v3/contacts",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify(contactData),
         },
-        body: JSON.stringify(contactData),
-      },
-    );
+        3, // retry attempts
+        15000, // longer timeout for contact creation
+      );
 
-    const result = await response.json();
+      let result: ContactResponse;
+      try {
+        const responseData = await response.json();
+        result = responseData as ContactResponse;
+        if (!result.contact_id || !result.email_address?.address) {
+          throw new Error("Invalid contact response format");
+        }
+      } catch (error) {
+        console.error("❌ Failed to parse contact response:", error);
+        return res.status(500).json({ error: "Réponse invalide du serveur" });
+      }
 
-    if (!response.ok) {
-      console.error("❌ Erreur Constant Contact:", result);
-      return res
-        .status(response.status)
-        .json({ error: "Échec de l'ajout du contact", details: result });
+      if (!response.ok) {
+        console.error("❌ Erreur Constant Contact:", result);
+        return res
+          .status(response.status)
+          .json({ error: "Échec de l'ajout du contact", details: result });
+      }
+
+      console.log("✅ Contact ajouté:", result);
+      res.json({ message: "Contact ajouté avec succès", result });
+    } catch (err: unknown) {
+      console.error("❌ Erreur serveur:", err);
+      const errorMessage =
+        err instanceof Error ? err.message : "Erreur inconnue";
+      res.status(500).json({ error: "Erreur interne", details: errorMessage });
     }
-
-    console.log("✅ Contact ajouté:", result);
-    res.json({ message: "Contact ajouté avec succès", result });
-  } catch (err: unknown) {
-    console.error("❌ Erreur serveur:", err);
-    const errorMessage = err instanceof Error ? err.message : "Erreur inconnue";
-    res.status(500).json({ error: "Erreur interne", details: errorMessage });
-  }
-});
+  },
+);
 
 // --- 6️⃣ Lancement du serveur ---
 app.listen(3000, () =>
