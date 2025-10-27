@@ -48,7 +48,7 @@ export default function Newsletter() {
     }
 
     try {
-      const response = await fetch("http://localhost:3001/api/newsletter", {
+      const response = await fetch("http://localhost:3000/api/newsletter", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
