@@ -1,10 +1,4 @@
-import {
-  Mail,
-  Phone,
-  Sparkles,
-  CheckCircle2,
-  Loader2,
-} from "lucide-react";
+import { Mail, Phone, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
@@ -23,6 +17,12 @@ import mainDiningRoomImage from "../assets/images/main-dining-room.jpg";
 import mainDiningRoomImageWebp from "../assets/images/main-dining-room.webp";
 
 export default function Newsletter() {
+  const [email1, setEmail] = useState("");
+  const [email2, setEmail2] = useState("");
+  const [phone, setPhone] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,38 +40,35 @@ export default function Newsletter() {
     setIsSubmitting(true);
     setError(null);
 
-    const formData = new FormData(e.currentTarget);
-    const email1 = formData.get('email1') as string;
-    const email2 = formData.get('email2') as string;
-    const phone = formData.get('phone') as string;
-
     // Validate email match
     if (email1 !== email2) {
-      setError('Email addresses do not match');
+      setError("Email addresses do not match");
       setIsSubmitting(false);
       return;
     }
 
     try {
-      const response = await fetch('http://localhost:3001/api/newsletter', {
-        method: 'POST',
+      const response = await fetch("http://localhost:3001/api/newsletter", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           email: email1,
+          firstName: firstName || undefined,
+          lastName: lastName || undefined,
           phone: phone || undefined,
         }),
       });
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to subscribe');
+        throw new Error(errorData.error || "Failed to subscribe");
       }
 
       setIsSubmitted(true);
     } catch (err) {
-      setError(err.message || 'An error occurred while subscribing');
+      setError(err.message || "An error occurred while subscribing");
     } finally {
       setIsSubmitting(false);
     }
@@ -94,7 +91,6 @@ export default function Newsletter() {
               loading="eager"
               decoding="async"
               sizes="100vw"
-              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
@@ -108,8 +104,28 @@ export default function Newsletter() {
               Join Our Newsletter
             </Reveal>
             <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
-              Sign-up to receive the latest news and information about specials at
-              Bleu Provence French restaurant and Bleu Provence Fine Wines retail store.
+              Sign-up to receive the latest news and information about specials
+              at Bleu Provence French restaurant and Bleu Provence Fine Wines
+              retail store.
+            </Reveal>
+            <Reveal>
+              <a
+                href="#newsletter-form"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const element = document.getElementById("newsletter-form");
+                  if (element) {
+                    element.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  }
+                }}
+                className={`${buttonPrimary} mt-6`}
+              >
+                Sign up to our newsletter
+                {/* <PartyPopper className="h-4 w-4" aria-hidden="true" /> */}
+              </a>
             </Reveal>
             <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
               {[
@@ -151,8 +167,9 @@ export default function Newsletter() {
                 </h2>
                 <p className="text-base leading-relaxed text-brand-navy/80">
                   Be the first to know about our seasonal menus, exclusive wine
-                  releases, special events, and limited-time offers. Our newsletter
-                  brings the taste of Provence directly to your inbox.
+                  releases, special events, and limited-time offers. Our
+                  newsletter brings the taste of Provence directly to your
+                  inbox.
                 </p>
                 <div className="space-y-4">
                   {[
@@ -170,7 +187,7 @@ export default function Newsletter() {
                   ))}
                 </div>
               </Reveal>
-              
+
               <Reveal className="relative">
                 <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
                 <div className="relative mt-14 rounded-[2rem] bg-white p-8 shadow-2xl md:mt-0">
@@ -181,103 +198,160 @@ export default function Newsletter() {
                         Thank You for Subscribing!
                       </h3>
                       <p className="text-brand-navy/80">
-                        You have been successfully added to our newsletter.
-                        Look for our next update in your inbox soon.
+                        You have been successfully added to our newsletter. Look
+                        for our next update in your inbox soon.
                       </p>
                     </div>
                   ) : (
-                  <form className="space-y-6" onSubmit={handleSubmit}>
-                    <div className="space-y-4">
-                      <div>
-                        <Label htmlFor="email1" className="text-brand-navy font-medium">
-                          Email Address *
-                        </Label>
-                        <Input
-                          id="email1"
-                          type="email"
-                          required
-                          placeholder="your.email@example.com"
-                          className="mt-2 border-brand-gold/30 focus:border-brand-gold"
-                        />
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="email2" className="text-brand-navy font-medium">
-                          Confirm Email Address *
-                        </Label>
-                        <Input
-                          id="email2"
-                          type="email"
-                          required
-                          placeholder="confirm.your.email@example.com"
-                          className="mt-2 border-brand-gold/30 focus:border-brand-gold"
-                        />
-                      </div>
-                    
-                      <div>
-                        <Label htmlFor="phone" className="text-brand-navy font-medium">
-                          Phone Number (Optional)
-                        </Label>
-                        <Input
-                          id="phone"
-                          type="tel"
-                          placeholder="(555) 123-4567"
-                          className="mt-2 border-brand-gold/30 focus:border-brand-gold"
-                        />
-                      </div>
-                    </div>
+                    <form className="space-y-4" onSubmit={handleSubmit}>
+                      <div className="space-y-2">
+                        <div>
+                          <Label
+                            htmlFor="email1"
+                            className="text-brand-navy font-medium"
+                          >
+                            Email Address *
+                          </Label>
+                          <Input
+                            id="email1"
+                            type="email"
+                            value={email1}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                            placeholder="your.email@example.com"
+                            className="mt-1 border-brand-gold/30 focus:border-brand-gold"
+                          />
+                        </div>
 
-                    <div className="space-y-4">
-                      <div className="flex items-start space-x-2">
-                        <Checkbox
-                          id="consent"
-                          required
-                          className="mt-1 data-[state=checked]:bg-brand-gold data-[state=checked]:border-brand-gold"
-                        />
-                        <Label htmlFor="consent" className="text-sm text-brand-navy/80 leading-relaxed">
-                          I agree to receive marketing communications from Bleu Provence
-                        </Label>
-                      </div>
-                      
-                      <div className="rounded-lg border border-brand-gold/20 bg-brand-cream/50 p-4">
-                        <p className="text-xs text-brand-navy/70 leading-relaxed">
-                          By submitting this form, you are consenting to receive marketing emails from:
-                          Bleu Provence, 1234 8th Street South, Naples, FL, 34102 United States,
-                          http://bleuprovencenaples.com. You can revoke your consent to receive emails
-                          at any time by using the SafeUnsubscribe® link, found at the bottom of every
-                          email. Emails are serviced by Constant Contact.
-                        </p>
-                      </div>
-                    </div>
+                        <div>
+                          <Label
+                            htmlFor="email2"
+                            className="text-brand-navy font-medium"
+                          >
+                            Confirm Email Address *
+                          </Label>
+                          <Input
+                            id="email2"
+                            type="email"
+                            value={email2}
+                            onChange={(e) => setEmail2(e.target.value)}
+                            required
+                            placeholder="your.email@example.com"
+                            className="mt-1 border-brand-gold/30 focus:border-brand-gold"
+                          />
+                        </div>
 
-                    {error && (
-                      <div className="rounded-lg border border-red-300 bg-red-50 p-4">
-                        <p className="text-sm text-red-700">{error}</p>
-                      </div>
-                    )}
+                        <div>
+                          <Label
+                            htmlFor="firstname"
+                            className="text-brand-navy font-medium"
+                          >
+                            Firstname *
+                          </Label>
+                          <Input
+                            id="firstname"
+                            type="text"
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            required
+                            placeholder="John"
+                            className="mt-1 border-brand-gold/30 focus:border-brand-gold"
+                          />
+                        </div>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className={cn(
-                        buttonPrimary,
-                        "w-full justify-center",
-                        isSubmitting && "opacity-50 cursor-not-allowed"
+                        <div>
+                          <Label
+                            htmlFor="lastname"
+                            className="text-brand-navy font-medium"
+                          >
+                            Lastname *
+                          </Label>
+                          <Input
+                            id="lastname"
+                            type="text"
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            required
+                            placeholder="Doe"
+                            className="mt-1 border-brand-gold/30 focus:border-brand-gold"
+                          />
+                        </div>
+
+                        <div>
+                          <Label
+                            htmlFor="phone"
+                            className="text-brand-navy font-medium"
+                          >
+                            Phone Number (Optional)
+                          </Label>
+                          <Input
+                            id="phone"
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="(555) 123-4567"
+                            className="mt-1 border-brand-gold/30 focus:border-brand-gold"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="flex items-start space-x-2">
+                          <Checkbox
+                            id="consent"
+                            required
+                            className="mt-1 data-[state=checked]:bg-brand-gold data-[state=checked]:border-brand-gold"
+                          />
+                          <Label
+                            htmlFor="consent"
+                            className="text-sm text-brand-navy/80 leading-relaxed"
+                          >
+                            I agree to receive marketing communications from
+                            Bleu Provence
+                          </Label>
+                        </div>
+
+                        <div className="rounded-lg border border-brand-gold/20 bg-brand-cream/50 p-4 h-[80px] overflow-scroll">
+                          <p className="text-xs text-brand-navy/70 leading-relaxed">
+                            By submitting this form, you are consenting to
+                            receive marketing emails from: Bleu Provence, 1234
+                            8th Street South, Naples, FL, 34102 United States,
+                            http://bleuprovencenaples.com. You can revoke your
+                            consent to receive emails at any time by using the
+                            SafeUnsubscribe® link, found at the bottom of every
+                            email. Emails are serviced by Constant Contact.
+                          </p>
+                        </div>
+                      </div>
+
+                      {error && (
+                        <div className="rounded-lg border border-red-300 bg-red-50 p-4">
+                          <p className="text-sm text-red-700">{error}</p>
+                        </div>
                       )}
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                          Subscribing...
-                        </>
-                      ) : (
-                        <>
-                          <Mail className="h-4 w-4 mr-2" />
-                          Subscribe to Newsletter
-                        </>
-                      )}
-                    </button>
-                  </form>
+
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className={cn(
+                          buttonPrimary,
+                          "w-full justify-center",
+                          isSubmitting && "opacity-50 cursor-not-allowed",
+                        )}
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                            Subscribing...
+                          </>
+                        ) : (
+                          <>
+                            <Mail className="h-4 w-4 mr-2" />
+                            Subscribe to Newsletter
+                          </>
+                        )}
+                      </button>
+                    </form>
                   )}
                 </div>
               </Reveal>
@@ -316,18 +390,21 @@ export default function Newsletter() {
               {[
                 {
                   title: "Seasonal Previews",
-                  description: "Be the first to see our new seasonal menus before they're available to the public.",
-                  icon: "🍽️"
+                  description:
+                    "Be the first to see our new seasonal menus before they're available to the public.",
+                  icon: "🍽️",
                 },
                 {
                   title: "Wine Releases",
-                  description: "Get notified about new wine arrivals and limited releases from our curated selection.",
-                  icon: "🍷"
+                  description:
+                    "Get notified about new wine arrivals and limited releases from our curated selection.",
+                  icon: "🍷",
                 },
                 {
                   title: "Special Events",
-                  description: "Receive invitations to exclusive wine tastings, chef's table dinners, and special events.",
-                  icon: "⭐"
+                  description:
+                    "Receive invitations to exclusive wine tastings, chef's table dinners, and special events.",
+                  icon: "⭐",
                 },
               ].map((benefit, index) => (
                 <Reveal key={benefit.title} delay={index * 0.1}>
@@ -350,9 +427,10 @@ export default function Newsletter() {
                   Join Our Culinary Family
                 </h3>
                 <p className="text-base leading-relaxed text-brand-cream/80 max-w-2xl mx-auto">
-                  When you subscribe to our newsletter, you become part of our extended
-                  Bleu Provence family. Stay connected with the latest from our farm,
-                  kitchen, and wine cellar—all delivered directly to your inbox.
+                  When you subscribe to our newsletter, you become part of our
+                  extended Bleu Provence family. Stay connected with the latest
+                  from our farm, kitchen, and wine cellar—all delivered directly
+                  to your inbox.
                 </p>
               </div>
             </Reveal>
@@ -370,8 +448,8 @@ export default function Newsletter() {
                 We're Here to Help
               </h2>
               <p className="text-base leading-relaxed text-brand-navy/80">
-                Have questions about our newsletter or need assistance with your subscription?
-                Don't hesitate to reach out to our team.
+                Have questions about our newsletter or need assistance with your
+                subscription? Don't hesitate to reach out to our team.
               </p>
             </Reveal>
             <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-2">
@@ -383,7 +461,10 @@ export default function Newsletter() {
                   href="mailto:bleuprovencenaples@hotmail.com"
                   className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
                 >
-                  <Mail className="h-5 w-5 text-brand-gold" aria-hidden="true" />
+                  <Mail
+                    className="h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />
                   {CONTACT_INFO.email}
                 </a>
                 <p className="text-sm text-brand-navy/60 ml-7">
@@ -398,7 +479,10 @@ export default function Newsletter() {
                   href={`tel:${CONTACT_INFO.phoneRaw}`}
                   className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
                 >
-                  <Phone className="h-5 w-5 text-brand-gold" aria-hidden="true" />
+                  <Phone
+                    className="h-5 w-5 text-brand-gold"
+                    aria-hidden="true"
+                  />
                   {CONTACT_INFO.phoneFormatted}
                 </a>
                 <p className="text-sm text-brand-navy/60 ml-7">
@@ -439,5 +523,5 @@ export default function Newsletter() {
         }}
       />
     </>
-  )
-};
+  );
+}
