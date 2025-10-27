@@ -69,7 +69,7 @@ function postBuildPreloadJs(): Plugin {
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
-    port: 3000,
+    port: 4000,
     publicDir: "public",
     fs: {
       allow: ["./client", "./shared", "./"],
