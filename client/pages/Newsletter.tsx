@@ -68,7 +68,9 @@ export default function Newsletter() {
 
       setIsSubmitted(true);
     } catch (err) {
-      setError(err.message || "An error occurred while subscribing");
+      // Display the specific error message returned by the server
+      const errorMessage = err.message || "An error occurred while subscribing";
+      setError(errorMessage);
     } finally {
       setIsSubmitting(false);
     }
