@@ -217,6 +217,8 @@ export default function Newsletter() {
                           <Input
                             id="email1"
                             type="email"
+                            name="email"
+                            autoComplete="email"
                             value={email1}
                             onChange={(e) => setEmail(e.target.value)}
                             required
@@ -235,6 +237,8 @@ export default function Newsletter() {
                           <Input
                             id="email2"
                             type="email"
+                            name="email"
+                            autoComplete="email"
                             value={email2}
                             onChange={(e) => setEmail2(e.target.value)}
                             required
@@ -253,6 +257,8 @@ export default function Newsletter() {
                           <Input
                             id="firstname"
                             type="text"
+                            name="firstName"
+                            autoComplete="given-name"
                             value={firstName}
                             onChange={(e) => setFirstName(e.target.value)}
                             required
@@ -271,6 +277,8 @@ export default function Newsletter() {
                           <Input
                             id="lastname"
                             type="text"
+                            name="lastName"
+                            autoComplete="family-name"
                             value={lastName}
                             onChange={(e) => setLastName(e.target.value)}
                             required
@@ -289,6 +297,8 @@ export default function Newsletter() {
                           <Input
                             id="phone"
                             type="tel"
+                            name="phone"
+                            autoComplete="tel"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="(555) 123-4567"
