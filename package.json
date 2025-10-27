@@ -14,15 +14,12 @@
     "dev": "vite",
     "build": "npm run build:client && npm run build:server",
     "build:client": "vite build",
-    "build:server": "vite build --config vite.config.server.ts",
-    "start": "node dist/server/node-build.mjs",
+    "dev:server": "nodemon server/newsletter.ts",
+    "serve:dist": "serve -s dist",
     "test": "vitest --run",
     "format.fix": "prettier --write .",
     "typecheck": "tsc",
-    "ngrok": "ngrok start mon-tunnel",
-    "newsletter:dev": "tsx server/newsletter.ts",
-    "newsletter:watch": "nodemon server/newsletter.ts",
-    "newsletter:start": "node server/newsletter.js"
+    "ngrok": "ngrok start mon-tunnel"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
