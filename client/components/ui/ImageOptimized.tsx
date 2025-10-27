@@ -9,7 +9,6 @@ interface ImageOptimizedProps {
   sizes?: string;
   width?: number;
   height?: number;
-  fetchPriority?: "high" | "low" | "auto";
   fallbackSrc?: string; // Optional fallback (e.g., JPG/PNG)
 }
 
