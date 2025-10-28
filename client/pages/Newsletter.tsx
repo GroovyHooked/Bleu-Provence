@@ -25,7 +25,7 @@ export default function Newsletter() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);  
 
   useDocumentHead({
     title: "Newsletter | Bleu Provence | Stay Updated",
@@ -94,6 +94,7 @@ export default function Newsletter() {
               decoding="async"
               sizes="100vw"
               fetchPriority="high"
+              isLCP={window.location.pathname === "/newsletter"}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>

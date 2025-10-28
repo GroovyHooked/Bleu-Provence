@@ -75,6 +75,7 @@ export default function Index() {
               decoding="async"
               sizes="100vw"
               fetchPriority="high"
+              isLCP={window.location.pathname === "/"}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
@@ -87,6 +88,7 @@ export default function Index() {
                 className="w-full max-w-[600px] h-auto rounded-2xl object-cover mr-10"
                 loading="eager"
                 fetchPriority="high"
+                isLCP={window.location.pathname === "/"}
               />
             </Reveal>
             <Reveal className="mb-4">

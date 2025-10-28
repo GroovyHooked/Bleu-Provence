@@ -1,6 +1,7 @@
-import React from "react";
+import { FC, useEffect } from "react";
 
 interface ImageOptimizedProps {
+  isLCP?: boolean;
   src: string;
   alt: string;
   className?: string;
@@ -13,7 +14,8 @@ interface ImageOptimizedProps {
   fetchPriority?: "high" | "low" | "auto";
 }
 
-export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
+export const ImageOptimized: FC<ImageOptimizedProps> = ({
+  isLCP = false,
   src,
   alt,
   className,
@@ -26,6 +28,28 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   fetchPriority = "auto",
   ...props
 }) => {
+  useEffect(() => {
+    if (isLCP) {
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.href = src;
+      link.as = "image";
+      link.type = getMimeType(src);
+      link.fetchPriority = "high";
+      console.log({ src });
+
+      // Check if an identical <link> already exists
+      const existingLink = document.querySelector(`[href="${src}"]`);
+      console.log({ existingLink });
+      if (existingLink) {
+        // Already present → no action required
+        return;
+      }
+
+      document.head.appendChild(link);
+    }
+  }, [isLCP, src]);
+
   const isExternal = src.startsWith("http");
 
   const getMimeType = (imageSrc: string): string => {
@@ -39,8 +63,8 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   const mimeType = getMimeType(src);
   const fallbackMimeType = fallbackSrc ? getMimeType(fallbackSrc) : mimeType;
 
- const getFetchPriorityAttr = (priority: string) =>
-   priority !== "auto" ? { fetchpriority: priority } : {};
+  const getFetchPriorityAttr = (priority: string) =>
+    priority !== "auto" ? { fetchpriority: priority } : {};
 
   if (isExternal) {
     return (

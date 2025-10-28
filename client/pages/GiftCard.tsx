@@ -132,6 +132,7 @@ export default function GiftCard() {
                     className="h-full w-full object-cover"
                     loading={isMobile ? "lazy" : "eager"}
                     fetchPriority={isMobile ? "auto" : "high"}
+                    isLCP={window.location.pathname === "/giftcard"}
                   />
                 </figure>
                 <figure className="relative flex justify-center overflow-hidden rounded-[2.5rem] p-4 backdrop-blur">
@@ -141,6 +142,7 @@ export default function GiftCard() {
                     alt="Bleu Provence Gift Card Design"
                     loading={isMobile ? "lazy" : "eager"}
                     fetchPriority={isMobile ? "auto" : "high"}
+                    isLCP={window.location.pathname === "/giftcard"}
                   />
                 </figure>
               </div>
