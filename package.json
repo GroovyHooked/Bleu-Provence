@@ -19,7 +19,8 @@
     "test": "vitest --run",
     "format.fix": "prettier --write .",
     "typecheck": "tsc",
-    "ngrok": "ngrok start mon-tunnel"
+    "ngrok": "ngrok start mon-tunnel",
+    "opt:img": "node scripts/optimize-images.js"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
