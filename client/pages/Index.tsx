@@ -74,6 +74,7 @@ export default function Index() {
               loading="eager"
               decoding="async"
               sizes="100vw"
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
@@ -84,7 +85,8 @@ export default function Index() {
                 fallbackSrc={logoImage}
                 alt="Bleu Provence Logo"
                 className="w-full max-w-[600px] h-auto rounded-2xl object-cover mr-10"
-                loading="lazy"
+                loading="eager"
+                fetchPriority="high"
               />
             </Reveal>
             <Reveal className="mb-4">

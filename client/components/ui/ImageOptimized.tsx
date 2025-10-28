@@ -10,6 +10,7 @@ interface ImageOptimizedProps {
   width?: number;
   height?: number;
   fallbackSrc?: string; // Optional fallback (e.g., JPG/PNG)
+  fetchPriority?: "high" | "low" | "auto";
 }
 
 export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
@@ -22,6 +23,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   width,
   height,
   fallbackSrc,
+  fetchPriority = "auto",
   ...props
 }) => {
   const isExternal = src.startsWith("http");
@@ -37,6 +39,9 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   const mimeType = getMimeType(src);
   const fallbackMimeType = fallbackSrc ? getMimeType(fallbackSrc) : mimeType;
 
+ const getFetchPriorityAttr = (priority: string) =>
+   priority !== "auto" ? { fetchpriority: priority } : {};
+
   if (isExternal) {
     return (
       <img
@@ -48,6 +53,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
         sizes={sizes}
         width={width}
         height={height}
+        {...getFetchPriorityAttr(fetchPriority)}
         {...props}
       />
     );
@@ -69,6 +75,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
         sizes={sizes}
         width={width}
         height={height}
+        {...getFetchPriorityAttr(fetchPriority)}
         {...props}
       />
     </picture>

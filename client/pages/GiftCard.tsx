@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Clock,
   Gift,
@@ -27,6 +28,9 @@ const iconMap = {
 };
 
 export default function GiftCard() {
+
+  const isMobile = useIsMobile();
+
   useDocumentHead({
     title: "Bleu Provence | Gift Card",
     description:
@@ -126,7 +130,8 @@ export default function GiftCard() {
                     fallbackSrc={giftcardPaperImage}
                     alt="Bleu Provence Gift Card"
                     className="h-full w-full object-cover"
-                    loading="lazy"
+                    loading={isMobile ? "lazy" : "eager"}
+                    fetchPriority={isMobile ? "auto" : "high"}
                   />
                 </figure>
                 <figure className="relative flex justify-center overflow-hidden rounded-[2.5rem] p-4 backdrop-blur">
@@ -134,7 +139,8 @@ export default function GiftCard() {
                     src={giftcardImageWebp}
                     fallbackSrc={giftcardImage}
                     alt="Bleu Provence Gift Card Design"
-                    loading="lazy"
+                    loading={isMobile ? "lazy" : "eager"}
+                    fetchPriority={isMobile ? "auto" : "high"}
                   />
                 </figure>
               </div>
