@@ -94,6 +94,12 @@ export const Footer = () => {
               >
                 Spaces
               </a>
+              <a
+                href="/newsletter"
+                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+              >
+                Newsletter
+              </a>
             </nav>
           </div>
 
