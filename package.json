@@ -14,7 +14,7 @@
     "dev": "vite",
     "build": "npm run build:client && npm run build:server",
     "build:client": "vite build",
-    "dev:server": "nodemon server/newsletter.ts",
+    "dev:server": "npx nodemon server/newsletter.ts",
     "serve:dist": "serve -s dist",
     "test": "vitest --run",
     "format.fix": "prettier --write .",
