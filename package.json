@@ -20,7 +20,7 @@
     "format.fix": "prettier --write .",
     "typecheck": "tsc",
     "ngrok": "ngrok start mon-tunnel",
-    "opt:img": "node scripts/optimize-images.js"
+    "opt:img": "node scripts/convert-images.cjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
