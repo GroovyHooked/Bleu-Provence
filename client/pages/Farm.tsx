@@ -19,8 +19,8 @@ import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import chefBasket from "../assets/images/chef-basket-sombre.jpg"
 import chefBasketWepb from "../assets/images/chef-basket-sombre.webp"
-import farmProduceImage from "../assets/images/Loup.jpg"
-import farmProduceImageWebp from "../assets/images/Loup.webp"
+import harvest from "../assets/images/Harvest.png";
+import harvestWebp from "../assets/images/Harvest.webp";
 import cariotFamily from "../assets/images/CariotFamily_TSG_2020.jpg"
 import cariotFamilyWebp from "../assets/images/CariotFamily_TSG_2020.webp"
 
@@ -185,7 +185,7 @@ export default function Farm() {
           <div
             className="absolute inset-0 opacity-70"
             style={{
-              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${farmProduceImageWebp}), url(${farmProduceImage})`,
+              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${harvestWebp}), url(${harvest})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               ...(isMobile ? {} : { backgroundAttachment: "fixed" }),

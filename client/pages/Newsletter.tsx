@@ -4,6 +4,7 @@ import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -17,6 +18,8 @@ import jaime from "../assets/images/jaime.jpg";
 import jaimeWebp from "../assets/images/jaime.webp";
 
 export default function Newsletter() {
+  const isMobile = useIsMobile();
+
   const [email1, setEmail] = useState("");
   const [email2, setEmail2] = useState("");
   const [phone, setPhone] = useState("");
@@ -25,7 +28,7 @@ export default function Newsletter() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [error, setError] = useState<string | null>(null);  
+  const [error, setError] = useState<string | null>(null);
 
   useDocumentHead({
     title: "Newsletter | Bleu Provence | Stay Updated",
@@ -384,6 +387,7 @@ export default function Newsletter() {
               backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jaimeWebp}), url(${jaime})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
+              ...(isMobile ? {} : { backgroundAttachment: "fixed" }),
             }}
           />
           <div className="relative mx-auto max-w-6xl px-4 md:px-8">
