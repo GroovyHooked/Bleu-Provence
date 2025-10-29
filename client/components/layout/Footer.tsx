@@ -13,9 +13,9 @@ export const Footer = () => {
   return (
     <footer className="border-t border-brand-beige/40 bg-brand-navy text-brand-cream">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-11">
           {/* Brand Section */}
-          <div className="space-y-4">
+          <div className="space-y-4 col-span-1 lg:col-span-3">
             <p className="font-display text-2xl tracking-wide">Bleu Provence</p>
             <p className="text-sm text-brand-cream/80">
               Cariot Family · Since 1999
@@ -61,7 +61,7 @@ export const Footer = () => {
           </div>
 
           {/* Navigation Section */}
-          <div className="space-y-4">
+          <div className="space-y-4 col-span-1 lg:col-span-2">
             <h3 className="font-display text-lg tracking-wide">Navigation</h3>
             <nav className="space-y-2 text-sm">
               <a
@@ -104,7 +104,7 @@ export const Footer = () => {
           </div>
 
           {/* Contact Section */}
-          <div className="space-y-4">
+          <div className="space-y-4 col-span-1 lg:col-span-3">
             <h3 className="font-display text-lg tracking-wide">Contact</h3>
             <div className="space-y-2 text-sm text-brand-cream/80">
               <a
@@ -139,7 +139,7 @@ export const Footer = () => {
           </div>
 
           {/* Newsletter Section */}
-          <div className="space-y-4">
+          <div className="space-y-4 col-span-1 lg:col-span-3">
             <h3 className="font-display text-lg tracking-wide">Newsletter</h3>
             <p className="text-sm text-brand-cream/80">
               Subscribe to receive updates and special offers
