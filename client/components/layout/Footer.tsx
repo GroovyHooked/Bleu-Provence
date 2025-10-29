@@ -7,6 +7,7 @@ import {
   Clock,
   Linkedin,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { CONTACT_INFO } from "@/constants/contact";
 import { XLogo } from "../ui/XLogo";
 export const Footer = () => {
@@ -64,42 +65,42 @@ export const Footer = () => {
           <div className="space-y-4 col-span-1 lg:col-span-2">
             <h3 className="font-display text-lg tracking-wide">Navigation</h3>
             <nav className="space-y-2 text-sm">
-              <a
-                href="/"
+              <Link
+                to="/"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Home
-              </a>
-              <a
-                href="/menu"
+              </Link>
+              <Link
+                to="/menu"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Menu
-              </a>
-              <a
-                href="/farm"
+              </Link>
+              <Link
+                to="/farm"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Farm
-              </a>
-              <a
-                href="/giftcard"
+              </Link>
+              <Link
+                to="/giftcard"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Giftcard
-              </a>
-              <a
-                href="/spaces"
+              </Link>
+              <Link
+                to="/spaces"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Spaces
-              </a>
-              <a
-                href="/newsletter"
+              </Link>
+              <Link
+                to="/newsletter"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Newsletter
-              </a>
+              </Link>
             </nav>
           </div>
 
