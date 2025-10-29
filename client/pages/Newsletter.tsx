@@ -11,10 +11,10 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import wineCellarImage from "../assets/images/wine-cellar.jpg";
-import wineCellarImageWebp from "../assets/images/wine-cellar.webp";
-import mainDiningRoomImage from "../assets/images/main-dining-room.jpg";
-import mainDiningRoomImageWebp from "../assets/images/main-dining-room.webp";
+import wineCellarImage from "../assets/images/Wines-Wine-room.png";
+import wineCellarImageWebp from "../assets/images/Wines-Wine-room.webp";
+import jaime from "../assets/images/jaime.jpg";
+import jaimeWebp from "../assets/images/jaime.webp";
 
 export default function Newsletter() {
   const [email1, setEmail] = useState("");
@@ -381,7 +381,7 @@ export default function Newsletter() {
           <div
             className="absolute inset-0 opacity-70"
             style={{
-              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${mainDiningRoomImageWebp}), url(${mainDiningRoomImage})`,
+              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jaimeWebp}), url(${jaime})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}

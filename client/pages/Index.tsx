@@ -23,12 +23,12 @@ import jacquesAndWineImage from "../assets/images/Jacques.jpg";
 import jacquesAndWineImageWebP from "../assets/images/Jacques.webp";
 import heroImage from "../assets/images/Bouillabaisse.jpg";
 import heroImageWebP from "../assets/images/Bouillabaisse.webp";
-import aperitifImage from "../assets/images/aperitif.jpg";
-import aperitifImageWebP from "../assets/images/aperitif.webp";
+import Kevin_Clement_2 from "../assets/images/Kevin_Clement_2.jpg";
+import Kevin_Clement_2WebP from "../assets/images/Kevin_Clement_2.webp";
 import escargotImage from "../assets/images/Escargot.jpg";
 import escargotImageWebP from "../assets/images/Escargot.webp";
-import loupImage from "../assets/images/Loup.jpg";
-import loupImageWebP from "../assets/images/Loup.webp";
+import cake from "../assets/images/cake.jpg";
+import cakeWebP from "../assets/images/cake.webp";
 import logoImage from "../assets/images/logo_bleu_provence.png";
 import logoImageWebP from "../assets/images/logo_bleu_provence.webp";
 import familyImage from "../assets/images/Kevin_Clement.jpg";
@@ -256,8 +256,8 @@ export default function Index() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
                     <ImageOptimized
-                      src={loupImageWebP}
-                      fallbackSrc={loupImage}
+                      src={cakeWebP}
+                      fallbackSrc={cake}
                       alt="Fine dining dish plated with precision at Bleu Provence"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
@@ -265,8 +265,8 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={aperitifImageWebP}
-                      fallbackSrc={aperitifImage}
+                      src={Kevin_Clement_2WebP}
+                      fallbackSrc={Kevin_Clement_2}
                       alt="Fresh produce harvested for Bleu Provence cuisine"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
