@@ -81,7 +81,13 @@ export default defineConfig(({ mode }) => ({
     outDir: "dist",
     assetsDir: "assets",
     manifest: true,
-    assetsInclude: ["**/*.jpg", "**/*.png", "**/*.webp", "**/*.svg"],
+    assetsInclude: [
+      "**/*.jpg",
+      "**/*.png",
+      "**/*.webp",
+      "**/*.svg",
+      "**/*.jpeg",
+    ],
     rollupOptions: {
       output: {
         manualChunks: {
