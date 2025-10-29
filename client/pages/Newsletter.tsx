@@ -11,7 +11,7 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import wineCellarImage from "../assets/images/wine-cellar.jpeg";
+import wineCellarImage from "../assets/images/wine-cellar.jpg";
 import wineCellarImageWebp from "../assets/images/wine-cellar.webp";
 import mainDiningRoomImage from "../assets/images/main-dining-room.jpg";
 import mainDiningRoomImageWebp from "../assets/images/main-dining-room.webp";

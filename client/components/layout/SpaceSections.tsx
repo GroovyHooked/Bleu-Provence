@@ -8,7 +8,7 @@ import mainDiningImage from "../../assets/images/main-dining-room.jpg";
 import mainDiningImageWebp from "../../assets/images/main-dining-room.webp";
 import craytonRoomImage from "../../assets/images/Crayton-Room.jpg"
 import craytonRoomImageWebp from "../../assets/images/Crayton-Room.webp";
-import wineCellarImage from "../../assets/images/wine-cellar.jpeg";
+import wineCellarImage from "../../assets/images/wine-cellar.jpg";
 import wineCellarImageWebp from "../../assets/images/wine-cellar.webp";
 
 // Mappage des photos
