@@ -5,6 +5,7 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
+    "types": [],  // ← Prevents auto-inclusion of all @types
 
     /* Bundler mode */
     "moduleResolution": "bundler",
@@ -35,6 +36,7 @@
   "include": [
     "client/**/*",
     "vite.config.ts",
+    "shared/**/*",
   ],
   "exclude": ["node_modules", "dist"]
 }
