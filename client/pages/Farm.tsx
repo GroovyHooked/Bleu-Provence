@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import {
   CheckCircle2,
   CircleParking,
@@ -17,13 +18,13 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import farmData from "@/data/farm.json";
 import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import chefBasket from "../assets/images/chef-basket-sombre.jpg"
-import chefBasketWepb from "../assets/images/chef-basket-sombre.webp"
+import { background } from "@/constants/background";
+import chefBasket from "../assets/images/chef-basket-sombre.jpg";
+import chefBasketWepb from "../assets/images/chef-basket-sombre.webp";
 import harvest from "../assets/images/Harvest.png";
 import harvestWebp from "../assets/images/Harvest.webp";
-import cariotFamily from "../assets/images/CariotFamily_TSG_2020.jpg"
-import cariotFamilyWebp from "../assets/images/CariotFamily_TSG_2020.webp"
-
+import cariotFamily from "../assets/images/CariotFamily_TSG_2020.jpg";
+import cariotFamilyWebp from "../assets/images/CariotFamily_TSG_2020.webp";
 
 export default function Farm() {
   const isMobile = useIsMobile();
@@ -35,6 +36,11 @@ export default function Farm() {
     keywords:
       "organic farm, sustainable agriculture, farm-to-table, natural farming, fresh produce, moon cycles, no pesticides",
   });
+
+  const backgroundStyle = useMemo(
+    () => background(harvestWebp, harvest, isMobile),
+    [isMobile, harvestWebp, harvest],
+  );
 
   return (
     <>
@@ -184,12 +190,7 @@ export default function Farm() {
         >
           <div
             className="absolute inset-0 opacity-70"
-            style={{
-              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${harvestWebp}), url(${harvest})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              ...(isMobile ? {} : { backgroundAttachment: "fixed" }),
-            }}
+            style={backgroundStyle}
           />
           <div className="relative mx-auto max-w-6xl px-4 md:px-8">
             <div className="text-center mb-16">
@@ -322,4 +323,3 @@ export default function Farm() {
     </>
   );
 }
-

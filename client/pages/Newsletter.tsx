@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Mail, Phone, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { CONTACT_INFO } from "@/constants/contact";
@@ -9,6 +10,7 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import { background } from "@/constants/background";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -37,6 +39,11 @@ export default function Newsletter() {
     keywords:
       "Bleu Provence newsletter, restaurant updates, wine specials, French cuisine news, Naples FL dining",
   });
+
+    const backgroundStyle = useMemo(
+      () => background(jaimeWebp, jaime, isMobile),
+      [isMobile, jaimeWebp, jaime],
+    );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -383,12 +390,7 @@ export default function Newsletter() {
         >
           <div
             className="absolute inset-0 opacity-70"
-            style={{
-              backgroundImage: `linear-gradient(rgba(12, 23, 45, 0.85), rgba(12, 23, 45, 0.92)), url(${jaimeWebp}), url(${jaime})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              ...(isMobile ? {} : { backgroundAttachment: "fixed" }),
-            }}
+            style={backgroundStyle}
           />
           <div className="relative mx-auto max-w-6xl px-4 md:px-8">
             <div className="text-center mb-16">

@@ -1,10 +1,10 @@
+import { useMemo } from "react";
 import {
   Calendar,
   Wine,
   Sparkles,
   CheckCircle2,
   Phone,
-  PartyPopper,
   Mail,
 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
@@ -12,15 +12,21 @@ import { SpaceSections } from "@/components/layout/SpaceSections";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import spaceData from "@/data/spaces.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import mainDiningImage from "../assets/images/main-dining-room.jpg"
-import mainDiningImageWebp from "../assets/images/main-dining-room.webp"
+import { background } from "@/constants/background";
+import mainDiningImage from "../assets/images/main-dining-room.jpg";
+import mainDiningImageWebp from "../assets/images/main-dining-room.webp";
+import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
+import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
 
 export default function Spaces() {
+  const isMobile = useIsMobile();
+
   useDocumentHead({
     title: "Bleu Provence | Private Events & Spaces",
     description:
@@ -28,6 +34,18 @@ export default function Spaces() {
     keywords:
       "private events, wedding venue, corporate events, private dining, event spaces, Bleu Provence",
   });
+
+  const backgroundStyle = useMemo(
+    () =>
+      background(
+        wineCellarImageWebp,
+        wineCellarImage,
+        isMobile,
+        isMobile ? 1 : 0.9,
+        isMobile ? 1 : 0.96,
+      ),
+    [isMobile, wineCellarImageWebp, wineCellarImage],
+  );
 
   return (
     <PageLayout>
@@ -83,7 +101,6 @@ export default function Spaces() {
               className={`${buttonPrimary} mt-6`}
             >
               Explore Our Spaces
-              <PartyPopper className="h-4 w-4" aria-hidden="true" />
             </a>
           </Reveal>
         </div>
@@ -112,7 +129,8 @@ export default function Spaces() {
       </section>
 
       {/* Event Types */}
-      <section className="bg-brand-navy py-20 text-brand-cream">
+      <section className="relative bg-brand-navy py-20 text-brand-cream">
+        <div className="absolute inset-0 opacity-70" style={backgroundStyle} />
         <div className="mx-auto max-w-6xl px-4 md:px-8">
           <Reveal className="text-center">
             <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
