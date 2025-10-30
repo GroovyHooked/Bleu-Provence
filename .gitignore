@@ -26,3 +26,8 @@ dist-ssr
 .config/
 .env
 tokens.json
+
+# pnpm
+.pnpm-store/
+node_modules/.pnpm/
+pnpm-lock.yaml
