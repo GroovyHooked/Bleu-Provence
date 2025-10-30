@@ -151,6 +151,24 @@ export const Navigation = ({
                 aria-hidden="true"
               />
             </a>
+            <a
+              href="https://www.toasttab.com/bleu-provence/giftcards"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className={cn(
+                buttonBase, "bg-brand-navy",
+                isMobile
+                  ? "gap-2 border bg-brand-navy border-white text-brand-cream"
+                  : "gap-2 border bg-brand-navy border-white text-brand-cream hover:bg-brand-gold/10 w-full justify-center",
+              )}
+            >
+              Buy A Gift Card
+              <SquareArrowOutUpRight
+                className="h-3 w-3 mt-0.5"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </div>
       </div>
