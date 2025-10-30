@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import {
   CircleParking,
   Clock,
@@ -241,15 +242,15 @@ export default function Index() {
               </Reveal>
               <div className="flex flex-col md:flex-col-reverse items-center">
                 <Reveal className="mb-8 md:mt-12">
-                  <a
-                    href="../menu"
+                  <Link
+                    to="/menu"
                     className={cn(
                       buttonSecondary,
                       "text-brand-navy border-brand-gold",
                     )}
                   >
                     Explore Our Menu
-                  </a>
+                  </Link>
                 </Reveal>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { SquareArrowOutUpRight } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -120,8 +121,8 @@ export const Header = () => {
             className="md:hidden hover:text-brand-gold"
           />
 
-          <a
-            href="/"
+          <Link
+            to="/"
             onClick={(e) => {
               e.preventDefault();
               closeMenu();
@@ -140,13 +141,14 @@ export const Header = () => {
               alt="Bleu Provence Logo"
               className="h-10 md:h-12 w-auto md:-translate-y-1"
             />
-          </a>
+          </Link>
         </div>
 
         <div className="hidden items-center gap-2 lg:gap-3 xs:flex">
           <a
             href={RESY_LINK}
             target="_blank"
+            rel="noopener noreferrer"
             className={cn(
               buttonBase,
               "gap-1 bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
@@ -162,6 +164,7 @@ export const Header = () => {
           <a
             href="https://www.bleuprovencefinewines.com/"
             target="_blank"
+            rel="noopener noreferrer"
             className={cn(
               buttonBase,
               "hidden sm-sm:flex gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",

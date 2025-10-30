@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { buttonBase } from "@/constants/buttonStyles";
@@ -87,9 +88,9 @@ export const Navigation = ({
         <nav className={navClasses}>
           <div className={isMobile ? "flex flex-col" : "space-y-4"}>
             {navItems.map((item, index) => (
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 onClick={(e) => {
                   e.preventDefault();
                   onClose();
@@ -106,7 +107,7 @@ export const Navigation = ({
                 style={{ transitionDelay: `${index * 80}ms` }}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>
@@ -117,6 +118,7 @@ export const Navigation = ({
             <a
               href={RESY_LINK}
               target="_blank"
+              rel="noopener noreferrer"
               onClick={onClose}
               className={cn(
                 buttonBase,
@@ -134,6 +136,7 @@ export const Navigation = ({
             <a
               href="https://www.bleuprovencefinewines.com/"
               target="_blank"
+              rel="noopener noreferrer"
               onClick={onClose}
               className={cn(
                 buttonBase,

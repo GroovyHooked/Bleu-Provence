@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import spaceData from "@/data/spaces.json";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -47,8 +48,8 @@ export const SpaceSections = () => {
                     {space?.name}
                   </h3>
                   <div className="flex items-center gap-4 text-brand-gold">
-                    <a
-                      href="#cta-section"
+                    <Link
+                      to="#cta-section"
                       onClick={(e) => {
                         e.preventDefault();
                         const element = document.getElementById("cta-section");
@@ -64,7 +65,7 @@ export const SpaceSections = () => {
                         <Users className="h-5 w-5" />
                         {space?.capacity}
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <p className="text-base leading-relaxed text-brand-navy/80">

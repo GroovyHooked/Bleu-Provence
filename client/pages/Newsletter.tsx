@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { Mail, Phone, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { CONTACT_INFO } from "@/constants/contact";
@@ -123,8 +124,8 @@ export default function Newsletter() {
               retail store.
             </Reveal>
             <Reveal>
-              <a
-                href="#newsletter-form"
+              <Link
+                to="#newsletter-form"
                 onClick={(e) => {
                   e.preventDefault();
                   const element = document.getElementById("newsletter-form");
@@ -139,7 +140,7 @@ export default function Newsletter() {
               >
                 Sign up to our newsletter
                 {/* <PartyPopper className="h-4 w-4" aria-hidden="true" /> */}
-              </a>
+              </Link>
             </Reveal>
             <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
               {[
