@@ -138,7 +138,7 @@ export const Header = () => {
               src={simpleLogoWebp}
               fallbackSrc={simpleLogo}
               alt="Bleu Provence Logo"
-              className="h-10 md:h-12 w-auto"
+              className="h-10 md:h-12 w-auto md:-translate-y-1"
             />
           </a>
         </div>
