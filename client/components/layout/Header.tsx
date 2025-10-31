@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { SquareArrowOutUpRight } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Navigation } from "./Navigation";
 import { BurgerButton } from "./BurgerButton";
@@ -12,22 +11,32 @@ import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo.png";
 import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo.webp";
 
 export const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean>(
+    typeof window !== "undefined" ? window.innerWidth >= 768 : false,
+  );
 
   const { hash, pathname } = useLocation();
   const navigate = useNavigate();
 
-  const scrollToId = (id: string) => {
-    const element = document.getElementById(id);
+  // Robust anchor scrolling: wait until element is present and laid out
+  const scrollToId = useCallback((id: string) => {
+    if (typeof document === "undefined") return;
 
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
+    const tryScroll = (attemptsLeft: number) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetParent !== null) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (attemptsLeft > 0) {
+        requestAnimationFrame(() => tryScroll(attemptsLeft - 1));
+      }
+    };
+
+    // Try for ~15 frames (~250ms at 60fps)
+    tryScroll(15);
+  }, []);
 
   const handleNav = (href: string) => {
     if (href.includes("#")) {
@@ -35,7 +44,7 @@ export const Header = () => {
 
       if (pathname !== "/") {
         localStorage.setItem("scrollToSection", sectionId);
-        navigate("../");
+        navigate("/");
         return;
       }
 
@@ -70,29 +79,25 @@ export const Header = () => {
   }, [hash, pathname]); // Dépendances : hash et pathname pour réagir aux changements de route
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
     const onResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
+      const desktop = window.innerWidth >= 768;
+      setIsDesktop(desktop);
+      if (desktop) setIsMenuOpen(false);
     };
 
-    window.addEventListener("scroll", onScroll);
     window.addEventListener("resize", onResize);
+    onResize();
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    if (typeof document === "undefined") return;
+    document.body.classList.toggle("overflow-hidden", isMenuOpen);
     return () => {
-      document.body.style.overflow = "";
+      document.body.classList.remove("overflow-hidden");
     };
   }, [isMenuOpen]);
 
@@ -101,6 +106,7 @@ export const Header = () => {
 
   return (
     <header
+      aria-label="Site header"
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500 h-[75px] bg-brand-header",
       )}
@@ -111,6 +117,8 @@ export const Header = () => {
           <BurgerButton
             isOpen={isMenuOpen}
             onClick={toggleMenu}
+            aria-expanded={isMenuOpen}
+            aria-controls={isDesktop ? "sidebar-navigation" : "mobile-navigation"}
             className="md:flex hidden hover:text-brand-gold"
           />
 
@@ -118,6 +126,8 @@ export const Header = () => {
           <BurgerButton
             isOpen={isMenuOpen}
             onClick={toggleMenu}
+            aria-expanded={isMenuOpen}
+            aria-controls={isDesktop ? "sidebar-navigation" : "mobile-navigation"}
             className="md:hidden hover:text-brand-gold"
           />
 
@@ -128,7 +138,7 @@ export const Header = () => {
               closeMenu();
               if (pathname !== "/") {
                 localStorage.setItem("scrollToSection", "home");
-                navigate("../");
+                navigate("/");
               } else {
                 scrollToId("home");
               }
@@ -181,26 +191,28 @@ export const Header = () => {
         </div>
       </div>
 
-      {/* Navigation Mobile */}
-      <Navigation
-        isOpen={isMenuOpen}
-        onClose={closeMenu}
-        variant="mobile"
-        handleNav={handleNav}
-      />
-
-      {/* Navigation Sidebar (Tablet/Desktop) */}
-      <Navigation
-        isOpen={isMenuOpen}
-        onClose={closeMenu}
-        variant="sidebar"
-        handleNav={handleNav}
-      />
+      {/* Navigation - only mount the relevant variant for current viewport */}
+      {isDesktop ? (
+        <Navigation
+          isOpen={isMenuOpen}
+          onClose={closeMenu}
+          variant="sidebar"
+          handleNav={handleNav}
+        />
+      ) : (
+        <Navigation
+          isOpen={isMenuOpen}
+          onClose={closeMenu}
+          variant="mobile"
+          handleNav={handleNav}
+        />
+      )}
 
       {/* Overlay pour fermer la sidebar au click en dehors */}
-      {isMenuOpen && (
+      {isMenuOpen && isDesktop && (
         <div
           className="fixed inset-0 z-40 bg-black/50 md:block hidden"
+          role="presentation"
           onClick={closeMenu}
         />
       )}
