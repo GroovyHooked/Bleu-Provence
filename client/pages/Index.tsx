@@ -22,19 +22,21 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
 import jacquesAndWineImage from "../assets/images/Jacques.jpg";
-import jacquesAndWineImageWebP from "../assets/images/Jacques.webp";
+import jacquesAndWineImageWebp from "../assets/images/Jacques.webp";
 import heroImage from "../assets/images/Bouillabaisse.jpg";
-import heroImageWebP from "../assets/images/Bouillabaisse.webp";
+import heroImageWebp from "../assets/images/Bouillabaisse.webp";
+import heroImageMobile from "../assets/images/Bouillabaisse-mobile.jpg";
+import heroImageWebpMobile from "../assets/images/Bouillabaisse-mobile.webp";
 import Kevin_Clement_2 from "../assets/images/Kevin_Clement_2-desktop.jpg";
-import Kevin_Clement_2WebP from "../assets/images/Kevin_Clement_2-desktop.webp";
+import Kevin_Clement_2Webp from "../assets/images/Kevin_Clement_2-desktop.webp";
 import escargotImage from "../assets/images/Escargot-small.jpg";
-import escargotImageWebP from "../assets/images/Escargot-small.webp";
+import escargotImageWebp from "../assets/images/Escargot-small.webp";
 import cake from "../assets/images/cake-desktop.jpg";
 import cakeWebp from "../assets/images/cake-desktop.webp";
 import logoImage from "../assets/images/logo_bleu_provence.png";
-import logoImageWebP from "../assets/images/logo_bleu_provence.webp";
+import logoImageWebp from "../assets/images/logo_bleu_provence.webp";
 import familyImage from "../assets/images/Kevin_Clement-small.jpg";
-import familyImageWebP from "../assets/images/Kevin_Clement-small.webp";
+import familyImageWebp from "../assets/images/Kevin_Clement-small.webp";
 
 export default function Index() {
   const isMobile = useIsMobile();
@@ -51,9 +53,10 @@ export default function Index() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(jacquesAndWineImageWebP, jacquesAndWineImage, isMobile),
-    [isMobile, jacquesAndWineImageWebP, jacquesAndWineImage],
+    () => background(jacquesAndWineImageWebp, jacquesAndWineImage, isMobile),
+    [isMobile, jacquesAndWineImageWebp, jacquesAndWineImage],
   );
+  console.log({ isMobile });
 
   return (
     <>
@@ -64,8 +67,8 @@ export default function Index() {
         >
           <div className="absolute inset-0">
             <ImageOptimized
-              src={heroImageWebP}
-              fallbackSrc={heroImage}
+              src={isMobile ? heroImageWebpMobile : heroImageWebp}
+              fallbackSrc={isMobile ? heroImageMobile : heroImage}
               alt="Elegant dining room at Bleu Provence with warm lighting"
               className="h-full w-full object-cover"
               loading="eager"
@@ -79,7 +82,7 @@ export default function Index() {
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 mt-[-100px]">
             <Reveal className="">
               <ImageOptimized
-                src={logoImageWebP}
+                src={logoImageWebp}
                 fallbackSrc={logoImage}
                 alt="Bleu Provence Logo"
                 className="w-full max-w-[600px] h-auto rounded-2xl object-cover mr-10"
@@ -160,7 +163,7 @@ export default function Index() {
             <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
               <ImageOptimized
-                src={familyImageWebP}
+                src={familyImageWebp}
                 fallbackSrc={familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/3]"
@@ -262,7 +265,7 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={Kevin_Clement_2WebP}
+                      src={Kevin_Clement_2Webp}
                       fallbackSrc={Kevin_Clement_2}
                       alt="Fresh produce harvested for Bleu Provence cuisine"
                       className="h-full w-full rounded-2xl object-cover"
@@ -271,7 +274,7 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={escargotImageWebP}
+                      src={escargotImageWebp}
                       fallbackSrc={escargotImage}
                       alt="Fresh herbs used in Bleu Provence dishes"
                       className="h-full w-full rounded-2xl object-cover"
