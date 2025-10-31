@@ -117,13 +117,16 @@ export default function Index() {
                 Our Story
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">
-                A <strong>French family</strong> restaurant rooted in
-                <strong> authenticity</strong> and <strong>warmth</strong>
+                A <strong>French</strong> restaurant rooted in
+                <strong> authenticity</strong> and <strong>hospitality</strong>
               </h2>
               <p className="text-base leading-relaxed text-brand-navy/80">
                 Since <span className="text-primary">1999</span>,
                 <span className="text-primary"> Bleu Provence</span> has been a
-                <span className="text-header"> family-owned institution</span>{" "}
+                <span className="text-header">
+                  {" "}
+                  family-owned Naples institution
+                </span>{" "}
                 founded by
                 <span className="text-header">
                   {" "}
@@ -202,10 +205,10 @@ export default function Index() {
                     fresh, raw, and unprocessed ingredients
                   </span>
                   . Many of our products come directly from our{" "}
-                  <span className="text-primary">own farm</span>, ensuring
+                  <span className="text-primary">farm</span>, ensuring
                   <span className="text-highlight">
                     {" "}
-                    unmatched freshness and quality
+                    unmatched flavors and freshness
                   </span>
                   .
                 </p>
@@ -216,11 +219,10 @@ export default function Index() {
                   From
                   <span className="text-accent"> sun-drenched produce</span> to
                   <span className="text-accent"> delicate herbs</span>, our
-                  <span className="text-primary"> Provence cuisine</span>{" "}
-                  celebrates
+                  <span className="text-primary"> cuisine</span> celebrates
                   <span className="text-highlight">
                     {" "}
-                    tradition and excellence
+                    Provençal tradition and excellence
                   </span>
                   .
                 </p>
@@ -301,8 +303,8 @@ export default function Index() {
                 Our Wine Cellar
               </p>
               <h2 className="text-3xl md:text-4xl">
-                Our passion for wine celebrates artisan winemakers and terroir
-                excellence
+                Our passion for wine honors artisan winemakers and terroir
+                distinctions
               </h2>
               <p className="text-base leading-relaxed text-brand-cream/80">
                 Our wine list features over 3,000 carefully selected references.
