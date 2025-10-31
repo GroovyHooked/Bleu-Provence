@@ -41,10 +41,12 @@ export default function Newsletter() {
       "Bleu Provence newsletter, restaurant updates, wine specials, French cuisine news, Naples FL dining",
   });
 
-    const backgroundStyle = useMemo(
-      () => background(jaimeWebp, jaime, isMobile),
-      [isMobile, jaimeWebp, jaime],
-    );
+  const backgroundStyle = isMobile
+    ? { background: `rgba(12, 23, 45)` }
+    : useMemo(
+        () => background(jaimeWebp, jaime, isMobile),
+        [isMobile, jaimeWebp, jaime],
+      );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -130,7 +132,7 @@ export default function Newsletter() {
                   e.preventDefault();
                   const element = isMobile
                     ? document.getElementById("newsletter-form")
-                    : document.getElementById("newsletter-form-section"); 
+                    : document.getElementById("newsletter-form-section");
                   if (element) {
                     element.scrollIntoView({
                       behavior: "smooth",

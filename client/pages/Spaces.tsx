@@ -36,17 +36,12 @@ export default function Spaces() {
       "private events, wedding venue, corporate events, private dining, event spaces, Bleu Provence",
   });
 
-  const backgroundStyle = useMemo(
-    () =>
-      background(
-        wineCellarImageWebp,
-        wineCellarImage,
-        isMobile,
-        isMobile ? 1 : 0.9,
-        isMobile ? 1 : 0.96,
-      ),
-    [isMobile, wineCellarImageWebp, wineCellarImage],
-  );
+  const backgroundStyle = isMobile
+    ? { background: `rgba(12, 23, 45)` }
+    : useMemo(
+        () => background(wineCellarImageWebp, wineCellarImage, isMobile),
+        [isMobile, wineCellarImageWebp, wineCellarImage],
+      );
 
   return (
     <PageLayout>
