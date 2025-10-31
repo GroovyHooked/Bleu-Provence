@@ -25,18 +25,16 @@ import jacquesAndWineImage from "../assets/images/Jacques.jpg";
 import jacquesAndWineImageWebP from "../assets/images/Jacques.webp";
 import heroImage from "../assets/images/Bouillabaisse.jpg";
 import heroImageWebP from "../assets/images/Bouillabaisse.webp";
-import Kevin_Clement_2 from "../assets/images/Kevin_Clement_2.jpg";
-import Kevin_Clement_2WebP from "../assets/images/Kevin_Clement_2.webp";
-import escargotImage from "../assets/images/Escargot.jpg";
-import escargotImageWebP from "../assets/images/Escargot.webp";
-import cake from "../assets/images/cake.jpg";
-import cakeWebP from "../assets/images/cake.webp";
+import Kevin_Clement_2 from "../assets/images/Kevin_Clement_2-desktop.jpg";
+import Kevin_Clement_2WebP from "../assets/images/Kevin_Clement_2-desktop.webp";
+import escargotImage from "../assets/images/Escargot-small.jpg";
+import escargotImageWebP from "../assets/images/Escargot-small.webp";
+import cake from "../assets/images/cake-desktop.jpg";
+import cakeWebp from "../assets/images/cake-desktop.webp";
 import logoImage from "../assets/images/logo_bleu_provence.png";
 import logoImageWebP from "../assets/images/logo_bleu_provence.webp";
-import familyImage from "../assets/images/Kevin_Clement.jpg";
-import familyImageSmall from "../assets/images/Kevin_Clement-small.jpg";
-import familyImageWebP from "../assets/images/Kevin_Clement.webp";
-import familyImageWebPSmall from "../assets/images/Kevin_Clement-small.webp";
+import familyImage from "../assets/images/Kevin_Clement-small.jpg";
+import familyImageWebP from "../assets/images/Kevin_Clement-small.webp";
 
 export default function Index() {
   const isMobile = useIsMobile();
@@ -53,9 +51,7 @@ export default function Index() {
   });
 
   const backgroundStyle = useMemo(
-    () => 
-      background(jacquesAndWineImageWebP, jacquesAndWineImage, isMobile)
-    ,
+    () => background(jacquesAndWineImageWebP, jacquesAndWineImage, isMobile),
     [isMobile, jacquesAndWineImageWebP, jacquesAndWineImage],
   );
 
@@ -164,8 +160,8 @@ export default function Index() {
             <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
               <ImageOptimized
-                src={ isMobile ? familyImageWebPSmall : familyImageWebP}
-                fallbackSrc={ isMobile ? familyImageSmall : familyImage}
+                src={familyImageWebP}
+                fallbackSrc={familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/3]"
                 loading="lazy"
@@ -257,7 +253,7 @@ export default function Index() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
                     <ImageOptimized
-                      src={cakeWebP}
+                      src={cakeWebp}
                       fallbackSrc={cake}
                       alt="Fine dining dish plated with precision at Bleu Provence"
                       className="h-full w-full rounded-2xl object-cover"
