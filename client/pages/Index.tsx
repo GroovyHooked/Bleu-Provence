@@ -34,7 +34,9 @@ import cakeWebP from "../assets/images/cake.webp";
 import logoImage from "../assets/images/logo_bleu_provence.png";
 import logoImageWebP from "../assets/images/logo_bleu_provence.webp";
 import familyImage from "../assets/images/Kevin_Clement.jpg";
+import familyImageSmall from "../assets/images/Kevin_Clement-small.jpg";
 import familyImageWebP from "../assets/images/Kevin_Clement.webp";
+import familyImageWebPSmall from "../assets/images/Kevin_Clement-small.webp";
 
 export default function Index() {
   const isMobile = useIsMobile();
@@ -162,8 +164,8 @@ export default function Index() {
             <Reveal className="relative">
               <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
               <ImageOptimized
-                src={familyImageWebP}
-                fallbackSrc={familyImage}
+                src={ isMobile ? familyImageWebPSmall : familyImageWebP}
+                fallbackSrc={ isMobile ? familyImageSmall : familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/3]"
                 loading="lazy"
