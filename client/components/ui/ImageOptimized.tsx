@@ -36,11 +36,9 @@ export const ImageOptimized: FC<ImageOptimizedProps> = ({
       link.as = "image";
       link.type = getMimeType(src);
       link.fetchPriority = "high";
-      console.log({ src });
 
       // Check if an identical <link> already exists
       const existingLink = document.querySelector(`[href="${src}"]`);
-      console.log({ existingLink });
       if (existingLink) {
         // Already present → no action required
         return;
