@@ -31,7 +31,7 @@ export const MenuSection = ({
     <div className="space-y-8">
       {items.map((item, index) => (
         <Reveal
-          key={`${item}-${index}`}
+          key={`${item.price}-${index}`}
           className={
             id === "sides"
               ? "border-b border-brand-gold/20 pb-3 last:border-0"
@@ -46,17 +46,20 @@ export const MenuSection = ({
                   {item.name}
                 </h3>
                 {item.glutenFree && (
-                  <span className="text-center text-xs bg-brand-gold/10 text-brand-gold px-2 py-1 rounded-full whitespace-nowrap">
+                  <span
+                    className="text-center text-xs bg-brand-gold/10 text-brand-gold px-2 py-1 rounded-full whitespace-nowrap"
+                    aria-label="Gluten-Free"
+                  >
                     Gluten-Free
                   </span>
                 )}
               </div>
-              <span className="text-xl font-semibold text-brand-gold ml-2 md:whitespace-nowrap">
+              <div className="text-xl font-semibold text-brand-gold ml-2 md:whitespace-nowrap">
                 {item.priceText && typeof item.price === "string" ? (
                   <p className="text-sm font-normal text-right md:text-xl break-words max-w-[120px] md:max-w-none">
                     {item.price}
                   </p>
-                ) : item.priceText && typeof item.price === "object" ? (
+                ) : item.priceText && Array.isArray(item.price) ? (
                   item.price.map((price: string, priceIndex) => (
                     <p
                       key={priceIndex}
@@ -68,13 +71,13 @@ export const MenuSection = ({
                 ) : (
                   item.price
                 )}
-              </span>
+              </div>
             </div>
 
             {/* French name and descriptions */}
             <div
               className={
-                item?.priceText && typeof item.price === "object"
+                item.priceText && Array.isArray(item.price)
                   ? "mt-[-15px] md:mt-[-40px]"
                   : ""
               }
