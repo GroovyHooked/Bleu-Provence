@@ -128,7 +128,9 @@ export default function Newsletter() {
                 to="#newsletter-form"
                 onClick={(e) => {
                   e.preventDefault();
-                  const element = document.getElementById("newsletter-form");
+                  const element = isMobile
+                    ? document.getElementById("newsletter-form")
+                    : document.getElementById("newsletter-form-section"); 
                   if (element) {
                     element.scrollIntoView({
                       behavior: "smooth",
@@ -168,7 +170,7 @@ export default function Newsletter() {
 
         {/* Newsletter Form Section */}
         <section
-          id="newsletter-form"
+          id="newsletter-form-section"
           className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream/60 py-20"
         >
           <div className="mx-auto max-w-4xl px-4 md:px-8">
@@ -218,7 +220,11 @@ export default function Newsletter() {
                       </p>
                     </div>
                   ) : (
-                    <form className="space-y-4" onSubmit={handleSubmit}>
+                    <form
+                      id="newsletter-form"
+                      className="scroll-mt-[130px] space-y-4"
+                      onSubmit={handleSubmit}
+                    >
                       <div className="space-y-2">
                         <div>
                           <Label
