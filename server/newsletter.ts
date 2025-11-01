@@ -354,10 +354,11 @@ async function refreshAccessToken(): Promise<string | null> {
   console.log("♻️ Rafraîchissement du access_token...");
 
   const response = await fetchWithRetry(
-    "https://idfed.constantcontact.com/as/token.oauth2",
+    "https://authz.constantcontact.com/oauth2/default/v1/token",
     {
       method: "POST",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization:
           "Basic " +
