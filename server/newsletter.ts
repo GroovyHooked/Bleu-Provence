@@ -1,4 +1,5 @@
-import express, { Request, Response as ExpressResponse } from "express";
+import express from "express";
+import type { Request, Response as ExpressResponse } from "express";
 import fs from "fs";
 import dotenv from "dotenv";
 import cors from "cors";
