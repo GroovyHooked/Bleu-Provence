@@ -21,7 +21,7 @@ import spaceData from "@/data/spaces.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
 import mainDiningImage from "../assets/images/main-dining-room.jpg";
-import mainDiningImageWebp from "../assets/images/main-dining-room.webp";
+import mainDiningImageWebp from "../assets/images/main-dining-room.webp"; // <-
 import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
 import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
 
@@ -36,12 +36,10 @@ export default function Spaces() {
       "private events, wedding venue, corporate events, private dining, event spaces, Bleu Provence",
   });
 
-  const backgroundStyle = isMobile
-    ? { background: `rgba(12, 23, 45)` }
-    : useMemo(
-        () => background(wineCellarImageWebp, wineCellarImage, isMobile),
-        [isMobile, wineCellarImageWebp, wineCellarImage],
-      );
+  const backgroundStyle = useMemo(
+    () => background(!isMobile, wineCellarImageWebp, wineCellarImage, isMobile),
+    [isMobile, wineCellarImageWebp, wineCellarImage],
+  );
 
   return (
     <PageLayout>

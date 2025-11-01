@@ -53,7 +53,7 @@ export default function Index() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(jacquesAndWineImageWebp, jacquesAndWineImage, isMobile),
+    () => background(true, jacquesAndWineImageWebp, jacquesAndWineImage, isMobile),
     [isMobile, jacquesAndWineImageWebp, jacquesAndWineImage],
   );
   console.log({ isMobile });

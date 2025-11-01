@@ -39,7 +39,7 @@ export default function Farm() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(harvestWebp, harvest, isMobile),
+    () => background(!isMobile, harvestWebp, harvest, isMobile),
     [isMobile, harvestWebp, harvest],
   );
 
