@@ -59,18 +59,21 @@ export default function Newsletter() {
     }
 
     try {
-      const response = await fetch("http://localhost:3000/api/newsletter", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://bleu-provence-backend.vercel.app/api/newsletter",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email1,
+            firstName: firstName || undefined,
+            lastName: lastName || undefined,
+            phone: phone || undefined,
+          }),
         },
-        body: JSON.stringify({
-          email: email1,
-          firstName: firstName || undefined,
-          lastName: lastName || undefined,
-          phone: phone || undefined,
-        }),
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
