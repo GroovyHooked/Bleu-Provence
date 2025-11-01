@@ -468,6 +468,13 @@ app.post("/api/newsletter", async (req: Request, res: ExpressResponse) => {
     try {
       const responseData = await response.json();
       result = responseData as ContactResponse;
+      if (result[0].error_message === "Address format") {
+        console.log(
+          "Email format isn't allowed - sending specific error to frontend",
+        );
+        return res.status(409).json({ error: "Email format isn't valid" });
+      }
+
       if (!result.contact_id || !result.email_address?.address) {
         throw new Error("Invalid contact response format");
       }
