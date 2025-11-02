@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Mail,
   MapPin,
@@ -7,10 +9,19 @@ import {
   Clock,
   Linkedin,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { CONTACT_INFO } from "@/constants/contact";
 import { XLogo } from "../ui/XLogo";
 export const Footer = () => {
+  const navigate = useNavigate();
+  const [userEmail, setUserEmail] = useState("");
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (userEmail) {
+      navigate(`/newsletter?email=${encodeURIComponent(userEmail)}`);
+    }
+  };
+
   return (
     <footer className="border-t border-brand-beige/40 bg-brand-navy text-brand-cream">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
@@ -145,9 +156,13 @@ export const Footer = () => {
             <p className="text-sm text-brand-cream/80">
               Subscribe to receive updates and special offers
             </p>
-            <form className="space-y-2">
+            <form className="space-y-2" onSubmit={handleSubscribe}>
               <input
                 type="email"
+                value={userEmail}
+                onChange={(e) => {
+                  setUserEmail(e.target.value);
+                }}
                 placeholder="Your email address"
                 className="w-full rounded-md border border-brand-beige/30 bg-brand-navy/50 px-3 py-2 text-sm text-brand-cream placeholder-brand-cream/50 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold"
                 required
@@ -168,4 +183,3 @@ export const Footer = () => {
     </footer>
   );
 };
-

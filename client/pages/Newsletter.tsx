@@ -1,7 +1,6 @@
-import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useMemo, useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { Mail, Phone, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
-import { useState } from "react";
 import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -22,6 +21,7 @@ import jaimeWebp from "../assets/images/jaime.webp";
 
 export default function Newsletter() {
   const isMobile = useIsMobile();
+  const [searchParams] = useSearchParams();
 
   const [email1, setEmail] = useState("");
   const [email2, setEmail2] = useState("");
@@ -32,6 +32,19 @@ export default function Newsletter() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const emailFromUrl = searchParams.get("email");
+    if (emailFromUrl) {
+      setEmail(decodeURIComponent(emailFromUrl));
+      const el = isMobile
+        ? document.getElementById("newsletter-form")
+        : document.getElementById("newsletter-form-section");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, [searchParams]);
 
   useDocumentHead({
     title: "Newsletter | Bleu Provence | Stay Updated",
