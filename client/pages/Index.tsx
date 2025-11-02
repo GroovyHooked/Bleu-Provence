@@ -17,7 +17,11 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
-import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
+import {
+  buttonPrimary,
+  buttonSecondary,
+  buttonBase,
+} from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
@@ -53,7 +57,8 @@ export default function Index() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(true, jacquesAndWineImageWebp, jacquesAndWineImage, isMobile),
+    () =>
+      background(true, jacquesAndWineImageWebp, jacquesAndWineImage, isMobile),
     [isMobile, jacquesAndWineImageWebp, jacquesAndWineImage],
   );
   console.log({ isMobile });
@@ -107,9 +112,45 @@ export default function Index() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
         </section>
 
+        <section id="CTA" className="bg-brand-cream/60 ">
+          {/* <!-- Après la hero --> */}
+          <div className="backdrop-blur-sm py-6 border-t border-b border-amber-100">
+            <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row gap-4 justify-center items-center text-sm">
+              <a
+                href="/reserve"
+                className={cn(
+                  buttonBase,
+                  "gap-1 bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
+                )}
+              >
+                Buy a gift card
+                <SquareArrowOutUpRight
+                  className="h-3 w-3 mt-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="https://www.bleuprovencefinewines.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonBase,
+                  "gap-2 border border-brand-gold text-brand-navy hover:bg-brand-gold/10",
+                )}
+              >
+                Shop Wine Online
+                <SquareArrowOutUpRight
+                  className="h-3 w-3 mt-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section
           id="our-story"
-          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream/60 py-20"
+          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream/60 pb-20 md:py-10"
         >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
