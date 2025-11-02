@@ -27,8 +27,8 @@ import heroImage from "../assets/images/Bouillabaisse.jpg";
 import heroImageWebp from "../assets/images/Bouillabaisse.webp";
 import heroImageMobile from "../assets/images/Bouillabaisse-mobile.jpg";
 import heroImageWebpMobile from "../assets/images/Bouillabaisse-mobile.webp";
-import Kevin_Clement_2 from "../assets/images/Kevin_Clement_2-desktop.jpg";
-import Kevin_Clement_2Webp from "../assets/images/Kevin_Clement_2-desktop.webp";
+import table from "../assets/images/table.jpg";
+import tableWebp from "../assets/images/table.webp";
 import escargotImage from "../assets/images/Escargot-small.jpg";
 import escargotImageWebp from "../assets/images/Escargot-small.webp";
 import cake from "../assets/images/cake-desktop.jpg";
@@ -258,8 +258,8 @@ export default function Index() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
                     <ImageOptimized
-                      src={cakeWebp}
-                      fallbackSrc={cake}
+                      src={escargotImageWebp}
+                      fallbackSrc={escargotImage}
                       alt="Fine dining dish plated with precision at Bleu Provence"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
@@ -267,8 +267,8 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={Kevin_Clement_2Webp}
-                      fallbackSrc={Kevin_Clement_2}
+                      src={tableWebp}
+                      fallbackSrc={table}
                       alt="Fresh produce harvested for Bleu Provence cuisine"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
@@ -276,8 +276,8 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={escargotImageWebp}
-                      fallbackSrc={escargotImage}
+                      src={cakeWebp}
+                      fallbackSrc={cake}
                       alt="Fresh herbs used in Bleu Provence dishes"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
