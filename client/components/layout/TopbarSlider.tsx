@@ -7,7 +7,7 @@ export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }
 
   // Sample slides data - you can replace this with your actual content
   const slides = [
-    "Special Offer: 20% off on all wines this week!",
+    "20% OFF your entire check daily 5–6pm",
     "New Menu Available - Try our seasonal dishes",
     "Reserve your table for the weekend",
     "Happy Hour: 5 PM - 7 PM daily",
@@ -41,14 +41,11 @@ export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }
         </div>
       </div>
       <div
-        className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2"
-        onClick={() => setIsTopbarSliderVisible(false)}
+        className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
+        onClick={() => setIsTopbarSliderVisible(true)}
       >
         <X className="h-5 w-5 h-full hover:text-brand-gold" />
       </div>
-      {/* <div className="absolute top-0 right-0 h-full flex items-center pr-4">
-          x
-        </div> */}
     </div>
   );
 };

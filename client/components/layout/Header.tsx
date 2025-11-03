@@ -11,20 +11,27 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo.png";
 import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo.webp";
 
-export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
+export const Header = ({ isTopbarSliderVisible }) => {
   const isMobile = useIsMobile();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState<boolean>(
     typeof window !== "undefined" ? window.innerWidth >= 768 : false,
   );
-  const isOnHomePage = () => {
-    return location.pathname === "/";
-  };
-  console.log({ location: location.pathname, f: isOnHomePage() });
 
   const { hash, pathname } = useLocation();
   const navigate = useNavigate();
+
+  const isOnHomePage = () => {
+    return location.pathname === "/";
+  };
+
+  const isLogoDisplayed = () => {
+    if (isOnHomePage() && !isScrolled) {
+      return false;
+    }
+    return true
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -143,7 +150,7 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
         isTopbarSliderVisible && "mt-10",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-4 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 xs-xs:px-6 py-4 md:px-8 lg:px-8">
         <div className="flex items-center gap-1 sm-sm:gap-2 md:gap-3">
           {/* Burger button for tablet/desktop */}
           <BurgerButton
@@ -153,7 +160,7 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
             aria-controls={
               isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
-            className="md:flex hidden hover:text-brand-gold"
+            className="md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center"
           />
 
           {/* Burger button for mobile */}
@@ -164,7 +171,7 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
             aria-controls={
               isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
-            className="md:hidden hover:text-brand-gold"
+            className="md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center"
           />
 
           <Link
@@ -182,7 +189,7 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
             className="font-[900] font-display text-xl xs:text-2xl tracking-wide "
             aria-label="Back to home page"
           >
-            {isScrolled && (
+            {isLogoDisplayed() && (
               <ImageOptimized
                 src={simpleLogoWebp}
                 fallbackSrc={simpleLogo}
@@ -235,7 +242,7 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
             className={cn(
               buttonBase,
               "hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
-              !isScrolled && "flex",
+              !isScrolled && isOnHomePage() && "flex bg-brand-transparent",
             )}
           >
             Gift Card
@@ -250,6 +257,7 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
       {/* Navigation - only mount the relevant variant for current viewport */}
       {isDesktop ? (
         <Navigation
+          isTopbarSliderVisible={isTopbarSliderVisible}
           isOpen={isMenuOpen}
           onClose={closeMenu}
           variant="sidebar"
@@ -267,7 +275,12 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
       {/* Overlay pour fermer la sidebar au click en dehors */}
       {isMenuOpen && isDesktop && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:block hidden"
+          className={cn(
+            "fixed z-30 bg-black/50 md:block hidden",
+            isTopbarSliderVisible
+              ? "top-10 inset-x-0 bottom-0"
+              : "inset-0",
+          )}
           role="presentation"
           onClick={closeMenu}
         />

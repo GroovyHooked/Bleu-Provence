@@ -21,6 +21,7 @@ interface NavigationProps {
   onClose: () => void;
   variant: "mobile" | "sidebar";
   handleNav: (href: string) => void;
+  isTopbarSliderVisible?: boolean;
 }
 
 export const Navigation = ({
@@ -28,6 +29,7 @@ export const Navigation = ({
   onClose,
   variant,
   handleNav,
+  isTopbarSliderVisible,
 }: NavigationProps) => {
   if (!isOpen) return null;
 
@@ -36,7 +38,9 @@ export const Navigation = ({
   const containerClasses = cn(
     isMobile
       ? "md:hidden"
-      : "fixed inset-y-0 left-0 z-50 w-80 bg-brand-header transition-transform duration-300 md:block hidden",
+      : isTopbarSliderVisible 
+        ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden"
+        : "fixed inset-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden",
     isOpen
       ? isMobile
         ? "pointer-events-auto visible opacity-100"
@@ -49,7 +53,7 @@ export const Navigation = ({
   const contentClasses = cn(
     isMobile
       ? "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header"
-      : "flex h-full flex-col",
+      : "flex h-full flex-col overflow-auto",
   );
 
   const navClasses = cn(
@@ -69,10 +73,11 @@ export const Navigation = ({
       <div className={contentClasses}>
         {/* Header pour la sidebar desktop */}
         {!isMobile && (
-          <div className="flex items-center justify-between p-6 border-b border-white/10">
-            <h2 className="font-[900] font-display text-2xl text-brand-cream">
-              Menu
-            </h2>
+          <div
+            className={cn(
+              "flex items-center justify-between p-6 px-8 border-b border-white/10 h-[75px]",
+            )}
+          >
             <button
               type="button"
               onClick={onClose}
@@ -81,6 +86,10 @@ export const Navigation = ({
             >
               <X className="h-6 w-6 hover:text-brand-gold" />
             </button>
+
+            <h2 className="font-[900] font-display text-2xl text-brand-cream">
+              Menu
+            </h2>
           </div>
         )}
 
@@ -88,7 +97,7 @@ export const Navigation = ({
         <nav className={cn(navClasses, "z-20")}>
           <ul className={isMobile ? "flex flex-col" : "space-y-4"}>
             {navItems.map((item, index) => (
-              <li className={cn(isMobile && "py-2 z-20")} key={item.href}>
+              <li className={cn(isMobile && "py-2 px-8 z-20")} key={item.href}>
                 <Link
                   key={item.href}
                   to={item.href}
@@ -98,7 +107,7 @@ export const Navigation = ({
                     handleNav(item.href);
                   }}
                   className={cn(
-                    "py-2 ml-2",
+                    "py-1 ml-2",
                     isMobile
                       ? "transition duration-300 hover:text-brand-gold text-white font-normal"
                       : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white",
