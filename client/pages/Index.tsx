@@ -94,17 +94,19 @@ export default function Index() {
                 isLCP={isOnHomePage()}
               />
             </Reveal>
-            <Reveal className="mb-4">
-              <h1 className="text-2xl tracking-[0.1em]">
-                Authentic French Restaurant in Naples, FL
-              </h1>
-            </Reveal>
-            <Reveal className="flex items-center gap-4 text-sm uppercase tracking-[0.3em] md:mb-4 text-brand-gold">
+            <Reveal className="flex items-center gap-4 text-sm uppercase md:mb-4 text-brand-gold">
               <Sparkles />
-              <p className="text-sm uppercase tracking-[0.3em]">
+              <p className="text-xs uppercase tracking-[0.2em]">
                 Cariot Family · Since 1999
               </p>
               <Sparkles />
+            </Reveal>
+          </div>
+          <div className="absolute bottom-20 left-0 right-0 text-center text-brand-cream">
+            <Reveal className="mb-4">
+              <h1 className="text-lg tracking-[0.1em] px-6">
+                Authentic French Restaurant in Naples, FL
+              </h1>
             </Reveal>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
