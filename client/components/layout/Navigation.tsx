@@ -97,7 +97,7 @@ export const Navigation = ({
         <nav className={cn(navClasses, "z-20")}>
           <ul className={isMobile ? "flex flex-col" : "space-y-4"}>
             {navItems.map((item, index) => (
-              <li className={cn(isMobile && "py-2 px-8 z-20")} key={item.href}>
+              <li className={cn(isMobile && "py-2 z-20")} key={item.href}>
                 <Link
                   key={item.href}
                   to={item.href}
