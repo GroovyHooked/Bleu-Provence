@@ -102,9 +102,9 @@ export default function Index() {
               <Sparkles />
             </Reveal>
           </div>
-          <div className="absolute bottom-20 left-0 right-0 text-center text-brand-cream">
+          <div className="absolute bottom-14 md:bottom-20 left-0 right-0 text-center text-brand-cream">
             <Reveal className="mb-4">
-              <h1 className="text-lg tracking-[0.1em] px-6">
+              <h1 className="text-base tracking-[0.1em] px-6">
                 Authentic French Restaurant in Naples, FL
               </h1>
             </Reveal>
