@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
+
 
 export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -42,7 +43,10 @@ export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }
       </div>
       <div
         className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
-        onClick={() => setIsTopbarSliderVisible(true)}
+        onClick={() => {
+          setIsTopbarSliderVisible(true)
+          window.location.reload();
+        }}
       >
         <X className="h-5 w-5 h-full hover:text-brand-gold" />
       </div>
