@@ -46,7 +46,7 @@ export default function Spaces() {
       {/* Hero Section */}
       <section
         id="spaces-hero"
-        className="scroll-mt-[75px] relative flex min-h-[85vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+        className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
       >
         <div className="absolute inset-0">
           <ImageOptimized
