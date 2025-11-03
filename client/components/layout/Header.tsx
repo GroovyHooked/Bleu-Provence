@@ -140,7 +140,7 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
           : isMenuOpen && isMobile
             ? "fixed inset-x-0 top-0 z-50 bg-brand-header"
             : "fixed inset-x-0 top-0 z-50 bg-transparent",
-          isTopbarSliderVisible && "mt-10",
+        isTopbarSliderVisible && "mt-10",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-4 lg:px-8">
@@ -180,13 +180,17 @@ export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
               }
             }}
             className="font-[900] font-display text-xl xs:text-2xl tracking-wide "
+            aria-label="Back to home page"
           >
-            {isScrolled && <ImageOptimized
-              src={simpleLogoWebp}
-              fallbackSrc={simpleLogo}
-              alt="Bleu Provence Logo"
-              className="h-10 md:h-12 w-auto md:-translate-y-1"
-            />}
+            {isScrolled && (
+              <ImageOptimized
+                src={simpleLogoWebp}
+                fallbackSrc={simpleLogo}
+                alt="Bleu Provence Logo"
+                className="h-10 md:h-12 w-auto md:-translate-y-1"
+              />
+            )}
+            <span className="sr-only">Home page</span>
           </Link>
         </div>
 
