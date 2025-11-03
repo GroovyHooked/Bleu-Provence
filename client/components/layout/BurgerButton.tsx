@@ -19,7 +19,7 @@ export const BurgerButton = ({
       type="button"
       onClick={onClick}
       className={cn(
-        "rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold",
+        "rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold w-10 h-10 items-center justify-center",
         className
       )}
       aria-label={ariaLabel || (isOpen ? "Close menu" : "Open menu")}

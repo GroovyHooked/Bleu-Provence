@@ -79,7 +79,7 @@ export const Navigation = ({
               className="rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
               aria-label="Close menu"
             >
-              <X className="h-5 w-5 hover:text-brand-gold" />
+              <X className="h-6 w-6 hover:text-brand-gold" />
             </button>
           </div>
         )}
