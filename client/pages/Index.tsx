@@ -97,7 +97,7 @@ export default function Index() {
             </Reveal>
             <Reveal className="flex items-center gap-4 text-sm uppercase md:mb-4 text-brand-gold">
               {/* <Sparkles /> */}
-              <p className="text-sm font-[900] uppercase tracking-[0.2em] text-brand-navy">
+              <p className="text-lg font-[900] uppercase tracking-[0.08em] text-brand-navy">
                 Cariot Family · Since 1999
               </p>
               {/* <Sparkles /> */}
