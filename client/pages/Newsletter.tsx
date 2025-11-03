@@ -238,7 +238,7 @@ export default function Newsletter() {
                   ) : (
                     <form
                       id="newsletter-form"
-                      className="scroll-mt-[130px] space-y-4"
+                      className="scroll-mt-[150px] space-y-4"
                       onSubmit={handleSubmit}
                     >
                       <div className="space-y-2">
