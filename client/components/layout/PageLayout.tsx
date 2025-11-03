@@ -1,8 +1,18 @@
-import { ReactNode, useState, useEffect } from "react";
+import { ReactNode, useState, useEffect, createContext, useContext } from "react";
 import { cn } from "@/lib/utils";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { TopbarSlider } from "./TopbarSlider";
+
+export const TopbarSliderContext = createContext<{ isTopbarSliderVisible: boolean; setIsTopbarSliderVisible: (isClosed: boolean) => void } | null>(null);
+
+export const useTopbarSlider = () => {
+  const context = useContext(TopbarSliderContext);
+  if (!context) {
+    throw new Error("useTopbarSlider must be used within a TopbarSliderContext Provider");
+  }
+  return context;
+};
 
 type PageLayoutProps = {
   children: ReactNode;
@@ -10,25 +20,7 @@ type PageLayoutProps = {
 };
 
 export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
-  const [isTopbarSliderVisible, setIsTopbarSliderVisible] = useState(true);
-
-  useEffect(() => {
-    // Check sessionStorage on mount to determine if slider was previously closed in this session
-    const wasClosed = sessionStorage.getItem('topbarSliderClosed');
-    if (wasClosed === 'true') {
-      setIsTopbarSliderVisible(false);
-    } else {
-      setIsTopbarSliderVisible(true);
-    }
-  }, []);
-
-  const handleTopbarSliderClose = (isClosed: boolean) => {
-    setIsTopbarSliderVisible(!isClosed);
-    if (isClosed) {
-      // When closed, store in sessionStorage
-      sessionStorage.setItem('topbarSliderClosed', 'true');
-    }
-  };
+  const { isTopbarSliderVisible, setIsTopbarSliderVisible } = useTopbarSlider();
 
   const isOnHomePage = () => {
     return location.pathname === "/";
@@ -45,7 +37,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     <div className="flex min-h-screen flex-col bg-background">
       <TopbarSlider
         isTopbarSliderVisible={isTopbarSliderVisible}
-        setIsTopbarSliderVisible={handleTopbarSliderClose}
+        setIsTopbarSliderVisible={setIsTopbarSliderVisible}
       />
       <Header
         isTopbarSliderVisible={isTopbarSliderVisible}
