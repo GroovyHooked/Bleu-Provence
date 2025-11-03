@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { CONTACT_INFO, RESY_LINK, WINE_LIST_LINK } from "@/constants/contact";
 import { businessSchema, PHILOSOPHY_VALUES } from "@/constants/index";
-import { PageLayout } from "@/components/layout/PageLayout";
+import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -40,6 +40,7 @@ import familyImageWebp from "../assets/images/Kevin_Clement-small.webp";
 
 export default function Index() {
   const isMobile = useIsMobile();
+  const { isTopbarSliderVisible } = useTopbarSlider();
 
   const localBusinessSchema = useMemo(() => businessSchema, [heroImage]);
 
@@ -102,7 +103,14 @@ export default function Index() {
               <Sparkles />
             </Reveal>
           </div>
-          <div className="absolute bottom-14 md:bottom-20 left-0 right-0 text-center text-brand-cream">
+          <div
+            className={cn(
+              "absolute left-0 right-0 text-center text-brand-cream",
+              isTopbarSliderVisible
+                ? "bottom-14 md:bottom-20"
+                : "bottom-8 md:bottom-24",
+            )}
+          >
             <Reveal className="mb-4">
               <h1 className="text-base tracking-[0.1em] px-6">
                 Authentic French Restaurant in Naples, FL
