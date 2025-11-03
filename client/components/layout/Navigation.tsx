@@ -85,31 +85,33 @@ export const Navigation = ({
         )}
 
         {/* Navigation items */}
-        <nav className={navClasses}>
-          <div className={isMobile ? "flex flex-col" : "space-y-4"}>
+        <nav className={cn(navClasses, "z-20")}>
+          <ul className={isMobile ? "flex flex-col" : "space-y-4"}>
             {navItems.map((item, index) => (
-              <Link
-                key={item.href}
-                to={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onClose();
-                  handleNav(item.href);
-                }}
-                className={cn(
-                  "py-2 ml-2",
-                  isMobile
-                    ? "transition duration-300 hover:text-brand-gold text-white font-normal"
-                    : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white py-2",
-                  isMobile &&
-                    "transition duration-300 hover:text-brand-gold text-white font-normal",
-                )}
-                style={{ transitionDelay: `${index * 80}ms` }}
-              >
-                {item.label}
-              </Link>
+              <li className={cn(isMobile && "py-2 z-20")} key={item.href}>
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    handleNav(item.href);
+                  }}
+                  className={cn(
+                    "py-2 ml-2",
+                    isMobile
+                      ? "transition duration-300 hover:text-brand-gold text-white font-normal"
+                      : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white",
+                    isMobile &&
+                      "transition duration-300 hover:text-brand-gold text-white font-normal",
+                  )}
+                  style={{ transitionDelay: `${index * 80}ms` }}
+                >
+                  {item.label}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </nav>
 
         {/* Boutons */}
@@ -157,7 +159,8 @@ export const Navigation = ({
               rel="noopener noreferrer"
               onClick={onClose}
               className={cn(
-                buttonBase, "bg-brand-navy",
+                buttonBase,
+                "bg-brand-navy",
                 isMobile
                   ? "gap-2 border bg-brand-navy border-white text-brand-cream"
                   : "gap-2 border bg-brand-navy border-white text-brand-cream hover:bg-brand-gold/10 w-full justify-center",

@@ -43,6 +43,10 @@ export default function Index() {
 
   const localBusinessSchema = useMemo(() => businessSchema, [heroImage]);
 
+  const isOnHomePage = () => {
+    return location.pathname === "/";
+  };
+
   useDocumentHead({
     title:
       "Bleu Provence | French Restaurant Naples FL | Family-Owned Since 1999",
@@ -56,14 +60,13 @@ export default function Index() {
     () => background(true, jacquesAndWineImageWebp, jacquesAndWineImage, isMobile),
     [isMobile, jacquesAndWineImageWebp, jacquesAndWineImage],
   );
-  console.log({ isMobile });
 
   return (
     <>
       <PageLayout>
         <section
           id="home"
-          className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+          className="scroll-mt-[75px] relative flex min-h-[100vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
             <ImageOptimized
@@ -75,7 +78,7 @@ export default function Index() {
               decoding="async"
               sizes="100vw"
               fetchPriority="high"
-              isLCP={window.location.pathname === "/"}
+              isLCP={isOnHomePage()}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
@@ -88,7 +91,7 @@ export default function Index() {
                 className="w-full max-w-[600px] h-auto rounded-2xl object-cover mr-10"
                 loading="eager"
                 fetchPriority="high"
-                isLCP={window.location.pathname === "/"}
+                isLCP={isOnHomePage()}
               />
             </Reveal>
             <Reveal className="mb-4">

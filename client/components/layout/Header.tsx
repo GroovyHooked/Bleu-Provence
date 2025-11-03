@@ -7,17 +7,44 @@ import { BurgerButton } from "./BurgerButton";
 import { buttonBase } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { RESY_LINK } from "@/constants/contact";
+import { useIsMobile } from "@/hooks/use-mobile";
 import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo.png";
 import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo.webp";
 
-export const Header = () => {
+export const Header = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
+  const isMobile = useIsMobile();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState<boolean>(
     typeof window !== "undefined" ? window.innerWidth >= 768 : false,
   );
+  const isOnHomePage = () => {
+    return location.pathname === "/";
+  };
+  console.log({ location: location.pathname, f: isOnHomePage() });
 
   const { hash, pathname } = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    const onResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   // Robust anchor scrolling: wait until element is present and laid out
   const scrollToId = useCallback((id: string) => {
@@ -108,7 +135,12 @@ export const Header = () => {
     <header
       aria-label="Site header"
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-500 h-[75px] bg-brand-header",
+        isScrolled || location.pathname !== "/"
+          ? "fixed inset-x-0 top-0 z-50 transition-colors duration-500 h-[75px] bg-brand-header"
+          : isMenuOpen && isMobile
+            ? "fixed inset-x-0 top-0 z-50 bg-brand-header"
+            : "fixed inset-x-0 top-0 z-50 bg-transparent",
+          isTopbarSliderVisible && "mt-10",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-4 lg:px-8">
@@ -118,7 +150,9 @@ export const Header = () => {
             isOpen={isMenuOpen}
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
-            aria-controls={isDesktop ? "sidebar-navigation" : "mobile-navigation"}
+            aria-controls={
+              isDesktop ? "sidebar-navigation" : "mobile-navigation"
+            }
             className="md:flex hidden hover:text-brand-gold"
           />
 
@@ -127,7 +161,9 @@ export const Header = () => {
             isOpen={isMenuOpen}
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
-            aria-controls={isDesktop ? "sidebar-navigation" : "mobile-navigation"}
+            aria-controls={
+              isDesktop ? "sidebar-navigation" : "mobile-navigation"
+            }
             className="md:hidden hover:text-brand-gold"
           />
 
@@ -143,14 +179,14 @@ export const Header = () => {
                 scrollToId("home");
               }
             }}
-            className="font-[900] font-display text-xl xs:text-2xl tracking-wide text-brand-cream"
+            className="font-[900] font-display text-xl xs:text-2xl tracking-wide "
           >
-            <ImageOptimized
+            {isScrolled && <ImageOptimized
               src={simpleLogoWebp}
               fallbackSrc={simpleLogo}
               alt="Bleu Provence Logo"
               className="h-10 md:h-12 w-auto md:-translate-y-1"
-            />
+            />}
           </Link>
         </div>
 
@@ -181,8 +217,24 @@ export const Header = () => {
             )}
           >
             {/* <span className="hidden md:inline lg:hidden">Shop Wine</span> */}
-            <span className="hidden xs-sm:inline sm:hidden">Shop Wine</span>
-            <span className="hidden xs:hidden sm:inline">Shop Wine Online</span>
+            <span className="hidden xs-sm:inline">Shop Wine</span>
+            {/* <span className="hidden xs:hidden sm:inline">Shop Wine Online</span> */}
+            <SquareArrowOutUpRight
+              className="h-3 w-3 mt-0.5"
+              aria-hidden="true"
+            />
+          </a>
+          <a
+            href="https://www.toasttab.com/bleu-provence/giftcards"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonBase,
+              "hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
+              !isScrolled && "flex",
+            )}
+          >
+            Gift Card
             <SquareArrowOutUpRight
               className="h-3 w-3 mt-0.5"
               aria-hidden="true"
