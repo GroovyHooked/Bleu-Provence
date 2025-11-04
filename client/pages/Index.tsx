@@ -83,24 +83,22 @@ export default function Index() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
-          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 mt-[-50px]">
+          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 mt-[-100px]">
             <Reveal className="">
               <ImageOptimized
                 src={logoImageWebp}
                 fallbackSrc={logoImage}
                 alt="Bleu Provence Logo"
-                className="w-full max-w-[600px] h-auto rounded-2xl object-cover mr-10"
+                className="w-full max-w-[700px] h-auto rounded-2xl object-cover mr-10"
                 loading="eager"
                 fetchPriority="high"
                 isLCP={isOnHomePage()}
               />
             </Reveal>
             <Reveal className="flex items-center gap-4 text-sm uppercase md:mb-4 text-brand-gold">
-              {/* <Sparkles /> */}
-              <p className="text-lg font-[900] uppercase tracking-[0.08em] text-brand-navy">
+              <p className="text-[0.7rem] font-[500] uppercase tracking-[0.18em] text-brand-cream drop-shadow-lg">
                 Cariot Family · Since 1999
               </p>
-              {/* <Sparkles /> */}
             </Reveal>
           </div>
           <div
@@ -112,7 +110,7 @@ export default function Index() {
             )}
           >
             <Reveal className="mb-4">
-              <h1 className="text-base tracking-[0.1em] px-6">
+              <h1 className="text-md md:text-lg font-[600] tracking-[0.1em] px-6">
                 Authentic French Restaurant in Naples, FL
               </h1>
             </Reveal>

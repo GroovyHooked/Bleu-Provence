@@ -150,7 +150,7 @@ export const Header = ({ isTopbarSliderVisible }) => {
         isTopbarSliderVisible && "mt-10",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 xs-xs:px-6 py-4 md:px-8 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
         <div className="flex items-center gap-1 sm-sm:gap-2 md:gap-3">
           {/* Burger button for tablet/desktop */}
           <BurgerButton

@@ -73,7 +73,7 @@ export const Navigation = ({
         {!isMobile && (
           <div
             className={cn(
-              "flex items-center justify-between p-6 px-8 border-b border-white/10 h-[75px]",
+              "flex xl:flex-row-reverse items-center justify-between p-6 px-7 border-b border-white/10 h-[75px]",
             )}
           >
             <button
