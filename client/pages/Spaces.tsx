@@ -13,7 +13,7 @@ import { SpaceSections } from "@/components/layout/SpaceSections";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -26,7 +26,7 @@ import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
 import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
 
 export default function Spaces() {
-  const isMobile = useIsMobile();
+  const deviceType = useWhichDevice();
 
   useDocumentHead({
     title: "Bleu Provence | Private Events & Spaces",
@@ -37,8 +37,8 @@ export default function Spaces() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(!isMobile, wineCellarImageWebp, wineCellarImage, isMobile),
-    [isMobile, wineCellarImageWebp, wineCellarImage],
+    () => background(!deviceType.isMobile, wineCellarImageWebp, wineCellarImage, deviceType),
+    [deviceType, wineCellarImageWebp, wineCellarImage],
   );
 
   return (

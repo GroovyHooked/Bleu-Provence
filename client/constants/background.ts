@@ -2,7 +2,7 @@ export const background = (
   isImageDisplayed: boolean = true,
   webpImage?: string,
   fallbackImage?: string,
-  isMobile?: boolean | undefined,
+  deviceType?: { isMobile: boolean; isTablet: boolean; isDesktop: boolean } | undefined,
   opacity1: number = 0.75, // 0.75
   opacity2: number = 0.82, // 0.82
 ) => {
@@ -11,7 +11,7 @@ export const background = (
       backgroundImage: `linear-gradient(rgba(12, 23, 45, ${opacity1}), rgba(12, 23, 45, ${opacity2})), url(${webpImage}), url(${fallbackImage})`,
       backgroundSize: "cover" as const,
       backgroundPosition: "center" as const,
-      ...(isMobile ? {} : { backgroundAttachment: "fixed" as const })
+      ...(deviceType?.isMobile || deviceType?.isTablet ? {} : { backgroundAttachment: "fixed" as const })
     }
   } else {
     return {

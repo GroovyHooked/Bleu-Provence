@@ -5,7 +5,7 @@ import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -20,7 +20,7 @@ import jaime from "../assets/images/jaime.jpg";
 import jaimeWebp from "../assets/images/jaime.webp";
 
 export default function Newsletter() {
-  const isMobile = useIsMobile();
+  const deviceType = useWhichDevice();
   const [searchParams] = useSearchParams();
 
   const [email1, setEmail] = useState("");
@@ -37,7 +37,7 @@ export default function Newsletter() {
     const emailFromUrl = searchParams.get("email");
     if (emailFromUrl) {
       setEmail(decodeURIComponent(emailFromUrl));
-      const el = isMobile
+      const el = deviceType.isMobile
         ? document.getElementById("newsletter-form")
         : document.getElementById("newsletter-form-section");
       if (el) {
@@ -55,8 +55,8 @@ export default function Newsletter() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(!isMobile, jaimeWebp, jaime, isMobile),
-    [isMobile, jaimeWebp, jaime],
+    () => background(!deviceType.isMobile, jaimeWebp, jaime, deviceType),
+    [deviceType, jaimeWebp, jaime],
   );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -144,7 +144,7 @@ export default function Newsletter() {
                 to="#newsletter-form"
                 onClick={(e) => {
                   e.preventDefault();
-                  const element = isMobile
+                  const element = deviceType.isMobile
                     ? document.getElementById("newsletter-form")
                     : document.getElementById("newsletter-form-section");
                   if (element) {

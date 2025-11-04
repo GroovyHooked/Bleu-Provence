@@ -12,7 +12,7 @@ import { CONTACT_INFO, RESY_LINK } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -28,7 +28,7 @@ import cariotFamily from "../assets/images/CariotFamily_TSG_2020.jpg";
 import cariotFamilyWebp from "../assets/images/CariotFamily_TSG_2020.webp";
 
 export default function Farm() {
-  const isMobile = useIsMobile();
+  const deviceType = useWhichDevice();
 
   useDocumentHead({
     title: "Our Farm | Bleu Provence | Sustainable Agriculture",
@@ -39,8 +39,8 @@ export default function Farm() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(!isMobile, harvestWebp, harvest, isMobile),
-    [isMobile, harvestWebp, harvest],
+    () => background(!deviceType.isMobile, harvestWebp, harvest, deviceType),
+    [deviceType, harvestWebp, harvest],
   );
 
   return (

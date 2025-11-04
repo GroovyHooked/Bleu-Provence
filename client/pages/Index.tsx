@@ -15,7 +15,7 @@ import { businessSchema, PHILOSOPHY_VALUES } from "@/constants/index";
 import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -39,7 +39,7 @@ import familyImage from "../assets/images/Kevin_Clement-small.jpg";
 import familyImageWebp from "../assets/images/Kevin_Clement-small.webp";
 
 export default function Index() {
-  const isMobile = useIsMobile();
+  const deviceType = useWhichDevice();
   const { isTopbarSliderVisible } = useTopbarSlider();
 
   const localBusinessSchema = useMemo(() => businessSchema, [heroImage]);
@@ -58,8 +58,8 @@ export default function Index() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(true, jacquesAndWineImageWebp, jacquesAndWineImage, isMobile),
-    [isMobile, jacquesAndWineImageWebp, jacquesAndWineImage],
+    () => background(true, jacquesAndWineImageWebp, jacquesAndWineImage, deviceType),
+    [deviceType, jacquesAndWineImageWebp, jacquesAndWineImage],
   );
 
   return (
@@ -71,8 +71,8 @@ export default function Index() {
         >
           <div className="absolute inset-0">
             <ImageOptimized
-              src={isMobile ? heroImageWebpMobile : heroImageWebp}
-              fallbackSrc={isMobile ? heroImageMobile : heroImage}
+              src={deviceType.isMobile ? heroImageWebpMobile : heroImageWebp}
+              fallbackSrc={deviceType.isMobile ? heroImageMobile : heroImage}
               alt="Elegant dining room at Bleu Provence with warm lighting"
               className="h-full w-full object-cover"
               loading="eager"
