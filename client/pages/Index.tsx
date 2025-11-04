@@ -58,7 +58,13 @@ export default function Index() {
   });
 
   const backgroundStyle = useMemo(
-    () => background(true, jacquesAndWineImageWebp, jacquesAndWineImage, deviceType),
+    () =>
+      background(
+        true,
+        jacquesAndWineImageWebp,
+        jacquesAndWineImage,
+        deviceType,
+      ),
     [deviceType, jacquesAndWineImageWebp, jacquesAndWineImage],
   );
 
@@ -160,7 +166,7 @@ export default function Index() {
                 A <span className="text-header">family restaurant</span> where
                 <span className="text-highlight"> authenticity</span>,
                 <span className="text-highlight"> warmth</span>, and
-                <span className="text-highlight"> know-how</span> are passed
+                <span className="text-highlight"> dedication</span> are passed
                 down from generation to generation. Our
                 <span className="text-primary">
                   {" "}
@@ -182,7 +188,7 @@ export default function Index() {
                 src={familyImageWebp}
                 fallbackSrc={familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
-                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/3]"
+                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/4]"
                 loading="lazy"
               />
             </Reveal>
@@ -194,8 +200,18 @@ export default function Index() {
           className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream py-20"
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
-            <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
-              <Reveal className="space-y-6">
+            <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 md:grid-cols-2 md:px-8 md:gap-20 pb-20">
+              <Reveal className="relative order-2 md:order-1">
+                <div className="absolute -inset-4 -left-6 -top-8 -right-6 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
+                <ImageOptimized
+                  src={pateWebp}
+                  fallbackSrc={pate}
+                  alt="The Cariot family at Bleu Provence with smiles and warmth"
+                  className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
+                  loading="lazy"
+                />
+              </Reveal>
+              <Reveal className="space-y-6 order-1 md:order-2">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
                   Our Philosophy
                 </p>
@@ -256,8 +272,8 @@ export default function Index() {
                   ))}
                 </div>
               </Reveal>
-              <div className="flex flex-col md:flex-col-reverse items-center">
-                <Reveal className="mb-8 md:mt-12">
+              {/* <div className="flex flex-col md:flex-col-reverse items-center"> */}
+              {/* <Reveal className="">
                   <Link
                     to="/menu"
                     className={cn(
@@ -267,8 +283,8 @@ export default function Index() {
                   >
                     Explore Our Menu
                   </Link>
-                </Reveal>
-                <div className="grid gap-4 sm:grid-cols-2">
+                </Reveal> */}
+              {/* <div className="grid gap-4 sm:grid-cols-2">
                   <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
                     <ImageOptimized
                       src={escargotImageWebp}
@@ -296,114 +312,121 @@ export default function Index() {
                       loading="lazy"
                     />
                   </Reveal>
-                </div>
-              </div>
+                </div> */}
+              {/* </div> */}
             </div>
           </div>
         </section>
 
         <section
           id="wine"
-          className="scroll-mt-[30px] md:scroll-mt-[75px] relative overflow-hidden bg-brand-navy py-24 md:py-30 lg:py-40 text-brand-cream"
+          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-navy py-24 md:py-30 lg:py-20 text-brand-cream"
         >
-          <div
-            className="absolute inset-0 opacity-70"
-            style={backgroundStyle}
-          />
-          <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 md:flex-row md:items-center md:px-8">
-            <Reveal className="space-y-6 md:w-3/5">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
-                Our Wine Cellar
-              </p>
-              <h2 className="text-3xl md:text-4xl">
-                Our passion for wine honors artisan winemakers and terroir
-                distinctions
-              </h2>
-              <p className="text-base leading-relaxed text-brand-cream/80">
-                Our wine list features over 3,000 carefully selected references.
-                A tribute to artisan winemakers, devoted to their craft and
-                their land. Authentic terroir wines, chosen to elevate every
-                dish and every moment.
-              </p>
-              <div className="grid gap-6 sm:grid-cols-2">
-                <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
-                  <div className="flex items-center gap-4">
-                    <Wine
-                      className="h-10 w-10 text-brand-gold"
+          <div className="mx-auto max-w-6xl px-4 md:px-8">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <Reveal className="order-2 md:order-1">
+                <ImageOptimized
+                  src={jacquesAndWineImageWebp}
+                  fallbackSrc={jacquesAndWineImage}
+                  alt="Jacques Cariot showcasing Bleu Provence wines"
+                  className="w-full max-h-[500px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
+                  loading="lazy"
+                />
+                <div className="flex flex-col gap-4 items-center mt-6">
+                  <a
+                    href={WINE_LIST_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonSecondary,
+                      "text-brand-gold border-brand-gold",
+                    )}
+                  >
+                    Check Our Wine List
+                    <SquareArrowOutUpRight
+                      className="h-4 w-4 mt-1"
                       aria-hidden="true"
                     />
-                    <div>
-                      <p className="text-2xl font-semibold text-brand-gold">
-                        3,000+
-                      </p>
-                      <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
-                        Wine references
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-                <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
-                  <div className="flex items-center gap-4">
-                    <Sparkles
-                      className="h-10 w-10 text-brand-gold"
+                  </a>
+                  <a
+                    href="https://www.bleuprovencefinewines.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonSecondary,
+                      "text-brand-gold border-brand-gold",
+                    )}
+                  >
+                    Shop Wine Online
+                    <SquareArrowOutUpRight
+                      className="h-4 w-4 mt-1"
                       aria-hidden="true"
                     />
-                    <div>
-                      <p className="text-2xl font-semibold text-brand-gold">
-                        Artisan Domaines
-                      </p>
-                      <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
-                        Curated terroirs
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              </div>
-            </Reveal>
-            <Reveal className="md:w-2/5 flex flex-col items-center">
-              <div className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur mb-8 md:mb-0">
-                <h3 className="text-3xl font-semibold text-brand-gold">
-                  Wine Award Legacy
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-brand-cream/80">
-                  For 20 years since 2005, our restaurant has been honored with
-                  prestigious wine awards, celebrating our curated selection of
-                  rare vintages and organic Provence wines. Our sommeliers craft
-                  exquisite food and wine pairings that elevate the essence of
-                  our cuisine.
+                  </a>
+                </div>
+              </Reveal>
+              <div className="space-y-6 order-1 md:order-2">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
+                  Our Wine Cellar
                 </p>
+                <h2 className="text-3xl md:text-4xl">
+                  Our passion for wine honors artisan winemakers and terroir
+                  distinctions
+                </h2>
+                <p className="text-base leading-relaxed text-brand-cream/80">
+                  Our wine list features over 3,000 carefully selected
+                  references. A tribute to artisan winemakers, devoted to their
+                  craft and their land. Authentic terroir wines, chosen to
+                  elevate every dish and every moment.
+                </p>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
+                    <div className="flex items-center gap-4">
+                      <Wine
+                        className="h-10 w-10 text-brand-gold"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-2xl font-semibold text-brand-gold">
+                          3,000+
+                        </p>
+                        <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
+                          Wine references
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                  <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
+                    <div className="flex items-center gap-4">
+                      <Sparkles
+                        className="h-10 w-10 text-brand-gold"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-2xl font-semibold text-brand-gold">
+                          Artisan Domaines
+                        </p>
+                        <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
+                          Curated terroirs
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                </div>
+                <Reveal className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
+                  <h3 className="text-3xl font-semibold text-brand-gold">
+                    Wine Award Legacy
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-brand-cream/80">
+                    For 20 years since 2005, our restaurant has been honored
+                    with prestigious wine awards, celebrating our curated
+                    selection of rare vintages and organic Provence wines. Our
+                    sommeliers craft exquisite food and wine pairings that
+                    elevate the essence of our cuisine.
+                  </p>
+                </Reveal>
               </div>
-              <a
-                href={WINE_LIST_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonSecondary,
-                  "text-brand-gold border-brand-gold my-5 lg:mt-10",
-                )}
-              >
-                Check Our Wine List
-                <SquareArrowOutUpRight
-                  className="h-4 w-4 mt-1"
-                  aria-hidden="true"
-                />
-              </a>
-              <a
-                href="https://www.bleuprovencefinewines.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonSecondary,
-                  "text-brand-gold border-brand-gold",
-                )}
-              >
-                Shop Wine Online
-                <SquareArrowOutUpRight
-                  className="h-4 w-4 mt-1"
-                  aria-hidden="true"
-                />
-              </a>
-            </Reveal>
+            </div>
           </div>
         </section>
 
@@ -525,3 +548,4 @@ export default function Index() {
     </>
   );
 }
+
