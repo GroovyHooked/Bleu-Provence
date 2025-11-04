@@ -28,6 +28,12 @@ export default {
       fontFamily: {
         sans: ["Lato", "Inter", "sans-serif"],
         display: ["Playfair Display", "serif"],
+        zilla: ["Zilla Slab", "serif"],
+        archivo_Black: ["Archivo Black", "sans-serif"],
+        josefin: ["Josefin Sans", "sans-serif"],
+        nunito: ["Nunito Sans", "sans-serif"],
+        quicksand: ["Quicksand", "sans-serif"],
+        varela: ["Varela Round", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -143,13 +149,13 @@ export default {
           letterSpacing: "0.02em",
         },
         ".text-neutral": {
-          color: "#1F2937", 
+          color: "#1F2937",
           fontWeight: "600",
         },
         ".text-header": {
           color: "#5D83C6",
           fontWeight: "600",
-        }
+        },
       };
       addUtilities(newUtilities, ["responsive", "hover"]);
     },
