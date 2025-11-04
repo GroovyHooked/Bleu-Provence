@@ -8,8 +8,8 @@ import { buttonBase } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { RESY_LINK } from "@/constants/contact";
 import { useIsMobile } from "@/hooks/use-mobile";
-import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo.png";
-import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo.webp";
+import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo-dark.png";
+import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo-dark.webp";
 
 export const Header = ({ isTopbarSliderVisible }) => {
   const isMobile = useIsMobile();
