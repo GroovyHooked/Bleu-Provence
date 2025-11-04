@@ -44,8 +44,7 @@ export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }
       <div
         className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
         onClick={() => {
-          setIsTopbarSliderVisible(true)
-          window.location.reload();
+          setIsTopbarSliderVisible(false);
         }}
       >
         <X className="h-5 w-5 h-full hover:text-brand-gold" />

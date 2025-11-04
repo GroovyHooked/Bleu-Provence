@@ -31,16 +31,16 @@ const App = () => {
     }
   }, []);
 
-  const handleTopbarSliderClose = (isClosed: boolean) => {
-    setIsTopbarSliderVisible(!isClosed);
-    if (isClosed) {
+  const handleSetTopbarSliderVisible = (visible: boolean) => {
+    setIsTopbarSliderVisible(visible);
+    if (!visible) {
       // When closed, store in sessionStorage
       sessionStorage.setItem('topbarSliderClosed', 'true');
     }
   };
 
   return (
-    <TopbarSliderContext.Provider value={{ isTopbarSliderVisible, setIsTopbarSliderVisible: handleTopbarSliderClose }}>
+    <TopbarSliderContext.Provider value={{ isTopbarSliderVisible, setIsTopbarSliderVisible: handleSetTopbarSliderVisible }}>
       <QueryClientProvider client={queryClient}>
         <SpeedInsights />
         <TooltipProvider>
