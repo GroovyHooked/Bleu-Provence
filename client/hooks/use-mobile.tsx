@@ -3,25 +3,40 @@ import * as React from "react";
 const MOBILE_BREAKPOINT = 768;
 const TABLET_BREAKPOINT = 1024;
 
-export function useWhichDevice() {
-  // useIsMobile
-  const [deviceType, setDeviceType] = React.useState<{
-    isMobile: boolean;
-    isTablet: boolean;
-    isDesktop: boolean;
-  }>(() => {
-    if (typeof window === "undefined")
+type DeviceType = {
+  isMobile: boolean;
+  isTablet: boolean;
+  isDesktop: boolean;
+};
+
+export function useWhichDevice(): DeviceType {
+  const getDeviceType = (): DeviceType => {
+    if (typeof window === "undefined" || typeof navigator === "undefined") {
       return { isMobile: false, isTablet: false, isDesktop: true };
+    }
 
     const width = window.innerWidth;
-    return {
-      isMobile: width < MOBILE_BREAKPOINT,
-      isTablet: width >= MOBILE_BREAKPOINT && width < TABLET_BREAKPOINT,
-      isDesktop: width >= TABLET_BREAKPOINT,
-    };
-  });
+    const ua = navigator.userAgent;
+
+    const isMobileUA = /Mobi|Android|iPhone/i.test(ua);
+    const isTabletUA = /Tablet|iPad/i.test(ua);
+
+    const isMobileWidth = width < MOBILE_BREAKPOINT;
+    const isTabletWidth =
+      width >= MOBILE_BREAKPOINT && width < TABLET_BREAKPOINT;
+
+    const isMobile = isMobileUA || isMobileWidth;
+    const isTablet = isTabletUA || (!isMobileUA && isTabletWidth);
+    const isDesktop = !isMobile && !isTablet;
+
+    return { isMobile, isTablet, isDesktop };
+  };
+
+  const [deviceType, setDeviceType] = React.useState<DeviceType>(getDeviceType);
 
   React.useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const mobileQuery = window.matchMedia(
       `(max-width: ${MOBILE_BREAKPOINT - 1}px)`,
     );
@@ -32,23 +47,15 @@ export function useWhichDevice() {
       `(min-width: ${TABLET_BREAKPOINT}px)`,
     );
 
-    const handleChange = () => {
-      const width = window.innerWidth;
-      setDeviceType({
-        isMobile: width < MOBILE_BREAKPOINT,
-        isTablet: width >= MOBILE_BREAKPOINT && width < TABLET_BREAKPOINT,
-        isDesktop: width >= TABLET_BREAKPOINT,
-      });
-    };
+    const handleChange = () => setDeviceType(getDeviceType());
 
-    // Listen to all queries
-    [mobileQuery, tabletQuery, desktopQuery].forEach((query) => {
-      if (query.addEventListener) {
-        query.addEventListener("change", handleChange);
-      } else {
-        query.addListener(handleChange);
-      }
-    });
+    handleChange(); // Ensure correct initial value
+
+    [mobileQuery, tabletQuery, desktopQuery].forEach((query) =>
+      query.addEventListener
+        ? query.addEventListener("change", handleChange)
+        : query.addListener(handleChange),
+    );
 
     return () => {
       [mobileQuery, tabletQuery, desktopQuery].forEach((query) => {
@@ -66,6 +73,5 @@ export function useWhichDevice() {
 
 // Backward compatibility function
 export function useIsMobile() {
-  const { isMobile } = useWhichDevice();
-  return isMobile;
+  return useWhichDevice().isMobile;
 }
