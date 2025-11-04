@@ -3,19 +3,20 @@ export const background = (
   webpImage?: string,
   fallbackImage?: string,
   deviceType?:
-    | { isMobile: boolean; isTablet: boolean; isDesktop: boolean }
+    | { isMobile: boolean; isTablet: boolean; isDesktop: boolean; isLandscape: boolean; isPortrait: boolean }
     | undefined,
   opacity1: number = 0.75, // 0.75
   opacity2: number = 0.82, // 0.82
 ) => {
   if (isImageDisplayed) {
+    // Disable backgroundAttachment on mobile, tablet, or landscape orientation
+    const shouldUseFixed = deviceType?.isDesktop && deviceType?.isPortrait;
+
     return {
       backgroundImage: `linear-gradient(rgba(12, 23, 45, ${opacity1}), rgba(12, 23, 45, ${opacity2})), url(${webpImage}), url(${fallbackImage})`,
       backgroundSize: "cover" as const,
       backgroundPosition: "center" as const,
-      ...(deviceType?.isMobile || deviceType?.isTablet
-        ? { objectFit: "contain" }
-        : { backgroundAttachment: "fixed" as const }),
+      ...(shouldUseFixed ? { backgroundAttachment: "fixed" as const } : {}),
     };
   } else {
     return {

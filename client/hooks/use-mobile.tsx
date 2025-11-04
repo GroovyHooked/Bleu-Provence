@@ -7,15 +7,18 @@ type DeviceType = {
   isMobile: boolean;
   isTablet: boolean;
   isDesktop: boolean;
+  isLandscape: boolean;
+  isPortrait: boolean;
 };
 
 export function useWhichDevice(): DeviceType {
   const getDeviceType = (): DeviceType => {
     if (typeof window === "undefined" || typeof navigator === "undefined") {
-      return { isMobile: false, isTablet: false, isDesktop: true };
+      return { isMobile: false, isTablet: false, isDesktop: true, isLandscape: true, isPortrait: false };
     }
 
     const width = window.innerWidth;
+    const height = window.innerHeight;
     const ua = navigator.userAgent;
 
     const isMobileUA = /Mobi|Android|iPhone/i.test(ua);
@@ -29,7 +32,10 @@ export function useWhichDevice(): DeviceType {
     const isTablet = isTabletUA || (!isMobileUA && isTabletWidth);
     const isDesktop = !isMobile && !isTablet;
 
-    return { isMobile, isTablet, isDesktop };
+    const isLandscape = width > height;
+    const isPortrait = !isLandscape;
+
+    return { isMobile, isTablet, isDesktop, isLandscape, isPortrait };
   };
 
   const [deviceType, setDeviceType] = React.useState<DeviceType>(getDeviceType);
@@ -57,6 +63,10 @@ export function useWhichDevice(): DeviceType {
         : query.addListener(handleChange),
     );
 
+    // Listen to orientation changes and resize events
+    window.addEventListener("orientationchange", handleChange);
+    window.addEventListener("resize", handleChange);
+
     return () => {
       [mobileQuery, tabletQuery, desktopQuery].forEach((query) => {
         if (query.removeEventListener) {
@@ -65,8 +75,11 @@ export function useWhichDevice(): DeviceType {
           query.removeListener(handleChange);
         }
       });
+      window.removeEventListener("orientationchange", handleChange);
+      window.removeEventListener("resize", handleChange);
     };
   }, []);
+  console.log(deviceType);
 
   return deviceType;
 }
