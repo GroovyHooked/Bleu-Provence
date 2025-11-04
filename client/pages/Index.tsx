@@ -33,8 +33,8 @@ import escargotImage from "../assets/images/Escargot-small.jpg";
 import escargotImageWebp from "../assets/images/Escargot-small.webp";
 import cake from "../assets/images/cake-desktop.jpg";
 import cakeWebp from "../assets/images/cake-desktop.webp";
-import logoImage from "../assets/images/logo_bleu_provence.png";
-import logoImageWebp from "../assets/images/logo_bleu_provence.webp";
+import logoImage from "../assets/images/logo_bleu_provence-dark.png";
+import logoImageWebp from "../assets/images/logo_bleu_provence-dark.webp";
 import familyImage from "../assets/images/Kevin_Clement-small.jpg";
 import familyImageWebp from "../assets/images/Kevin_Clement-small.webp";
 
