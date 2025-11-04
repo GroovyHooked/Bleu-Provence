@@ -27,12 +27,12 @@ import heroImage from "../assets/images/Bouillabaisse.jpg";
 import heroImageWebp from "../assets/images/Bouillabaisse.webp";
 import heroImageMobile from "../assets/images/Bouillabaisse-mobile.jpg";
 import heroImageWebpMobile from "../assets/images/Bouillabaisse-mobile.webp";
-import table from "../assets/images/table.jpg";
-import tableWebp from "../assets/images/table.webp";
+import pate from "../assets/images/pate.jpg";
+import pateWebp from "../assets/images/pate.webp";
 import escargotImage from "../assets/images/Escargot-small.jpg";
 import escargotImageWebp from "../assets/images/Escargot-small.webp";
-import cake from "../assets/images/cake-desktop.jpg";
-import cakeWebp from "../assets/images/cake-desktop.webp";
+import tartare from "../assets/images/tartare.jpg";
+import tartareWebp from "../assets/images/tartare.webp";
 import logoImage from "../assets/images/logo_bleu_provence-dark.png";
 import logoImageWebp from "../assets/images/logo_bleu_provence-dark.webp";
 import familyImage from "../assets/images/Kevin_Clement-small.jpg";
@@ -278,8 +278,8 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={tableWebp}
-                      fallbackSrc={table}
+                      src={pateWebp}
+                      fallbackSrc={pate}
                       alt="Fresh produce harvested for Bleu Provence cuisine"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
@@ -287,8 +287,8 @@ export default function Index() {
                   </Reveal>
                   <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
                     <ImageOptimized
-                      src={cakeWebp}
-                      fallbackSrc={cake}
+                      src={tartareWebp}
+                      fallbackSrc={tartare}
                       alt="Fresh herbs used in Bleu Provence dishes"
                       className="h-full w-full rounded-2xl object-cover"
                       loading="lazy"
