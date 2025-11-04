@@ -17,7 +17,7 @@ export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 4000); // Change slide every 3 seconds
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [slides.length]);
@@ -31,12 +31,12 @@ export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }
     >
       <div className="relative h-8">
         <div
-          className="absolute top-0 left-0 w-full flex transition-transform duration-500 ease-in-out"
+          className="absolute top-0 left-0 w-full flex transition-transform duration-700 ease-in-out"
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
           {slides.map((slide, index) => (
             <div key={index} className="flex-shrink-0 w-full text-center px-4">
-              <span className="text-sm font-medium">{slide}</span>
+              <span className="text-sm font-800 font-josefin">{slide}</span>
             </div>
           ))}
         </div>

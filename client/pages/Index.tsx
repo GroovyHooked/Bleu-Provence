@@ -96,7 +96,7 @@ export default function Index() {
               />
             </Reveal>
             <Reveal className="flex items-center gap-4 text-sm uppercase md:mb-4 text-brand-gold">
-              <p className="text-[0.7rem] font-[500] uppercase tracking-[0.18em] text-brand-cream drop-shadow-lg">
+              <p className="text-[0.7rem] font-[500] uppercase tracking-[0.25em] text-brand-cream drop-shadow-lg">
                 Cariot Family · Since 1999
               </p>
             </Reveal>
@@ -110,8 +110,10 @@ export default function Index() {
             )}
           >
             <Reveal className="mb-4">
-              <h1 className="text-md md:text-lg font-[600] tracking-[0.1em] px-6">
-                Authentic French Restaurant in Naples, FL
+              <h1 className="text-md md:text-lg font-varela font-[600] tracking-[0.1em] px-6 text-white sr-only">
+                Authentic French Bistro in Naples
+                <br />
+                Florida
               </h1>
             </Reveal>
           </div>
