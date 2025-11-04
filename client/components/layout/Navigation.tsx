@@ -31,22 +31,20 @@ export const Navigation = ({
   handleNav,
   isTopbarSliderVisible,
 }: NavigationProps) => {
-  if (!isOpen) return null;
-
   const isMobile = variant === "mobile";
 
   const containerClasses = cn(
     isMobile
-      ? "md:hidden"
-      : isTopbarSliderVisible 
+      ? "md:hidden transition-all duration-700"
+      : isTopbarSliderVisible
         ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden"
         : "fixed inset-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden",
     isOpen
       ? isMobile
-        ? "pointer-events-auto visible opacity-100"
+        ? "opacity-100 visible"
         : "translate-x-0"
       : isMobile
-        ? "pointer-events-none invisible opacity-0"
+        ? "opacity-0 invisible"
         : "-translate-x-full",
   );
 
@@ -95,9 +93,17 @@ export const Navigation = ({
 
         {/* Navigation items */}
         <nav className={cn(navClasses, "z-20")}>
-          <ul className={isMobile ? "flex flex-col" : "space-y-4"}>
+          <ul
+            className={cn(
+              "duration-700 overflow-hidden transition-all",
+              isMobile ? "flex flex-col" : "space-y-4",
+            )}
+          >
             {navItems.map((item, index) => (
-              <li className={cn(isMobile && "py-2 z-20")} key={item.href}>
+              <li
+                className={cn("duration-700", isMobile && "py-2 z-20")}
+                key={item.href}
+              >
                 <Link
                   key={item.href}
                   to={item.href}
@@ -132,6 +138,7 @@ export const Navigation = ({
               rel="noopener noreferrer"
               onClick={onClose}
               className={cn(
+                "duration-700",
                 buttonBase,
                 isMobile
                   ? "gap-2 bg-brand-gold text-brand-navy hover:text-white"
@@ -150,6 +157,7 @@ export const Navigation = ({
               rel="noopener noreferrer"
               onClick={onClose}
               className={cn(
+                "duration-700",
                 buttonBase,
                 isMobile
                   ? "gap-2 border border-brand-gold text-brand-cream"
@@ -169,7 +177,7 @@ export const Navigation = ({
               onClick={onClose}
               className={cn(
                 buttonBase,
-                "bg-brand-navy",
+                "bg-brand-navy duration-700",
                 isMobile
                   ? "gap-2 border bg-brand-navy border-white text-brand-cream"
                   : "gap-2 border bg-brand-navy border-white text-brand-cream hover:bg-brand-gold/10 w-full justify-center",

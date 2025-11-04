@@ -143,10 +143,10 @@ export const Header = ({ isTopbarSliderVisible }) => {
       aria-label="Site header"
       className={cn(
         isScrolled || location.pathname !== "/"
-          ? "fixed inset-x-0 top-0 z-50 transition-colors duration-500 h-[75px] bg-brand-header"
+          ? "fixed inset-x-0 top-0 z-50 transition-all duration-700 h-[75px] bg-brand-header opacity-100 visible"
           : isMenuOpen && isMobile
-            ? "fixed inset-x-0 top-0 z-50 bg-brand-header"
-            : "fixed inset-x-0 top-0 z-50 bg-transparent",
+            ? "fixed inset-x-0 top-0 z-50 transition-all duration-700 bg-brand-header opacity-100 visible"
+            : "fixed inset-x-0 top-0 z-50 transition-all duration-700 bg-transparent",
         isTopbarSliderVisible && "mt-10",
       )}
     >
