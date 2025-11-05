@@ -91,28 +91,18 @@ export default function Index(): JSX.Element {
               </p>
             </Reveal>
           </div>
-          <div
-            className={cn(
-              "absolute left-0 right-0 text-center text-brand-cream",
-              isTopbarSliderVisible
-                ? "bottom-14 md:bottom-20"
-                : "bottom-8 md:bottom-24",
-            )}
-          >
-            <Reveal className="mb-4">
-              <h1 className="text-md md:text-lg font-varela font-[600] tracking-[0.1em] px-6 text-white sr-only">
-                Authentic French Bistro in Naples
-                <br />
-                Florida
-              </h1>
-            </Reveal>
-          </div>
+          <h1 className="sr-only">Authentic French Bistro in Naples Florida</h1>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
         </section>
 
         <section
           id="our-story"
-          className="scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-cream/60 py-20"
+          className={cn(
+            "bg-brand-cream/60 py-20",
+            isTopbarSliderVisible
+              ? "scroll-mt-[60px] md:scroll-mt-[95px]"
+              : "scroll-mt-[30px] md:scroll-mt-[75px]",
+          )}
         >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
@@ -181,7 +171,12 @@ export default function Index(): JSX.Element {
 
         <section
           id="philosophy"
-          className="scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-cream py-20"
+          className={cn(
+            "bg-brand-cream py-20",
+            isTopbarSliderVisible
+              ? "scroll-mt-[60px] md:scroll-mt-[95px]"
+              : "scroll-mt-[30px] md:scroll-mt-[75px]",
+          )}
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 md:grid-cols-2 md:px-8 md:gap-20 pb-20">
@@ -262,7 +257,12 @@ export default function Index(): JSX.Element {
 
         <section
           id="wine"
-          className="scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-navy py-24 md:py-30 text-brand-cream"
+          className={cn(
+            "scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-navy py-24 md:py-30 text-brand-cream",
+            isTopbarSliderVisible
+              ? "scroll-mt-[60px] md:scroll-mt-[95px]"
+              : "scroll-mt-[30px] md:scroll-mt-[75px]",
+          )}
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -280,7 +280,7 @@ export default function Index(): JSX.Element {
                   craft and their land. Authentic terroir wines, chosen to
                   elevate every dish and every moment.
                 </p>
-                <div className="flex flex-col md:flex-row gap-4 items-center mt-6 justify-center">
+                <div className="flex flex-col md:flex-row gap-4  mt-6 items-center justify-center md-lg:justify-between xl:px-6">
                   <a
                     href={WINE_LIST_LINK}
                     target="_blank"
@@ -290,7 +290,7 @@ export default function Index(): JSX.Element {
                       "text-brand-gold border-brand-gold text-center",
                     )}
                   >
-                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[120px] lg:min-w-[150px]">
+                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[110px] lg:min-w-[150px]">
                       <span>Check Our</span>
                       <span>Wine List</span>
                     </div>
@@ -308,7 +308,7 @@ export default function Index(): JSX.Element {
                       "text-brand-gold border-brand-gold text-center",
                     )}
                   >
-                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[120px] lg:min-w-[150px]">
+                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[110px] lg:min-w-[150px]">
                       <span>Shop Wine</span>
                       <span>Online</span>
                     </div>
