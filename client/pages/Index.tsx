@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
 import {
   CircleParking,
   Clock,
@@ -29,10 +28,6 @@ import heroImageMobile from "../assets/images/Bouillabaisse-mobile.jpg";
 import heroImageWebpMobile from "../assets/images/Bouillabaisse-mobile.webp";
 import pate from "../assets/images/pate.jpg";
 import pateWebp from "../assets/images/pate.webp";
-import escargotImage from "../assets/images/Escargot-small.jpg";
-import escargotImageWebp from "../assets/images/Escargot-small.webp";
-import tartare from "../assets/images/tartare.jpg";
-import tartareWebp from "../assets/images/tartare.webp";
 import logoImage from "../assets/images/logo_bleu_provence-dark.png";
 import logoImageWebp from "../assets/images/logo_bleu_provence-dark.webp";
 import familyImage from "../assets/images/Kevin_Clement-small.jpg";
@@ -73,7 +68,7 @@ export default function Index() {
       <PageLayout>
         <section
           id="home"
-          className="scroll-mt-[75px] relative flex min-h-[100vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+          className="scroll-mt-[75px] relative flex min-h-screen items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
             <ImageOptimized
@@ -89,19 +84,19 @@ export default function Index() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
-          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 mt-[-100px]">
+          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 -mt-24">
             <Reveal className="">
               <ImageOptimized
                 src={logoImageWebp}
                 fallbackSrc={logoImage}
                 alt="Bleu Provence Logo"
-                className="w-full max-w-[700px] h-auto rounded-2xl object-cover mr-10"
+                className="w-full max-w-[700px] h-auto rounded-2xl object-cover"
                 loading="eager"
                 fetchPriority="high"
                 isLCP={isOnHomePage()}
               />
             </Reveal>
-            <Reveal className="flex items-center gap-4 text-sm uppercase md:mb-4 text-brand-gold">
+            <Reveal className="flex items-center gap-4 text-sm uppercase text-brand-gold">
               <p className="text-[0.7rem] font-[500] uppercase tracking-[0.25em] text-brand-cream drop-shadow-lg">
                 Cariot Family · Since 1999
               </p>
@@ -128,7 +123,7 @@ export default function Index() {
 
         <section
           id="our-story"
-          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream/60 py-20"
+          className="scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-cream/60 py-20"
         >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
@@ -188,7 +183,7 @@ export default function Index() {
                 src={familyImageWebp}
                 fallbackSrc={familyImage}
                 alt="The Cariot family at Bleu Provence with smiles and warmth"
-                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[4/4]"
+                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-square"
                 loading="lazy"
               />
             </Reveal>
@@ -197,7 +192,7 @@ export default function Index() {
 
         <section
           id="philosophy"
-          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-cream py-20"
+          className="scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-cream py-20"
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 md:grid-cols-2 md:px-8 md:gap-20 pb-20">
@@ -272,55 +267,14 @@ export default function Index() {
                   ))}
                 </div>
               </Reveal>
-              {/* <div className="flex flex-col md:flex-col-reverse items-center"> */}
-              {/* <Reveal className="">
-                  <Link
-                    to="/menu"
-                    className={cn(
-                      buttonSecondary,
-                      "text-brand-navy border-brand-gold",
-                    )}
-                  >
-                    Explore Our Menu
-                  </Link>
-                </Reveal> */}
-              {/* <div className="grid gap-4 sm:grid-cols-2">
-                  <Reveal className="rounded-3xl bg-white/60 p-4 shadow-lg">
-                    <ImageOptimized
-                      src={escargotImageWebp}
-                      fallbackSrc={escargotImage}
-                      alt="Fine dining dish plated with precision at Bleu Provence"
-                      className="h-full w-full rounded-2xl object-cover"
-                      loading="lazy"
-                    />
-                  </Reveal>
-                  <Reveal className="row-span-2 rounded-3xl bg-white/40 p-4 shadow-lg">
-                    <ImageOptimized
-                      src={pateWebp}
-                      fallbackSrc={pate}
-                      alt="Fresh produce harvested for Bleu Provence cuisine"
-                      className="h-full w-full rounded-2xl object-cover"
-                      loading="lazy"
-                    />
-                  </Reveal>
-                  <Reveal className="rounded-3xl bg-white/40 p-4 shadow-lg">
-                    <ImageOptimized
-                      src={tartareWebp}
-                      fallbackSrc={tartare}
-                      alt="Fresh herbs used in Bleu Provence dishes"
-                      className="h-full w-full rounded-2xl object-cover"
-                      loading="lazy"
-                    />
-                  </Reveal>
-                </div> */}
-              {/* </div> */}
+              
             </div>
           </div>
         </section>
 
         <section
           id="wine"
-          className="scroll-mt-[30px] md:scroll-mt-[75px] bg-brand-navy py-24 md:py-30 lg:py-20 text-brand-cream"
+          className="scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-navy py-24 md:py-30 text-brand-cream"
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="grid md:grid-cols-2 gap-12 items-center">
