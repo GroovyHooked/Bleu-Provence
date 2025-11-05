@@ -268,7 +268,6 @@ export default function Index(): JSX.Element {
                   ))}
                 </div>
               </Reveal>
-              
             </div>
           </div>
         </section>
@@ -279,48 +278,7 @@ export default function Index(): JSX.Element {
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="grid md:grid-cols-2 gap-12 items-center">
-              <Reveal className="order-2 md:order-1">
-                <ImageOptimized
-                  src={jacquesAndWineImageWebp}
-                  fallbackSrc={jacquesAndWineImage}
-                  alt="Jacques Cariot showcasing Bleu Provence wines"
-                  className="w-full max-h-[500px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
-                  loading="lazy"
-                />
-                <div className="flex flex-col gap-4 items-center mt-6">
-                  <a
-                    href={WINE_LIST_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      buttonSecondary,
-                      "text-brand-gold border-brand-gold",
-                    )}
-                  >
-                    Check Our Wine List
-                    <SquareArrowOutUpRight
-                      className="h-4 w-4 mt-1"
-                      aria-hidden="true"
-                    />
-                  </a>
-                  <a
-                    href="https://www.bleuprovencefinewines.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      buttonSecondary,
-                      "text-brand-gold border-brand-gold",
-                    )}
-                  >
-                    Shop Wine Online
-                    <SquareArrowOutUpRight
-                      className="h-4 w-4 mt-1"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </div>
-              </Reveal>
-              <div className="space-y-6 order-1 md:order-2">
+              <div className="space-y-6 h-full">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
                   Our Wine Cellar
                 </p>
@@ -334,11 +292,74 @@ export default function Index(): JSX.Element {
                   craft and their land. Authentic terroir wines, chosen to
                   elevate every dish and every moment.
                 </p>
+                <div className="flex flex-col md:flex-row gap-4 items-center mt-6 justify-center">
+                  <a
+                    href={WINE_LIST_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonSecondary,
+                      "text-brand-gold border-brand-gold text-center",
+                    )}
+                  >
+                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[120px] lg:min-w-[150px]">
+                      <span>Check Our</span>
+                      <span>Wine List</span>
+                    </div>
+                    <SquareArrowOutUpRight
+                      className="h-4 w-4 mt-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                  <a
+                    href="https://www.bleuprovencefinewines.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonSecondary,
+                      "text-brand-gold border-brand-gold text-center",
+                    )}
+                  >
+                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[120px] lg:min-w-[150px]">
+                      <span>Shop Wine</span>
+                      <span>Online</span>
+                    </div>
+
+                    <SquareArrowOutUpRight
+                      className="h-4 w-4 mt-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+
+                <Reveal className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
+                  <h3 className="text-3xl font-semibold text-brand-gold">
+                    Wine Award Legacy
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-brand-cream/80">
+                    For 20 years since 2005, our restaurant has been honored
+                    with prestigious wine awards, celebrating our curated
+                    selection of rare vintages and organic Provence wines. Our
+                    sommeliers craft exquisite food and wine pairings that
+                    elevate the essence of our cuisine.
+                  </p>
+                </Reveal>
+              </div>
+              <div className="flex flex-col-reverse md:flex-col gap-10 h-full justify-center">
+                <Reveal>
+                  <ImageOptimized
+                    src={jacquesAndWineImageWebp}
+                    fallbackSrc={jacquesAndWineImage}
+                    alt="Jacques Cariot showcasing Bleu Provence wines"
+                    className="w-full max-h-[700px] md-lg:max-h-[500px] lg:max-h-[400px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
+                    loading="lazy"
+                  />
+                </Reveal>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
                     <div className="flex items-center gap-4">
                       <Wine
-                        className="h-10 w-10 text-brand-gold"
+                        className="h-10 w-10 text-brand-gold md:hidden lg:block"
                         aria-hidden="true"
                       />
                       <div>
@@ -354,7 +375,7 @@ export default function Index(): JSX.Element {
                   <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6">
                     <div className="flex items-center gap-4">
                       <Sparkles
-                        className="h-10 w-10 text-brand-gold"
+                        className="h-10 w-10 text-brand-gold md:hidden lg:block"
                         aria-hidden="true"
                       />
                       <div>
@@ -368,18 +389,6 @@ export default function Index(): JSX.Element {
                     </div>
                   </Reveal>
                 </div>
-                <Reveal className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
-                  <h3 className="text-3xl font-semibold text-brand-gold">
-                    Wine Award Legacy
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-brand-cream/80">
-                    For 20 years since 2005, our restaurant has been honored
-                    with prestigious wine awards, celebrating our curated
-                    selection of rare vintages and organic Provence wines. Our
-                    sommeliers craft exquisite food and wine pairings that
-                    elevate the essence of our cuisine.
-                  </p>
-                </Reveal>
               </div>
             </div>
           </div>
@@ -503,4 +512,3 @@ export default function Index(): JSX.Element {
     </>
   );
 }
-
