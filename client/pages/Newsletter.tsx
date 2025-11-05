@@ -16,6 +16,8 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
 import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
+import backgroundJpg from "../assets/images/Background.jpg";
+import backgroundWebp from "../assets/images/Background.webp";
 
 // Interface for newsletter form data
 interface NewsletterFormData {
@@ -69,8 +71,8 @@ export default function Newsletter() {
   });
 
   const backgroundStyle = useMemo<BackgroundStyle>(
-    () => background(!deviceType.isMobile, jaimeWebp, jaime, deviceType),
-    [deviceType, jaimeWebp, jaime],
+    () => background(!deviceType.isMobile, backgroundWebp, backgroundJpg, deviceType),
+    [deviceType, backgroundWebp, backgroundJpg],
   );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

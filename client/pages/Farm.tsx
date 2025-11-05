@@ -22,8 +22,8 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
 import chefBasket from "../assets/images/chef-basket-sombre.jpg";
 import chefBasketWepb from "../assets/images/chef-basket-sombre.webp";
-import harvest from "../assets/images/Harvest.png";
-import harvestWebp from "../assets/images/Harvest.webp";
+import vegetables from "../assets/images/vegetables.jpg";
+import vegetablesWebp from "../assets/images/vegetables.webp";
 import cariotFamily from "../assets/images/CariotFamily_TSG_2020.jpg";
 import cariotFamilyWebp from "../assets/images/CariotFamily_TSG_2020.webp";
 
@@ -41,7 +41,17 @@ export default function Farm() {
       "organic farm, sustainable agriculture, farm-to-table, natural farming, fresh produce, moon cycles, no pesticides",
   });
 
+  const backgroundStyle =
     useMemo <BackgroundStyle>(
+      () =>
+        background(
+          !deviceType.isMobile,
+          vegetablesWebp,
+          vegetables,
+          deviceType,
+        ),
+      [deviceType, vegetablesWebp, vegetables],
+    );
 
   return (
     <>
