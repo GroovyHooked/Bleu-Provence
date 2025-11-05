@@ -4,7 +4,12 @@ import { SquareArrowOutUpRight, X } from "lucide-react";
 import { buttonBase } from "@/constants/buttonStyles";
 import { RESY_LINK } from "@/constants/contact";
 
-const navItems = [
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+const navItems: NavItem[] = [
   { label: "Home", href: "/#home" },
   { label: "Our Story", href: "/#our-story" },
   { label: "Philosophy", href: "/#philosophy" },
@@ -19,10 +24,13 @@ const navItems = [
 interface NavigationProps {
   isOpen: boolean;
   onClose: () => void;
-  variant: "mobile" | "sidebar";
+  variant: NavigationVariant;
   handleNav: (href: string) => void;
   isTopbarSliderVisible?: boolean;
 }
+
+type NavigationVariant = "mobile" | "sidebar";
+
 
 export const Navigation = ({
   isOpen,
@@ -30,7 +38,7 @@ export const Navigation = ({
   variant,
   handleNav,
   isTopbarSliderVisible,
-}: NavigationProps) => {
+}: NavigationProps): JSX.Element => {
   const isMobile = variant === "mobile";
 
   const containerClasses = cn(
@@ -107,7 +115,7 @@ export const Navigation = ({
                 <Link
                   key={item.href}
                   to={item.href}
-                  onClick={(e) => {
+                  onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
                     e.preventDefault();
                     onClose();
                     handleNav(item.href);
@@ -120,7 +128,7 @@ export const Navigation = ({
                     isMobile &&
                       "transition duration-300 hover:text-brand-gold text-white font-normal",
                   )}
-                  style={{ transitionDelay: `${index * 80}ms` }}
+                  style={{ transitionDelay: `${index * 80}ms` } as React.CSSProperties}
                 >
                   {item.label}
                 </Link>
