@@ -16,27 +16,41 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
 import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
-import jaime from "../assets/images/jaime.jpg";
-import jaimeWebp from "../assets/images/jaime.webp";
+
+// Interface for newsletter form data
+interface NewsletterFormData {
+  email: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+}
+
+// Server error response interface
+interface ServerErrorResponse {
+  error?: string;
+}
+
+// Type for the background style returned by background()
+type BackgroundStyle = React.CSSProperties;
 
 export default function Newsletter() {
   const deviceType = useWhichDevice();
   const [searchParams] = useSearchParams();
 
-  const [email1, setEmail] = useState("");
-  const [email2, setEmail2] = useState("");
-  const [phone, setPhone] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
+  const [email1, setEmail1] = useState<string>("");
+  const [email2, setEmail2] = useState<string>("");
+  const [phone, setPhone] = useState<string>("");
+  const [firstName, setFirstName] = useState<string>("");
+  const [lastName, setLastName] = useState<string>("");
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const emailFromUrl = searchParams.get("email");
     if (emailFromUrl) {
-      setEmail(decodeURIComponent(emailFromUrl));
+      setEmail1(decodeURIComponent(emailFromUrl));
       const el = deviceType.isMobile
         ? document.getElementById("newsletter-form")
         : document.getElementById("newsletter-form-section");
@@ -44,7 +58,7 @@ export default function Newsletter() {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
-  }, [searchParams]);
+  }, [searchParams, deviceType.isMobile]);
 
   useDocumentHead({
     title: "Newsletter | Bleu Provence | Stay Updated",
@@ -54,7 +68,7 @@ export default function Newsletter() {
       "Bleu Provence newsletter, restaurant updates, wine specials, French cuisine news, Naples FL dining",
   });
 
-  const backgroundStyle = useMemo(
+  const backgroundStyle = useMemo<BackgroundStyle>(
     () => background(!deviceType.isMobile, jaimeWebp, jaime, deviceType),
     [deviceType, jaimeWebp, jaime],
   );
@@ -72,6 +86,13 @@ export default function Newsletter() {
     }
 
     try {
+      const formData: NewsletterFormData = {
+        email: email1,
+        ...(firstName && { firstName }),
+        ...(lastName && { lastName }),
+        ...(phone && { phone }),
+      };
+
       const response = await fetch(
         "https://bleu-provence-backend.vercel.app/api/newsletter",
         {
@@ -79,24 +100,19 @@ export default function Newsletter() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            email: email1,
-            firstName: firstName || undefined,
-            lastName: lastName || undefined,
-            phone: phone || undefined,
-          }),
+          body: JSON.stringify(formData),
         },
       );
 
       if (!response.ok) {
-        const errorData = await response.json();
+        const errorData: ServerErrorResponse = await response.json();
         throw new Error(errorData.error || "Failed to subscribe");
       }
 
       setIsSubmitted(true);
     } catch (err) {
       // Display the specific error message returned by the server
-      const errorMessage = err.message || "An error occurred while subscribing";
+      const errorMessage = (err instanceof Error ? err.message : "An error occurred while subscribing");
       setError(errorMessage);
     } finally {
       setIsSubmitting(false);
@@ -255,7 +271,7 @@ export default function Newsletter() {
                             name="email"
                             autoComplete="email"
                             value={email1}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail1(e.target.value)}
                             required
                             placeholder="your.email@example.com"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -275,7 +291,7 @@ export default function Newsletter() {
                             name="email"
                             autoComplete="email"
                             value={email2}
-                            onChange={(e) => setEmail2(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail2(e.target.value)}
                             required
                             placeholder="your.email@example.com"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -295,7 +311,7 @@ export default function Newsletter() {
                             name="firstName"
                             autoComplete="given-name"
                             value={firstName}
-                            onChange={(e) => setFirstName(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFirstName(e.target.value)}
                             required
                             placeholder="John"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -315,7 +331,7 @@ export default function Newsletter() {
                             name="lastName"
                             autoComplete="family-name"
                             value={lastName}
-                            onChange={(e) => setLastName(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLastName(e.target.value)}
                             required
                             placeholder="Doe"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -335,7 +351,7 @@ export default function Newsletter() {
                             name="phone"
                             autoComplete="tel"
                             value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value)}
                             placeholder="(555) 123-4567"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
                           />
@@ -385,6 +401,7 @@ export default function Newsletter() {
                           "w-full justify-center",
                           isSubmitting && "opacity-50 cursor-not-allowed",
                         )}
+                        aria-disabled={isSubmitting}
                       >
                         {isSubmitting ? (
                           <>

@@ -25,6 +25,8 @@ import mainDiningImageWebp from "../assets/images/main-dining-room.webp"; // <-
 import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
 import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
 
+// Type for the background style returned by background()
+type BackgroundStyle = React.CSSProperties;
 export default function Spaces() {
   const deviceType = useWhichDevice();
 
@@ -36,10 +38,17 @@ export default function Spaces() {
       "private events, wedding venue, corporate events, private dining, event spaces, Bleu Provence",
   });
 
-  const backgroundStyle = useMemo(
-    () => background(!deviceType.isMobile, wineCellarImageWebp, wineCellarImage, deviceType),
-    [deviceType, wineCellarImageWebp, wineCellarImage],
-  );
+  const backgroundStyle =
+    useMemo <BackgroundStyle>(
+      () =>
+        background(
+          !deviceType.isMobile,
+          wineCellarImageWebp,
+          wineCellarImage,
+          deviceType,
+        ),
+      [deviceType, wineCellarImageWebp, wineCellarImage],
+    );
 
   return (
     <PageLayout>

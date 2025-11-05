@@ -27,6 +27,9 @@ import harvestWebp from "../assets/images/Harvest.webp";
 import cariotFamily from "../assets/images/CariotFamily_TSG_2020.jpg";
 import cariotFamilyWebp from "../assets/images/CariotFamily_TSG_2020.webp";
 
+// Type for the background style returned by background()
+type BackgroundStyle = React.CSSProperties;
+
 export default function Farm() {
   const deviceType = useWhichDevice();
 
@@ -38,10 +41,7 @@ export default function Farm() {
       "organic farm, sustainable agriculture, farm-to-table, natural farming, fresh produce, moon cycles, no pesticides",
   });
 
-  const backgroundStyle = useMemo(
-    () => background(!deviceType.isMobile, harvestWebp, harvest, deviceType),
-    [deviceType, harvestWebp, harvest],
-  );
+    useMemo <BackgroundStyle>(
 
   return (
     <>
