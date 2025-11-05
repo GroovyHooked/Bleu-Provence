@@ -33,14 +33,15 @@ import logoImageWebp from "../assets/images/logo_bleu_provence-dark.webp";
 import familyImage from "../assets/images/Kevin_Clement-small.jpg";
 import familyImageWebp from "../assets/images/Kevin_Clement-small.webp";
 
-export default function Index() {
+export default function Index(): JSX.Element {
   const deviceType = useWhichDevice();
   const { isTopbarSliderVisible } = useTopbarSlider();
 
-  const localBusinessSchema = useMemo(() => businessSchema, [heroImage]);
+  const localBusinessSchema = useMemo(() => businessSchema(), []);
 
-  const isOnHomePage = () => {
-    return location.pathname === "/";
+  const isOnHomePage = (): boolean => {
+    if (typeof window === "undefined") return false;
+    return window.location.pathname === "/";
   };
 
   useDocumentHead({
@@ -53,7 +54,7 @@ export default function Index() {
   });
 
   const backgroundStyle = useMemo(
-    () =>
+    (): React.CSSProperties =>
       background(
         true,
         jacquesAndWineImageWebp,
@@ -201,7 +202,7 @@ export default function Index() {
                 <ImageOptimized
                   src={pateWebp}
                   fallbackSrc={pate}
-                  alt="The Cariot family at Bleu Provence with smiles and warmth"
+                  alt="Fresh pate dish showcasing Bleu Provence's culinary artistry"
                   className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
                   loading="lazy"
                 />
