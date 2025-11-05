@@ -79,7 +79,6 @@ export function useWhichDevice(): DeviceType {
       window.removeEventListener("resize", handleChange);
     };
   }, []);
-  console.log(deviceType);
 
   return deviceType;
 }
