@@ -19,7 +19,6 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import { background } from "@/constants/background";
 import jacquesAndWineImage from "../assets/images/Jacques.jpg";
 import jacquesAndWineImageWebp from "../assets/images/Jacques.webp";
 import heroImage from "../assets/images/Bouillabaisse.jpg";
@@ -52,17 +51,6 @@ export default function Index(): JSX.Element {
     keywords:
       "French restaurant Naples, Bleu Provence, French cuisine Florida, Provence restaurant, farm-to-table Naples, wine cellar, family restaurant, fine dining Naples",
   });
-
-  const backgroundStyle = useMemo(
-    (): React.CSSProperties =>
-      background(
-        true,
-        jacquesAndWineImageWebp,
-        jacquesAndWineImage,
-        deviceType,
-      ),
-    [deviceType, jacquesAndWineImageWebp, jacquesAndWineImage],
-  );
 
   return (
     <>
