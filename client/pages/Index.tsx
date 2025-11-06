@@ -79,7 +79,7 @@ export default function Index(): JSX.Element {
                 src={logoImageWebp}
                 fallbackSrc={logoImage}
                 alt="Bleu Provence Logo"
-                className="w-full max-w-[700px] h-auto rounded-2xl object-cover"
+                className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
                 loading="eager"
                 fetchPriority="high"
                 isLCP={isOnHomePage()}
@@ -98,10 +98,10 @@ export default function Index(): JSX.Element {
         <section
           id="our-story"
           className={cn(
-            "bg-brand-cream/60 py-20",
+            "bg-brand-cream/60 py-20 md:pb-20 md:pt-36",
             isTopbarSliderVisible
-              ? "scroll-mt-[60px] md:scroll-mt-[95px]"
-              : "scroll-mt-[30px] md:scroll-mt-[75px]",
+              ? "scroll-mt-[60px] md:scroll-mt-[55px]"
+              : "scroll-mt-[30px] md:scroll-mt-[25px]",
           )}
         >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
@@ -172,9 +172,9 @@ export default function Index(): JSX.Element {
         <section
           id="philosophy"
           className={cn(
-            "bg-brand-cream py-20",
+            "bg-brand-cream pt-20 pb-16",
             isTopbarSliderVisible
-              ? "scroll-mt-[60px] md:scroll-mt-[95px]"
+              ? "scroll-mt-[60px] md:scroll-mt-[105px]"
               : "scroll-mt-[30px] md:scroll-mt-[65px]",
           )}
         >
@@ -258,7 +258,7 @@ export default function Index(): JSX.Element {
         <section
           id="wine"
           className={cn(
-            "bg-brand-navy py-24 md:py-30 text-brand-cream",
+            "bg-brand-navy py-24 md:py-28 md:py-30 text-brand-cream",
             isTopbarSliderVisible
               ? "scroll-mt-[60px] md:scroll-mt-[65px]"
               : "scroll-mt-[20px] md:scroll-mt-[45px]",
