@@ -1,5 +1,4 @@
-
-interface FacebookLogoProps {
+interface XLogoProps {
   size?: number | string;
   color?: string;
   strokeWidth?: number;
@@ -7,10 +6,10 @@ interface FacebookLogoProps {
   [key: string]: any;
 }
 
-export const FacebookLogo: React.FC<FacebookLogoProps> = ({
+export const XLogo: React.FC<XLogoProps> = ({
   size = 24,
   color = "currentColor",
-  strokeWidth = 2,
+  strokeWidth = 1,
   className = "",
   ...props
 }) => {
@@ -21,8 +20,8 @@ export const FacebookLogo: React.FC<FacebookLogoProps> = ({
       y="0px"
       width={size}
       height={size}
-      viewBox="0 0 30 30"
-      fill="none"
+      viewBox="0 0 32 32"
+      fill="white"
       stroke={color}
       strokeWidth={strokeWidth}
       strokeLinecap="round"
@@ -30,7 +29,7 @@ export const FacebookLogo: React.FC<FacebookLogoProps> = ({
       className={className}
       {...props}
     >
-      <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />{" "}
+      <path d="M18.42,14.009L27.891,3h-2.244l-8.224,9.559L10.855,3H3.28l9.932,14.455L3.28,29h2.244l8.684-10.095,6.936,10.095h7.576l-10.301-14.991h0Zm-3.074,3.573l-1.006-1.439L6.333,4.69h3.447l6.462,9.243,1.006,1.439,8.4,12.015h-3.447l-6.854-9.804h0Z"></path>
     </svg>
   );
 };

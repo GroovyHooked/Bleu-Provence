@@ -4,13 +4,13 @@ import {
   Mail,
   MapPin,
   Phone,
-  Facebook,
-  Instagram,
   Clock,
-  Linkedin,
 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
-import { XLogo } from "../ui/XLogo";
+import { XLogo } from "../ui/XSvg";
+import { Linkedin } from "../ui/LinkedinSvg";
+import { Facebook } from "../ui/FacebookSvg";
+import { Instagram } from "../ui/InstagramSvg";
 export const Footer = () => {
   const navigate = useNavigate();
   const [userEmail, setUserEmail] = useState("");
@@ -67,7 +67,7 @@ export const Footer = () => {
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Linkedin"
               >
-                <Linkedin className="h-6 w-6" />
+                <Linkedin className="h-[25px] w-[25px]" />
               </a>
             </div>
           </div>
