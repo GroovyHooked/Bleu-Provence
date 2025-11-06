@@ -25,8 +25,8 @@ import heroImage from "../assets/images/Bouillabaisse.jpg";
 import heroImageWebp from "../assets/images/Bouillabaisse.webp";
 import heroImageMobile from "../assets/images/Bouillabaisse-mobile.jpg";
 import heroImageWebpMobile from "../assets/images/Bouillabaisse-mobile.webp";
-import pate from "../assets/images/pate.jpg";
-import pateWebp from "../assets/images/pate.webp";
+import coqAuVin from "../assets/images/Coq-au-Vin.jpg";
+import coqAuVinWebp from "../assets/images/Coq-au-Vin.webp";
 import logoImage from "../assets/images/logo_bleu_provence-dark.png";
 import logoImageWebp from "../assets/images/logo_bleu_provence-dark.webp";
 import familyImage from "../assets/images/Kevin_Clement-small.jpg";
@@ -183,8 +183,8 @@ export default function Index(): JSX.Element {
               <Reveal className="relative order-2 md:order-1">
                 <div className="absolute -inset-4 -left-6 -top-8 -right-6 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
                 <ImageOptimized
-                  src={pateWebp}
-                  fallbackSrc={pate}
+                  src={coqAuVinWebp}
+                  fallbackSrc={coqAuVin}
                   alt="Fresh pate dish showcasing Bleu Provence's culinary artistry"
                   className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
                   loading="lazy"
