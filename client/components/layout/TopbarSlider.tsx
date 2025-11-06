@@ -4,11 +4,13 @@ import { X } from "lucide-react";
 
 
 interface TopbarSliderProps {
+  isScrolled: boolean;
   isTopbarSliderVisible: boolean;
   setIsTopbarSliderVisible: (visible: boolean) => void;
 }
 
 export const TopbarSlider = ({
+  isScrolled,
   isTopbarSliderVisible,
   setIsTopbarSliderVisible,
 }: TopbarSliderProps) => {
@@ -35,6 +37,7 @@ export const TopbarSlider = ({
       className={cn(
         "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2 overflow-hidden",
         isTopbarSliderVisible ? "fixed" : "hidden",
+        !isScrolled && location.pathname === "/giftcard" && "bg-brand-header",
       )}
     >
       <div className="relative h-8">

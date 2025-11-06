@@ -2,6 +2,8 @@ import {
   ReactNode,
   createContext,
   useContext,
+  useState,
+  useEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 import { Header } from "./Header";
@@ -14,7 +16,8 @@ interface TopbarSliderContextValue {
   setIsTopbarSliderVisible: (isClosed: boolean) => void;
 }
 
-export const TopbarSliderContext = createContext<TopbarSliderContextValue | null>(null);
+export const TopbarSliderContext =
+  createContext<TopbarSliderContextValue | null>(null);
 
 export const useTopbarSlider = (): TopbarSliderContextValue => {
   const context = useContext(TopbarSliderContext);
@@ -32,10 +35,35 @@ type PageLayoutProps = {
 };
 
 export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const { isTopbarSliderVisible, setIsTopbarSliderVisible } = useTopbarSlider();
 
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    const onResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
   const isOnPageMenu = (): boolean => {
-    return typeof window !== 'undefined' && window.location.pathname === "/menu";
+    return (
+      typeof window !== "undefined" && window.location.pathname === "/menu"
+    );
   };
 
   const padding = (): string | undefined => {
@@ -47,15 +75,18 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   };
 
   console.log(padding());
-  
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <TopbarSlider
+        isScrolled={isScrolled}
         isTopbarSliderVisible={isTopbarSliderVisible}
         setIsTopbarSliderVisible={setIsTopbarSliderVisible}
       />
       <Header
+        isScrolled={isScrolled}
+        isMenuOpen={isMenuOpen}
+        setIsMenuOpen={setIsMenuOpen}
         isOnPageMenu={isOnPageMenu}
         isTopbarSliderVisible={isTopbarSliderVisible}
       />

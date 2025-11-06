@@ -11,10 +11,14 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo-dark.png";
 import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo-dark.webp";
 
-export const Header = ({ isTopbarSliderVisible, isOnPageMenu }) => {
+export const Header = ({
+  isTopbarSliderVisible,
+  isOnPageMenu,
+  isScrolled,
+  isMenuOpen,
+  setIsMenuOpen,
+}) => {
   const isMobile = useIsMobile();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState<boolean>(
     typeof window !== "undefined" ? window.innerWidth >= 768 : false,
   );
@@ -23,7 +27,7 @@ export const Header = ({ isTopbarSliderVisible, isOnPageMenu }) => {
   const navigate = useNavigate();
 
   const isOnHomePage = () => {
-    return location.pathname === "/";
+    return pathname === "/";
   };
 
   const isLogoDisplayed = () => {
@@ -39,26 +43,6 @@ export const Header = ({ isTopbarSliderVisible, isOnPageMenu }) => {
     }
     return false;
   };
-
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    const onResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("scroll", onScroll);
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
 
   // Robust anchor scrolling: wait until element is present and laid out
   const scrollToId = useCallback((id: string) => {
@@ -144,7 +128,7 @@ export const Header = ({ isTopbarSliderVisible, isOnPageMenu }) => {
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
-  console.log(location.pathname);
+  console.log(pathname);
 
   return (
     <header
@@ -156,10 +140,10 @@ export const Header = ({ isTopbarSliderVisible, isOnPageMenu }) => {
             ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
             : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
         isTopbarSliderVisible && "mt-10",
-        location.pathname === "/menu" &&
+        pathname === "/menu" &&
           !isScrolled &&
           "border-b-[0.5px] border-brand-navy",
-        location.pathname === "/giftcard" &&
+        pathname === "/giftcard" &&
           !isScrolled &&
           "border-b-[0.5px] border-brand-gold",
       )}
@@ -265,28 +249,30 @@ export const Header = ({ isTopbarSliderVisible, isOnPageMenu }) => {
               aria-hidden="true"
             />
           </a>
-          <a
-            href="https://www.toasttab.com/bleu-provence/giftcards"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              buttonBase,
-              "hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
-              !isScrolled &&
-                (isOnHomePage() ||
-                  location.pathname === "/farm" ||
-                  location.pathname === "/spaces" ||
-                  location.pathname === "/newsletter") &&
-              "bg-transparent",
-              !isScrolled && isOnHomePage() && "flex"
-            )}
-          >
-            Gift Card
-            <SquareArrowOutUpRight
-              className="h-3 w-3 mt-0.5"
-              aria-hidden="true"
-            />
-          </a>
+          {pathname !== "/giftcard" && (
+            <a
+              href="https://www.toasttab.com/bleu-provence/giftcards"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonBase,
+                "hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
+                !isScrolled &&
+                  (isOnHomePage() ||
+                    pathname === "/farm" ||
+                    pathname === "/spaces" ||
+                    pathname === "/newsletter") &&
+                  "bg-transparent",
+                !isScrolled && isOnHomePage() && "flex",
+              )}
+            >
+              Gift Card
+              <SquareArrowOutUpRight
+                className="h-3 w-3 mt-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          )}
         </div>
       </div>
 
