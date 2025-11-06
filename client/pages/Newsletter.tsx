@@ -71,7 +71,13 @@ export default function Newsletter() {
   });
 
   const backgroundStyle = useMemo<BackgroundStyle>(
-    () => background(!deviceType.isMobile, backgroundWebp, backgroundJpg, deviceType),
+    () =>
+      background(
+        !deviceType.isMobile,
+        backgroundWebp,
+        backgroundJpg,
+        deviceType,
+      ),
     [deviceType, backgroundWebp, backgroundJpg],
   );
 
@@ -114,7 +120,10 @@ export default function Newsletter() {
       setIsSubmitted(true);
     } catch (err) {
       // Display the specific error message returned by the server
-      const errorMessage = (err instanceof Error ? err.message : "An error occurred while subscribing");
+      const errorMessage =
+        err instanceof Error
+          ? err.message
+          : "An error occurred while subscribing";
       setError(errorMessage);
     } finally {
       setIsSubmitting(false);
@@ -127,7 +136,7 @@ export default function Newsletter() {
         {/* Hero Section */}
         <section
           id="newsletter-hero"
-          className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+          className="scroll-mt-[75px] relative flex min-h-[100vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
             <ImageOptimized
@@ -157,47 +166,6 @@ export default function Newsletter() {
               at Bleu Provence French restaurant and Bleu Provence Fine Wines
               retail store.
             </Reveal>
-            <Reveal>
-              <Link
-                to="#newsletter-form"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const element = deviceType.isMobile
-                    ? document.getElementById("newsletter-form")
-                    : document.getElementById("newsletter-form-section");
-                  if (element) {
-                    element.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }
-                }}
-                className={`${buttonPrimary} mt-6`}
-              >
-                Sign up to our newsletter
-                {/* <PartyPopper className="h-4 w-4" aria-hidden="true" /> */}
-              </Link>
-            </Reveal>
-            <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
-              {[
-                "Exclusive Offers & Specials",
-                "Seasonal Menu Updates",
-                "Wine Tasting Events",
-              ].map((highlight) => (
-                <Reveal
-                  key={highlight}
-                  className="flex items-center gap-3 rounded-3xl bg-white/10 px-6 py-4 backdrop-blur"
-                >
-                  <CheckCircle2
-                    className="h-5 w-5 text-brand-gold"
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm font-medium uppercase tracking-wider text-brand-cream/90">
-                    {highlight}
-                  </span>
-                </Reveal>
-              ))}
-            </div>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
         </section>
@@ -273,7 +241,9 @@ export default function Newsletter() {
                             name="email"
                             autoComplete="email"
                             value={email1}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail1(e.target.value)}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>,
+                            ) => setEmail1(e.target.value)}
                             required
                             placeholder="your.email@example.com"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -293,7 +263,9 @@ export default function Newsletter() {
                             name="email"
                             autoComplete="email"
                             value={email2}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail2(e.target.value)}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>,
+                            ) => setEmail2(e.target.value)}
                             required
                             placeholder="your.email@example.com"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -313,7 +285,9 @@ export default function Newsletter() {
                             name="firstName"
                             autoComplete="given-name"
                             value={firstName}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFirstName(e.target.value)}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>,
+                            ) => setFirstName(e.target.value)}
                             required
                             placeholder="John"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -333,7 +307,9 @@ export default function Newsletter() {
                             name="lastName"
                             autoComplete="family-name"
                             value={lastName}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLastName(e.target.value)}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>,
+                            ) => setLastName(e.target.value)}
                             required
                             placeholder="Doe"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -353,7 +329,9 @@ export default function Newsletter() {
                             name="phone"
                             autoComplete="tel"
                             value={phone}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value)}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>,
+                            ) => setPhone(e.target.value)}
                             placeholder="(555) 123-4567"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
                           />

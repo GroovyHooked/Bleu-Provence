@@ -19,16 +19,9 @@ export default function Menu() {
 
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
-      <div className="space-y-8 flex flex-col items-center mt-8">
-        <Reveal className="inline-flex gap-2 rounded-full border border-brand-navy/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.3em] uppercase text-brand-gold/90 w-[230px]">
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
-          <p className="text-brand-navy">Bleu Provence</p>
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
-        </Reveal>
         <h1 className="sr-only">
           Menu Bleu Provence - Authentic French Cuisine in Naples, Florida
         </h1>
-      </div>
 
       {/* Menu Content */}
       <section className="bg-brand-cream/80 py-10">

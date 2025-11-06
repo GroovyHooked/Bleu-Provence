@@ -55,7 +55,7 @@ export default function Spaces() {
       {/* Hero Section */}
       <section
         id="spaces-hero"
-        className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+        className="scroll-mt-[75px] relative flex min-h-[100vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
       >
         <div className="absolute inset-0">
           <ImageOptimized
@@ -88,7 +88,7 @@ export default function Spaces() {
             <br />
             perfect for weddings, corporate events, and special celebrations.
           </Reveal>
-          <Reveal>
+          {/* <Reveal>
             <Link
               to="#our-spaces"
               onClick={(e) => {
@@ -105,7 +105,7 @@ export default function Spaces() {
             >
               Explore Our Spaces
             </Link>
-          </Reveal>
+          </Reveal> */}
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
       </section>

@@ -59,7 +59,7 @@ export default function Farm() {
         {/* Hero Section */}
         <section
           id="farm-hero"
-          className="scroll-mt-[75px] relative flex min-h-[95vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+          className="scroll-mt-[75px] relative flex min-h-[100vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
             <ImageOptimized
@@ -90,26 +90,6 @@ export default function Farm() {
               the harvest at his leisure. Each occasional yield subtly
               influences the day's special and our seasonal menus.
             </Reveal>
-            <div className="mt-10 grid w-full gap-4 text-left sm:grid-cols-3">
-              {[
-                "100% Organic Agriculture",
-                "Moon Cycle Harvesting",
-                "Sustainable Permaculture Farming",
-              ].map((highlight) => (
-                <Reveal
-                  key={highlight}
-                  className="flex items-center gap-3 rounded-3xl bg-white/10 px-6 py-4 backdrop-blur"
-                >
-                  <CheckCircle2
-                    className="h-5 w-5 text-brand-gold"
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm font-medium uppercase tracking-wider text-brand-cream/90">
-                    {highlight}
-                  </span>
-                </Reveal>
-              ))}
-            </div>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
         </section>
