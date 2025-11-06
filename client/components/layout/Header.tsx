@@ -11,7 +11,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo-dark.png";
 import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo-dark.webp";
 
-export const Header = ({ isTopbarSliderVisible }) => {
+export const Header = ({ isTopbarSliderVisible, isOnPageMenu }) => {
   const isMobile = useIsMobile();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,7 +30,14 @@ export const Header = ({ isTopbarSliderVisible }) => {
     if (isOnHomePage() && !isScrolled) {
       return false;
     }
-    return true
+    return true;
+  };
+
+  const isHeaderLogoBlue = () => {
+    if (!isOnPageMenu() && !isScrolled) {
+      return true;
+    }
+    return false;
   };
 
   useEffect(() => {
@@ -137,17 +144,24 @@ export const Header = ({ isTopbarSliderVisible }) => {
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
+  console.log(location.pathname);
 
   return (
     <header
       aria-label="Site header"
       className={cn(
-        isScrolled || location.pathname !== "/"
+        isScrolled
           ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 h-[75px] bg-brand-header opacity-100 visible"
           : isMenuOpen && isMobile
             ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
             : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
         isTopbarSliderVisible && "mt-10",
+        location.pathname === "/menu" &&
+          !isScrolled &&
+          "border-b-[0.5px] border-brand-navy",
+        location.pathname === "/giftcard" &&
+          !isScrolled &&
+          "border-b-[0.5px] border-brand-gold",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
@@ -160,7 +174,12 @@ export const Header = ({ isTopbarSliderVisible }) => {
             aria-controls={
               isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
-            className="md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center"
+            className={cn(
+              "md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center",
+              isOnPageMenu() &&
+                !isScrolled &&
+                "text-brand-cream bg-brand-navy hover:bg-brand-header",
+            )}
           />
 
           {/* Burger button for mobile */}
@@ -171,7 +190,12 @@ export const Header = ({ isTopbarSliderVisible }) => {
             aria-controls={
               isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
-            className="md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center"
+            className={cn(
+              "md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center",
+              isOnPageMenu() &&
+                !isScrolled &&
+                "text-brand-cream bg-brand-navy hover:bg-brand-header",
+            )}
           />
 
           <Link
@@ -194,7 +218,12 @@ export const Header = ({ isTopbarSliderVisible }) => {
                 src={simpleLogoWebp}
                 fallbackSrc={simpleLogo}
                 alt="Bleu Provence Logo"
-                className="h-10 md:h-12 w-auto md:-translate-y-1"
+                className={cn(
+                  "h-10 md:h-12 w-auto md:-translate-y-1",
+                  isHeaderLogoBlue()
+                    ? "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100"
+                    : "",
+                )}
               />
             )}
             <span className="sr-only">Home page</span>
@@ -225,6 +254,7 @@ export const Header = ({ isTopbarSliderVisible }) => {
             className={cn(
               buttonBase,
               "hidden sm-sm:flex gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
+              isOnPageMenu() && !isScrolled && "text-brand-navy",
             )}
           >
             {/* <span className="hidden md:inline lg:hidden">Shop Wine</span> */}
@@ -242,7 +272,13 @@ export const Header = ({ isTopbarSliderVisible }) => {
             className={cn(
               buttonBase,
               "hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
-              !isScrolled && isOnHomePage() && "flex bg-brand-transparent",
+              !isScrolled &&
+                (isOnHomePage() ||
+                  location.pathname === "/farm" ||
+                  location.pathname === "/spaces" ||
+                  location.pathname === "/newsletter") &&
+              "bg-transparent",
+              !isScrolled && isOnHomePage() && "flex"
             )}
           >
             Gift Card
@@ -263,13 +299,15 @@ export const Header = ({ isTopbarSliderVisible }) => {
           variant="sidebar"
           handleNav={handleNav}
         />
-      ) : isMenuOpen && (
-        <Navigation
-          isOpen={isMenuOpen}
-          onClose={closeMenu}
-          variant="mobile"
-          handleNav={handleNav}
-        />
+      ) : (
+        isMenuOpen && (
+          <Navigation
+            isOpen={isMenuOpen}
+            onClose={closeMenu}
+            variant="mobile"
+            handleNav={handleNav}
+          />
+        )
       )}
 
       {/* Overlay pour fermer la sidebar au click en dehors */}
@@ -277,9 +315,7 @@ export const Header = ({ isTopbarSliderVisible }) => {
         <div
           className={cn(
             "fixed z-30 bg-black/50 md:block hidden",
-            isTopbarSliderVisible
-              ? "top-10 inset-x-0 bottom-0"
-              : "inset-0",
+            isTopbarSliderVisible ? "top-10 inset-x-0 bottom-0" : "inset-0",
           )}
           role="presentation"
           onClick={closeMenu}

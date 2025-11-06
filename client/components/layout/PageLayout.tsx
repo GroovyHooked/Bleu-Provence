@@ -34,17 +34,20 @@ type PageLayoutProps = {
 export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   const { isTopbarSliderVisible, setIsTopbarSliderVisible } = useTopbarSlider();
 
-  const isOnHomePage = (): boolean => {
-    return typeof window !== 'undefined' && window.location.pathname === "/";
+  const isOnPageMenu = (): boolean => {
+    return typeof window !== 'undefined' && window.location.pathname === "/menu";
   };
 
   const padding = (): string | undefined => {
-    if (isOnHomePage() && isTopbarSliderVisible) return "pt-[40px]";
-    if (isOnHomePage() && !isTopbarSliderVisible) return "pt-0";
-    if (!isOnHomePage() && isTopbarSliderVisible) return "pt-[105px]";
-    if (!isOnHomePage() && !isTopbarSliderVisible) return "pt-[75px]";
+    if (isOnPageMenu() && isTopbarSliderVisible) return "pt-[105px]";
+    if (isOnPageMenu() && !isTopbarSliderVisible) return "pt-[75px]";
+    if (isTopbarSliderVisible) return "pt-[40px]";
+    if (!isTopbarSliderVisible) return "pt-0";
     return undefined;
   };
+
+  console.log(padding());
+  
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -52,7 +55,10 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
         isTopbarSliderVisible={isTopbarSliderVisible}
         setIsTopbarSliderVisible={setIsTopbarSliderVisible}
       />
-      <Header isTopbarSliderVisible={isTopbarSliderVisible} />
+      <Header
+        isOnPageMenu={isOnPageMenu}
+        isTopbarSliderVisible={isTopbarSliderVisible}
+      />
       <main className={cn("flex-1", padding(), mainClassName)}>
         {children}
         <Analytics />
