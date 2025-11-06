@@ -258,15 +258,15 @@ export default function Index(): JSX.Element {
         <section
           id="wine"
           className={cn(
-            "scroll-mt-[50px] md:scroll-mt-[75px] bg-brand-navy py-24 md:py-30 text-brand-cream",
+            "bg-brand-navy py-24 md:py-30 text-brand-cream",
             isTopbarSliderVisible
               ? "scroll-mt-[60px] md:scroll-mt-[95px]"
-              : "scroll-mt-[30px] md:scroll-mt-[75px]",
+              : "scroll-mt-[20px] md:scroll-mt-[65px]",
           )}
         >
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="space-y-6 h-full">
+              <div className="grid space-y-6 h-full">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
                   Our Wine Cellar
                 </p>
@@ -280,7 +280,7 @@ export default function Index(): JSX.Element {
                   craft and their land. Authentic terroir wines, chosen to
                   elevate every dish and every moment.
                 </p>
-                <div className="flex flex-col md:flex-row gap-4  mt-6 items-center justify-center md-lg:justify-between xl:px-6">
+                <div className="flex flex-col sm-sm:flex-row gap-4 mt-6 items-center justify-center md-lg:justify-between md:order-5">
                   <a
                     href={WINE_LIST_LINK}
                     target="_blank"
@@ -290,7 +290,7 @@ export default function Index(): JSX.Element {
                       "text-brand-gold border-brand-gold text-center",
                     )}
                   >
-                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[110px] lg:min-w-[150px]">
+                    <div className="flex flex-row md:flex-col lg:flex-row min-w-[80px] md-lg:min-w-[110px] lg:min-w-[150px]">
                       <span>Check Our</span>
                       <span>Wine List</span>
                     </div>
@@ -308,7 +308,7 @@ export default function Index(): JSX.Element {
                       "text-brand-gold border-brand-gold text-center",
                     )}
                   >
-                    <div className="flex flex-row md:flex-col min-w-[80px] md-lg:min-w-[110px] lg:min-w-[150px]">
+                    <div className="flex flex-row md:flex-col lg:flex-row justify-center min-w-[80px] md-lg:min-w-[110px] lg:min-w-[150px]">
                       <span>Shop Wine</span>
                       <span>Online</span>
                     </div>
@@ -320,7 +320,7 @@ export default function Index(): JSX.Element {
                   </a>
                 </div>
 
-                <Reveal className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
+                <Reveal className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur md:order-4">
                   <h3 className="text-3xl font-semibold text-brand-gold">
                     Wine Award Legacy
                   </h3>
