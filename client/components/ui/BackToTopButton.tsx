@@ -1,11 +1,11 @@
-import * as React from "react";
+import { useState, useEffect } from "react";
 import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const BackToTopButton: React.FC = () => {
-  const [showBackToTop, setShowBackToTop] = React.useState<boolean>(false);
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     // Handle scroll for back-to-top button
     const handleScroll = () => {
       setShowBackToTop(window.scrollY > 300);
@@ -34,4 +34,4 @@ export const BackToTopButton: React.FC = () => {
       <ChevronUp className="h-6 w-6 text-white" />
     </button>
   );
-}
+};

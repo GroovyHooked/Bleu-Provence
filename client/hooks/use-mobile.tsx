@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 const MOBILE_BREAKPOINT = 768;
 const TABLET_BREAKPOINT = 1024;
@@ -38,9 +38,9 @@ export function useWhichDevice(): DeviceType {
     return { isMobile, isTablet, isDesktop, isLandscape, isPortrait };
   };
 
-  const [deviceType, setDeviceType] = React.useState<DeviceType>(getDeviceType);
+  const [deviceType, setDeviceType] = useState<DeviceType>(getDeviceType);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (typeof window === "undefined") return;
 
     const mobileQuery = window.matchMedia(
