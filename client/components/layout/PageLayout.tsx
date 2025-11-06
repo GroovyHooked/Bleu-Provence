@@ -1,15 +1,27 @@
-import { ReactNode, useState, useEffect, createContext, useContext } from "react";
+import {
+  ReactNode,
+  useState,
+  useEffect,
+  createContext,
+  useContext,
+} from "react";
 import { cn } from "@/lib/utils";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { TopbarSlider } from "./TopbarSlider";
+import { Analytics } from "@vercel/analytics/react";
 
-export const TopbarSliderContext = createContext<{ isTopbarSliderVisible: boolean; setIsTopbarSliderVisible: (isClosed: boolean) => void } | null>(null);
+export const TopbarSliderContext = createContext<{
+  isTopbarSliderVisible: boolean;
+  setIsTopbarSliderVisible: (isClosed: boolean) => void;
+} | null>(null);
 
 export const useTopbarSlider = () => {
   const context = useContext(TopbarSliderContext);
   if (!context) {
-    throw new Error("useTopbarSlider must be used within a TopbarSliderContext Provider");
+    throw new Error(
+      "useTopbarSlider must be used within a TopbarSliderContext Provider",
+    );
   }
   return context;
 };
@@ -39,10 +51,11 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
         isTopbarSliderVisible={isTopbarSliderVisible}
         setIsTopbarSliderVisible={setIsTopbarSliderVisible}
       />
-      <Header
-        isTopbarSliderVisible={isTopbarSliderVisible}
-      />
-      <main className={cn("flex-1", padding(), mainClassName)}>{children}</main>
+      <Header isTopbarSliderVisible={isTopbarSliderVisible} />
+      <main className={cn("flex-1", padding(), mainClassName)}>
+        {children}
+        <Analytics />
+      </main>
       <Footer />
     </div>
   );
