@@ -1,4 +1,3 @@
-import { FC } from "react";
 
 interface FacebookLogoProps {
   size?: number | string;
@@ -8,7 +7,7 @@ interface FacebookLogoProps {
   [key: string]: any;
 }
 
-export const FacebookLogo: FC<FacebookLogoProps> = ({
+export const FacebookLogo: React.FC<FacebookLogoProps> = ({
   size = 24,
   color = "currentColor",
   strokeWidth = 2,

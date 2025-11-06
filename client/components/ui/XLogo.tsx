@@ -1,4 +1,3 @@
-import { FC } from "react";
 
 interface XLogoProps {
   size?: number | string;
@@ -8,7 +7,7 @@ interface XLogoProps {
   [key: string]: any;
 }
 
-export const XLogo: FC<XLogoProps> = ({
+export const XLogo: React.FC<XLogoProps> = ({
   size = 24,
   color = "currentColor",
   strokeWidth = 2,

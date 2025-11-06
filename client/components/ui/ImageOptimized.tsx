@@ -1,4 +1,4 @@
-import { FC, useEffect } from "react";
+import { useEffect } from "react";
 
 interface ImageOptimizedProps {
   isLCP?: boolean;
@@ -14,7 +14,7 @@ interface ImageOptimizedProps {
   fetchPriority?: "high" | "low" | "auto";
 }
 
-export const ImageOptimized: FC<ImageOptimizedProps> = ({
+export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   isLCP = false,
   src,
   alt,

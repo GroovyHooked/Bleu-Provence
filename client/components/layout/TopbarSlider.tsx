@@ -3,8 +3,16 @@ import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
 
 
-export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }) => {
-  const [currentSlide, setCurrentSlide] = useState(0);
+interface TopbarSliderProps {
+  isTopbarSliderVisible: boolean;
+  setIsTopbarSliderVisible: (visible: boolean) => void;
+}
+
+export const TopbarSlider = ({
+  isTopbarSliderVisible,
+  setIsTopbarSliderVisible,
+}: TopbarSliderProps) => {
+  const [currentSlide, setCurrentSlide] = useState<number>(0);
 
   // Sample slides data - you can replace this with your actual content
   const slides = [
@@ -47,7 +55,7 @@ export const TopbarSlider = ({ isTopbarSliderVisible, setIsTopbarSliderVisible }
           setIsTopbarSliderVisible(false);
         }}
       >
-        <X className="h-5 w-5 h-full hover:text-brand-gold" />
+        <X className="h-5 w-5 hover:text-brand-gold" />
       </div>
     </div>
   );

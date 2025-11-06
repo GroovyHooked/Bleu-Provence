@@ -1,7 +1,5 @@
 import {
   ReactNode,
-  useState,
-  useEffect,
   createContext,
   useContext,
 } from "react";
@@ -11,12 +9,14 @@ import { Footer } from "./Footer";
 import { TopbarSlider } from "./TopbarSlider";
 import { Analytics } from "@vercel/analytics/react";
 
-export const TopbarSliderContext = createContext<{
+interface TopbarSliderContextValue {
   isTopbarSliderVisible: boolean;
   setIsTopbarSliderVisible: (isClosed: boolean) => void;
-} | null>(null);
+}
 
-export const useTopbarSlider = () => {
+export const TopbarSliderContext = createContext<TopbarSliderContextValue | null>(null);
+
+export const useTopbarSlider = (): TopbarSliderContextValue => {
   const context = useContext(TopbarSliderContext);
   if (!context) {
     throw new Error(
@@ -34,15 +34,16 @@ type PageLayoutProps = {
 export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   const { isTopbarSliderVisible, setIsTopbarSliderVisible } = useTopbarSlider();
 
-  const isOnHomePage = () => {
-    return location.pathname === "/";
+  const isOnHomePage = (): boolean => {
+    return typeof window !== 'undefined' && window.location.pathname === "/";
   };
 
-  const padding = () => {
+  const padding = (): string | undefined => {
     if (isOnHomePage() && isTopbarSliderVisible) return "pt-[40px]";
     if (isOnHomePage() && !isTopbarSliderVisible) return "pt-0";
     if (!isOnHomePage() && isTopbarSliderVisible) return "pt-[105px]";
     if (!isOnHomePage() && !isTopbarSliderVisible) return "pt-[75px]";
+    return undefined;
   };
 
   return (

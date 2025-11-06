@@ -2,12 +2,16 @@ import { useState, useEffect } from "react";
 import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export const BackToTopButton: React.FC = () => {
+interface BackToTopButtonProps {
+  // Component without props for now - interface maintained for scalability
+}
+
+export const BackToTopButton: React.FC<BackToTopButtonProps> = () => {
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
 
   useEffect(() => {
     // Handle scroll for back-to-top button
-    const handleScroll = () => {
+    const handleScroll = (): void => {
       setShowBackToTop(window.scrollY > 300);
     };
 
@@ -15,7 +19,8 @@ export const BackToTopButton: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToTop = () => {
+  const scrollToTop = (event: React.MouseEvent<HTMLButtonElement>): void => {
+    event.preventDefault();
     window.scrollTo({
       top: 0,
       behavior: "smooth",
