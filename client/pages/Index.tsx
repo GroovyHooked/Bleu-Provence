@@ -10,7 +10,8 @@ import {
   SquareArrowOutUpRight,
 } from "lucide-react";
 import { CONTACT_INFO, RESY_LINK, WINE_LIST_LINK } from "@/constants/contact";
-import { businessSchema, PHILOSOPHY_VALUES } from "@/constants/index";
+import { businessSchema } from "@/constants/business-schema";
+import { PHILOSOPHY_VALUES } from "@/constants/constants";
 import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
