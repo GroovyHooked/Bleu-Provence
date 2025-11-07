@@ -11,7 +11,7 @@ const NotFound = () => {
 
   return (
     <PageLayout mainClassName="flex items-center justify-center bg-brand-cream/80">
-      <section className="mx-auto max-w-xl px-4 py-20 text-center md:px-0">
+      <section className="flex flex-col justify-center mx-auto max-w-xl px-4 py-20 text-center md:px-0 min-h-[80vh]">
         <Reveal as="h1" className="text-5xl text-brand-navy">
           404
         </Reveal>

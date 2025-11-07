@@ -116,7 +116,7 @@ export default function GiftCard() {
                     isLCP={window.location.pathname === "/giftcard"}
                   />
                 </figure>
-                <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-center order-1 md:order-2">
+                <Reveal className="flex flex-col items-center justify-center gap-3 sm:flex-row md:flex-col order-1 md:order-2">
                   <a
                     href="https://www.toasttab.com/bleu-provence/giftcards"
                     target="_blank"
