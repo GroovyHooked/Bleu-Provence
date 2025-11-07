@@ -93,6 +93,8 @@ export default defineConfig(({ mode }) => ({
         manualChunks: {
           vendor: ["react", "react-dom"],
           utils: ["clsx", "tailwind-merge", "class-variance-authority"],
+          "react-router": ["react-router-dom"],
+          "tanstack-query": ["@tanstack/react-query"],
         },
       },
     },
