@@ -5,6 +5,8 @@ import {
   useState,
   useEffect,
 } from "react";
+import { useLocation } from "react-router-dom";
+import { knownPaths } from "@/constants/constants";
 import { cn } from "@/lib/utils";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -35,6 +37,8 @@ type PageLayoutProps = {
 };
 
 export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
+  const { pathname } = useLocation();
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -66,6 +70,17 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     );
   };
 
+  const isOnPage = {
+    home: typeof window !== "undefined" && pathname === "/",
+    menu: typeof window !== "undefined" && pathname === "/menu",
+    giftcard: typeof window !== "undefined" && pathname === "/giftcard",
+    spaces: typeof window !== "undefined" && pathname === "/spaces",
+    newsletter: typeof window !== "undefined" && pathname === "/newsletter",
+    farm: typeof window !== "undefined" && pathname === "/farm",
+    notfound:
+      typeof window !== "undefined" && !knownPaths.includes(pathname as any),
+  };
+
   const padding = (): string | undefined => {
     if (isOnPageMenu() && isTopbarSliderVisible) return "pt-[105px]";
     if (isOnPageMenu() && !isTopbarSliderVisible) return "pt-[75px]";
@@ -73,8 +88,6 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     if (!isTopbarSliderVisible) return "pt-0";
     return undefined;
   };
-
-  console.log(padding());
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -87,7 +100,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
         isScrolled={isScrolled}
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
-        isOnPageMenu={isOnPageMenu}
+        isOnPage={isOnPage}
         isTopbarSliderVisible={isTopbarSliderVisible}
       />
       <main className={cn("flex-1", padding(), mainClassName)}>

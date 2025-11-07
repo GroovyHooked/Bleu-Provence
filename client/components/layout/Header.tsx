@@ -7,38 +7,32 @@ import { BurgerButton } from "./BurgerButton";
 import { buttonBase } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { RESY_LINK } from "@/constants/contact";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useWhichDevice, useIsMobile } from "@/hooks/use-mobile";
 import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo-dark.png";
 import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo-dark.webp";
 
 export const Header = ({
   isTopbarSliderVisible,
-  isOnPageMenu,
+  isOnPage,
   isScrolled,
   isMenuOpen,
   setIsMenuOpen,
 }) => {
   const isMobile = useIsMobile();
-  const [isDesktop, setIsDesktop] = useState<boolean>(
-    typeof window !== "undefined" ? window.innerWidth >= 768 : false,
-  );
+  const deviceType = useWhichDevice();
 
   const { hash, pathname } = useLocation();
   const navigate = useNavigate();
 
-  const isOnHomePage = () => {
-    return pathname === "/";
-  };
-
   const isLogoDisplayed = () => {
-    if (isOnHomePage() && !isScrolled) {
+    if (isOnPage.home && !isScrolled) {
       return false;
     }
     return true;
   };
 
   const isHeaderLogoBlue = () => {
-    if (!isOnPageMenu() && !isScrolled) {
+    if (!isOnPage.menu && !isScrolled && !isOnPage.notfound) {
       return true;
     }
     return false;
@@ -59,7 +53,7 @@ export const Header = ({
       }
     };
 
-    // Try for ~15 frames (~250ms at 60fps)
+    // for ~15 frames (~250ms at 60fps)
     tryScroll(15);
   }, []);
 
@@ -103,20 +97,6 @@ export const Header = ({
     }
   }, [hash, pathname]); // Dépendances : hash et pathname pour réagir aux changements de route
 
-  useEffect(() => {
-    const onResize = () => {
-      const desktop = window.innerWidth >= 768;
-      setIsDesktop(desktop);
-      if (desktop) setIsMenuOpen(false);
-    };
-
-    window.addEventListener("resize", onResize);
-    onResize();
-
-    return () => {
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -128,7 +108,6 @@ export const Header = ({
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
-  console.log(pathname);
 
   return (
     <header
@@ -140,12 +119,11 @@ export const Header = ({
             ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
             : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
         isTopbarSliderVisible && "mt-10",
-        pathname === "/menu" &&
-          !isScrolled &&
-          "border-b-[0.5px] border-brand-navy",
-        pathname === "/giftcard" &&
+        isOnPage.menu && !isScrolled && "border-b-[0.5px] border-brand-navy",
+        isOnPage.giftcard &&
           !isScrolled &&
           "border-b-[0.5px] border-brand-gold",
+        isOnPage.notfound && "bg-brand-header",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
@@ -156,11 +134,11 @@ export const Header = ({
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
             aria-controls={
-              isDesktop ? "sidebar-navigation" : "mobile-navigation"
+              deviceType.isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
             className={cn(
               "md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center",
-              isOnPageMenu() &&
+              isOnPage.menu &&
                 !isScrolled &&
                 "text-brand-cream bg-brand-navy hover:bg-brand-header",
             )}
@@ -172,11 +150,11 @@ export const Header = ({
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
             aria-controls={
-              isDesktop ? "sidebar-navigation" : "mobile-navigation"
+              deviceType.isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
             className={cn(
               "md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center",
-              isOnPageMenu() &&
+              isOnPage.menu &&
                 !isScrolled &&
                 "text-brand-cream bg-brand-navy hover:bg-brand-header",
             )}
@@ -238,7 +216,7 @@ export const Header = ({
             className={cn(
               buttonBase,
               "hidden sm-sm:flex gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
-              isOnPageMenu() && !isScrolled && "text-brand-navy",
+              isOnPage.menu && !isScrolled && "text-brand-navy",
             )}
           >
             {/* <span className="hidden md:inline lg:hidden">Shop Wine</span> */}
@@ -258,12 +236,12 @@ export const Header = ({
                 buttonBase,
                 "hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
                 !isScrolled &&
-                  (isOnHomePage() ||
-                    pathname === "/farm" ||
-                    pathname === "/spaces" ||
-                    pathname === "/newsletter") &&
+                  (isOnPage.home ||
+                    isOnPage.farm ||
+                    isOnPage.spaces ||
+                    isOnPage.newsletter) &&
                   "bg-transparent",
-                !isScrolled && isOnHomePage() && "flex",
+                !isScrolled && isOnPage.home && "flex",
               )}
             >
               Gift Card
@@ -277,7 +255,7 @@ export const Header = ({
       </div>
 
       {/* Navigation - only mount the relevant variant for current viewport */}
-      {isDesktop ? (
+      {deviceType.isDesktop ? (
         <Navigation
           isTopbarSliderVisible={isTopbarSliderVisible}
           isOpen={isMenuOpen}
@@ -297,7 +275,7 @@ export const Header = ({
       )}
 
       {/* Overlay pour fermer la sidebar au click en dehors */}
-      {isMenuOpen && isDesktop && (
+      {isMenuOpen && deviceType.isDesktop && (
         <div
           className={cn(
             "fixed z-30 bg-black/50 md:block hidden",
