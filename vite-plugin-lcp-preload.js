@@ -7,6 +7,7 @@ export default function dynamicLcpPlugin(options = {}) {
     fetchPriority = "high",
     manifestPath = "dist/.vite/manifest.json",
   } = options;
+  console.log(manifestPath);
 
   return {
     name: "vite-plugin-dynamic-lcp",
@@ -25,7 +26,7 @@ export default function dynamicLcpPlugin(options = {}) {
 
       // Transformer les chemins en version build (avec hash si trouvé)
       const resolveAsset = (imgPath) => {
-        const filename = path.basename(imgPath);
+        const filename = imgPath.split('/').pop().split('\\').pop(); // Compatible avec les chemins Windows et Unix
         const match = Object.values(manifest).find(
           (entry) => entry.file && entry.file.includes(filename)
         );
