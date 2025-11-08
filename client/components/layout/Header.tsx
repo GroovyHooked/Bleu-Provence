@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useCallback } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { SquareArrowOutUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -255,7 +255,7 @@ export const Header = ({
       </div>
 
       {/* Navigation - only mount the relevant variant for current viewport */}
-      {deviceType.isDesktop ? (
+      {deviceType.isDesktop || deviceType.isTablet ? (
         <Navigation
           isTopbarSliderVisible={isTopbarSliderVisible}
           isOpen={isMenuOpen}
@@ -274,8 +274,8 @@ export const Header = ({
         )
       )}
 
-      {/* Overlay pour fermer la sidebar au click en dehors */}
-      {isMenuOpen && deviceType.isDesktop && (
+      {/* Overlay to close the sidebar when clicking outside */}
+      {isMenuOpen && (deviceType.isDesktop || deviceType.isTablet) && (
         <div
           className={cn(
             "fixed z-30 bg-black/50 md:block hidden",
