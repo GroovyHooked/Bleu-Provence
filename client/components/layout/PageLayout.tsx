@@ -64,12 +64,6 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     };
   }, []);
 
-  const isOnPageMenu = (): boolean => {
-    return (
-      typeof window !== "undefined" && window.location.pathname === "/menu"
-    );
-  };
-
   const isOnPage = {
     home: typeof window !== "undefined" && pathname === "/",
     menu: typeof window !== "undefined" && pathname === "/menu",
@@ -82,8 +76,8 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   };
 
   const padding = (): string | undefined => {
-    if (isOnPageMenu() && isTopbarSliderVisible) return "pt-[105px]";
-    if (isOnPageMenu() && !isTopbarSliderVisible) return "pt-[75px]";
+    if (isOnPage.menu && isTopbarSliderVisible) return "pt-[105px]";
+    if (isOnPage.menu && !isTopbarSliderVisible) return "pt-[75px]";
     if (isTopbarSliderVisible) return "pt-[40px]";
     if (!isTopbarSliderVisible) return "pt-0";
     return undefined;
