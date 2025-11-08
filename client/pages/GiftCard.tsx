@@ -13,10 +13,8 @@ import {
   SquareArrowOutUpRight,
 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
-import giftcardPaperImage from "/client/assets/images/gift-cards-paper.png";
-import giftcardPaperImageWebp from "/client/assets/images/gift-cards-paper.webp";
-import giftcardImage from "/client/assets/images/gift-cards-card.png";
-import giftcardImageWebp from "/client/assets/images/gift-cards-card.webp";
+import giftcardImage from "/client/assets/images/gift-cards-paper.png";
+import giftcardImageWebp from "/client/assets/images/gift-cards-paper.webp";
 import dataGiftCard from "@/data/giftcard.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
@@ -53,11 +51,6 @@ export default function GiftCard() {
         <div className="relative mx-auto max-w-6xl px-4 md:px-8 md:pt-10">
           <div className="grid gap-16 md:grid-cols-[1.05fr_0.95fr] md:items-center">
             <div className="space-y-8 flex flex-col items-center md:items-start">
-              {/* <Reveal className="inline-flex gap-2 rounded-full border border-brand-gold/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.3em] uppercase text-brand-gold/90 w-[230px]">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                Bleu Provence
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-              </Reveal> */}
               <Reveal as="h1" className="font-display text-4xl md:text-5xl">
                 Gift Card
               </Reveal>
@@ -107,13 +100,12 @@ export default function GiftCard() {
               <div className="grid gap-6">
                 <figure className="relative overflow-hidden rounded-[2.5rem] order-2 md:order-1">
                   <ImageOptimized
-                    src={giftcardPaperImageWebp}
-                    fallbackSrc={giftcardPaperImage}
+                    src={giftcardImageWebp}
+                    fallbackSrc={giftcardImage}
                     alt="Bleu Provence Gift Card"
                     className="h-full w-full object-cover"
                     loading={isMobile ? "lazy" : "eager"}
                     fetchPriority={isMobile ? "auto" : "high"}
-                    isLCP={window.location.pathname === "/giftcard"}
                   />
                 </figure>
                 <Reveal className="flex flex-col items-center justify-center gap-3 sm:flex-row md:flex-col order-1 md:order-2">

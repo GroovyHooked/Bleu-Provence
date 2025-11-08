@@ -1,6 +1,7 @@
 import fs from "fs";
 import { defineConfig, Plugin } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
@@ -113,6 +114,9 @@ export default defineConfig(({ mode }) => ({
       png: {
         quality: 80,
       },
+    }),
+    dynamicLcpPlugin({
+      configPath: "./lcp.config.json",
     }),
     postBuildOptimizeCss(),
     postBuildPreloadJs(),

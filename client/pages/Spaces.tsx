@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useMemo } from "react";
 import {
   Calendar,
@@ -67,7 +66,6 @@ export default function Spaces() {
             decoding="async"
             sizes="100vw"
             fetchPriority="high"
-            isLCP={window.location.pathname === "/spaces"}
           />
           <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
         </div>
@@ -88,24 +86,6 @@ export default function Spaces() {
             <br />
             perfect for weddings, corporate events, and special celebrations.
           </Reveal>
-          {/* <Reveal>
-            <Link
-              to="#our-spaces"
-              onClick={(e) => {
-                e.preventDefault();
-                const element = document.getElementById("our-spaces");
-                if (element) {
-                  element.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
-                }
-              }}
-              className={`${buttonPrimary} mt-6`}
-            >
-              Explore Our Spaces
-            </Link>
-          </Reveal> */}
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
       </section>

@@ -1,7 +1,6 @@
-import { useEffect } from "react";
+import { useInsertionEffect } from "react";
 
 interface ImageOptimizedProps {
-  isLCP?: boolean;
   src: string;
   alt: string;
   className?: string;
@@ -15,7 +14,6 @@ interface ImageOptimizedProps {
 }
 
 export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
-  isLCP = false,
   src,
   alt,
   className,
@@ -28,25 +26,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   fetchPriority = "auto",
   ...props
 }) => {
-  useEffect(() => {
-    if (isLCP) {
-      const link = document.createElement("link");
-      link.rel = "preload";
-      link.href = src;
-      link.as = "image";
-      link.type = getMimeType(src);
-      link.fetchPriority = "high";
 
-      // Check if an identical <link> already exists
-      const existingLink = document.querySelector(`[href="${src}"]`);
-      if (existingLink) {
-        // Already present → no action required
-        return;
-      }
-
-      document.head.appendChild(link);
-    }
-  }, [isLCP, src]);
 
   const isExternal = src.startsWith("http");
 

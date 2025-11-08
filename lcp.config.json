@@ -1,0 +1,32 @@
+{
+  "/": [
+    {
+      "image": "/client/assets/images/Bouillabaisse.webp",
+      "mobile_image": "/client/assets/images/Bouillabaisse-mobile.webp",
+      "type": "image/webp"
+    },
+    {
+      "image": "/client/assets/images/logo_bleu_provence-dark.webp",
+      "mobile_image": "/client/assets/images/logo_bleu_provence-dark.webp",
+      "type": "image/webp"
+    }
+  ],
+  "/farm": [
+    {
+      "image": "/client/assets/images/CariotFamily_TSG_2020.webp",
+      "type": "image/webp"
+    }
+  ],
+  "/spaces": [
+    {
+      "image": "/client/assets/images/main-dining-room.webp",
+      "type": "image/webp"
+    }
+  ],
+  "/newsletter": [
+    {
+      "image": "/client/assets/images/Wines-Wine-Room.webp",
+      "type": "image/webp"
+    }
+  ]
+}

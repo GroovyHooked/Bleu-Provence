@@ -70,7 +70,6 @@ export default function Index(): JSX.Element {
               decoding="async"
               sizes="100vw"
               fetchPriority="high"
-              isLCP={isOnHomePage()}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
@@ -83,7 +82,6 @@ export default function Index(): JSX.Element {
                 className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
                 loading="eager"
                 fetchPriority="high"
-                isLCP={isOnHomePage()}
               />
             </Reveal>
             <Reveal className="flex items-center gap-4 text-sm uppercase text-brand-gold">

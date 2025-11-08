@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Mail, Phone, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
@@ -148,7 +148,6 @@ export default function Newsletter() {
               decoding="async"
               sizes="100vw"
               fetchPriority="high"
-              isLCP={window.location.pathname === "/newsletter"}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
