@@ -239,7 +239,7 @@ export default function Index(): JSX.Element {
                   {PHILOSOPHY_VALUES.map((value) => (
                     <Reveal
                       key={value}
-                      className="flex items-center gap-3 rounded-2xl border border-brand-gold/30 bg-white/60 px-5 py-4"
+                      className="flex items-center gap-3 rounded-2xl bg-white/60 px-5 py-4"
                     >
                       <Sparkles
                         className="h-5 w-5 text-brand-gold"
@@ -315,7 +315,7 @@ export default function Index(): JSX.Element {
                   </a>
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2">
-                  <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6 min-w-[150px] lg:min-w-[200px]">
+                  <Reveal className="rounded-3xl bg-white/5 p-6 min-w-[150px] lg:min-w-[200px]">
                     <div className="flex items-center gap-4">
                       <Wine
                         className="h-10 w-10 text-brand-gold md:hidden lg:block"
@@ -332,7 +332,7 @@ export default function Index(): JSX.Element {
                     </div>
                   </Reveal>
 
-                  <Reveal className="rounded-3xl border border-white/20 bg-white/5 p-6 min-w-[150px] lg:min-w-[200px]">
+                  <Reveal className="rounded-3xl bg-white/5 p-6 min-w-[150px] lg:min-w-[200px]">
                     <div className="flex items-center gap-4">
                       <Sparkles
                         className="h-10 w-10 text-brand-gold md:hidden lg:block"
@@ -360,7 +360,7 @@ export default function Index(): JSX.Element {
                     loading="lazy"
                   />
                 </Reveal>
-                <Reveal className="rounded-3xl border border-brand-gold/30 bg-white/10 p-8 shadow-2xl backdrop-blur">
+                <Reveal className="rounded-3xl bg-white/10 p-8 shadow-2xl backdrop-blur">
                   <h3 className="text-3xl font-semibold text-brand-gold">
                     Wine Award Legacy
                   </h3>
