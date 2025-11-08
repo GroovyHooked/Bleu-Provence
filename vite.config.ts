@@ -117,7 +117,7 @@ export default defineConfig(({ mode }) => ({
     }),
     dynamicLcpPlugin({
       configPath: "./lcp.config.json",
-      manifestPath: "./dist/manifest.json", 
+      manifestPath: "dist/.vite/manifest.json",
     }),
     postBuildOptimizeCss(),
     postBuildPreloadJs(),
