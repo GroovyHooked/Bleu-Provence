@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
-import spaceData from "@/data/spaces.json";
+import { Users, CheckCircle2 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { cn } from "@/lib/utils";
-import { Users, CheckCircle2 } from "lucide-react";
-
+import spaceData from "@/data/spaces.json";
 import mainDiningImage from "../../assets/images/main-dining-room.jpg";
 import mainDiningImageWebp from "../../assets/images/main-dining-room.webp";
 import craytonRoomImage from "../../assets/images/Crayton-Room.jpg"

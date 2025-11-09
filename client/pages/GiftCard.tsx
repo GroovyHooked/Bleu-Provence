@@ -1,10 +1,3 @@
-import { PageLayout } from "@/components/layout/PageLayout";
-import { Reveal } from "@/components/Reveal";
-import { cn } from "@/lib/utils";
-import { useDocumentHead } from "@/hooks/useDocumentHead";
-import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
-import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Clock,
   Gift,
@@ -12,11 +5,18 @@ import {
   Sparkles,
   SquareArrowOutUpRight,
 } from "lucide-react";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { Reveal } from "@/components/Reveal";
+import { cn } from "@/lib/utils";
+import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { CONTACT_INFO } from "@/constants/contact";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import dataGiftCard from "@/data/giftcard.json";
 import giftcardImage from "/client/assets/images/gift-cards-paper.png";
 import giftcardImageWebp from "/client/assets/images/gift-cards-paper.webp";
-import dataGiftCard from "@/data/giftcard.json";
-import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 // Mappage des chaînes d'icônes aux composants
 const iconMap = {

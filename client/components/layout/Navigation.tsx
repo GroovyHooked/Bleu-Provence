@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { cn } from "@/lib/utils";
 import { SquareArrowOutUpRight, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { buttonBase } from "@/constants/buttonStyles";
 import { RESY_LINK } from "@/constants/contact";
 

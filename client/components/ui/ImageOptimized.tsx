@@ -1,5 +1,3 @@
-import { useInsertionEffect } from "react";
-
 interface ImageOptimizedProps {
   src: string;
   alt: string;
