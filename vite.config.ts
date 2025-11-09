@@ -83,6 +83,8 @@ export default defineConfig(({ mode }) => ({
     outDir: "dist",
     assetsDir: "assets",
     manifest: true,
+    // Augmenter la limite d'avertissement pour les chunks (par défaut: 500)
+    chunkSizeWarningLimit: 800,
     assetsInclude: [
       "**/*.jpg",
       "**/*.png",
@@ -92,12 +94,47 @@ export default defineConfig(({ mode }) => ({
     ],
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-          utils: ["clsx", "tailwind-merge", "class-variance-authority"],
-          "react-router": ["react-router-dom"],
-          "tanstack-query": ["@tanstack/react-query"],
-        },
+        // Stratégie de chunking améliorée
+        manualChunks: (id) => {
+          // Librairies principales
+          if (id.includes('node_modules')) {
+            if (id.includes('react/') || id.includes('react-dom/')) {
+              return 'vendor-react';
+            }
+            if (id.includes('react-router')) {
+              return 'vendor-router';
+            }
+            if (id.includes('@tanstack/react-query')) {
+              return 'vendor-query';
+            }
+            if (id.includes('clsx') || id.includes('tailwind-merge') || id.includes('class-variance-authority')) {
+              return 'vendor-utils';
+            }
+            // Autres dépendances node_modules regroupées par package
+            const match = id.match(/node_modules\/(@[^/]+\/[^/]+|[^/]+)/);
+            if (match) {
+              return `vendor-${match[1].replace('@', '')}`;
+            }
+            return 'vendor-others';
+          }
+          
+          // Pages de l'application (déjà lazy-loadées dans App.tsx)
+          if (id.includes('/pages/')) {
+            const pageName = id.split('/pages/')[1].split('.')[0].toLowerCase();
+            return `page-${pageName}`;
+          }
+          
+          // Composants partagés
+          if (id.includes('/components/')) {
+            if (id.includes('/components/layout/')) {
+              return 'components-layout';
+            }
+            if (id.includes('/components/ui/')) {
+              return 'components-ui';
+            }
+            return 'components-other';
+          }
+        }
       },
     },
     minify: "terser",
