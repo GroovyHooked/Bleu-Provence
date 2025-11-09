@@ -1,6 +1,7 @@
 import fs from "fs";
 import { defineConfig, Plugin } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import { visualizer } from "rollup-plugin-visualizer";
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
@@ -115,10 +116,7 @@ export default defineConfig(({ mode }) => ({
         quality: 80,
       },
       svg: {
-        plugins: [
-          { name: "removeViewBox" },
-          { name: "sortAttrs" },
-        ],
+        plugins: [{ name: "removeViewBox" }, { name: "sortAttrs" }],
       },
     }),
     dynamicLcpPlugin({
@@ -127,6 +125,10 @@ export default defineConfig(({ mode }) => ({
     }),
     postBuildOptimizeCss(),
     postBuildPreloadJs(),
+    visualizer({
+      open: true,
+      filename: "stats.html",
+    }),
   ],
   resolve: {
     alias: {

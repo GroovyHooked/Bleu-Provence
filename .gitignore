@@ -31,3 +31,6 @@ tokens.json
 .pnpm-store/
 node_modules/.pnpm/
 pnpm-lock.yaml
+
+# rollup-plugin-visualizer
+stats.html
