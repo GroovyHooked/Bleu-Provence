@@ -7,7 +7,8 @@
     { "id": "grilled-meat", "name": "Grilled Meat" },
     { "id": "vegetarian", "name": "Vegetarian" },
     { "id": "sides", "name": "Sides" },
-    { "id": "desserts", "name": "Dessert" }
+    { "id": "desserts", "name": "Dessert" },
+    { "id": "wines", "name": "Wines", "href": "https://siteinsider.com/wine-home" }
   ],
   "sections": [
     {

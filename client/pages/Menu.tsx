@@ -1,20 +1,20 @@
 import { Link } from "react-router-dom";
+import { SquareArrowOutUpRight, Utensils } from "lucide-react";
 import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
-import "/client/menu-styles.css";
-import { Utensils } from "lucide-react";
-import menuData from "@/data/menu.json";
 import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import menuData from "@/data/menu.json";
+import "/client/menu-styles.css";
 
 export default function Menu() {
-    const { isTopbarSliderVisible } =
-      useTopbarSlider();
+  const { isTopbarSliderVisible } = useTopbarSlider();
 
   useDocumentHead({
-    title: "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
+    title:
+      "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
     description:
       "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
     keywords:
@@ -60,21 +60,36 @@ export default function Menu() {
 
                 {/* Scrollable container on mobile, flex-wrap on larger screens */}
                 <div className="flex md:flex-wrap md:justify-center gap-2 md:gap-3 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
-                  {(menuData.menu ?? []).map((section) => (
-                    <Link
-                      key={section.id}
-                      to={`#${section.id}`}
-                      className="inline-flex items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById(section.id)?.scrollIntoView({
-                          behavior: "smooth",
-                        });
-                      }}
-                    >
-                      {section?.name}
-                    </Link>
-                  ))}
+                  {(menuData.menu ?? []).map((section) =>
+                    !section.href ? (
+                      <Link
+                        key={section.id}
+                        to={`#${section.id}`}
+                        className="inline-flex items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          document.getElementById(section.id)?.scrollIntoView({
+                            behavior: "smooth",
+                          });
+                        }}
+                      >
+                        {section.name}
+                      </Link>
+                    ) : (
+                      <a
+                        href={section.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+                      >
+                        {section.name}
+                        <SquareArrowOutUpRight
+                          className="h-3 w-3 mt-[3px]"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ),
+                  )}
                 </div>
               </div>
             </div>
