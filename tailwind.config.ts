@@ -26,18 +26,18 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Lato", "Inter", "sans-serif"],
-        display: ["Playfair Display", "serif"],
+        sans: ["Lato", "Inter", "sans-serif"], // yes
+        display: ["Playfair Display", "serif"], // yes
         zilla: ["Zilla Slab", "serif"],
         archivo_Black: ["Archivo Black", "sans-serif"],
-        josefin: ["Josefin Sans", "sans-serif"],
+        josefin: ["Josefin Sans", "sans-serif"], // yes
         nunito: ["Nunito Sans", "sans-serif"],
         quicksand: ["Quicksand", "sans-serif"],
         varela: ["Varela Round", "sans-serif"],
         shadows: ["Shadows Into Light Two", "cursive"],
         mansalva: ["Mansalva", "sans-serif"],
         rainbow: ["Over the Rainbow", "cursive"],
-        architects: ["Architects Daughter", "cursive"],
+        architects: ["Architects Daughter", "cursive"], // yes
       },
       colors: {
         border: "hsl(var(--border))",
