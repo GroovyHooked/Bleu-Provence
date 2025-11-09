@@ -5,7 +5,7 @@ export default function dynamicLcpPlugin(options = {}) {
   const {
     configPath = "./lcp.config.json",
     fetchPriority = "high",
-    manifestPath = "dist/manifest.json", 
+    manifestPath = "dist/manifest.json",
   } = options;
 
   return {
@@ -50,33 +50,58 @@ export default function dynamicLcpPlugin(options = {}) {
         return match ? `/${match.file}` : imgPath;
       };
 
-      // Générer les balises link pour chaque route
-      let preloadLinks = '';
-      const currentRoute = '/'; // Pour la page d'index, on utilise la route "/"
-
-      if (config[currentRoute]) {
-        config[currentRoute].forEach(entry => {
-          const desktopImagePath = resolveAsset(entry.image);
-          const mobileImagePath = entry.mobile_image ? resolveAsset(entry.mobile_image) : null;
-
-          // Ajouter la balise pour l'image desktop
-          if (desktopImagePath) {
-            preloadLinks += `<link rel="preload" as="image" href="${desktopImagePath}" type="${entry.type || 'image/webp'}" fetchpriority="${fetchPriority}" media="(min-width: 768px)">\n`;
-          }
-
-          // Ajouter la balise pour l'image mobile si elle existe
-          if (mobileImagePath) {
-            preloadLinks += `<link rel="preload" as="image" href="${mobileImagePath}" type="${entry.type || 'image/webp'}" fetchpriority="${fetchPriority}" media="(max-width: 767px)">\n`;
-          }
-        });
+      // Pré-résoudre tous les chemins d'assets dans la config
+      const resolvedConfig = {};
+      for (const [route, entries] of Object.entries(config)) {
+        resolvedConfig[route] = (Array.isArray(entries) ? entries : [entries]).map(entry => ({
+          ...entry,
+          resolvedImage: resolveAsset(entry.image),
+          resolvedMobileImage: entry.mobile_image ? resolveAsset(entry.mobile_image) : null
+        }));
       }
 
-      // Injecter les balises link directement dans le HTML
-      let html = fs.readFileSync(distIndex, "utf-8");
-      html = html.replace(/<\/head>/, `${preloadLinks}</head>`);
-      fs.writeFileSync(distIndex, html, "utf-8");
+      // Injecter le script runtime avec les chemins pré-résolus
+      const script = `
+        <script>
+          (function() {
+            try {
+              const config = ${JSON.stringify(resolvedConfig)};
+              const path = window.location.pathname;
+              const entries = config[path] || config["/"];
+              (Array.isArray(entries) ? entries : [entries]).forEach(entry => {
+                if (!entry || !entry.resolvedImage) return;
+                const link = document.createElement("link");
+                link.rel = "preload";
+                link.as = "image";
+                if (window.innerWidth < 768 && entry.resolvedMobileImage) {
+                  link.href = entry.resolvedMobileImage;
+                  const existingLink = document.querySelector([href="link.href"]);
+                  if (existingLink) {
+                    // Already present → no action required
+                    return;
+                  }
+                } else {
+                  link.href = entry.resolvedImage;
+                  const existingLink = document.querySelector([href="link.href"]);
+                  if (existingLink) {
+                    // Already present → no action required
+                    return;
+                  }
+                }
+                link.type = entry.type || "image/webp";
+                link.fetchPriority = "${fetchPriority}";
+                document.head.appendChild(link);
+              });
+            } catch (err) {
+              console.warn("LCP preload error:", err);
+            }
+          })();
+        </script>
 
-      console.log("✅ [LCP plugin] Balises de préchargement statiques injectées avec chemins hashés");
+      `;
+      let html = fs.readFileSync(distIndex, "utf-8");
+      html = html.replace(/<\/head>/, `${script}</head>`);
+      fs.writeFileSync(distIndex, html, "utf-8");
     },
   };
 }
