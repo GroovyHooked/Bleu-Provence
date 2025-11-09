@@ -105,7 +105,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     ViteImageOptimizer({
       jpg: {
-        quality: 80, // Lower quality to reduce size
+        quality: 75, // Lower quality to reduce size
         progressive: true, // Enable progressive JPEGs
       },
       webp: {
@@ -113,6 +113,12 @@ export default defineConfig(({ mode }) => ({
       },
       png: {
         quality: 80,
+      },
+      svg: {
+        plugins: [
+          { name: "removeViewBox" },
+          { name: "sortAttrs" },
+        ],
       },
     }),
     dynamicLcpPlugin({
