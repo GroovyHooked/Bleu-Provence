@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Mail, Phone, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
+import { Mail, Phone, CheckCircle2, Loader2 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -152,10 +152,8 @@ export default function Newsletter() {
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            <Reveal className="font-architects flex items-center gap-3 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
               Stay Connected
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
             </Reveal>
             <Reveal as="h1" className="mt-6 text-4xl leading-tight md:text-6xl">
               Join Our Newsletter
@@ -177,7 +175,7 @@ export default function Newsletter() {
           <div className="mx-auto max-w-4xl px-4 md:px-8">
             <div className="grid gap-14 md:grid-cols-2 md:gap-20">
               <Reveal className="space-y-6">
-                <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
                   Stay Updated
                 </p>
                 <h2 className="text-3xl text-brand-navy md:text-4xl">
@@ -414,7 +412,7 @@ export default function Newsletter() {
           <div className="relative mx-auto max-w-6xl px-4 md:px-8">
             <div className="text-center mb-16">
               <Reveal>
-                <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
+                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90">
                   Newsletter Benefits
                 </p>
               </Reveal>
@@ -479,8 +477,8 @@ export default function Newsletter() {
         {/* Contact Section */}
         <section id="contact-newsletter" className="bg-brand-cream/70 py-24">
           <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
-            <Reveal className="mx-auto flex max-w-2xl flex-col gap-4">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+            <Reveal className="mx-auto flex items-center max-w-2xl flex-col gap-4">
+              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
                 Questions?
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">

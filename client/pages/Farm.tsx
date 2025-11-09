@@ -4,7 +4,6 @@ import {
   CircleParking,
   MapPin,
   Phone,
-  Sparkles,
   SquareArrowOutUpRight,
 } from "lucide-react";
 import { CONTACT_INFO, RESY_LINK } from "@/constants/contact";
@@ -74,12 +73,12 @@ export default function Farm() {
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
-              Our Sustainable Farm
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
+              <p className="font-architects text-base font-semibold">
+                Our Sustainable Farm
+              </p>
             </Reveal>
-            <Reveal as="h1" className="mt-6 text-4xl leading-tight md:text-6xl">
+            <Reveal as="h1" className="mt-4 text-4xl leading-tight md:text-6xl">
               Where Our Flavors Grow
             </Reveal>
             <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
@@ -99,7 +98,7 @@ export default function Farm() {
         >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
                 Our Farm Story
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">
@@ -151,7 +150,7 @@ export default function Farm() {
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="text-center mb-16">
               <Reveal>
-                <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
                   Our Harvest
                 </p>
               </Reveal>
@@ -184,7 +183,7 @@ export default function Farm() {
           <div className="relative mx-auto max-w-6xl px-4 md:px-8">
             <div className="text-center mb-16">
               <Reveal>
-                <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
+                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90">
                   Our Farming Philosophy
                 </p>
               </Reveal>
@@ -217,8 +216,8 @@ export default function Farm() {
         {/* Visit Section */}
         <section id="visit-farm" className="bg-brand-cream/70 py-24">
           <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
-            <Reveal className="mx-auto flex max-w-2xl flex-col gap-4">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+            <Reveal className="mx-auto flex items-center max-w-2xl flex-col gap-4">
+              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
                 Experience Our Farm
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">

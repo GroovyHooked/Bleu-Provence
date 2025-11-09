@@ -3,7 +3,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import "/client/menu-styles.css";
-import { Sparkles, Utensils } from "lucide-react";
+import { Utensils } from "lucide-react";
 import menuData from "@/data/menu.json";
 import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
@@ -19,15 +19,15 @@ export default function Menu() {
 
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
-        <h1 className="sr-only">
-          Menu Bleu Provence - Authentic French Cuisine in Naples, Florida
-        </h1>
+      <h1 className="sr-only">
+        Menu Bleu Provence - Authentic French Cuisine in Naples, Florida
+      </h1>
 
       {/* Menu Content */}
-      <section className="bg-brand-cream/80 py-10">
+      <section className="bg-brand-cream/80 pb-10 pt-16">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-16">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+            <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
               Culinary Excellence
             </p>
             <h2 className="mt-4 font-display font-semibold text-3xl text-brand-navy md:text-4xl">
@@ -76,7 +76,7 @@ export default function Menu() {
               <div
                 key={section?.id}
                 id={section?.id}
-                className="scroll-mt-[85px]"
+                className="scroll-mt-[120px]"
               >
                 <MenuSection {...section} />
               </div>
@@ -85,7 +85,7 @@ export default function Menu() {
           {/* Menu Footer */}
           <Reveal className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
             <div className="max-w-xl space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
+              <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90">
                 Culinary Experience
               </p>
               <p className="text-lg font-medium text-brand-navy">

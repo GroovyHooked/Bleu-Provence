@@ -149,7 +149,7 @@ export default function GiftCard() {
       <section className="bg-brand-cream/80 py-20">
         <div className="mx-auto max-w-5xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+            <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
               Thoughtful gestures
             </p>
             <h2 className="mt-4 font-display text-3xl text-brand-navy md:text-4xl">
@@ -189,7 +189,7 @@ export default function GiftCard() {
           </div>
           <Reveal className="mt-10 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
             <div className="max-w-xl space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
+              <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90">
                 Visit Bleu Provence
               </p>
               <p className="text-lg font-medium text-brand-navy">

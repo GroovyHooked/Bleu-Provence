@@ -6,16 +6,16 @@ export default {
   prefix: "",
   theme: {
     screens: {
-      'xs': '361px', // 360px
-      'xs-xs': '385px',
-      'xs-sm': '480px',
-      'sm-sm': '520px',
-      'sm': '640px',
-      'md': '768px',
-      'md-lg': '900px',
-      'lg': '1024px',
-      'xl': '1280px',
-      '2xl': '1536px',
+      xs: "361px", // 360px
+      "xs-xs": "385px",
+      "xs-sm": "480px",
+      "sm-sm": "520px",
+      sm: "640px",
+      md: "768px",
+      "md-lg": "900px",
+      lg: "1024px",
+      xl: "1280px",
+      "2xl": "1536px",
     },
     container: {
       center: true,
@@ -34,6 +34,10 @@ export default {
         nunito: ["Nunito Sans", "sans-serif"],
         quicksand: ["Quicksand", "sans-serif"],
         varela: ["Varela Round", "sans-serif"],
+        shadows: ["Shadows Into Light Two", "cursive"],
+        mansalva: ["Mansalva", "sans-serif"],
+        rainbow: ["Over the Rainbow", "cursive"],
+        architects: ["Architects Daughter", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",

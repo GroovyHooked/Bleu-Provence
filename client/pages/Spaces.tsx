@@ -70,12 +70,10 @@ export default function Spaces() {
           <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
         </div>
         <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-          <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-brand-gold/90 md:mb-4">
-            <Sparkles className="h-5 w-5" aria-hidden="true" />
+          <Reveal className="flex items-center gap-3 font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90 md:mb-4">
             Private Events & Spaces
-            <Sparkles className="h-5 w-5" aria-hidden="true" />
           </Reveal>
-          <Reveal as="h1" className="mt-6 text-4xl leading-tight md:text-6xl">
+          <Reveal as="h1" className="mt-4 text-4xl leading-tight md:text-6xl">
             Elegant Spaces for
             <br />
             Memorable Events
@@ -97,7 +95,7 @@ export default function Spaces() {
       >
         <div className="mx-auto max-w-6xl px-4 md:px-8">
           <Reveal className="text-center">
-            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+            <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
               Our Venues
             </p>
             <h2 className="mt-4 text-3xl text-brand-navy md:text-4xl">
@@ -116,7 +114,7 @@ export default function Spaces() {
         <div className="absolute inset-0 opacity-70" style={backgroundStyle} />
         <div className="mx-auto max-w-6xl px-4 md:px-8">
           <Reveal className="text-center">
-            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/90">
+            <p className="font-architects inline-flex items-center gap-2 text-base font-semibold  uppercase tracking-[0.25em] text-brand-gold/90">
               Perfect For
             </p>
             <h2 className="mt-4 text-3xl md:text-4xl">
