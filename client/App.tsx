@@ -52,7 +52,18 @@ export default function App() {
               v7_relativeSplatPath: true,
             }}
           >
-            <Suspense fallback={<div>Chargement...</div>}>
+            <Suspense
+              fallback={
+                <div className="loading-fallback">
+                  <div className="text-center p-8 text-brand-navy">
+                    <h1 className="font-display mb-4 text-4xl font-bold">
+                      Bleu Provence
+                    </h1>
+                    <p className="">Loading...</p>
+                  </div>
+                </div>
+              }
+            >
               <Routes>
                 <Route index element={<Index />} />
                 <Route path="giftcard" element={<GiftCard />} />
