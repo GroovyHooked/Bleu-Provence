@@ -36,7 +36,7 @@ export default function Menu() {
       >
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-16">
-            <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+            <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
               Culinary Excellence
             </p>
             <h2 className="mt-4 font-display font-semibold text-3xl text-brand-navy md:text-4xl">
@@ -97,7 +97,7 @@ export default function Menu() {
           {/* Menu Footer */}
           <Reveal className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
             <div className="max-w-xl space-y-3">
-              <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90">
+              <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                 Culinary Experience
               </p>
               <p className="text-lg font-medium text-brand-navy">

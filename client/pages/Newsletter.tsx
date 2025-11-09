@@ -175,7 +175,7 @@ export default function Newsletter() {
           <div className="mx-auto max-w-4xl px-4 md:px-8">
             <div className="grid gap-14 md:grid-cols-2 md:gap-20">
               <Reveal className="space-y-6">
-                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                   Stay Updated
                 </p>
                 <h2 className="text-3xl text-brand-navy md:text-4xl">
@@ -478,7 +478,7 @@ export default function Newsletter() {
         <section id="contact-newsletter" className="bg-brand-cream/70 py-24">
           <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
             <Reveal className="mx-auto flex items-center max-w-2xl flex-col gap-4">
-              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                 Questions?
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">

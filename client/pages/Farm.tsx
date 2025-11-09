@@ -98,7 +98,7 @@ export default function Farm() {
         >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
-              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                 Our Farm Story
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">
@@ -150,7 +150,7 @@ export default function Farm() {
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <div className="text-center mb-16">
               <Reveal>
-                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                   Our Harvest
                 </p>
               </Reveal>
@@ -217,7 +217,7 @@ export default function Farm() {
         <section id="visit-farm" className="bg-brand-cream/70 py-24">
           <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
             <Reveal className="mx-auto flex items-center max-w-2xl flex-col gap-4">
-              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                 Experience Our Farm
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">

@@ -80,7 +80,7 @@ export default function Index(): JSX.Element {
               />
             </Reveal>
             <Reveal className="flex items-center gap-4 text-sm uppercase text-brand-gold">
-              <p className="font-architects text-[0.9rem] font-[500] uppercase tracking-[0.2em] text-brand-cream drop-shadow-lg">
+              <p className="font-architects text-[0.8rem] font-[500] uppercase tracking-[0.25em] text-brand-cream drop-shadow-lg">
                 Cariot Family · Since 1999
               </p>
             </Reveal>
@@ -100,7 +100,7 @@ export default function Index(): JSX.Element {
         >
           <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
             <Reveal className="space-y-6">
-              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+              <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                 Our Story
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">
@@ -185,7 +185,7 @@ export default function Index(): JSX.Element {
                 />
               </Reveal>
               <Reveal className="space-y-6 order-1 md:order-2">
-                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+                <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                   Our Philosophy
                 </p>
                 <h2 className="text-3xl text-brand-navy md:text-4xl">
@@ -265,9 +265,11 @@ export default function Index(): JSX.Element {
                   Our Wine Cellar
                 </p>
                 <h2 className="text-3xl md:text-4xl font-light">
-                  Our <strong className="font-bold">passion</strong> for <strong className="font-extrabold">wine</strong> honors{" "}
-                  <strong className="font-extrabold">artisan</strong> winemakers and{" "}
-                  <strong className="font-extrabold">terroir</strong> distinctions
+                  Our <strong className="font-bold">passion</strong> for{" "}
+                  <strong className="font-extrabold">wine</strong> honors{" "}
+                  <strong className="font-extrabold">artisan</strong> winemakers
+                  and <strong className="font-extrabold">terroir</strong>{" "}
+                  distinctions
                 </h2>
                 <p className="text-base leading-relaxed text-brand-cream/80">
                   Our wine list features over 3,000 carefully selected
@@ -374,7 +376,7 @@ export default function Index(): JSX.Element {
         <section id="reservation" className="bg-brand-cream/70 py-24">
           <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
             <Reveal className="mx-auto flex max-w-2xl flex-col gap-4">
-              <p className="font-architects inline-flex items-center gap-2 self-center text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/80">
+              <p className="font-architects inline-flex items-center gap-2 self-center text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
                 Reservation
               </p>
               <h2 className="text-3xl text-brand-navy md:text-4xl">

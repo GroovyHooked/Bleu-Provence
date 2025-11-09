@@ -98,6 +98,7 @@ export default {
           gold: "#B8860B",
           beige: "#F5F0E6",
           cream: "#FAF9F7",
+          subtitle: "#99664c",
         },
       },
 

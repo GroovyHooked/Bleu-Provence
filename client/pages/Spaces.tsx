@@ -95,7 +95,7 @@ export default function Spaces() {
       >
         <div className="mx-auto max-w-6xl px-4 md:px-8">
           <Reveal className="text-center">
-            <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
+            <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
               Our Venues
             </p>
             <h2 className="mt-4 text-3xl text-brand-navy md:text-4xl">
