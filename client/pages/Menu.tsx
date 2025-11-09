@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { PageLayout } from "@/components/layout/PageLayout";
+import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
+import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import "/client/menu-styles.css";
@@ -9,6 +10,9 @@ import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 export default function Menu() {
+    const { isTopbarSliderVisible } =
+      useTopbarSlider();
+
   useDocumentHead({
     title: "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
     description:
@@ -24,7 +28,12 @@ export default function Menu() {
       </h1>
 
       {/* Menu Content */}
-      <section className="bg-brand-cream/80 pb-10 pt-16">
+      <section
+        className={cn(
+          "bg-brand-cream/80 pb-10 pt-16",
+          isTopbarSliderVisible ? "pt-12" : "pt-8",
+        )}
+      >
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-16">
             <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
@@ -76,7 +85,10 @@ export default function Menu() {
               <div
                 key={section?.id}
                 id={section?.id}
-                className="scroll-mt-[120px]"
+                className={cn(
+                  "scroll-mt-[130px]",
+                  !isTopbarSliderVisible && "scroll-mt-[90px]",
+                )}
               >
                 <MenuSection {...section} />
               </div>
