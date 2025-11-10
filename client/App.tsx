@@ -6,8 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TopbarSliderContext } from "@/components/layout/PageLayout";
-
-const Index = lazy(() => import("./pages/Index"));
+import Index from "./pages/Index";
 const GiftCard = lazy(() => import("./pages/GiftCard"));
 const Menu = lazy(() => import("./pages/Menu"));
 const Farm = lazy(() => import("./pages/Farm"));
