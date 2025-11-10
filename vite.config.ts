@@ -82,8 +82,8 @@ export default defineConfig(({ mode }) => ({
             if (id.includes('react/') || id.includes('react-dom/')) {
               return 'vendor-react';
             }
-            if (id.includes('react-router')) {
-              return 'vendor-router';
+if (id.includes("react-router") || id.includes("set-cookie-parser")) {
+              return "vendor-router";
             }
             if (id.includes('@tanstack/react-query')) {
               return 'vendor-query';
