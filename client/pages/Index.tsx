@@ -252,7 +252,7 @@ export default function Index(): JSX.Element {
         <section
           id="wine"
           className={cn(
-            "bg-brand-navy py-24 md:py-28 md:py-30 text-brand-cream",
+            "bg-brand-navy py-24 md:py-30 text-brand-cream",
             isTopbarSliderVisible
               ? "scroll-mt-[60px] md:scroll-mt-[65px]"
               : "scroll-mt-[20px] md:scroll-mt-[45px]",
@@ -383,7 +383,7 @@ export default function Index(): JSX.Element {
                 Ready to Experience Bleu Provence?
               </h2>
               <p className="text-base leading-relaxed text-brand-navy/80">
-                Reserve your table to savour farm-to-table Provence cuisine, or
+                Reserve your table to savor farm-to-table Provence cuisine, or
                 explore our cellar of terroir wines to elevate every
                 celebration. We look forward to welcoming you in the heart of
                 Naples.
@@ -414,7 +414,7 @@ export default function Index(): JSX.Element {
             </Reveal>
             <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
                   Visit
                 </h3>
                 <a
@@ -438,7 +438,7 @@ export default function Index(): JSX.Element {
                 </div>
               </div>
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
                   Hours
                 </h3>
                 <p className="flex items-start gap-2 text-sm text-brand-navy/80">
@@ -453,7 +453,7 @@ export default function Index(): JSX.Element {
                 <p className="ml-7 text-sm text-brand-navy/60">Open all week</p>
               </div>
               <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold/80">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
                   Contact
                 </h3>
                 <a
