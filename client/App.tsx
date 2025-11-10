@@ -6,7 +6,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TopbarSliderContext } from "@/components/layout/PageLayout";
+
+// Not lazy loaded as it is the main page
 import Index from "./pages/Index";
+
 const GiftCard = lazy(() => import("./pages/GiftCard"));
 const Menu = lazy(() => import("./pages/Menu"));
 const Farm = lazy(() => import("./pages/Farm"));
@@ -16,6 +19,14 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
+const routesToPrefetch = [
+  "./pages/GiftCard",
+  "./pages/Menu",
+  "./pages/Farm",
+  "./pages/Spaces",
+  "./pages/Newsletter",
+];
+
 export default function App() {
   const [isTopbarSliderVisible, setIsTopbarSliderVisible] = useState(true);
 
@@ -23,6 +34,19 @@ export default function App() {
     // Check sessionStorage on mount to determine if slider was previously closed in this session
     const wasClosed = sessionStorage.getItem("topbarSliderClosed");
     setIsTopbarSliderVisible(wasClosed !== "true");
+  }, []);
+
+  useEffect(() => {
+    const prefetchRoutes = () => {
+      for (const route of routesToPrefetch) {
+        import(/* @vite-ignore */ route);
+      }
+    };
+
+    // @ts-ignore
+    const handle = window.requestIdleCallback(prefetchRoutes);
+    // @ts-ignore
+    return () => window.cancelIdleCallback(handle);
   }, []);
 
   const handleSetTopBarSliderVisible = (visible: boolean) => {
