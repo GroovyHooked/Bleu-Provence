@@ -20,11 +20,11 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const queryClient = new QueryClient();
 
 const routesToPrefetch = [
-  "./pages/GiftCard",
-  "./pages/Menu",
-  "./pages/Farm",
-  "./pages/Spaces",
-  "./pages/Newsletter",
+  "GiftCard",
+  "Menu",
+  "Farm",
+  "Spaces",
+  "Newsletter",
 ];
 
 export default function App() {
@@ -38,15 +38,13 @@ export default function App() {
 
   useEffect(() => {
     const prefetchRoutes = () => {
-      for (const route of routesToPrefetch) {
-        import(/* @vite-ignore */ route);
+      for (const page of routesToPrefetch) {
+        import(`./pages/${page}.tsx`);
       }
     };
 
-    // @ts-ignore
-    const handle = window.requestIdleCallback(prefetchRoutes);
-    // @ts-ignore
-    return () => window.cancelIdleCallback(handle);
+    const handle = requestIdleCallback(prefetchRoutes);
+    return () => cancelIdleCallback(handle);
   }, []);
 
   const handleSetTopBarSliderVisible = (visible: boolean) => {
