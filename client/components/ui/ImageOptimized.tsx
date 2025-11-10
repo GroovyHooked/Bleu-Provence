@@ -40,7 +40,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   const fallbackMimeType = fallbackSrc ? getMimeType(fallbackSrc) : mimeType;
 
   const getFetchPriorityAttr = (priority: string) =>
-    priority !== "auto" ? { fetchpriority: priority } : {};
+    priority !== "auto" ? ({ fetchPriority: priority } as any) : {};
 
   if (isExternal) {
     return (

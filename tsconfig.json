@@ -5,7 +5,7 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
-    "types": [],  // ← Prevents auto-inclusion of all @types
+    "types": ["vite/client"],  // ← Prevents auto-inclusion of all @types
 
     /* Bundler mode */
     "moduleResolution": "bundler",
