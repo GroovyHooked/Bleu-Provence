@@ -1,0 +1,73 @@
+import { Link } from "react-router-dom";
+import { useTopbarSlider } from "@/components/layout/PageLayout";
+import { buttonSecondary } from "@/constants/buttonStyles";
+import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/Reveal";
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
+import lime from "@/assets/images/lime.jpg";
+import limeWebp from "@/assets/images/lime.webp";
+
+export default function Farm() {
+  const { isTopbarSliderVisible } = useTopbarSlider();
+
+  return (
+    <section
+      id="farm"
+      className={cn(
+        "bg-brand-cream pt-20 pb-16 md:pb-12 md:pt-32",
+        isTopbarSliderVisible
+          ? "scroll-mt-[60px] md:scroll-mt-[105px]"
+          : "scroll-mt-[30px] md:scroll-mt-[65px]",
+      )}
+    >
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 md:grid-cols-2 md:px-8 md:gap-20 pb-20">
+          <Reveal className="relative order-2">
+            <div className="absolute -inset-4 -left-6 -top-8 -right-6 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
+            <ImageOptimized
+              src={limeWebp}
+              fallbackSrc={lime}
+              alt="Fresh pate dish showcasing Bleu Provence's culinary artistry"
+              className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
+              loading="lazy"
+            />
+          </Reveal>
+          <Reveal className="flex flex-col space-y-6 h-full">
+            <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle grow-2">
+              Our Farm
+            </p>
+            <h2 className="text-3xl text-brand-navy md:text-4xl grow-2">
+              A s<strong>ustainable</strong> approach rooted in{" "}
+              <strong>nature</strong> and <strong>flavor</strong>
+            </h2>
+            <p className="text-base leading-relaxed text-brand-navy/80 grow-2">
+              Nestled in Corkscrew Swamp, our 65-acre farm is more than a source
+              of ingredients—it's the heart of our culinary philosophy. Here, we
+              use no chemical products or pesticides, growing everything in
+              natural harmony and letting the rhythms of the moon guide our
+              harvest, not control it.
+            </p>
+            <p className="text-base leading-relaxed text-brand-navy/80 grow-2">
+              This dedication to nature means every ingredient tells a story.
+              The chef visits the fields, letting the season's bounty—from
+              papayas to peppers—directly inspire our daily specials and
+              seasonal menus. When you dine with us, you are experiencing pure,
+              peak flavor, truly a journey from our soil to your plate.
+            </p>
+            <div className="flex justify-center items-center grow">
+              <Link
+                to="/farm"
+                className={cn(
+                  buttonSecondary,
+                  "text-brand-navy border-brand-gold",
+                )}
+              >
+                Explore Our Farm
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};

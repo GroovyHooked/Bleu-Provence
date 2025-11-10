@@ -13,6 +13,7 @@ const navItems: NavItem[] = [
   { label: "Home", href: "/#home" },
   { label: "Our Story", href: "/#our-story" },
   { label: "Philosophy", href: "/#philosophy" },
+  { label: "Farm Overview", href: "/#farm" },
   { label: "Wine", href: "/#wine" },
   { label: "Menu", href: "/menu" },
   { label: "Gift Card", href: "/giftcard" },
@@ -58,7 +59,7 @@ export const Navigation = ({
 
   const contentClasses = cn(
     isMobile
-      ? "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header"
+      ? "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header max-h-[90vh] overflow-scroll"
       : "flex h-full flex-col overflow-auto",
   );
 
