@@ -43,8 +43,14 @@ export default function App() {
       }
     };
 
-    const handle = requestIdleCallback(prefetchRoutes);
-    return () => cancelIdleCallback(handle);
+    // Safari does not support requestIdleCallback, so we fall back to setTimeout
+    if ('requestIdleCallback' in window) {
+      const handle = window.requestIdleCallback(prefetchRoutes);
+      return () => window.cancelIdleCallback(handle);
+    } else {
+      const timeoutId = setTimeout(prefetchRoutes, 1);
+      return () => clearTimeout(timeoutId);
+    }
   }, []);
 
   const handleSetTopBarSliderVisible = (visible: boolean) => {
