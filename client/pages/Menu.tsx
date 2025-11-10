@@ -77,6 +77,7 @@ export default function Menu() {
                       </Link>
                     ) : (
                       <a
+                        key={section.id}
                         href={section.href}
                         target="_blank"
                         rel="noopener noreferrer"
