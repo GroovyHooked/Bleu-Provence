@@ -34,7 +34,7 @@ export default function Farm() {
           </Reveal>
           <Reveal className="flex flex-col space-y-6 h-full">
             <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle grow-2">
-              Our Farm
+              Sanctuary Organic Farm
             </p>
             <h2 className="text-3xl text-brand-navy md:text-4xl grow-2">
               A s<strong>ustainable</strong> approach rooted in{" "}

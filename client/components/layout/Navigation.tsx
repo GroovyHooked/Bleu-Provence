@@ -13,7 +13,7 @@ const navItems: NavItem[] = [
   { label: "Home", href: "/#home" },
   { label: "Our Story", href: "/#our-story" },
   { label: "Philosophy", href: "/#philosophy" },
-  { label: "Farm Overview", href: "/#farm" },
+  { label: "Sanctuary", href: "/#farm" },
   { label: "Wine", href: "/#wine" },
   { label: "Menu", href: "/menu" },
   { label: "Gift Card", href: "/giftcard" },
