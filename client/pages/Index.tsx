@@ -3,6 +3,7 @@ import { businessSchema } from "@/constants/business-schema";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import { LazyLoad } from "@/components/LazyLoad";
 
 import Hero from "@/components/layout/home/Hero";
 
@@ -29,11 +30,21 @@ export default function Index(): JSX.Element {
       <PageLayout>
         <Hero />
         <Suspense fallback={<div>Chargement...</div>}>
-          <OurStory />
-          <Philosophy />
-          <Farm />
-          <WineSection />
-          <Reservation />
+          <LazyLoad>
+            <OurStory />
+          </LazyLoad>
+          <LazyLoad>
+            <Philosophy />
+          </LazyLoad>
+          <LazyLoad>
+            <Farm />
+          </LazyLoad>
+          <LazyLoad>
+            <WineSection />
+          </LazyLoad>
+          <LazyLoad>
+            <Reservation />
+          </LazyLoad>
         </Suspense>
       </PageLayout>
       <script
