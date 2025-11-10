@@ -6,9 +6,9 @@ import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
-function postBuildOptimizeCss(): Plugin {
+function postBuildTransformHtml(): Plugin {
   return {
-    name: "post-build-optimize-css",
+    name: "post-build-transform-html",
     apply: "build",
     closeBundle() {
       const indexPath = path.resolve(__dirname, "dist/index.html");
@@ -16,7 +16,7 @@ function postBuildOptimizeCss(): Plugin {
       if (fs.existsSync(indexPath)) {
         let html = fs.readFileSync(indexPath, "utf-8");
 
-        // Find the blocking CSS tag
+        // Find the blocking CSS tag and make it non-blocking
         html = html.replace(
           /<link rel="stylesheet"[^>]*href="([^"]+index-[^"]+\.css)"[^>]*>/,
           (_, href) => `
@@ -25,43 +25,24 @@ function postBuildOptimizeCss(): Plugin {
           <noscript><link rel="stylesheet" href="${href}"></noscript>`,
         );
 
-        // Writes the modified file
-        fs.writeFileSync(indexPath, html, "utf-8");
-        console.log("✅ post-build: CSS transformé pour non-blocking render");
-      }
-    },
-  };
-}
-
-function postBuildPreloadJs(): Plugin {
-  return {
-    name: "post-build-preload-js",
-    apply: "build",
-    closeBundle() {
-      const indexPath = path.resolve(__dirname, "dist/index.html");
-
-      if (fs.existsSync(indexPath)) {
-        let html = fs.readFileSync(indexPath, "utf-8");
-
-        // Find the main Vite script (e.g., index-B8AW_0NB.js)
+        // Find the main Vite script and add a modulepreload link
         const match = html.match(
           /<script type="module"[^>]*src="([^"]+index-[^"]+\.js)"[^>]*><\/script>/,
         );
 
         if (match && match[1]) {
           const jsPath = match[1];
-
-          // Add the <link rel="modulepreload"> just before the <script> tag.
           html = html.replace(
             match[0],
             `<link rel="modulepreload" href="${jsPath}">\n${match[0]}`,
           );
-
-          fs.writeFileSync(indexPath, html, "utf-8");
-          console.log(`✅ post-build: ajout de modulepreload pour ${jsPath}`);
         } else {
           console.warn("⚠️ Aucun fichier JS principal trouvé dans index.html");
         }
+
+        // Writes the modified file
+        fs.writeFileSync(indexPath, html, "utf-8");
+        console.log("✅ post-build: HTML transformé pour non-blocking render et preload");
       }
     },
   };
@@ -138,6 +119,7 @@ export default defineConfig(({ mode }) => ({
       },
     },
     minify: "terser",
+    cssMinify: 'lightningcss',
   },
   plugins: [
     react(),
@@ -160,8 +142,7 @@ export default defineConfig(({ mode }) => ({
       configPath: "./lcp.config.json",
       manifestPath: "dist/.vite/manifest.json",
     }),
-    postBuildOptimizeCss(),
-    postBuildPreloadJs(),
+    postBuildTransformHtml(),
     visualizer({
       open: true,
       filename: "stats.html",
