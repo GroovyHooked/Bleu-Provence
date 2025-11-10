@@ -48,7 +48,11 @@ export default function App() {
           <BrowserRouter>
             <Suspense
               fallback={
-                <div className="loading-fallback">
+                <div
+                  className="loading-fallback"
+                  role="status"
+                  aria-live="polite"
+                >
                   <div className="text-center p-8 text-brand-navy">
                     <h1 className="font-display mb-4 text-4xl font-bold">
                       Bleu Provence
