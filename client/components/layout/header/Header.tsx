@@ -8,8 +8,8 @@ import { RESY_LINK } from "@/constants/contact";
 import { useWhichDevice, useIsMobile } from "@/hooks/use-mobile";
 import { Navigation } from "./Navigation";
 import { BurgerButton } from "./BurgerButton";
-import simpleLogo from "../../assets/images/Bleu-Provence-simple-logo-dark.png";
-import simpleLogoWebp from "../../assets/images/Bleu-Provence-simple-logo-dark.webp";
+import simpleLogo from "@/assets/images/Bleu-Provence-simple-logo-dark.png";
+import simpleLogoWebp from "@/assets/images/Bleu-Provence-simple-logo-dark.webp";
 
 export const Header = ({
   isTopbarSliderVisible,

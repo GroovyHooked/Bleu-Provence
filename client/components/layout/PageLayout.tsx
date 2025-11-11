@@ -10,7 +10,7 @@ import {
 import { knownPaths } from "@/constants/constants";
 import { cn } from "@/lib/utils";
 import { TopbarSlider } from "./TopbarSlider";
-import { Header } from "./Header";
+import { Header } from "./header/Header";
 import { Footer } from "./Footer";
 
 interface TopbarSliderContextValue {
