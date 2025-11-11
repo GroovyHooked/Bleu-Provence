@@ -12,10 +12,10 @@ export default function OurStory() {
     <section
       id="our-story"
       className={cn(
-        "bg-brand-cream/60 pt-20 pb-36 md:pb-38 md:pt-44",
+        "bg-brand-cream/60 pt-20 pb-36 md:pb-38 md:pt-32",
         isTopbarSliderVisible
           ? "scroll-mt-[60px] md:scroll-mt-[55px]"
-          : "scroll-mt-[30px] md:scroll-mt-[25px]",
+          : "scroll-mt-[20px] md:scroll-mt-[15px]",
       )}
     >
       <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8 md:gap-20">
@@ -60,7 +60,7 @@ export default function OurStory() {
             .
           </p>
         </Reveal>
-        <Reveal className="relative -mt-10">
+        <Reveal className="relative -mt-10 md:mt-0">
           <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
           <ImageOptimized
             src={familyImageWebp}

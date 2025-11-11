@@ -17,7 +17,7 @@ export default function Farm() {
         "bg-brand-cream pt-20 pb-16 md:pb-12 md:pt-32",
         isTopbarSliderVisible
           ? "scroll-mt-[60px] md:scroll-mt-[65px]"
-          : "scroll-mt-[30px] md:scroll-mt-[35px]",
+          : "scroll-mt-[30px] md:scroll-mt-[25px]",
       )}
     >
       <div className="mx-auto max-w-6xl px-4 md:px-8">
