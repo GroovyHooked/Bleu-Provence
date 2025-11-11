@@ -11,6 +11,10 @@
 
     <!-- Security policies -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- PWA/Browser UI -->
+    <meta name="theme-color" content="#f3eadb">
 
     <!-- Open Graph / Social Media -->
     <meta
@@ -36,7 +40,6 @@
     <meta property="og:image:type" content="image/webp" />
     <meta property="og:site_name" content="Bleu Provence" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="fr_FR" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@BleuProvenceUS" />
@@ -62,7 +65,6 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
 
     <!-- Critical CSS inline -->
     <style>
@@ -97,40 +99,16 @@
     <!-- Preload critical fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-      as="style"
-    />
+    <!-- Consolidated font stylesheet load with display=swap; keep weights minimal if possible -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-      media="print"
-      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Josefin+Sans:wght@700&family=Architects+Daughter&display=swap"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Quicksand:wght@300..700&family=Varela+Round&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Mansalva&family=Over+the+Rainbow&family=Shadows+Into+Light+Two&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <!-- Load non-critical CSS asynchronously -->
-    <!-- <link rel="stylesheet" href="/assets/index.css" media="print" onload="this.media='all'"> -->
 
     <!-- Load JavaScript with defer and low priority -->
-    <script
-      type="module"
-      src="/client/main.tsx"
-      defer
-      fetchpriority="low"
-    ></script>
+    <!-- App entry: In production, Vite will inject built JS. During dev, this path is fine. -->
+    <script type="module" src="/client/main.tsx" defer></script>
+    <!-- Optionally, for production-only builds ensure index.html from dist references /assets/*.js -->
   </head>
 
   <body>
@@ -152,6 +130,10 @@
           <p style="color: hsl(226 41% 16%)">Loading...</p>
         </div>
       </div>
+      <noscript>
+        <style>.loading-fallback{display:none !important}</style>
+        <p style="text-align:center; padding:1rem">JavaScript is disabled. Please enable JavaScript to experience the site.</p>
+      </noscript>
     </div>
   </body>
 </html>

@@ -27,18 +27,18 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Lato", "Inter", "sans-serif"],
-        display: ["Playfair Display", "serif"],
-        zilla: ["Zilla Slab", "serif"],
-        archivo_Black: ["Archivo Black", "sans-serif"],
-        josefin: ["Josefin Sans", "sans-serif"],
-        nunito: ["Nunito Sans", "sans-serif"],
-        quicksand: ["Quicksand", "sans-serif"],
-        varela: ["Varela Round", "sans-serif"],
-        shadows: ["Shadows Into Light Two", "cursive"],
-        mansalva: ["Mansalva", "sans-serif"],
-        rainbow: ["Over the Rainbow", "cursive"],
-        architects: ["Architects Daughter", "cursive"],
+        sans: ["Lato", "Inter", "sans-serif"], //
+        display: ["Playfair Display", "serif"], //
+        josefin: ["Josefin Sans", "sans-serif"], //
+        architects: ["Architects Daughter", "sans-serif"], //
+        // zilla: ["Zilla Slab", "serif"],
+        // archivo_Black: ["Archivo Black", "sans-serif"],
+        // nunito: ["Nunito Sans", "sans-serif"],
+        // quicksand: ["Quicksand", "sans-serif"],
+        // varela: ["Varela Round", "sans-serif"],
+        // shadows: ["Shadows Into Light Two", "cursive"],
+        // mansalva: ["Mansalva", "sans-serif"],
+        // rainbow: ["Over the Rainbow", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",
