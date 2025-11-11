@@ -15,8 +15,8 @@ export default function Philosophy() {
       className={cn(
         "bg-brand-navy py-20 md:pb-14 md:pt-32 order-1 md:order-2 text-brand-cream",
         isTopbarSliderVisible
-          ? "scroll-mt-[60px] md:scroll-mt-[105px]"
-          : "scroll-mt-[30px] md:scroll-mt-[65px]",
+          ? "scroll-mt-[60px] md:scroll-mt-[65px]"
+          : "scroll-mt-[30px] md:scroll-mt-[35px]",
       )}
     >
       <div className="mx-auto max-w-6xl px-4 md:px-8">
