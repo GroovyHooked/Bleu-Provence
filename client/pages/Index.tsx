@@ -1,4 +1,4 @@
-import { useMemo, lazy, Suspense } from "react";
+import { useMemo, lazy, Suspense, useEffect } from "react";
 import { businessSchema } from "@/constants/business-schema";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
@@ -24,6 +24,24 @@ export default function Index(): JSX.Element {
     keywords:
       "French restaurant Naples, Bleu Provence, French cuisine Florida, Provence restaurant, farm-to-table Naples, wine cellar, family restaurant, fine dining Naples",
   });
+
+  useEffect(() => {
+    const prefetchComponents = () => {
+      import("../components/layout/home/OurStory");
+      import("../components/layout/home/Philosophy");
+      import("../components/layout/home/Farm");
+      import("../components/layout/home/Wine");
+      import("../components/layout/home/Reservation");
+    };
+
+    if ("requestIdleCallback" in window) {
+      const handle = window.requestIdleCallback(prefetchComponents);
+      return () => window.cancelIdleCallback(handle);
+    } else {
+      const timeoutId = setTimeout(prefetchComponents, 1); // Fallback for browsers that don't support requestIdleCallback
+      return () => clearTimeout(timeoutId);
+    }
+  }, []);
 
   return (
     <>
