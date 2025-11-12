@@ -23,7 +23,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-brand-beige/40 bg-brand-navy text-brand-cream">
+    <footer className="bg-brand-navy text-brand-cream">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-11">
           {/* Brand Section */}
