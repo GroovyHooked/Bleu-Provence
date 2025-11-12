@@ -1,5 +1,6 @@
 interface ImageOptimizedProps {
   src: string;
+  srcSet?: string;
   alt: string;
   className?: string;
   loading?: "lazy" | "eager";
@@ -8,11 +9,13 @@ interface ImageOptimizedProps {
   width?: number;
   height?: number;
   fallbackSrc?: string; // Optional fallback (e.g., JPG/PNG)
+  srcSetFallback?: string; // srcSet for fallback images
   fetchPriority?: "high" | "low" | "auto";
 }
 
 export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   src,
+  srcSet,
   alt,
   className,
   loading = "lazy",
@@ -21,6 +24,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   width,
   height,
   fallbackSrc,
+  srcSetFallback,
   fetchPriority = "auto",
   ...props
 }) => {
@@ -46,6 +50,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
     return (
       <img
         src={src}
+        srcSet={srcSet}
         alt={alt}
         className={className}
         loading={loading}
@@ -62,12 +67,15 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   return (
     <picture>
       {/* Primary source (WebP or original) */}
-      <source srcSet={src} type={mimeType} />
+      <source srcSet={srcSet || src} type={mimeType} sizes={sizes} />
       {/* Fallback source (JPG/PNG) */}
-      {fallbackSrc && <source srcSet={fallbackSrc} type={fallbackMimeType} />}
+      {fallbackSrc && srcSetFallback && (
+        <source srcSet={srcSetFallback} type={fallbackMimeType} sizes={sizes} />
+      )}
       {/* Fallback image */}
       <img
-        src={src} // Use WebP as primary if passed
+        src={fallbackSrc || src}
+        srcSet={srcSetFallback || srcSet}
         alt={alt}
         className={className}
         loading={loading}
