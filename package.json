@@ -19,7 +19,8 @@
     "format.fix": "prettier --write .",
     "typecheck": "tsc",
     "ngrok": "ngrok start mon-tunnel",
-    "opt:img": "node scripts/convert-images.cjs"
+    "opt:img": "node scripts/convert-images.cjs",
+    "images:responsive": "node scripts/generate-responsive-images.cjs"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.3",
@@ -47,6 +48,7 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react-swc": "^4.0.0",
     "autoprefixer": "^10.4.21",
+    "glob": "^11.0.3",
     "lightningcss": "^1.30.2",
     "nodemon": "^3.1.10",
     "prettier": "^3.6.2",
