@@ -6,7 +6,7 @@ import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
-function postBuildTransformHtml(): Plugin {
+function postBuildTransformHtml(options: { isProduction: boolean } = { isProduction: true }): Plugin {
   return {
     name: "post-build-transform-html",
     apply: "build",
@@ -16,18 +16,20 @@ function postBuildTransformHtml(): Plugin {
       if (fs.existsSync(indexPath)) {
         let html = fs.readFileSync(indexPath, "utf-8");
 
-        // Add security policies for production
-        const securityPolicies = `
+        if (options.isProduction) {
+          // Add security policies for production
+          const securityPolicies = `
     <!-- Security policies -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 `;
 
-        // Insert security policies after the description meta tag
-        html = html.replace(
-          /(<meta\s+name="description"[^>]*>)/,
-          `$1${securityPolicies}`,
-        );
+          // Insert security policies after the description meta tag
+          html = html.replace(
+            /(<meta\s+name="description"[^>]*>)/,
+            `$1${securityPolicies}`,
+          );
+        }
 
         // Find the blocking CSS tag and make it non-blocking
         html = html.replace(
@@ -155,7 +157,7 @@ if (id.includes("react-router") || id.includes("set-cookie-parser")) {
       configPath: "./lcp.config.json",
       manifestPath: "dist/.vite/manifest.json",
     }),
-    postBuildTransformHtml(),
+    postBuildTransformHtml({ isProduction: mode === 'production' }),
     visualizer({
       open: true,
       filename: "stats.html",
