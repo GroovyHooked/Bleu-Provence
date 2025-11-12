@@ -14,8 +14,18 @@ import { background } from "@/constants/background";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import wineCellarImage from "../assets/images/spaces/Wines-Wine-Room.png";
-import wineCellarImageWebp from "../assets/images/spaces/Wines-Wine-Room.webp";
+import wineRoom from "@/assets/images/spaces/wine-room.jpg";
+import wineRoomWebp from "@/assets/images/spaces/wine-room.webp";
+import wineRoom480 from "@/assets/images/spaces/wine-room-480.jpg";
+import wineRoomWebp480 from "@/assets/images/spaces/wine-room-480.webp";
+import wineRoom768 from "@/assets/images/spaces/wine-room-768.jpg";
+import wineRoomWebp768 from "@/assets/images/spaces/wine-room-768.webp";
+import wineRoom1024 from "@/assets/images/spaces/wine-room-1024.jpg";
+import wineRoomWebp1024 from "@/assets/images/spaces/wine-room-1024.webp";
+import wineRoom1440 from "@/assets/images/spaces/wine-room-1440.jpg";
+import wineRoomWebp1440 from "@/assets/images/spaces/wine-room-1440.webp";
+import wineRoom1920 from "@/assets/images/spaces/wine-room-1920.jpg";
+import wineRoomWebp1920 from "@/assets/images/spaces/wine-room-1920.webp";
 import backgroundJpg from "../assets/images/newsletter/Background.jpg";
 import backgroundWebp from "../assets/images/newsletter/Background.webp";
 
@@ -140,8 +150,10 @@ export default function Newsletter() {
         >
           <div className="absolute inset-0">
             <ImageOptimized
-              src={wineCellarImageWebp}
-              fallbackSrc={wineCellarImage}
+              src={wineRoomWebp1024} // Passe la version WebP par défaut (pour la première <source>)
+              srcSet={`${wineRoomWebp480} 480w, ${wineRoomWebp768} 768w, ${wineRoomWebp1024} 1024w, ${wineRoomWebp1440} 1440w, ${wineRoomWebp1920} 1920w, ${wineRoomWebp} 2500w`}
+              fallbackSrc={wineRoom1024} // Passe la version JPG par défaut (pour l'<img> de repli)
+              srcSetFallback={`${wineRoom480} 480w, ${wineRoom768} 768w, ${wineRoom1024} 1024w, ${wineRoom1440} 1440w, ${wineRoom1920} 1920w, ${wineRoom} 2500w`}
               alt="Elegant wine cellar at Bleu Provence"
               className="h-full w-full object-cover"
               loading="eager"

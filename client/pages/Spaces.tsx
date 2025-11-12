@@ -19,10 +19,22 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import spaceData from "@/data/spaces.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
-import mainDiningImage from "../assets/images/spaces/main-dining-room.jpg";
-import mainDiningImageWebp from "../assets/images/spaces/main-dining-room.webp"; // <-
-import wineCellarImage from "../assets/images/spaces/Wines-Wine-Room.png";
-import wineCellarImageWebp from "../assets/images/spaces/Wines-Wine-Room.webp";
+import mainDiningRoom from "@/assets/images/spaces/main-dining-room.jpg";
+import mainDiningRoomWebp from "@/assets/images/spaces/main-dining-room.webp";
+import mainDiningRoom480 from "@/assets/images/spaces/main-dining-room-480.jpg";
+import mainDiningRoomWebp480 from "@/assets/images/spaces/main-dining-room-480.webp";
+import mainDiningRoom768 from "@/assets/images/spaces/main-dining-room-768.jpg";
+import mainDiningRoomWebp768 from "@/assets/images/spaces/main-dining-room-768.webp";
+import mainDiningRoom1024 from "@/assets/images/spaces/main-dining-room-1024.jpg";
+import mainDiningRoomWebp1024 from "@/assets/images/spaces/main-dining-room-1024.webp";
+import mainDiningRoom1440 from "@/assets/images/spaces/main-dining-room-1440.jpg";
+import mainDiningRoomWebp1440 from "@/assets/images/spaces/main-dining-room-1440.webp";
+import mainDiningRoom1920 from "@/assets/images/spaces/main-dining-room-1920.jpg";
+import mainDiningRoomWebp1920 from "@/assets/images/spaces/main-dining-room-1920.webp";
+import mainDiningImage from "@/assets/images/spaces/main-dining-room.jpg";
+import mainDiningImageWebp from "@/assets/images/spaces/main-dining-room.webp"; // <-
+import wineCellarImage from "@/assets/images/spaces/wine-room.jpg";
+import wineCellarImageWebp from "@/assets/images/spaces/wine-room.webp";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
@@ -58,8 +70,12 @@ export default function Spaces() {
       >
         <div className="absolute inset-0">
           <ImageOptimized
-            src={mainDiningImageWebp}
-            fallbackSrc={mainDiningImage}
+            // src={mainDiningImageWebp}
+            // fallbackSrc={mainDiningImage}
+            src={mainDiningRoomWebp1024} // Passe la version WebP par défaut (pour la première <source>)
+            srcSet={`${mainDiningRoomWebp480} 480w, ${mainDiningRoomWebp768} 768w, ${mainDiningRoomWebp1024} 1024w, ${mainDiningRoomWebp1440} 1440w, ${mainDiningRoomWebp1920} 1920w, ${mainDiningRoomWebp} 2500w`}
+            fallbackSrc={mainDiningRoom1024} // Passe la version JPG par défaut (pour l'<img> de repli)
+            srcSetFallback={`${mainDiningRoom480} 480w, ${mainDiningRoom768} 768w, ${mainDiningRoom1024} 1024w, ${mainDiningRoom1440} 1440w, ${mainDiningRoom1920} 1920w, ${mainDiningRoom} 2500w`}
             alt="Elegant dining spaces at Bleu Provence"
             className="h-full w-full object-cover"
             loading="eager"

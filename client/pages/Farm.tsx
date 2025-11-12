@@ -18,8 +18,8 @@ import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
 import farmData from "@/data/farm.json";
-import chefBasket from "../assets/images/farm/chef-basket-sombre.jpg";
-import chefBasketWepb from "../assets/images/farm/chef-basket-sombre.webp";
+import chefBasket from "../assets/images/farm/chef-basket.jpg";
+import chefBasketWepb from "../assets/images/farm/chef-basket.webp";
 import vegetables from "../assets/images/farm/vegetables.jpg";
 import vegetablesWebp from "../assets/images/farm/vegetables.webp";
 import cariotFamily from "../assets/images/farm/CariotFamily.jpg";
@@ -33,7 +33,7 @@ import cariotFamilyWebp1024 from "../assets/images/farm/CariotFamily-1024.webp";
 import cariotFamily1440 from "../assets/images/farm/CariotFamily-1440.jpg";
 import cariotFamilyWebp1440 from "../assets/images/farm/CariotFamily-1440.webp";
 import cariotFamily1920 from "../assets/images/farm/CariotFamily-1920.jpg";
-import cariotFamilyWebp1920 from "../assets/images/farm/CariotFamily-1920..webp";
+import cariotFamilyWebp1920 from "../assets/images/farm/CariotFamily-1920.webp";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
@@ -71,8 +71,10 @@ export default function Farm() {
         >
           <div className="absolute inset-0">
             <ImageOptimized
-              src={cariotFamilyWebp}
-              fallbackSrc={cariotFamily}
+              src={cariotFamilyWebp1024} // Passe la version WebP par défaut (pour la première <source>)
+              srcSet={`${cariotFamilyWebp480} 480w, ${cariotFamilyWebp768} 768w, ${cariotFamilyWebp1024} 1024w, ${cariotFamilyWebp1440} 1440w, ${cariotFamilyWebp1920} 1920w, ${cariotFamilyWebp} 2500w`}
+              fallbackSrc={cariotFamily1024} // Passe la version JPG par défaut (pour l'<img> de repli)
+              srcSetFallback={`${cariotFamily480} 480w, ${cariotFamily768} 768w, ${cariotFamily1024} 1024w, ${cariotFamily1440} 1440w, ${cariotFamily1920} 1920w, ${cariotFamily} 2500w`}
               alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
               className="h-full w-full object-cover"
               loading="eager"
