@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { PHILOSOPHY_VALUES } from "@/constants/constants";
-import coqAuVin from "@/assets/images/Coq-au-Vin.jpg";
-import coqAuVinWebp from "@/assets/images/Coq-au-Vin.webp";
+import coqAuVin from "@/assets/images/home/Coq-au-Vin.jpg";
+import coqAuVinWebp from "@/assets/images/home/Coq-au-Vin.webp";
 export default function Philosophy() {
   const { isTopbarSliderVisible } = useTopbarSlider();
 

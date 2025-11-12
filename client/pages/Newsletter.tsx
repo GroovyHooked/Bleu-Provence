@@ -14,10 +14,10 @@ import { background } from "@/constants/background";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
-import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
-import backgroundJpg from "../assets/images/Background.jpg";
-import backgroundWebp from "../assets/images/Background.webp";
+import wineCellarImage from "../assets/images/spaces/Wines-Wine-Room.png";
+import wineCellarImageWebp from "../assets/images/spaces/Wines-Wine-Room.webp";
+import backgroundJpg from "../assets/images/newsletter/Background.jpg";
+import backgroundWebp from "../assets/images/newsletter/Background.webp";
 
 // Interface for newsletter form data
 interface NewsletterFormData {

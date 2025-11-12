@@ -1,5 +1,5 @@
 import { CONTACT_INFO } from "@/constants/contact";
-import heroImage from "/client/assets/images/Bouillabaisse.jpg";
+import heroImage from "/client/assets/images/home/Bouillabaisse.jpg";
 
 export const businessSchema =
   () => ({

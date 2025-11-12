@@ -19,10 +19,10 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import spaceData from "@/data/spaces.json";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
-import mainDiningImage from "../assets/images/main-dining-room.jpg";
-import mainDiningImageWebp from "../assets/images/main-dining-room.webp"; // <-
-import wineCellarImage from "../assets/images/Wines-Wine-Room.png";
-import wineCellarImageWebp from "../assets/images/Wines-Wine-Room.webp";
+import mainDiningImage from "../assets/images/spaces/main-dining-room.jpg";
+import mainDiningImageWebp from "../assets/images/spaces/main-dining-room.webp"; // <-
+import wineCellarImage from "../assets/images/spaces/Wines-Wine-Room.png";
+import wineCellarImageWebp from "../assets/images/spaces/Wines-Wine-Room.webp";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;

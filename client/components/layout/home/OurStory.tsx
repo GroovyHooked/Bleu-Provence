@@ -2,8 +2,8 @@ import { useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import familyImage from "@/assets/images/Kevin_Clement-small.jpg";
-import familyImageWebp from "@/assets/images/Kevin_Clement-small.webp";
+import familyImage from "@/assets/images/home/Kevin_Clement-small.jpg";
+import familyImageWebp from "@/assets/images/home/Kevin_Clement-small.webp";
 
 export default function OurStory() {
       const { isTopbarSliderVisible } = useTopbarSlider();

@@ -4,12 +4,12 @@ import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { cn } from "@/lib/utils";
 import spaceData from "@/data/spaces.json";
-import mainDiningImage from "../../assets/images/main-dining-room.jpg";
-import mainDiningImageWebp from "../../assets/images/main-dining-room.webp";
-import craytonRoomImage from "../../assets/images/Crayton-Room.jpg"
-import craytonRoomImageWebp from "../../assets/images/Crayton-Room.webp";
-import wineCellarImage from "../../assets/images/wine-cellar.jpg";
-import wineCellarImageWebp from "../../assets/images/wine-cellar.webp";
+import mainDiningImage from "../../assets/images/spaces/main-dining-room.jpg";
+import mainDiningImageWebp from "../../assets/images/spaces/main-dining-room.webp";
+import craytonRoomImage from "../../assets/images/spaces/Crayton-Room.jpg"
+import craytonRoomImageWebp from "../../assets/images/spaces/Crayton-Room.webp";
+import wineCellarImage from "../../assets/images/spaces/wine-cellar.jpg";
+import wineCellarImageWebp from "../../assets/images/spaces/wine-cellar.webp";
 
 // Mappage des photos
 const imageMap = {

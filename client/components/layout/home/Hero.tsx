@@ -1,12 +1,21 @@
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useWhichDevice } from "@/hooks/use-mobile";
-import heroImage from "@/assets/images/Bouillabaisse.jpg";
-import heroImageWebp from "@/assets/images/Bouillabaisse.webp";
-import heroImageMobile from "@/assets/images/Bouillabaisse-mobile.jpg";
-import heroImageWebpMobile from "@/assets/images/Bouillabaisse-mobile.webp";
-import logoImage from "@/assets/images/logo_bleu_provence-dark.png";
-import logoImageWebp from "@/assets/images/logo_bleu_provence-dark.webp";
+import heroImage from "@/assets/images/home/Bouillabaisse.jpg";
+import heroImageWebp from "@/assets/images/home/Bouillabaisse.webp";
+import heroImage480 from "@/assets/images/home/Bouillabaisse-480.jpg";
+import heroImageWebp480 from "@/assets/images/home/Bouillabaisse-480.webp";
+import heroImage768 from "@/assets/images/home/Bouillabaisse-768.jpg";
+import heroImageWebp768 from "@/assets/images/home/Bouillabaisse-768.webp";
+import heroImage1024 from "@/assets/images/home/Bouillabaisse-1024.jpg";
+import heroImageWebp1024 from "@/assets/images/home/Bouillabaisse-1024.webp";
+import heroImage1440 from "@/assets/images/home/Bouillabaisse-1440.jpg";
+import heroImageWebp1440 from "@/assets/images/home/Bouillabaisse-1440.webp";
+import heroImage1920 from "@/assets/images/home/Bouillabaisse-1920.jpg";
+import heroImageWebp1920 from "@/assets/images/home/Bouillabaisse-1920.webp";
+
+import logoImage from "@/assets/images/home/logo_bleu_provence-dark.png";
+import logoImageWebp from "@/assets/images/home/logo_bleu_provence-dark.webp";
 export default function Hero() {
   const deviceType = useWhichDevice();
 
@@ -49,4 +58,4 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
     </section>
   );
-};
+}

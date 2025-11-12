@@ -15,8 +15,8 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { CONTACT_INFO } from "@/constants/contact";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import dataGiftCard from "@/data/giftcard.json";
-import giftcardImage from "/client/assets/images/gift-cards-paper.png";
-import giftcardImageWebp from "/client/assets/images/gift-cards-paper.webp";
+import giftcardImage from "/client/assets/images/giftcard/gift-cards-paper.png";
+import giftcardImageWebp from "/client/assets/images/giftcard/gift-cards-paper.webp";
 
 // Mappage des chaînes d'icônes aux composants
 const iconMap = {

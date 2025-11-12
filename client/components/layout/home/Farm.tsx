@@ -4,8 +4,8 @@ import { buttonSecondary } from "@/constants/buttonStyles";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import lime from "@/assets/images/lime.jpg";
-import limeWebp from "@/assets/images/lime.webp";
+import lime from "@/assets/images/home/lime.jpg";
+import limeWebp from "@/assets/images/home/lime.webp";
 
 export default function Farm() {
   const { isTopbarSliderVisible } = useTopbarSlider();
