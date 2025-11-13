@@ -11,9 +11,23 @@ import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
 import { Instagram } from "../ui/InstagramSvg";
+import { usePrefetch } from "@/hooks/usePrefetch";
 export const Footer = () => {
   const navigate = useNavigate();
   const [userEmail, setUserEmail] = useState("");
+  const { prefetchRoute } = usePrefetch();
+
+  // Fonction pour déterminer si un href nécessite un prefetch
+  const getRouteNameForPrefetch = (href: string): string | null => {
+    const routeMap: Record<string, string> = {
+      '/menu': 'Menu',
+      '/giftcard': 'GiftCard',
+      '/farm': 'Farm',
+      '/spaces': 'Spaces',
+      '/newsletter': 'Newsletter',
+    };
+    return routeMap[href] || null;
+  };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,30 +98,50 @@ export const Footer = () => {
               </Link>
               <Link
                 to="/menu"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch('/menu');
+                  if (routeName) prefetchRoute(routeName);
+                }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Menu
               </Link>
               <Link
                 to="/farm"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch('/farm');
+                  if (routeName) prefetchRoute(routeName);
+                }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Farm
               </Link>
               <Link
                 to="/giftcard"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch('/giftcard');
+                  if (routeName) prefetchRoute(routeName);
+                }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Giftcard
               </Link>
               <Link
                 to="/spaces"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch('/spaces');
+                  if (routeName) prefetchRoute(routeName);
+                }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Spaces
               </Link>
               <Link
                 to="/newsletter"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch('/newsletter');
+                  if (routeName) prefetchRoute(routeName);
+                }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Newsletter

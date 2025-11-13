@@ -3,6 +3,7 @@ import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonBase } from "@/constants/buttonStyles";
 import { RESY_LINK } from "@/constants/contact";
+import { usePrefetch } from "@/hooks/usePrefetch";
 
 interface NavItem {
   label: string;
@@ -41,6 +42,19 @@ export const Navigation = ({
   isTopbarSliderVisible,
 }: NavigationProps): JSX.Element => {
   const isMobile = variant === "mobile";
+  const { prefetchRoute } = usePrefetch();
+
+  // Fonction pour déterminer si un href nécessite un prefetch
+  const getRouteNameForPrefetch = (href: string): string | null => {
+    const routeMap: Record<string, string> = {
+      '/menu': 'Menu',
+      '/giftcard': 'GiftCard',
+      '/farm': 'Farm',
+      '/spaces': 'Spaces',
+      '/newsletter': 'Newsletter',
+    };
+    return routeMap[href] || null;
+  };
 
   const containerClasses = cn(
     isMobile
@@ -116,6 +130,12 @@ export const Navigation = ({
                 <Link
                   key={item.href}
                   to={item.href}
+                  onMouseEnter={() => {
+                    const routeName = getRouteNameForPrefetch(item.href);
+                    if (routeName) {
+                      prefetchRoute(routeName);
+                    }
+                  }}
                   onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
                     e.preventDefault();
                     onClose();
