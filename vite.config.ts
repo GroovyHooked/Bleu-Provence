@@ -2,11 +2,14 @@ import fs from "fs";
 import { defineConfig, Plugin } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
+import { analyzer } from "vite-bundle-analyzer";
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
-function postBuildTransformHtml(options: { isProduction: boolean } = { isProduction: true }): Plugin {
+function postBuildTransformHtml(
+  options: { isProduction: boolean } = { isProduction: true },
+): Plugin {
   return {
     name: "post-build-transform-html",
     apply: "build",
@@ -57,7 +60,9 @@ function postBuildTransformHtml(options: { isProduction: boolean } = { isProduct
 
         // Writes the modified file
         fs.writeFileSync(indexPath, html, "utf-8");
-        console.log("✅ post-build: HTML transformé pour non-blocking render et preload");
+        console.log(
+          "✅ post-build: HTML transformé pour non-blocking render et preload",
+        );
       }
     },
   };
@@ -93,48 +98,55 @@ export default defineConfig(({ mode }) => ({
         // Stratégie de chunking améliorée
         manualChunks: (id) => {
           // Librairies principales
-          if (id.includes('node_modules')) {
-            if (id.includes('react/') || id.includes('react-dom/')) {
-              return 'vendor-react';
+          if (id.includes("node_modules")) {
+            if (id.includes("react/") || id.includes("react-dom/")) {
+              return "vendor-react";
             }
-if (id.includes("react-router") || id.includes("set-cookie-parser")) {
+            if (
+              id.includes("react-router") ||
+              id.includes("set-cookie-parser")
+            ) {
               return "vendor-router";
             }
-            if (id.includes('@tanstack/react-query')) {
-              return 'vendor-query';
+            if (id.includes("@tanstack/react-query")) {
+              return "vendor-query";
             }
-            if (id.includes('clsx') || id.includes('tailwind-merge') || id.includes('class-variance-authority')) {
-              return 'vendor-utils';
+            if (
+              id.includes("clsx") ||
+              id.includes("tailwind-merge") ||
+              id.includes("class-variance-authority")
+            ) {
+              return "vendor-utils";
             }
             // Autres dépendances node_modules regroupées par package
             const match = id.match(/node_modules\/(@[^/]+\/[^/]+|[^/]+)/);
             if (match) {
-              return `vendor-${match[1].replace('@', '')}`;
+              return `vendor-${match[1].replace("@", "")}`;
             }
-            return 'vendor-others';
+            return "vendor-others";
           }
-          
+
           // Pages de l'application (déjà lazy-loadées dans App.tsx)
-          if (id.includes('/pages/')) {
-            const pageName = id.split('/pages/')[1].split('.')[0].toLowerCase();
+          if (id.includes("/pages/")) {
+            const pageName = id.split("/pages/")[1].split(".")[0].toLowerCase();
             return `page-${pageName}`;
           }
-          
+
           // Composants partagés
-          if (id.includes('/components/')) {
-            if (id.includes('/components/layout/')) {
-              return 'components-layout';
+          if (id.includes("/components/")) {
+            if (id.includes("/components/layout/")) {
+              return "components-layout";
             }
-            if (id.includes('/components/ui/')) {
-              return 'components-ui';
+            if (id.includes("/components/ui/")) {
+              return "components-ui";
             }
-            return 'components-other';
+            return "components-other";
           }
-        }
+        },
       },
     },
     minify: "terser",
-    cssMinify: 'lightningcss',
+    cssMinify: "lightningcss",
   },
   plugins: [
     react(),
@@ -157,10 +169,14 @@ if (id.includes("react-router") || id.includes("set-cookie-parser")) {
       configPath: "./lcp.config.json",
       manifestPath: "dist/.vite/manifest.json",
     }),
-    postBuildTransformHtml({ isProduction: mode === 'production' }),
+    postBuildTransformHtml({ isProduction: mode === "production" }),
     visualizer({
-      open: true,
+      open: false,
       filename: "stats.html",
+    }),
+    analyzer({
+      analyzerMode: "static", // Génère un rapport HTML statique
+      openAnalyzer: true, // Ouvre automatiquement le rapport dans le navigateur
     }),
   ],
   resolve: {
