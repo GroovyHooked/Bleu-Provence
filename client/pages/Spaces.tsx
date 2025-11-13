@@ -31,8 +31,6 @@ import mainDiningRoom1440 from "@/assets/images/spaces/main-dining-room-1440.jpg
 import mainDiningRoomWebp1440 from "@/assets/images/spaces/main-dining-room-1440.webp";
 import mainDiningRoom1920 from "@/assets/images/spaces/main-dining-room-1920.jpg";
 import mainDiningRoomWebp1920 from "@/assets/images/spaces/main-dining-room-1920.webp";
-import mainDiningImage from "@/assets/images/spaces/main-dining-room.jpg";
-import mainDiningImageWebp from "@/assets/images/spaces/main-dining-room.webp"; // <-
 import wineCellarImage from "@/assets/images/spaces/wine-room.jpg";
 import wineCellarImageWebp from "@/assets/images/spaces/wine-room.webp";
 
