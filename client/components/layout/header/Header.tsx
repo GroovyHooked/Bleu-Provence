@@ -127,7 +127,7 @@ export const Header = ({
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
-        <div className="flex items-center gap-1 sm-sm:gap-2 md:gap-3">
+        <div className="flex items-center gap-[6px] sm-sm:gap-2 md:gap-3">
           {/* Burger button for tablet/desktop */}
           <BurgerButton
             isOpen={isMenuOpen}
@@ -181,7 +181,7 @@ export const Header = ({
                 fallbackSrc={simpleLogo}
                 alt="Bleu Provence Logo"
                 className={cn(
-                  "h-10 md:h-12 w-auto md:-translate-y-1",
+                  "h-8 xs-xs:h-10 md:h-12 w-auto md:-translate-y-1",
                   isHeaderLogoBlue()
                     ? "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100"
                     : "",
@@ -192,14 +192,14 @@ export const Header = ({
           </Link>
         </div>
 
-        <div className="hidden items-center gap-2 lg:gap-3 xs:flex">
+        <div className="flex items-center gap-2 lg:gap-3">
           <a
             href={RESY_LINK}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
               buttonBase,
-              "gap-1 bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
+              "text-xs px-[10px] xs-xs:text-sm md:text-base xs-xs:px-4 h-full gap-1 bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
             )}
           >
             Book a Table
@@ -215,13 +215,11 @@ export const Header = ({
             rel="noopener noreferrer"
             className={cn(
               buttonBase,
-              "hidden sm-sm:flex gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
+              "hidden sm-sm:flex text-sm md:text-base gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
               isOnPage.menu && !isScrolled && "text-brand-navy",
             )}
           >
-            {/* <span className="hidden md:inline lg:hidden">Shop Wine</span> */}
             <span className="hidden xs-sm:inline">Shop Wine</span>
-            {/* <span className="hidden xs:hidden sm:inline">Shop Wine Online</span> */}
             <SquareArrowOutUpRight
               className="h-3 w-3 mt-0.5"
               aria-hidden="true"
@@ -234,7 +232,7 @@ export const Header = ({
               rel="noopener noreferrer"
               className={cn(
                 buttonBase,
-                "hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
+                "text-xs xs-xs:text-sm md:text-base hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
                 !isScrolled &&
                   (isOnPage.home ||
                     isOnPage.farm ||
