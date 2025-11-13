@@ -2,7 +2,7 @@ import fs from "fs";
 import { defineConfig, Plugin } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
-import { analyzer } from "vite-bundle-analyzer";
+import { adapter, analyzer } from "vite-bundle-analyzer";
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
@@ -174,10 +174,11 @@ export default defineConfig(({ mode }) => ({
       open: false,
       filename: "stats.html",
     }),
-    analyzer({
+    adapter(analyzer({
       analyzerMode: "static", // Génère un rapport HTML statique
       openAnalyzer: true, // Ouvre automatiquement le rapport dans le navigateur
-    }),
+      summary: true, // Affiche un résumé dans la console
+    })),
   ],
   resolve: {
     alias: {
