@@ -132,6 +132,11 @@ export default defineConfig(({ mode }) => ({
             return `page-${pageName}`;
           }
 
+          // Composants de la page d'accueil (lazy-loadés pour améliorer LCP)
+          if (id.includes("/components/layout/home/")) {
+            return "components-home";
+          }
+
           // Composants partagés
           if (id.includes("/components/")) {
             if (id.includes("/components/layout/")) {

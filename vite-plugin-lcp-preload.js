@@ -72,10 +72,31 @@ export default function dynamicLcpPlugin(options = {}) {
         <script>
           (function() {
             try {
+              // Preload critical JS chunks for better LCP
+              const manifest = ${JSON.stringify(manifest)};
+              console.log('Manifest:', manifest);
+              const criticalChunks = [];
+
+              // Find components-home chunk
+              Object.values(manifest).forEach(entry => {
+                if (entry.file && entry.file.includes('components-home')) {
+                  criticalChunks.push('/' + entry.file);
+                }
+              });
+
+              criticalChunks.forEach(chunk => {
+                const link = document.createElement("link");
+                link.rel = "preload";
+                link.as = "script";
+                link.href = chunk;
+                link.crossOrigin = "anonymous";
+                document.head.appendChild(link);
+              });
+
               const config = ${JSON.stringify(resolvedConfig)};
               const path = window.location.pathname;
               const entries = config[path] || config["/"];
-              
+
               (Array.isArray(entries) ? entries : [entries]).forEach(entry => {
                 if (!entry) return;
 

@@ -1,15 +1,17 @@
-import { useMemo } from "react";
+import { useMemo, lazy, Suspense } from "react";
 import { businessSchema } from "@/constants/business-schema";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 import Hero from "@/components/layout/home/Hero";
-import OurStory from "@/components/layout/home/OurStory";
-import Philosophy from "@/components/layout/home/Philosophy";
-import Farm from "@/components/layout/home/Farm";
-import WineSection from "@/components/layout/home/Wine";
-import Reservation from "@/components/layout/home/Reservation";
+
+// Lazy load components below the fold for better LCP
+const OurStory = lazy(() => import("@/components/layout/home/OurStory"));
+const Philosophy = lazy(() => import("@/components/layout/home/Philosophy"));
+const Farm = lazy(() => import("@/components/layout/home/Farm"));
+const WineSection = lazy(() => import("@/components/layout/home/Wine"));
+const Reservation = lazy(() => import("@/components/layout/home/Reservation"));
 
 export default function Index(): JSX.Element {
   const localBusinessSchema = useMemo(() => businessSchema(), []);
@@ -27,11 +29,13 @@ export default function Index(): JSX.Element {
     <>
       <PageLayout>
         <Hero />
-        <OurStory />
-        <Philosophy />
-        <Farm />
-        <WineSection />
-        <Reservation />
+        <Suspense fallback={<div className="min-h-[200px] flex items-center justify-center"><div className="text-brand-navy">Loading...</div></div>}>
+          <OurStory />
+          <Philosophy />
+          <Farm />
+          <WineSection />
+          <Reservation />
+        </Suspense>
       </PageLayout>
       <script
         type="application/ld+json"
