@@ -5,8 +5,8 @@ const path = require("path");
 
 const SIZES = [480, 768, 1024, 1440, 1920];
 const QUALITY = {
-  jpeg: 80,
-  webp: 80,
+  jpeg: 75,
+  webp: 70,
 };
 
 async function resizeImage(imagePath, size) {
