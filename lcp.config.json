@@ -1,32 +1,131 @@
 {
   "/": [
     {
-      "image": "/client/assets/images/Bouillabaisse.webp",
-      "mobile_image": "/client/assets/images/Bouillabaisse-mobile.webp",
-      "type": "image/webp"
+      "type": "image/webp",
+      "images": [
+        {
+          "path": "/client/assets/images/home/Bouillabaisse-480.webp",
+          "width": 480
+        },
+        {
+          "path": "/client/assets/images/home/Bouillabaisse-768.webp",
+          "width": 768
+        },
+        {
+          "path": "/client/assets/images/home/Bouillabaisse-1024.webp",
+          "width": 1024
+        },
+        {
+          "path": "/client/assets/images/home/Bouillabaisse-1440.webp",
+          "width": 1440
+        },
+        {
+          "path": "/client/assets/images/home/Bouillabaisse-1920.webp",
+          "width": 1920
+        },
+        {
+          "path": "/client/assets/images/home/Bouillabaisse.webp",
+          "width": 2500
+        }
+      ]
     },
     {
-      "image": "/client/assets/images/logo_bleu_provence-dark.webp",
-      "mobile_image": "/client/assets/images/logo_bleu_provence-dark.webp",
+      "image": "/client/assets/images/home/logo_bleu_provence.webp",
       "type": "image/webp"
     }
   ],
   "/farm": [
     {
-      "image": "/client/assets/images/CariotFamily_TSG_2020.webp",
-      "type": "image/webp"
+      "type": "image/webp",
+      "images": [
+        {
+          "path": "/client/assets/images/farm/CariotFamily-480.webp",
+          "width": 480
+        },
+        {
+          "path": "/client/assets/images/farm/CariotFamily-768.webp",
+          "width": 768
+        },
+        {
+          "path": "/client/assets/images/farm/CariotFamily-1024.webp",
+          "width": 1024
+        },
+        {
+          "path": "/client/assets/images/farm/CariotFamily-1440.webp",
+          "width": 1440
+        },
+        {
+          "path": "/client/assets/images/farm/CariotFamily-1920.webp",
+          "width": 1920
+        },
+        {
+          "image": "/client/assets/images/farm/CariotFamily.webp",
+          "type": "image/webp"
+        }
+      ]
     }
   ],
   "/spaces": [
     {
-      "image": "/client/assets/images/main-dining-room.webp",
-      "type": "image/webp"
+      "type": "image/webp",
+      "images": [
+        {
+          "path": "/client/assets/images/spaces/main-dining-room-480.webp",
+          "width": 480
+        },
+        {
+          "path": "/client/assets/images/spaces/main-dining-room-768.webp",
+          "width": 768
+        },
+        {
+          "path": "/client/assets/images/spaces/main-dining-room-1024.webp",
+          "width": 1024
+        },
+        {
+          "path": "/client/assets/images/spaces/main-dining-room-1440.webp",
+          "width": 1440
+        },
+        {
+          "path": "/client/assets/images/spaces/main-dining-room-1920.webp",
+          "width": 1920
+        },
+        {
+          "image": "/client/assets/images/spaces/main-dining-room.webp",
+          "type": "image/webp"
+        }
+      ]
     }
   ],
+
   "/newsletter": [
     {
-      "image": "/client/assets/images/Wines-Wine-Room.webp",
-      "type": "image/webp"
+      "type": "image/webp",
+      "images": [
+        {
+          "path": "/client/assets/images/spaces/wine-room-480.webp",
+          "width": 480
+        },
+        {
+          "path": "/client/assets/images/spaces/wine-room-768.webp",
+          "width": 768
+        },
+        {
+          "path": "/client/assets/images/spaces/wine-room-1024.webp",
+          "width": 1024
+        },
+        {
+          "path": "/client/assets/images/spaces/wine-room-1440.webp",
+          "width": 1440
+        },
+        {
+          "path": "/client/assets/images/spaces/wine-room-1920.webp",
+          "width": 1920
+        },
+        {
+          "image": "/client/assets/images/spaces/wine-room.webp",
+          "type": "image/webp"
+        }
+      ]
     }
   ]
 }

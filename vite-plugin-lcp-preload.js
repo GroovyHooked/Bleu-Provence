@@ -19,7 +19,6 @@ export default function dynamicLcpPlugin(options = {}) {
         return;
       }
 
-      // Vérifier si le manifest existe
       if (!fs.existsSync(absManifestPath)) {
         console.warn(`⚠️ [LCP plugin] Manifest introuvable: ${absManifestPath}`);
         return;
@@ -28,39 +27,47 @@ export default function dynamicLcpPlugin(options = {}) {
       const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
       const manifest = JSON.parse(fs.readFileSync(absManifestPath, "utf-8"));
 
-      // Résolution des assets via le manifest
       const resolveAsset = (imgPath) => {
         if (!imgPath) return null;
-
-        // Nettoyer le chemin d'entrée (enlever le slash initial si présent)
-        const cleanPath = imgPath.startsWith('/') ? imgPath.substring(1) : imgPath;
-
-        // Chercher l'entrée correspondante dans le manifest
+        const cleanPath = imgPath.startsWith("/")
+          ? imgPath.substring(1)
+          : imgPath;
         const entry = manifest[cleanPath];
         if (entry && entry.file) {
           return `/${entry.file}`;
         }
-
-        // Si pas trouvé directement, essayer de trouver par le nom de fichier
-        const filename = imgPath.split('/').pop().split('\\').pop();
+        const filename = imgPath.split("/").pop().split("\\").pop();
         const match = Object.values(manifest).find(
-          (entry) => entry.file && entry.file.includes(filename)
+          (e) => e.file && e.file.includes(filename),
         );
-
         return match ? `/${match.file}` : imgPath;
       };
 
-      // Pré-résoudre tous les chemins d'assets dans la config
       const resolvedConfig = {};
       for (const [route, entries] of Object.entries(config)) {
-        resolvedConfig[route] = (Array.isArray(entries) ? entries : [entries]).map(entry => ({
-          ...entry,
-          resolvedImage: resolveAsset(entry.image),
-          resolvedMobileImage: entry.mobile_image ? resolveAsset(entry.mobile_image) : null
-        }));
+        resolvedConfig[route] = (
+          Array.isArray(entries) ? entries : [entries]
+        ).map((entry) => {
+          if (entry.images) {
+            return {
+              ...entry,
+              resolvedImages: entry.images.map((img) => ({
+                ...img,
+                resolvedPath: resolveAsset(img.path),
+              })),
+            };
+          } else {
+            return {
+              ...entry,
+              resolvedImage: resolveAsset(entry.image),
+              resolvedMobileImage: entry.mobile_image
+                ? resolveAsset(entry.mobile_image)
+                : null,
+            };
+          }
+        });
       }
 
-      // Injecter le script runtime avec les chemins pré-résolus
       const script = `
         <script>
           (function() {
@@ -68,37 +75,52 @@ export default function dynamicLcpPlugin(options = {}) {
               const config = ${JSON.stringify(resolvedConfig)};
               const path = window.location.pathname;
               const entries = config[path] || config["/"];
+              
               (Array.isArray(entries) ? entries : [entries]).forEach(entry => {
-                if (!entry || !entry.resolvedImage) return;
+                if (!entry) return;
+
                 const link = document.createElement("link");
                 link.rel = "preload";
                 link.as = "image";
-                if (window.innerWidth < 768 && entry.resolvedMobileImage) {
-                  link.href = entry.resolvedMobileImage;
-                  const existingLink = document.querySelector([href="link.href"]);
-                  if (existingLink) {
-                    // Already present → no action required
-                    return;
-                  }
-                } else {
-                  link.href = entry.resolvedImage;
-                  const existingLink = document.querySelector([href="link.href"]);
-                  if (existingLink) {
-                    // Already present → no action required
-                    return;
-                  }
-                }
                 link.type = entry.type || "image/webp";
                 link.fetchPriority = "${fetchPriority}";
-                document.head.appendChild(link);
+
+                let imageUrl;
+
+                if (entry.resolvedImages) {
+                  const screenWidth = window.innerWidth;
+                  const dpr = window.devicePixelRatio || 1;
+                  const requiredWidth = screenWidth * dpr;
+                  const sortedImages = entry.resolvedImages.sort((a, b) => a.width - b.width);
+                  let bestImage = sortedImages.find(img => img.width >= requiredWidth);
+                  if (!bestImage) {
+                    bestImage = sortedImages[sortedImages.length - 1];
+                  }
+                  imageUrl = bestImage ? bestImage.resolvedPath : null;
+                } else if (entry.resolvedImage) {
+                  if (window.innerWidth < 768 && entry.resolvedMobileImage) {
+                    imageUrl = entry.resolvedMobileImage;
+                  } else {
+                    imageUrl = entry.resolvedImage;
+                  }
+                }
+
+                if (imageUrl) {
+                  link.href = imageUrl;
+                  const existingLink = document.querySelector('link[href="' + link.href + '"]');
+                  if (existingLink) {
+                    return;
+                  }
+                  document.head.appendChild(link);
+                }
               });
             } catch (err) {
               console.warn("LCP preload error:", err);
             }
           })();
         </script>
-
       `;
+
       let html = fs.readFileSync(distIndex, "utf-8");
       html = html.replace(/<\/head>/, `${script}</head>`);
       fs.writeFileSync(distIndex, html, "utf-8");
