@@ -174,11 +174,12 @@ export default defineConfig(({ mode }) => ({
       open: false,
       filename: "stats.html",
     }),
-    adapter(analyzer({
-      analyzerMode: "static", // Génère un rapport HTML statique
-      openAnalyzer: true, // Ouvre automatiquement le rapport dans le navigateur
-      summary: true, // Affiche un résumé dans la console
-    })),
+    adapter(
+      analyzer({
+        analyzerMode: "static", // Generates a static HTML report
+        openAnalyzer: false, // 
+      }),
+    ),
   ],
   resolve: {
     alias: {
