@@ -75,7 +75,7 @@ export const Navigation = ({
 
   const contentClasses = cn(
     isMobile
-      ? "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header max-h-[90vh] overflow-auto"
+      ? "flex flex-col justify-between bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header max-h-[80vh] overflow-auto"
       : "flex h-full flex-col overflow-auto",
   );
 
@@ -84,7 +84,7 @@ export const Navigation = ({
   );
 
   const buttonContainerClasses = cn(
-    isMobile ? "flex flex-col gap-3" : "p-6 border-t border-white/10",
+    isMobile ? "flex flex-col gap-3 pt-10" : "p-6 border-t border-white/10",
   );
 
   const buttonWrapperClasses = cn(
@@ -127,7 +127,7 @@ export const Navigation = ({
             {navItems.map((item, index) =>
               !item.label.includes("Newsletter") ? (
                 <li
-                  className={cn("duration-700", isMobile && "py-2 z-20")}
+                  className={cn("duration-700", isMobile && "py-[5px] z-20")}
                   key={item.href}
                 >
                   <Link
