@@ -28,16 +28,19 @@ export default function WineSection () {
               Our Wine Cellar
             </p>
             <h2 className="text-3xl md:text-4xl font-light">
-              Our <strong className="font-bold">passion</strong> for{" "}
+              Our <strong className="font-extrabold">passion</strong> for{" "}
               <strong className="font-extrabold">wine</strong> honors{" "}
               <strong className="font-extrabold">artisan</strong> winemakers and{" "}
               <strong className="font-extrabold">terroir</strong> distinctions
             </h2>
             <p className="text-base leading-relaxed text-brand-cream/80">
-              Our wine list features over 3,000 carefully selected references. A
-              tribute to artisan winemakers, devoted to their craft and their
-              land. Authentic terroir wines, chosen to elevate every dish and
-              every moment.
+              Our wine list features over{" "}
+              <strong className="text-brand-cream">3,000</strong>
+              <strong className="text-brand-cream"> carefully selected references</strong>. A tribute to
+              <strong className="text-brand-cream"> artisan winemakers</strong>,
+              devoted to their craft and their land.{" "}
+              <strong className="text-brand-cream">Authentic terroir wines</strong>, chosen to
+              <strong className="text-brand-cream"> elevate every dish and every moment</strong>.
             </p>
             <div className="flex flex-col lg:flex-row gap-4 mt-6 items-center justify-center md-lg:justify-between">
               <a

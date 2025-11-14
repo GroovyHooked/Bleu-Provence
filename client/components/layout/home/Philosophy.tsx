@@ -35,28 +35,54 @@ export default function Philosophy() {
             <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold">
               Our Philosophy
             </p>
-            <h2 className="text-3xl text-brand-cream md:text-4xl">
-              <strong>Simple, refined, and flavorful</strong> cuisine crafted
-              from
-              <strong> fresh local ingredients</strong>
+            <h2 className="text-3xl font-light text-brand-cream md:text-4xl">
+              <strong className="font-extrabold">
+                Simple, refined, and flavorful
+              </strong>{" "}
+              cuisine crafted from
+              <strong className="font-extrabold">
+                {" "}
+                fresh local ingredients
+              </strong>
             </h2>
             <p className="text-base leading-relaxed text-brand-cream/80">
-              <strong>Bleu Provence</strong> embodies the true spirit of the
-              <strong> French bistro</strong>:
-              <strong> simple, refined, and flavorful cuisine</strong> made from
-              <strong> fresh, raw, and unprocessed ingredients</strong>. Many of
-              our products come directly from our <strong>farm</strong>,
-              ensuring
-              <strong> unmatched flavors and freshness</strong>.
+              <strong className="text-brand-cream">Bleu Provence</strong>{" "}
+              embodies the true spirit of the
+              <strong className="text-brand-cream"> French bistro</strong>:
+              <strong className="text-brand-cream">
+                {" "}
+                simple, refined, and flavorful cuisine
+              </strong>{" "}
+              made from
+              <strong className="text-brand-cream">
+                {" "}
+                fresh, raw, and unprocessed ingredients
+              </strong>
+              . Many of our products come directly from our{" "}
+              <strong className="text-brand-cream">farm</strong>, ensuring
+              <strong className="text-brand-cream">
+                {" "}
+                unmatched flavors and freshness
+              </strong>
+              .
             </p>
             <p className="text-base leading-relaxed text-brand-cream/80">
               Every dish tells the story of
-              <strong> homemade flavor</strong> and
-              <strong> authentic terroir</strong>. From
-              <strong> sun-drenched produce</strong> to
-              <strong> delicate herbs</strong>, our
-              <strong> cuisine</strong> celebrates
-              <strong> Provençal tradition and excellence</strong>.
+              <strong className="text-brand-cream"> homemade flavor</strong> and
+              <strong className="text-brand-cream"> authentic terroir</strong>.
+              From
+              <strong className="text-brand-cream">
+                {" "}
+                sun-drenched produce
+              </strong>{" "}
+              to
+              <strong className="text-brand-cream"> delicate herbs</strong>, our
+              <strong className="text-brand-cream"> cuisine</strong> celebrates
+              <strong className="text-brand-cream">
+                {" "}
+                Provençal tradition and excellence
+              </strong>
+              .
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {PHILOSOPHY_VALUES.map((value) => (
@@ -65,7 +91,7 @@ export default function Philosophy() {
                   className="flex items-center gap-3 rounded-2xl bg-white/5 px-5 py-4"
                 >
                   <Sparkles
-                    className="h-5 w-5 text-brand-gold"
+                    className="h-5 w-5 text-brand-gold md:hidden lg:inline"
                     aria-hidden="true"
                   />
                   <span className="text-sm font-semibold text-brand-gold">

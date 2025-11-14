@@ -23,40 +23,41 @@ export default function OurStory() {
           <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
             Our Story
           </p>
-          <h2 className="text-3xl text-brand-navy md:text-4xl">
-            A <strong>French</strong> restaurant rooted in
+          <h2 className="text-3xl md:text-4xl">
+            A <strong>French restaurant</strong> rooted in
             <strong> authenticity</strong> and <strong>hospitality</strong>
           </h2>
           <p className="text-base leading-relaxed text-brand-navy/80">
-            Since <span className="text-primary">1999</span>,
-            <span className="text-primary"> Bleu Provence</span> has been a
-            <span className="text-header">
+            Since <strong className="text-brand-navy">1999</strong>,
+            <strong className="text-brand-navy"> Bleu Provence</strong> has been
+            a
+            <strong className="text-brand-navy">
               {" "}
               family-owned Naples institution
-            </span>{" "}
-            founded by
-            <span className="text-header"> Jacques and Lysielle Cariot</span>.
-            Today, the <span className="text-primary">second generation</span>,
-            <span className="text-header"> Clément and Kevin Cariot</span>,
-            proudly
-            <span className="text-highlight"> carry on the tradition</span> with
-            the same
-            <span className="text-accent"> passion</span>.
+            </strong>{" "}
+            founded by Jacques and Lysielle Cariot. Today, the{" "}
+            <strong className="text-brand-navy">second generation</strong>,
+            Clément and Kevin Cariot, proudly{" "}
+            <strong className="text-brand-navy">carry on the tradition</strong>{" "}
+            with the same
+            <strong className="text-brand-navy"> passion</strong>.
           </p>
-          <p className="text-base leading-relaxed text-brand-navy/80">
-            A <span className="text-header">family restaurant</span> where
-            <span className="text-highlight"> authenticity</span>,
-            <span className="text-highlight"> warmth</span>, and
-            <span className="text-highlight"> dedication</span> are passed down
-            from generation to generation. Our
-            <span className="text-primary"> elegant French bistro</span>{" "}
+          <p className="text-base leading-relaxed opacity-90">
+            A <strong className="text-brand-navy">family restaurant</strong>{" "}
+            where
+            <strong className="text-brand-navy"> authenticity</strong>,
+            <strong className="text-brand-navy"> warmth</strong>, and
+            <strong className="text-brand-navy"> dedication</strong> are passed
+            down from generation to generation. Our{" "}
+            <strong className="text-brand-navy">elegant French bistro</strong>{" "}
             celebrates
-            <span className="text-accent"> Provence cuisine</span>,
-            <span className="text-accent"> artisanal savoir-faire</span>, and
-            the{" "}
-            <span className="text-highlight">
+            <strong className="text-brand-navy"> Provence cuisine</strong>,
+            <strong className="text-brand-navy"> artisanal savoir-faire</strong>
+            , and the
+            <strong className="text-brand-navy">
+              {" "}
               stories shared around the table
-            </span>
+            </strong>
             .
           </p>
         </Reveal>
