@@ -60,7 +60,9 @@ export const Navigation = ({
 
   const containerClasses = cn(
     isMobile
-      ? "md:hidden transition-all duration-700"
+      ? isTopbarSliderVisible
+        ? "md:hidden transition-all duration-700 h-[calc(100vh-112px)]"
+        : "md:hidden transition-all duration-700 h-[calc(100vh-72px)]"
       : isTopbarSliderVisible
         ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden"
         : "fixed inset-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden",
@@ -75,7 +77,7 @@ export const Navigation = ({
 
   const contentClasses = cn(
     isMobile
-      ? "flex flex-col justify-between bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header max-h-[80vh] overflow-auto"
+      ? "flex flex-col justify-between bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream transition duration-500 bg-brand-header overflow-auto "
       : "flex h-full flex-col overflow-auto",
   );
 
@@ -127,7 +129,7 @@ export const Navigation = ({
             {navItems.map((item, index) =>
               !item.label.includes("Newsletter") ? (
                 <li
-                  className={cn("duration-700", isMobile && "py-[5px] z-20")}
+                  className={cn("duration-700", isMobile && "py-2 z-20")}
                   key={item.href}
                 >
                   <Link
@@ -147,7 +149,7 @@ export const Navigation = ({
                     className={cn(
                       "py-1 ml-2",
                       isMobile
-                        ? "transition duration-300 hover:text-brand-gold text-white font-normal"
+                        ? "transition duration-300 hover:text-brand-gold text-white font-normal text-xl"
                         : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white",
                       isMobile &&
                         "transition duration-300 hover:text-brand-gold text-white font-normal",
