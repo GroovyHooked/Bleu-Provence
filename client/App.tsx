@@ -1,4 +1,11 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import {
+  useState,
+  createContext,
+  useContext,
+  useEffect,
+  lazy,
+  Suspense,
+} from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -16,7 +23,23 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
+interface MenuContextValue {
+  isMenuOpen: boolean;
+  setIsMenuOpen: (isOpen: boolean) => void;
+}
+
+export const MenuContext = createContext<MenuContextValue | null>(null);
+
+export const useMenu = (): MenuContextValue => {
+  const context = useContext(MenuContext);
+  if (!context) {
+    throw new Error("useMenu must be used within a MenuContext Provider");
+  }
+  return context;
+};
+
 export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isTopbarSliderVisible, setIsTopbarSliderVisible] = useState(true);
 
   useEffect(() => {
@@ -40,8 +63,9 @@ export default function App() {
         setIsTopbarSliderVisible: handleSetTopBarSliderVisible,
       }}
     >
-      <QueryClientProvider client={queryClient}>
-        <SpeedInsights />
+      <MenuContext.Provider value={{ isMenuOpen, setIsMenuOpen }}>
+        <QueryClientProvider client={queryClient}>
+          <SpeedInsights />
           <BrowserRouter>
             <Suspense
               fallback={
@@ -70,7 +94,8 @@ export default function App() {
               </Routes>
             </Suspense>
           </BrowserRouter>
-      </QueryClientProvider>
+        </QueryClientProvider>
+      </MenuContext.Provider>
     </TopbarSliderContext.Provider>
   );
 }

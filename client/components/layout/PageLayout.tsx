@@ -1,5 +1,3 @@
-import { useLocation } from "react-router-dom";
-import { Analytics } from "@vercel/analytics/react";
 import {
   ReactNode,
   createContext,
@@ -7,6 +5,9 @@ import {
   useState,
   useEffect,
 } from "react";
+import { useLocation } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
+import { useMenu } from "@/App";
 import { knownPaths } from "@/constants/constants";
 import { cn } from "@/lib/utils";
 import { TopbarSlider } from "./TopbarSlider";
@@ -31,21 +32,6 @@ export const useTopbarSlider = (): TopbarSliderContextValue => {
   return context;
 };
 
-interface MenuContextValue {
-  isMenuOpen: boolean;
-  setIsMenuOpen: (isOpen: boolean) => void;
-}
-
-export const MenuContext = createContext<MenuContextValue | null>(null);
-
-export const useMenu = (): MenuContextValue => {
-  const context = useContext(MenuContext);
-  if (!context) {
-    throw new Error("useMenu must be used within a MenuContext Provider");
-  }
-  return context;
-};
-
 type PageLayoutProps = {
   children: ReactNode;
   mainClassName?: string;
@@ -55,7 +41,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   const { pathname } = useLocation();
 
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isMenuOpen, setIsMenuOpen } = useMenu();
 
   const { isTopbarSliderVisible, setIsTopbarSliderVisible } = useTopbarSlider();
 
@@ -102,27 +88,25 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     <TopbarSliderContext.Provider
       value={{ isTopbarSliderVisible, setIsTopbarSliderVisible }}
     >
-      <MenuContext.Provider value={{ isMenuOpen, setIsMenuOpen }}>
-        <div className="flex min-h-screen flex-col bg-background">
-          <TopbarSlider
-            isScrolled={isScrolled}
-            isTopbarSliderVisible={isTopbarSliderVisible}
-            setIsTopbarSliderVisible={setIsTopbarSliderVisible}
-          />
-          <Header
-            isScrolled={isScrolled}
-            isMenuOpen={isMenuOpen}
-            setIsMenuOpen={setIsMenuOpen}
-            isOnPage={isOnPage}
-            isTopbarSliderVisible={isTopbarSliderVisible}
-          />
-          <main className={cn("flex-1", padding(), mainClassName)}>
-            {children}
-            <Analytics />
-          </main>
-          <Footer />
-        </div>
-      </MenuContext.Provider>
+      <div className="flex min-h-screen flex-col bg-background">
+        <TopbarSlider
+          isScrolled={isScrolled}
+          isTopbarSliderVisible={isTopbarSliderVisible}
+          setIsTopbarSliderVisible={setIsTopbarSliderVisible}
+        />
+        <Header
+          isScrolled={isScrolled}
+          isMenuOpen={isMenuOpen}
+          setIsMenuOpen={setIsMenuOpen}
+          isOnPage={isOnPage}
+          isTopbarSliderVisible={isTopbarSliderVisible}
+        />
+        <main className={cn("flex-1", padding(), mainClassName)}>
+          {children}
+          <Analytics />
+        </main>
+        <Footer />
+      </div>
     </TopbarSliderContext.Provider>
   );
 };
