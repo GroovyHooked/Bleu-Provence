@@ -11,7 +11,7 @@ const GiftCard = lazy(() => import("./pages/GiftCard"));
 const Menu = lazy(() => import("./pages/Menu"));
 const Farm = lazy(() => import("./pages/Farm"));
 const Spaces = lazy(() => import("./pages/Spaces"));
-const Newsletter = lazy(() => import("./pages/Newsletter"));
+// const Newsletter = lazy(() => import("./pages/Newsletter"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -65,7 +65,7 @@ export default function App() {
                 <Route path="menu" element={<Menu />} />
                 <Route path="farm" element={<Farm />} />
                 <Route path="spaces" element={<Spaces />} />
-                <Route path="newsletter" element={<Newsletter />} />
+                {/* <Route path="newsletter" element={<Newsletter />} /> */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonBase } from "@/constants/buttonStyles";
-import { RESY_LINK } from "@/constants/contact";
+import { RESY_LINK, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { usePrefetch } from "@/hooks/usePrefetch";
 
 interface NavItem {
@@ -20,7 +20,10 @@ const navItems: NavItem[] = [
   { label: "Gift Card", href: "/giftcard" },
   { label: "Farm", href: "/farm" },
   { label: "Spaces", href: "/spaces" },
-  { label: "Newsletter", href: "/newsletter" },
+  {
+    label: "Newsletter",
+    href: CONSTANT_CONTACT_LINK,
+  },
 ];
 
 interface NavigationProps {
@@ -32,7 +35,6 @@ interface NavigationProps {
 }
 
 type NavigationVariant = "mobile" | "sidebar";
-
 
 export const Navigation = ({
   isOpen,
@@ -47,11 +49,11 @@ export const Navigation = ({
   // Fonction pour déterminer si un href nécessite un prefetch
   const getRouteNameForPrefetch = (href: string): string | null => {
     const routeMap: Record<string, string> = {
-      '/menu': 'Menu',
-      '/giftcard': 'GiftCard',
-      '/farm': 'Farm',
-      '/spaces': 'Spaces',
-      '/newsletter': 'Newsletter',
+      "/menu": "Menu",
+      "/giftcard": "GiftCard",
+      "/farm": "Farm",
+      "/spaces": "Spaces",
+      "/newsletter": "Newsletter",
     };
     return routeMap[href] || null;
   };
@@ -73,7 +75,7 @@ export const Navigation = ({
 
   const contentClasses = cn(
     isMobile
-      ? "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header max-h-[90vh] overflow-scroll"
+      ? "space-y-6 bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream shadow-xl transition duration-500 bg-brand-header max-h-[90vh] overflow-auto"
       : "flex h-full flex-col overflow-auto",
   );
 
@@ -122,25 +124,49 @@ export const Navigation = ({
               isMobile ? "flex flex-col" : "space-y-4",
             )}
           >
-            {navItems.map((item, index) => (
-              <li
-                className={cn("duration-700", isMobile && "py-2 z-20")}
-                key={item.href}
-              >
-                <Link
+            {navItems.map((item, index) =>
+              !item.label.includes("Newsletter") ? (
+                <li
+                  className={cn("duration-700", isMobile && "py-2 z-20")}
                   key={item.href}
-                  to={item.href}
-                  onMouseEnter={() => {
-                    const routeName = getRouteNameForPrefetch(item.href);
-                    if (routeName) {
-                      prefetchRoute(routeName);
+                >
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    onMouseEnter={() => {
+                      const routeName = getRouteNameForPrefetch(item.href);
+                      if (routeName) {
+                        prefetchRoute(routeName);
+                      }
+                    }}
+                    onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                      e.preventDefault();
+                      onClose();
+                      handleNav(item.href);
+                    }}
+                    className={cn(
+                      "py-1 ml-2",
+                      isMobile
+                        ? "transition duration-300 hover:text-brand-gold text-white font-normal"
+                        : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white",
+                      isMobile &&
+                        "transition duration-300 hover:text-brand-gold text-white font-normal",
+                    )}
+                    style={
+                      {
+                        transitionDelay: `${index * 80}ms`,
+                      } as React.CSSProperties
                     }
-                  }}
-                  onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-                    e.preventDefault();
-                    onClose();
-                    handleNav(item.href);
-                  }}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={cn(
                     "py-1 ml-2",
                     isMobile
@@ -149,12 +175,11 @@ export const Navigation = ({
                     isMobile &&
                       "transition duration-300 hover:text-brand-gold text-white font-normal",
                   )}
-                  style={{ transitionDelay: `${index * 80}ms` } as React.CSSProperties}
                 >
                   {item.label}
-                </Link>
-              </li>
-            ))}
+                </a>
+              ),
+            )}
           </ul>
         </nav>
 
