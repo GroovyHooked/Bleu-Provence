@@ -68,8 +68,6 @@ export default function Spaces() {
       >
         <div className="absolute inset-0">
           <ImageOptimized
-            // src={mainDiningImageWebp}
-            // fallbackSrc={mainDiningImage}
             src={mainDiningRoomWebp1024} // Passe la version WebP par défaut (pour la première <source>)
             srcSet={`${mainDiningRoomWebp480} 480w, ${mainDiningRoomWebp768} 768w, ${mainDiningRoomWebp1024} 1024w, ${mainDiningRoomWebp1440} 1440w, ${mainDiningRoomWebp1920} 1920w, ${mainDiningRoomWebp} 2500w`}
             fallbackSrc={mainDiningRoom1024} // Passe la version JPG par défaut (pour l'<img> de repli)
