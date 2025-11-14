@@ -77,7 +77,7 @@ export const Navigation = ({
 
   const contentClasses = cn(
     isMobile
-      ? "flex flex-col justify-between bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream transition duration-500 bg-brand-header overflow-auto "
+      ? "flex flex-col justify-between bg-brand-header/98 px-6 pb-10 pt-4 text-brand-cream transition duration-500 bg-brand-header overflow-auto h-full"
       : "flex h-full flex-col overflow-auto",
   );
 
