@@ -36,6 +36,7 @@ export default function Index(): JSX.Element {
           <WineSection />
           <Reservation />
         </Suspense>
+        <BackToTopButton />
       </PageLayout>
       <script
         type="application/ld+json"
@@ -43,7 +44,6 @@ export default function Index(): JSX.Element {
           __html: JSON.stringify(localBusinessSchema),
         }}
       />
-      <BackToTopButton />
     </>
   );
 }
