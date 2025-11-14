@@ -17,8 +17,8 @@ export default function WineSection () {
       className={cn(
         "bg-brand-navy py-24 md:py-30 text-brand-cream",
         isTopbarSliderVisible
-          ? "scroll-mt-[60px] md:scroll-mt-[65px]"
-          : "scroll-mt-[20px] md:scroll-mt-[45px]",
+          ? "scroll-mt-[50px] md:scroll-mt-[65px]"
+          : "scroll-mt-[10px] md:scroll-mt-[45px]",
       )}
     >
       <div className="mx-auto max-w-6xl px-4 md:px-8">
