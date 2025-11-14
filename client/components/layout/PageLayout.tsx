@@ -31,6 +31,21 @@ export const useTopbarSlider = (): TopbarSliderContextValue => {
   return context;
 };
 
+interface MenuContextValue {
+  isMenuOpen: boolean;
+  setIsMenuOpen: (isOpen: boolean) => void;
+}
+
+export const MenuContext = createContext<MenuContextValue | null>(null);
+
+export const useMenu = (): MenuContextValue => {
+  const context = useContext(MenuContext);
+  if (!context) {
+    throw new Error("useMenu must be used within a MenuContext Provider");
+  }
+  return context;
+};
+
 type PageLayoutProps = {
   children: ReactNode;
   mainClassName?: string;
@@ -84,24 +99,30 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <TopbarSlider
-        isScrolled={isScrolled}
-        isTopbarSliderVisible={isTopbarSliderVisible}
-        setIsTopbarSliderVisible={setIsTopbarSliderVisible}
-      />
-      <Header
-        isScrolled={isScrolled}
-        isMenuOpen={isMenuOpen}
-        setIsMenuOpen={setIsMenuOpen}
-        isOnPage={isOnPage}
-        isTopbarSliderVisible={isTopbarSliderVisible}
-      />
-      <main className={cn("flex-1", padding(), mainClassName)}>
-        {children}
-        <Analytics />
-      </main>
-      <Footer />
-    </div>
+    <TopbarSliderContext.Provider
+      value={{ isTopbarSliderVisible, setIsTopbarSliderVisible }}
+    >
+      <MenuContext.Provider value={{ isMenuOpen, setIsMenuOpen }}>
+        <div className="flex min-h-screen flex-col bg-background">
+          <TopbarSlider
+            isScrolled={isScrolled}
+            isTopbarSliderVisible={isTopbarSliderVisible}
+            setIsTopbarSliderVisible={setIsTopbarSliderVisible}
+          />
+          <Header
+            isScrolled={isScrolled}
+            isMenuOpen={isMenuOpen}
+            setIsMenuOpen={setIsMenuOpen}
+            isOnPage={isOnPage}
+            isTopbarSliderVisible={isTopbarSliderVisible}
+          />
+          <main className={cn("flex-1", padding(), mainClassName)}>
+            {children}
+            <Analytics />
+          </main>
+          <Footer />
+        </div>
+      </MenuContext.Provider>
+    </TopbarSliderContext.Provider>
   );
 };
