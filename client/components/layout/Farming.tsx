@@ -45,7 +45,7 @@ export const Ingredients = () => {
       {(farmData.farmProducts ?? []).map((product, index) => (
         <Reveal
           key={`${product?.name}-${index}`}
-          className="rounded-3xl border border-brand-gold/20 bg-white/60 p-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
+          className="rounded-3xl border border-brand-gold/20 bg-white/60 p-8 shadow-md hover:shadow-xl transition-shadow duration-300"
         >
           <div className="text-4xl mb-4">{product?.icon}</div>
           <h3 className="text-xl font-semibold text-brand-navy mb-4">

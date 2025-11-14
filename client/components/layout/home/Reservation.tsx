@@ -49,7 +49,7 @@ export default function Reservation() {
           </a>
         </Reveal>
         <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">
-          <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
+          <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-md">
             <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
               Visit
             </h3>
@@ -73,7 +73,7 @@ export default function Reservation() {
               Complimentary valet parking available nightly
             </div>
           </div>
-          <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
+          <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-md">
             <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
               Hours
             </h3>
@@ -88,7 +88,7 @@ export default function Reservation() {
             </p>
             <p className="ml-7 text-sm text-brand-navy/60">Open all week</p>
           </div>
-          <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-sm">
+          <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-md">
             <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
               Contact
             </h3>

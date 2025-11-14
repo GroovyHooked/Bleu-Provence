@@ -218,7 +218,7 @@ export default function Newsletter() {
 
               <Reveal className="relative">
                 <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-                <div className="relative mt-14 rounded-[2rem] bg-white p-8 shadow-2xl md:mt-0">
+                <div className="relative mt-14 rounded-[2rem] bg-white p-8 shadow-md md:mt-0">
                   {isSubmitted ? (
                     <div className="text-center py-12">
                       <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-4" />

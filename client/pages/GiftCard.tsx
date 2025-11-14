@@ -169,7 +169,7 @@ export default function GiftCard() {
                 return (
                   <Reveal
                     key={title}
-                    className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/25 bg-white/70 p-6 text-brand-navy shadow-lg"
+                    className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/25 bg-white/70 p-6 text-brand-navy shadow-md"
                   >
                     <div className="flex items-center gap-3 text-brand-gold">
                       <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/20">
