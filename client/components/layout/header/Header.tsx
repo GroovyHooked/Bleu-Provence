@@ -264,6 +264,7 @@ export const Header = ({
       ) : (
         isMenuOpen && (
           <Navigation
+            isTopbarSliderVisible={isTopbarSliderVisible}
             isOpen={isMenuOpen}
             onClose={closeMenu}
             variant="mobile"
