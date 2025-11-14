@@ -74,7 +74,6 @@ export default function dynamicLcpPlugin(options = {}) {
             try {
               // Preload critical JS chunks for better LCP
               const manifest = ${JSON.stringify(manifest)};
-              console.log('Manifest:', manifest);
               const criticalChunks = [];
 
               // Find components-home chunk
