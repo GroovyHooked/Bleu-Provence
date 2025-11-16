@@ -55,7 +55,7 @@ export const Navigation = ({
       "/giftcard": "GiftCard",
       "/farm": "Farm",
       "/spaces": "Spaces",
-      "/newsletter": "Newsletter",
+      // "/newsletter": "Newsletter",
     };
     return routeMap[href] || null;
   };
@@ -91,7 +91,7 @@ export const Navigation = ({
   );
 
   const navClasses = cn(
-    isMobile ? "flex flex-col space-y-4 text-lg" : "flex-1 p-6",
+    isMobile ? "flex flex-col space-y-4 pt-2 text-lg" : "flex-1 p-6",
   );
 
   // Base link classes to avoid duplication
@@ -143,11 +143,10 @@ export const Navigation = ({
             {navItems.map((item, index) =>
               !item.external ? (
                 <li
-                  className={cn("duration-700", isMobile && "py-2 z-20")}
+                  className={cn("duration-700", isMobile && "py-3 z-20")}
                   key={item.href}
                 >
                   <Link
-                    key={item.href}
                     to={item.href}
                     onMouseEnter={() => prefetchIfNeeded(item.href)}
                     onFocus={() => prefetchIfNeeded(item.href)}
