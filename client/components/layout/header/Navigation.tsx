@@ -8,6 +8,7 @@ import { usePrefetch } from "@/hooks/usePrefetch";
 interface NavItem {
   label: string;
   href: string;
+  external?: boolean;
 }
 
 const navItems: NavItem[] = [
@@ -23,6 +24,7 @@ const navItems: NavItem[] = [
   {
     label: "Newsletter",
     href: CONSTANT_CONTACT_LINK,
+    external: true,
   },
 ];
 
@@ -139,7 +141,7 @@ export const Navigation = ({
             )}
           >
             {navItems.map((item, index) =>
-              !item.label.includes("Newsletter") ? (
+              !item.external ? (
                 <li
                   className={cn("duration-700", isMobile && "py-2 z-20")}
                   key={item.href}
