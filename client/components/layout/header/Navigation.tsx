@@ -171,16 +171,23 @@ export const Navigation = ({
                   </Link>
                 </li>
               ) : (
-                <a
+                <li
                   key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
+                  className={cn("duration-700", isMobile && "py-2 z-20")}
+                >
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
                     "py-1 ml-2",
                     baseLinkClasses,
                     isMobile ? mobileLinkClasses : desktopLinkClasses,
                     )}
+                  >
+                    {item.label}
+                  </a>
+                </li>
               ),
             )}
           </ul>
