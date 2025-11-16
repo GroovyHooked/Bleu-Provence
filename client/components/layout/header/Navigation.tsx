@@ -85,6 +85,11 @@ export const Navigation = ({
     isMobile ? "flex flex-col space-y-4 text-lg" : "flex-1 p-6",
   );
 
+  // Base link classes to avoid duplication
+  const baseLinkClasses = "transition duration-300 text-white font-normal";
+  const mobileLinkClasses = "text-xl";
+  const desktopLinkClasses = "block text-lg hover:text-brand-gold text-white";
+
   const buttonContainerClasses = cn(
     isMobile ? "flex flex-col gap-3 pt-6" : "p-6 border-t border-white/10",
   );
@@ -148,11 +153,8 @@ export const Navigation = ({
                     }}
                     className={cn(
                       "py-1 ml-2",
-                      isMobile
-                        ? "transition duration-300 text-white font-normal text-xl"
-                        : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white",
-                      isMobile &&
-                        "transition duration-300 text-white font-normal",
+                      baseLinkClasses,
+                      isMobile ? mobileLinkClasses : desktopLinkClasses,
                     )}
                     style={
                       {
@@ -171,15 +173,9 @@ export const Navigation = ({
                   rel="noopener noreferrer"
                   className={cn(
                     "py-1 ml-2",
-                    isMobile
-                      ? "transition duration-300 text-white font-normal"
-                      : "block text-lg font-normal transition duration-300 hover:text-brand-gold text-white",
-                    isMobile &&
-                      "transition duration-300 text-white font-normal",
-                  )}
-                >
-                  {item.label}
-                </a>
+                    baseLinkClasses,
+                    isMobile ? mobileLinkClasses : desktopLinkClasses,
+                    )}
               ),
             )}
           </ul>
