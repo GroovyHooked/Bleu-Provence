@@ -133,7 +133,7 @@ export const Navigation = ({
         )}
 
         {/* Navigation items */}
-        <nav className={cn(navClasses, "")}>
+        <nav aria-label="Main navigation" className={cn(navClasses)}>
           <ul
             className={cn(
               "duration-700 overflow-hidden transition-all",
