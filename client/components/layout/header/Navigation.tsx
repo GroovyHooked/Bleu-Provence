@@ -58,6 +58,13 @@ export const Navigation = ({
     return routeMap[href] || null;
   };
 
+  const prefetchIfNeeded = (href: string): void => {
+    const routeName = getRouteNameForPrefetch(href);
+    if (routeName) {
+      prefetchRoute(routeName);
+    }
+  };
+
   const containerClasses = cn(
     isMobile
       ? isTopbarSliderVisible
@@ -140,12 +147,8 @@ export const Navigation = ({
                   <Link
                     key={item.href}
                     to={item.href}
-                    onMouseEnter={() => {
-                      const routeName = getRouteNameForPrefetch(item.href);
-                      if (routeName) {
-                        prefetchRoute(routeName);
-                      }
-                    }}
+                    onMouseEnter={() => prefetchIfNeeded(item.href)}
+                    onFocus={() => prefetchIfNeeded(item.href)}
                     onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
                       e.preventDefault();
                       onClose();
