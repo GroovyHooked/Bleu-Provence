@@ -52,28 +52,18 @@ export const Navigation = ({
 
   // Scroll animation to indicate that there is more content
   useEffect(() => {
-    const hasScrolled = localStorage.getItem("hasScroll");
-
-    if (!hasScrolled) {
-      localStorage.setItem("hasScroll", "true");
-    }
-
-    if (isMobile && isOpen && navRef.current && !hasScrolled) {
+    if (isMobile && isOpen && navRef.current) {
       // Delay to allow the DOM to load after the menu opens
       const timeoutId = setTimeout(() => {
         const navElement = navRef.current;
         if (navElement) {
           const scrollHeight = navElement.scrollHeight;
           const clientHeight = navElement.clientHeight;
-          console.log(
-            "ScrollHeight:",
-            scrollHeight,
-            "ClientHeight:",
-            clientHeight,
-          );
+
+          const hasScrolled = localStorage.getItem("hasScrolled");
 
           // If the content exceeds the visible height, trigger a scroll animation.
-          if (scrollHeight > clientHeight) {
+          if (scrollHeight > clientHeight && !hasScrolled) {
             const scrollToBottom = () => {
               navElement.scrollTo({
                 top: scrollHeight - clientHeight,
@@ -87,6 +77,8 @@ export const Navigation = ({
                 behavior: "smooth",
               });
             };
+
+            localStorage.setItem("hasScrolled", "true");
 
             // Animation: scroll down then back up to indicate more content
             setTimeout(scrollToBottom, 300);
