@@ -7,7 +7,7 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import menuData from "@/data/menu.json";
-import "/client/menu-styles.css";
+import "@/menu-styles.css";
 
 export default function Menu() {
   const { isTopbarSliderVisible } = useTopbarSlider();

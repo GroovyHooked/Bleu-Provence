@@ -6,13 +6,13 @@ import {
   useEffect,
 } from "react";
 import { useLocation } from "react-router-dom";
-import { Analytics } from "@vercel/analytics/react";
-import { useMenu } from "@/App";
-import { knownPaths } from "@/constants/constants";
-import { cn } from "@/lib/utils";
 import { TopbarSlider } from "./TopbarSlider";
 import { Header } from "./header/Header";
 import { Footer } from "./Footer";
+import { Analytics } from "@vercel/analytics/react";
+import { cn } from "@/lib/utils";
+import { useMenu } from "@/App";
+import { knownPaths } from "@/constants/constants";
 
 interface TopbarSliderContextValue {
   isTopbarSliderVisible: boolean;

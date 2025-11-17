@@ -1,13 +1,13 @@
 import { useEffect, useCallback } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { SquareArrowOutUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { buttonBase } from "@/constants/buttonStyles";
-import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { RESY_LINK } from "@/constants/contact";
-import { useWhichDevice, useIsMobile } from "@/hooks/use-mobile";
 import { Navigation } from "./Navigation";
+import { cn } from "@/lib/utils";
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
+import { useWhichDevice, useIsMobile } from "@/hooks/use-mobile";
 import { BurgerButton } from "./BurgerButton";
+import { buttonBase } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 import simpleLogo from "@/assets/images/header/Bleu-Provence-simple-logo.png";
 import simpleLogoWebp from "@/assets/images/header/Bleu-Provence-simple-logo.webp";
 

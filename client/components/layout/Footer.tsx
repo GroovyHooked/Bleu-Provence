@@ -6,12 +6,12 @@ import {
   Phone,
   Clock,
 } from "lucide-react";
+import { usePrefetch } from "@/hooks/usePrefetch";
 import { CONTACT_INFO } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
 import { Instagram } from "../ui/InstagramSvg";
-import { usePrefetch } from "@/hooks/usePrefetch";
 export const Footer = () => {
   const navigate = useNavigate();
   const [userEmail, setUserEmail] = useState("");

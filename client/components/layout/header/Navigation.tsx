@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonBase } from "@/constants/buttonStyles";
-import { RESY_LINK, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { usePrefetch } from "@/hooks/usePrefetch";
+import { RESY_LINK, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 
 interface NavItem {
   label: string;
