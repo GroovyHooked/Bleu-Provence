@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -47,6 +48,56 @@ export const Navigation = ({
 }: NavigationProps): JSX.Element => {
   const isMobile = variant === "mobile";
   const { prefetchRoute } = usePrefetch();
+  const navRef = useRef<HTMLDivElement>(null);
+
+  // Scroll animation to indicate that there is more content
+  useEffect(() => {
+    const hasScrolled = localStorage.getItem("hasScroll");
+
+    if (!hasScrolled) {
+      localStorage.setItem("hasScroll", "true");
+    }
+
+    if (isMobile && isOpen && navRef.current && !hasScrolled) {
+      // Delay to allow the DOM to load after the menu opens
+      const timeoutId = setTimeout(() => {
+        const navElement = navRef.current;
+        if (navElement) {
+          const scrollHeight = navElement.scrollHeight;
+          const clientHeight = navElement.clientHeight;
+          console.log(
+            "ScrollHeight:",
+            scrollHeight,
+            "ClientHeight:",
+            clientHeight,
+          );
+
+          // If the content exceeds the visible height, trigger a scroll animation.
+          if (scrollHeight > clientHeight) {
+            const scrollToBottom = () => {
+              navElement.scrollTo({
+                top: scrollHeight - clientHeight,
+                behavior: "smooth",
+              });
+            };
+
+            const scrollToTop = () => {
+              navElement.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              });
+            };
+
+            // Animation: scroll down then back up to indicate more content
+            setTimeout(scrollToBottom, 300);
+            setTimeout(scrollToTop, 800);
+          }
+        }
+      }, 100); // Short delay to ensure that the DOM is rendered
+
+      return () => clearTimeout(timeoutId);
+    }
+  }, [isMobile, isOpen]);
 
   // Fonction pour déterminer si un href nécessite un prefetch
   const getRouteNameForPrefetch = (href: string): string | null => {
@@ -109,7 +160,7 @@ export const Navigation = ({
 
   return (
     <div className={containerClasses}>
-      <div className={contentClasses}>
+      <div ref={navRef} className={contentClasses}>
         {/* Header pour la sidebar desktop */}
         {!isMobile && (
           <div
@@ -179,9 +230,9 @@ export const Navigation = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(
-                    "py-1 ml-2",
-                    baseLinkClasses,
-                    isMobile ? mobileLinkClasses : desktopLinkClasses,
+                      "py-1 ml-2",
+                      baseLinkClasses,
+                      isMobile ? mobileLinkClasses : desktopLinkClasses,
                     )}
                   >
                     {item.label}
@@ -204,7 +255,7 @@ export const Navigation = ({
                 "duration-700",
                 buttonBase,
                 isMobile
-                  ? "hidden gap-2 bg-brand-gold text-brand-navy"
+                  ? "gap-2 bg-brand-gold text-brand-navy"
                   : "gap-2 bg-brand-gold text-brand-navy hover:text-white w-full justify-center",
               )}
             >
