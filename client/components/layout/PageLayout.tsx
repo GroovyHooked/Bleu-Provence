@@ -4,12 +4,19 @@ import {
   useContext,
   useState,
   useEffect,
+  lazy,
 } from "react";
 import { useLocation } from "react-router-dom";
 import { TopbarSlider } from "./TopbarSlider";
 import { Header } from "./header/Header";
 import { Footer } from "./Footer";
-import { Analytics } from "@vercel/analytics/react";
+const Analytics = lazy(() =>
+  import("@vercel/analytics/react").then(
+    ({ Analytics: AnalyticsComponent }) => ({
+      default: AnalyticsComponent,
+    }),
+  ),
+);
 import { cn } from "@/lib/utils";
 import { useMenu } from "@/App";
 import { knownPaths } from "@/constants/constants";
