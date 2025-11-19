@@ -50,7 +50,7 @@ export default function Farm() {
   });
 
   const backgroundStyle =
-    useMemo <BackgroundStyle>(
+    useMemo<BackgroundStyle>(
       () =>
         background(
           !deviceType.isMobile,
@@ -80,6 +80,8 @@ export default function Farm() {
               loading="eager"
               decoding="async"
               sizes="100vw"
+              width={2500}
+              height={1667}
               fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
@@ -148,6 +150,8 @@ export default function Farm() {
                 fallbackSrc={chefBasket}
                 alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
+                width={1200}
+                height={1600}
                 loading="lazy"
               />
             </Reveal>

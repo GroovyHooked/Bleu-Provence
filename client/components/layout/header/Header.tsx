@@ -121,8 +121,8 @@ export const Header = ({
         isTopbarSliderVisible && "mt-10",
         isOnPage.menu && !isScrolled && "border-b-[0.5px] border-brand-navy",
         isOnPage.giftcard &&
-          !isScrolled &&
-          "border-b-[0.5px] border-brand-gold",
+        !isScrolled &&
+        "border-b-[0.5px] border-brand-gold",
         isOnPage.notfound && "bg-brand-header",
       )}
     >
@@ -139,8 +139,8 @@ export const Header = ({
             className={cn(
               "md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center",
               isOnPage.menu &&
-                !isScrolled &&
-                "text-brand-cream bg-brand-navy hover:bg-brand-header",
+              !isScrolled &&
+              "text-brand-cream bg-brand-navy hover:bg-brand-header",
             )}
           />
 
@@ -155,8 +155,8 @@ export const Header = ({
             className={cn(
               "md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center",
               isOnPage.menu &&
-                !isScrolled &&
-                "text-brand-cream bg-brand-navy hover:bg-brand-header",
+              !isScrolled &&
+              "text-brand-cream bg-brand-navy hover:bg-brand-header",
             )}
           />
 
@@ -186,6 +186,8 @@ export const Header = ({
                     ? "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100"
                     : "",
                 )}
+                width={400}
+                height={200}
               />
             )}
             <span className="sr-only">Home page</span>
@@ -234,11 +236,11 @@ export const Header = ({
                 buttonBase,
                 "text-xs xs-xs:text-sm md:text-base hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
                 !isScrolled &&
-                  (isOnPage.home ||
-                    isOnPage.farm ||
-                    isOnPage.spaces ||
-                    isOnPage.newsletter) &&
-                  "bg-transparent",
+                (isOnPage.home ||
+                  isOnPage.farm ||
+                  isOnPage.spaces ||
+                  isOnPage.newsletter) &&
+                "bg-transparent",
                 !isScrolled && isOnPage.home && "flex",
               )}
             >

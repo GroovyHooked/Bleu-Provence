@@ -8,8 +8,8 @@ import { WINE_LIST_LINK } from "@/constants/contact";
 import jacquesAndWineImage from "@/assets/images/home/Jacques.jpg";
 import jacquesAndWineImageWebp from "@/assets/images/home/Jacques.webp";
 
-export default function WineSection () {
-      const { isTopbarSliderVisible } = useTopbarSlider();
+export default function WineSection() {
+  const { isTopbarSliderVisible } = useTopbarSlider();
 
   return (
     <section
@@ -118,6 +118,8 @@ export default function WineSection () {
                 fallbackSrc={jacquesAndWineImage}
                 alt="Jacques Cariot showcasing Bleu Provence wines"
                 className="w-full max-h-[700px] md:max-h-[400px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
+                width={1200}
+                height={1600}
                 loading="lazy"
               />
             </Reveal>

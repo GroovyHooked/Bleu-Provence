@@ -159,6 +159,8 @@ export default function Newsletter() {
               loading="eager"
               decoding="async"
               sizes="100vw"
+              width={2500}
+              height={1667}
               fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />

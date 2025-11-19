@@ -90,6 +90,8 @@ export const SpaceSections = () => {
                   fallbackSrc={spaceImage}
                   alt={space?.name}
                   className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-80 md:h-96"
+                  width={1200}
+                  height={800}
                   loading="lazy"
                 />
               </div>

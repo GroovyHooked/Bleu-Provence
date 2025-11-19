@@ -104,6 +104,8 @@ export default function GiftCard() {
                     fallbackSrc={giftcardImage}
                     alt="Bleu Provence Gift Card"
                     className="h-full w-full object-cover"
+                    width={1200}
+                    height={800}
                     loading={isMobile ? "lazy" : "eager"}
                     fetchPriority={isMobile ? "auto" : "high"}
                   />

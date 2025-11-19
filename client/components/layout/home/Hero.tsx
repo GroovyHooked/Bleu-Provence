@@ -35,6 +35,8 @@ export default function Hero() {
           loading="eager"
           decoding="async"
           sizes="100vw"
+          width={2500}
+          height={1667}
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
@@ -46,6 +48,8 @@ export default function Hero() {
             fallbackSrc={logoImage}
             alt="Bleu Provence Logo"
             className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
+            width={900}
+            height={450}
             loading="eager"
             fetchPriority="high"
           />
