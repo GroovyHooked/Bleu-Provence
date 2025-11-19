@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/.vite/manifest.json dist/manifest.json",
+    "build": "NODE_ENV=production vite build && cp dist/.vite/manifest.json dist/manifest.json",
     "preview": "vite preview",
     "serve:dist": "serve -s dist",
     "test": "vitest --run",

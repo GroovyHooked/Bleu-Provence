@@ -94,6 +94,12 @@ export default defineConfig(({ mode }) => ({
       "**/*.jpeg",
     ],
     rollupOptions: {
+      // Aggressive tree-shaking to eliminate unused code
+      treeshake: {
+        moduleSideEffects: false,
+        propertyReadSideEffects: false,
+        tryCatchDeoptimization: false,
+      },
       output: {
         // Stratégie de chunking améliorée
         experimentalMinChunkSize: 1024, // Évite les micro-chunks < 1KB
@@ -156,10 +162,35 @@ export default defineConfig(({ mode }) => ({
       },
     },
     minify: "terser",
+    terserOptions: {
+      compress: {
+        // Remove console logs in production
+        drop_console: true,
+        drop_debugger: true,
+        // Advanced dead code elimination
+        dead_code: true,
+        unused: true,
+        // Remove unreachable code
+        conditionals: true,
+        evaluate: true,
+        // Inline and optimize
+        inline: 2,
+        passes: 3,
+      },
+      mangle: {
+        safari10: true,
+      },
+      format: {
+        comments: false,
+      },
+    },
     cssMinify: "lightningcss",
   },
   plugins: [
-    react(),
+    react({
+      // SWC-specific optimizations
+      devTarget: "esnext",
+    }),
     ViteImageOptimizer({
       jpg: {
         quality: 75, // Lower quality to reduce size
