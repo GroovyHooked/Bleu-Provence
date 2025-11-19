@@ -1,3 +1,4 @@
+import { useMemo, memo } from "react";
 import { Link } from "react-router-dom";
 import { SquareArrowOutUpRight, Utensils } from "lucide-react";
 import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
@@ -8,6 +9,46 @@ import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import menuData from "@/data/menu.json";
 import "@/menu-styles.css";
+
+// Memoized navigation component to prevent unnecessary re-renders
+const MenuNavigation = memo(() => {
+  return (
+    <div className="flex md:flex-wrap md:justify-center gap-2 md:gap-3 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+      {(menuData.menu ?? []).map((section) =>
+        !section.href ? (
+          <Link
+            key={section.id}
+            to={`#${section.id}`}
+            className="inline-flex items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById(section.id)?.scrollIntoView({
+                behavior: "smooth",
+              });
+            }}
+          >
+            {section.name}
+          </Link>
+        ) : (
+          <a
+            key={section.id}
+            href={section.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+          >
+            {section.name}
+            <SquareArrowOutUpRight
+              className="h-3 w-3 mt-[3px]"
+              aria-hidden="true"
+            />
+          </a>
+        ),
+      )}
+    </div>
+  );
+});
+MenuNavigation.displayName = "MenuNavigation";
 
 export default function Menu() {
   const { isTopbarSliderVisible } = useTopbarSlider();
@@ -20,6 +61,24 @@ export default function Menu() {
     keywords:
       "French restaurant menu, Provence cuisine, farm-to-table Naples, French bistro menu, seafood menu, wine pairing, traditional French dishes, Bleu Provence menu",
   });
+
+  // Memoize sections to prevent re-rendering when isTopbarSliderVisible changes
+  const memoizedSections = useMemo(() => {
+    return (menuData.sections ?? []).map((section) => {
+      return (
+        <div
+          key={section?.id}
+          id={section?.id}
+          className={cn(
+            "scroll-mt-[130px]",
+            !isTopbarSliderVisible && "scroll-mt-[90px]",
+          )}
+        >
+          <MenuSection {...section} />
+        </div>
+      );
+    });
+  }, [isTopbarSliderVisible]);
 
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
@@ -59,57 +118,12 @@ export default function Menu() {
                 <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-brand-cream/80 to-transparent z-10 pointer-events-none md:hidden"></div>
 
                 {/* Scrollable container on mobile, flex-wrap on larger screens */}
-                <div className="flex md:flex-wrap md:justify-center gap-2 md:gap-3 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
-                  {(menuData.menu ?? []).map((section) =>
-                    !section.href ? (
-                      <Link
-                        key={section.id}
-                        to={`#${section.id}`}
-                        className="inline-flex items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          document.getElementById(section.id)?.scrollIntoView({
-                            behavior: "smooth",
-                          });
-                        }}
-                      >
-                        {section.name}
-                      </Link>
-                    ) : (
-                      <a
-                        key={section.id}
-                        href={section.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
-                      >
-                        {section.name}
-                        <SquareArrowOutUpRight
-                          className="h-3 w-3 mt-[3px]"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ),
-                  )}
-                </div>
+                <MenuNavigation />
               </div>
             </div>
             {/* Menu Sections */}
           </Reveal>
-          {(menuData.sections ?? []).map((section) => {
-            return (
-              <div
-                key={section?.id}
-                id={section?.id}
-                className={cn(
-                  "scroll-mt-[130px]",
-                  !isTopbarSliderVisible && "scroll-mt-[90px]",
-                )}
-              >
-                <MenuSection {...section} />
-              </div>
-            );
-          })}
+          {memoizedSections}
           {/* Menu Footer */}
           <Reveal className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
             <div className="max-w-xl space-y-3">
