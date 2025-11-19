@@ -72,21 +72,27 @@ export default function dynamicLcpPlugin(options = {}) {
         <script>
           (function() {
             try {
-              // Preload critical JS chunks for better LCP
               const manifest = ${JSON.stringify(manifest)};
               const criticalChunks = [];
 
-              // Find components-home chunk
+              // Preload critical vendor chunks for parallel loading
               Object.values(manifest).forEach(entry => {
-                if (entry.file && entry.file.includes('components-home')) {
+                if (entry.file && (
+                  entry.file.includes('vendor-react') ||
+                  entry.file.includes('vendor-router') ||
+                  entry.file.includes('vendor-radix-ui') ||
+                  entry.file.includes('vendor-utils') ||
+                  entry.file.includes('components-layout') ||
+                  entry.file.includes('components-home')
+                )) {
                   criticalChunks.push('/' + entry.file);
                 }
               });
 
+              // Add modulepreload hints for critical chunks
               criticalChunks.forEach(chunk => {
                 const link = document.createElement("link");
-                link.rel = "preload";
-                link.as = "script";
+                link.rel = "modulepreload";
                 link.href = chunk;
                 link.crossOrigin = "anonymous";
                 document.head.appendChild(link);

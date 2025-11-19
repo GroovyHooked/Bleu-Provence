@@ -96,6 +96,7 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       output: {
         // Stratégie de chunking améliorée
+        experimentalMinChunkSize: 1024, // Évite les micro-chunks < 1KB
         manualChunks: (id) => {
           // Librairies principales
           if (id.includes("node_modules")) {
@@ -117,6 +118,10 @@ export default defineConfig(({ mode }) => ({
               id.includes("class-variance-authority")
             ) {
               return "vendor-utils";
+            }
+            // Regrouper TOUS les composants Radix UI dans un seul chunk
+            if (id.includes("@radix-ui/")) {
+              return "vendor-radix-ui";
             }
             // Autres dépendances node_modules regroupées par package
             const match = id.match(/node_modules\/(@[^/]+\/[^/]+|[^/]+)/);

@@ -47,11 +47,19 @@ export const useMenu = (): MenuContextValue => {
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isTopbarSliderVisible, setIsTopbarSliderVisible] = useState(true);
+  const [shouldLoadAnalytics, setShouldLoadAnalytics] = useState(false);
 
   useEffect(() => {
     // Check sessionStorage on mount to determine if slider was previously closed in this session
     const wasClosed = sessionStorage.getItem("topbarSliderClosed");
     setIsTopbarSliderVisible(wasClosed !== "true");
+
+    // Defer SpeedInsights loading to not block LCP
+    if (typeof requestIdleCallback !== "undefined") {
+      requestIdleCallback(() => setShouldLoadAnalytics(true), { timeout: 2000 });
+    } else {
+      setTimeout(() => setShouldLoadAnalytics(true), 2000);
+    }
   }, []);
 
   const handleSetTopBarSliderVisible = (visible: boolean) => {
@@ -71,7 +79,7 @@ export default function App() {
     >
       <MenuContext.Provider value={{ isMenuOpen, setIsMenuOpen }}>
         <QueryClientProvider client={queryClient}>
-          <SpeedInsights />
+          {shouldLoadAnalytics && <SpeedInsights />}
           <BrowserRouter>
             <Suspense
               fallback={

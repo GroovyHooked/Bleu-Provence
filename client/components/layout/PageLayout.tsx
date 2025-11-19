@@ -48,6 +48,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   const { pathname } = useLocation();
 
   const [isScrolled, setIsScrolled] = useState(false);
+  const [shouldLoadAnalytics, setShouldLoadAnalytics] = useState(false);
   const { isMenuOpen, setIsMenuOpen } = useMenu();
 
   const { isTopbarSliderVisible, setIsTopbarSliderVisible } = useTopbarSlider();
@@ -65,6 +66,13 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
 
     window.addEventListener("scroll", onScroll);
     window.addEventListener("resize", onResize);
+
+    // Defer Analytics loading to not block LCP
+    if (typeof requestIdleCallback !== "undefined") {
+      requestIdleCallback(() => setShouldLoadAnalytics(true), { timeout: 2000 });
+    } else {
+      setTimeout(() => setShouldLoadAnalytics(true), 2000);
+    }
 
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -110,7 +118,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
         />
         <main className={cn("flex-1", padding(), mainClassName)}>
           {children}
-          <Analytics />
+          {shouldLoadAnalytics && <Analytics />}
         </main>
         <Footer />
       </div>
