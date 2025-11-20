@@ -60,7 +60,7 @@ export const Header = ({
     tryScroll(15);
   }, []);
 
-  const handleNav = (href: string) => {
+  const handleNav = useCallback((href: string) => {
     if (href.includes("#")) {
       const sectionId = href.split("#")[1];
 
@@ -74,7 +74,7 @@ export const Header = ({
     } else {
       navigate(href);
     }
-  };
+  }, [pathname, navigate, scrollToId]);
 
   useEffect(() => {
     // Check if we have a stored section to scroll to (from another page)
@@ -109,8 +109,8 @@ export const Header = ({
     };
   }, [isMenuOpen]);
 
-  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
-  const closeMenu = () => setIsMenuOpen(false);
+  const toggleMenu = useCallback(() => setIsMenuOpen((prev) => !prev), [setIsMenuOpen]);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), [setIsMenuOpen]);
 
   return (
     <header

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type JSX } from "preact/compat";
+import { useEffect, useRef, useCallback, type JSX } from "preact/compat";
 import { Link } from "react-router-dom";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -103,12 +103,12 @@ export const Navigation = ({
     return routeMap[href] || null;
   };
 
-  const prefetchIfNeeded = (href: string): void => {
+  const prefetchIfNeeded = useCallback((href: string): void => {
     const routeName = getRouteNameForPrefetch(href);
     if (routeName) {
       prefetchRoute(routeName);
     }
-  };
+  }, [prefetchRoute]);
 
   const containerClasses = cn(
     isMobile

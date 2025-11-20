@@ -1,4 +1,4 @@
-import { type ReactNode, createContext, useContext, useState, useEffect, lazy, Suspense } from "preact/compat";
+import { type ReactNode, createContext, useContext, useState, useEffect, useCallback, useMemo, lazy, Suspense } from "preact/compat";
 import { useLocation } from "react-router-dom";
 import { TopbarSlider } from "./TopbarSlider";
 import { Header } from "./header/Header";
@@ -46,17 +46,17 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
 
   const { isTopbarSliderVisible, setIsTopbarSliderVisible } = useTopbarSlider();
 
+  const onScroll = useCallback(() => {
+    setIsScrolled(window.scrollY > 10);
+  }, [setIsScrolled]);
+
+  const onResize = useCallback(() => {
+    if (window.innerWidth >= 768) {
+      setIsMenuOpen(false);
+    }
+  }, [setIsMenuOpen]);
+
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    const onResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
-    };
-
     window.addEventListener("scroll", onScroll);
     window.addEventListener("resize", onResize);
 
@@ -71,7 +71,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [onScroll, onResize]);
 
   const isOnPage = {
     home: typeof window !== "undefined" && pathname === "/",
@@ -92,10 +92,13 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     return undefined;
   };
 
+  const topbarSliderValue = useMemo(
+    () => ({ isTopbarSliderVisible, setIsTopbarSliderVisible }),
+    [isTopbarSliderVisible, setIsTopbarSliderVisible]
+  );
+
   return (
-    <TopbarSliderContext.Provider
-      value={{ isTopbarSliderVisible, setIsTopbarSliderVisible }}
-    >
+    <TopbarSliderContext.Provider value={topbarSliderValue}>
       <div className="flex min-h-screen flex-col bg-background">
         <TopbarSlider
           isScrolled={isScrolled}

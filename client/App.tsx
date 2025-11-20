@@ -3,6 +3,8 @@ import {
   createContext,
   useContext,
   useEffect,
+  useCallback,
+  useMemo,
   lazy,
   Suspense,
 } from "preact/compat";
@@ -130,22 +132,30 @@ export default function App() {
     }
   }, []);
 
-  const handleSetTopBarSliderVisible = (visible: boolean) => {
+  const handleSetTopBarSliderVisible = useCallback((visible: boolean) => {
     setIsTopbarSliderVisible(visible);
     if (!visible) {
       // When closed, store in sessionStorage
       sessionStorage.setItem("topbarSliderClosed", "true");
     }
-  };
+  }, []);
+
+  const topbarSliderValue = useMemo(
+    () => ({
+      isTopbarSliderVisible,
+      setIsTopbarSliderVisible: handleSetTopBarSliderVisible,
+    }),
+    [isTopbarSliderVisible, handleSetTopBarSliderVisible]
+  );
+
+  const menuValue = useMemo(
+    () => ({ isMenuOpen, setIsMenuOpen }),
+    [isMenuOpen]
+  );
 
   return (
-    <TopbarSliderContext.Provider
-      value={{
-        isTopbarSliderVisible,
-        setIsTopbarSliderVisible: handleSetTopBarSliderVisible,
-      }}
-    >
-      <MenuContext.Provider value={{ isMenuOpen, setIsMenuOpen }}>
+    <TopbarSliderContext.Provider value={topbarSliderValue}>
+      <MenuContext.Provider value={menuValue}>
         <QueryClientProvider client={queryClient}>
           {shouldLoadAnalytics && (
             <Suspense fallback={null}>
