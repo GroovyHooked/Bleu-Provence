@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
@@ -139,7 +140,7 @@ export default {
     require("tailwindcss-animate"),
 
     // 🧩 Plugin pour classes utilitaires personnalisées
-    function ({ addUtilities }) {
+    plugin(function ({ addUtilities }) {
       const newUtilities = {
         ".text-primary": {
           color: "#1E3A8A",
@@ -163,7 +164,7 @@ export default {
           fontWeight: "600",
         },
       };
-      addUtilities(newUtilities, ["responsive", "hover"]);
-    },
+      addUtilities(newUtilities);
+    }),
   ],
 } satisfies Config;
