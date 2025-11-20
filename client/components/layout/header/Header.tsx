@@ -224,7 +224,7 @@ export const Header = ({
               isOnPage.menu && !isScrolled && "text-brand-navy",
             )}
           >
-            <span className="hidden xs-sm:inline">Shop Wine</span>
+            Shop Wine
             <SquareArrowOutUpRight
               className="h-3 w-3 mt-0.5"
               aria-hidden="true"
