@@ -31,7 +31,10 @@ export const Header = ({
     return true;
   };
 
-  const isHeaderLogoBlue = () => {
+  const isHeaderLogoWhite = () => {
+    if ((isOnPage.giftcard || isOnPage.spaces || isOnPage.farm) && !isScrolled && isMenuOpen) {
+      return false;
+    }
     if (!isOnPage.menu && !isScrolled && !isOnPage.notfound) {
       return true;
     }
@@ -182,7 +185,7 @@ export const Header = ({
                 alt="Bleu Provence Logo"
                 className={cn(
                   "h-8 xs-xs:h-10 md:h-12 w-auto md:-translate-y-1",
-                  isHeaderLogoBlue()
+                  isHeaderLogoWhite()
                     ? "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100"
                     : "",
                 )}
