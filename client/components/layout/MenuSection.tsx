@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo } from "preact/compat";
 import { Reveal } from "@/components/Reveal";
 
 // Memoized menu item component to prevent unnecessary re-renders
@@ -88,7 +88,7 @@ const MenuItem = memo(({ item, index, sectionId }: MenuItemProps) => {
     </Reveal>
   );
 });
-MenuItem.displayName = "MenuItem";
+(MenuItem as any).displayName = "MenuItem";
 
 export const MenuSection = memo(({
   id,
@@ -125,4 +125,4 @@ export const MenuSection = memo(({
     </div>
   </div>
 ));
-MenuSection.displayName = "MenuSection";
+(MenuSection as any).displayName = "MenuSection";

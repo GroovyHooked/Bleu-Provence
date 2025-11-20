@@ -1,4 +1,4 @@
-import { useMemo, lazy, Suspense } from "react";
+import { useMemo, lazy, Suspense, type JSX } from "preact/compat";
 import { businessSchema } from "@/constants/business-schema";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";

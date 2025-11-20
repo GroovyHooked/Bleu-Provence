@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo } from "preact/compat";
 import { Link } from "react-router-dom";
 import {
   CircleParking,

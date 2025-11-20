@@ -5,7 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
-} from "react";
+} from "preact/compat";
 import { cn } from "@/lib/utils";
 
 type RevealProps<T extends ElementType> = {

@@ -4,7 +4,7 @@ import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
 import { adapter, analyzer } from "vite-bundle-analyzer";
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
-import react from "@vitejs/plugin-react-swc";
+import preact from "@preact/preset-vite";
 import path from "path";
 
 function postBuildTransformHtml(
@@ -106,8 +106,8 @@ export default defineConfig(({ mode }) => ({
         manualChunks: (id) => {
           // Librairies principales
           if (id.includes("node_modules")) {
-            if (id.includes("react/") || id.includes("react-dom/")) {
-              return "vendor-react";
+            if (id.includes("preact/") || id.includes("preact-render-to-string/")) {
+              return "vendor-preact";
             }
             if (
               id.includes("react-router") ||
@@ -187,10 +187,7 @@ export default defineConfig(({ mode }) => ({
     cssMinify: "lightningcss",
   },
   plugins: [
-    react({
-      // SWC-specific optimizations
-      devTarget: "esnext",
-    }),
+    preact(),
     ViteImageOptimizer({
       jpg: {
         quality: 75, // Lower quality to reduce size
@@ -225,6 +222,10 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./client"),
+      react: "preact/compat",
+      "react-dom/test-utils": "preact/test-utils",
+      "react-dom": "preact/compat",
+      "react/jsx-runtime": "preact/jsx-runtime",
     },
   },
 }));

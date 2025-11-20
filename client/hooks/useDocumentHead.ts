@@ -1,4 +1,4 @@
-import { useEffect, useCallback, useMemo } from "react";
+import { useEffect, useCallback, useMemo } from "preact/compat";
 
 interface DocumentHeadOptions {
   title: string;
@@ -53,7 +53,7 @@ export function useDocumentHead({ title, description, keywords }: DocumentHeadOp
     return () => {
       // Restauration des valeurs précédentes
       document.title = previousTitle;
-      
+
       if (metaData.previousDescription) {
         metaData.descriptionMeta.element.setAttribute("content", metaData.previousDescription);
       } else if (metaData.descriptionMeta.created) {

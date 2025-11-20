@@ -1,11 +1,4 @@
-import {
-  ReactNode,
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  lazy,
-} from "react";
+import { type ReactNode, createContext, useContext, useState, useEffect, lazy, Suspense } from "preact/compat";
 import { useLocation } from "react-router-dom";
 import { TopbarSlider } from "./TopbarSlider";
 import { Header } from "./header/Header";
@@ -118,7 +111,11 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
         />
         <main className={cn("flex-1", padding(), mainClassName)}>
           {children}
-          {shouldLoadAnalytics && <Analytics />}
+          {shouldLoadAnalytics && (
+            <Suspense fallback={null}>
+              <Analytics />
+            </Suspense>
+          )}
         </main>
         <Footer />
       </div>

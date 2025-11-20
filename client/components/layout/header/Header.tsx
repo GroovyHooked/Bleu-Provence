@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback } from "preact/compat";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { SquareArrowOutUpRight } from "lucide-react";
 import { Navigation } from "./Navigation";

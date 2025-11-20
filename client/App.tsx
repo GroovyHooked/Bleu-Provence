@@ -5,9 +5,9 @@ import {
   useEffect,
   lazy,
   Suspense,
-} from "react";
+} from "preact/compat";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 const SpeedInsights = lazy(() =>
   import("@vercel/speed-insights/react").then(
     ({ SpeedInsights: SpeedInsightsComponent }) => ({
@@ -44,6 +44,74 @@ export const useMenu = (): MenuContextValue => {
   return context;
 };
 
+function AppRoutes() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  const LoadingFallback = () => (
+    <div className="loading-fallback" role="status" aria-live="polite">
+      <div className="text-center p-8 text-brand-navy">
+        <h1 className="font-display mb-4 text-4xl font-bold">
+          Bleu Provence
+        </h1>
+        <p className="">Loading...</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div key={location.key}>
+      <Routes location={location}>
+        <Route index element={<Index />} />
+        <Route
+          path="giftcard"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <GiftCard />
+            </Suspense>
+          }
+        />
+        <Route
+          path="menu"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Menu />
+            </Suspense>
+          }
+        />
+        <Route
+          path="farm"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Farm />
+            </Suspense>
+          }
+        />
+        <Route
+          path="spaces"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Spaces />
+            </Suspense>
+          }
+        />
+        {/* <Route path="newsletter" element={<Newsletter />} /> */}
+        <Route
+          path="*"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <NotFound />
+            </Suspense>
+          }
+        />
+      </Routes>
+    </div>
+  );
+}
+
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isTopbarSliderVisible, setIsTopbarSliderVisible] = useState(true);
@@ -79,34 +147,13 @@ export default function App() {
     >
       <MenuContext.Provider value={{ isMenuOpen, setIsMenuOpen }}>
         <QueryClientProvider client={queryClient}>
-          {shouldLoadAnalytics && <SpeedInsights />}
-          <BrowserRouter>
-            <Suspense
-              fallback={
-                <div
-                  className="loading-fallback"
-                  role="status"
-                  aria-live="polite"
-                >
-                  <div className="text-center p-8 text-brand-navy">
-                    <h1 className="font-display mb-4 text-4xl font-bold">
-                      Bleu Provence
-                    </h1>
-                    <p className="">Loading...</p>
-                  </div>
-                </div>
-              }
-            >
-              <Routes>
-                <Route index element={<Index />} />
-                <Route path="giftcard" element={<GiftCard />} />
-                <Route path="menu" element={<Menu />} />
-                <Route path="farm" element={<Farm />} />
-                <Route path="spaces" element={<Spaces />} />
-                {/* <Route path="newsletter" element={<Newsletter />} /> */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+          {shouldLoadAnalytics && (
+            <Suspense fallback={null}>
+              <SpeedInsights />
             </Suspense>
+          )}
+          <BrowserRouter>
+            <AppRoutes />
           </BrowserRouter>
         </QueryClientProvider>
       </MenuContext.Provider>

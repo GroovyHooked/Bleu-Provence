@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef } from "preact/compat";
 import { Root } from "@radix-ui/react-label";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -11,7 +11,7 @@ const labelVariants = cva(
 const Label = forwardRef<
   React.ElementRef<typeof Root>,
   React.ComponentPropsWithoutRef<typeof Root> &
-    VariantProps<typeof labelVariants>
+  VariantProps<typeof labelVariants>
 >(({ className, ...props }, ref) => (
   <Root
     ref={ref}

@@ -1,4 +1,4 @@
-import { useMemo, memo } from "react";
+import { useMemo, memo } from "preact/compat";
 import { Link } from "react-router-dom";
 import { SquareArrowOutUpRight, Utensils } from "lucide-react";
 import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
@@ -48,7 +48,7 @@ const MenuNavigation = memo(() => {
     </div>
   );
 });
-MenuNavigation.displayName = "MenuNavigation";
+(MenuNavigation as any).displayName = "MenuNavigation";
 
 export default function Menu() {
   const { isTopbarSliderVisible } = useTopbarSlider();

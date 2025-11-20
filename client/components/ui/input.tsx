@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef } from "preact/compat";
 
 import { cn } from "@/lib/utils";
 

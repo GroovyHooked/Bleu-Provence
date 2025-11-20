@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type JSX } from "preact/compat";
 import { Link } from "react-router-dom";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";

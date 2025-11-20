@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect } from "preact/compat";
 import { useSearchParams } from "react-router-dom";
 import { Mail, Phone, CheckCircle2, Loader2 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
@@ -254,7 +254,7 @@ export default function Newsletter() {
                             value={email1}
                             onChange={(
                               e: React.ChangeEvent<HTMLInputElement>,
-                            ) => setEmail1(e.target.value)}
+                            ) => setEmail1((e.target as HTMLInputElement).value)}
                             required
                             placeholder="your.email@example.com"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -276,7 +276,7 @@ export default function Newsletter() {
                             value={email2}
                             onChange={(
                               e: React.ChangeEvent<HTMLInputElement>,
-                            ) => setEmail2(e.target.value)}
+                            ) => setEmail2((e.target as HTMLInputElement).value)}
                             required
                             placeholder="your.email@example.com"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -298,7 +298,7 @@ export default function Newsletter() {
                             value={firstName}
                             onChange={(
                               e: React.ChangeEvent<HTMLInputElement>,
-                            ) => setFirstName(e.target.value)}
+                            ) => setFirstName((e.target as HTMLInputElement).value)}
                             required
                             placeholder="John"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -320,7 +320,7 @@ export default function Newsletter() {
                             value={lastName}
                             onChange={(
                               e: React.ChangeEvent<HTMLInputElement>,
-                            ) => setLastName(e.target.value)}
+                            ) => setLastName((e.target as HTMLInputElement).value)}
                             required
                             placeholder="Doe"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
@@ -342,7 +342,7 @@ export default function Newsletter() {
                             value={phone}
                             onChange={(
                               e: React.ChangeEvent<HTMLInputElement>,
-                            ) => setPhone(e.target.value)}
+                            ) => setPhone((e.target as HTMLInputElement).value)}
                             placeholder="(555) 123-4567"
                             className="mt-1 border-brand-gold/30 focus:border-brand-gold"
                           />

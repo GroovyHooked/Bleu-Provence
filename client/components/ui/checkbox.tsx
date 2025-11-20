@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef } from "preact/compat";
 import { Check } from "lucide-react";
 import { Root, Indicator } from "@radix-ui/react-checkbox";
 

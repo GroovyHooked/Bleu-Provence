@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "preact/compat";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Mail,
@@ -195,7 +195,7 @@ export const Footer = () => {
                 type="email"
                 value={userEmail}
                 onChange={(e) => {
-                  setUserEmail(e.target.value);
+                  setUserEmail((e.target as HTMLInputElement).value);
                 }}
                 placeholder="Your email address"
                 className="w-full rounded-md border border-brand-beige/30 bg-brand-navy/50 px-3 py-2 text-sm text-brand-cream placeholder-brand-cream/50 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold"
