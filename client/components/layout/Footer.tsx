@@ -1,13 +1,8 @@
 import { useState } from "preact/compat";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Mail,
-  MapPin,
-  Phone,
-  Clock,
-} from "lucide-react";
+import { Mail, MapPin, Phone, Clock, Newspaper } from "lucide-react";
 import { usePrefetch } from "@/hooks/usePrefetch";
-import { CONTACT_INFO } from "@/constants/contact";
+import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
@@ -20,11 +15,11 @@ export const Footer = () => {
   // Fonction pour déterminer si un href nécessite un prefetch
   const getRouteNameForPrefetch = (href: string): string | null => {
     const routeMap: Record<string, string> = {
-      '/menu': 'Menu',
-      '/giftcard': 'GiftCard',
-      '/farm': 'Farm',
-      '/spaces': 'Spaces',
-      '/newsletter': 'Newsletter',
+      "/menu": "Menu",
+      "/giftcard": "GiftCard",
+      "/farm": "Farm",
+      "/spaces": "Spaces",
+      // "/newsletter": "Newsletter",
     };
     return routeMap[href] || null;
   };
@@ -99,7 +94,7 @@ export const Footer = () => {
               <Link
                 to="/menu"
                 onMouseEnter={() => {
-                  const routeName = getRouteNameForPrefetch('/menu');
+                  const routeName = getRouteNameForPrefetch("/menu");
                   if (routeName) prefetchRoute(routeName);
                 }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
@@ -109,7 +104,7 @@ export const Footer = () => {
               <Link
                 to="/farm"
                 onMouseEnter={() => {
-                  const routeName = getRouteNameForPrefetch('/farm');
+                  const routeName = getRouteNameForPrefetch("/farm");
                   if (routeName) prefetchRoute(routeName);
                 }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
@@ -119,7 +114,7 @@ export const Footer = () => {
               <Link
                 to="/giftcard"
                 onMouseEnter={() => {
-                  const routeName = getRouteNameForPrefetch('/giftcard');
+                  const routeName = getRouteNameForPrefetch("/giftcard");
                   if (routeName) prefetchRoute(routeName);
                 }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
@@ -129,23 +124,21 @@ export const Footer = () => {
               <Link
                 to="/spaces"
                 onMouseEnter={() => {
-                  const routeName = getRouteNameForPrefetch('/spaces');
+                  const routeName = getRouteNameForPrefetch("/spaces");
                   if (routeName) prefetchRoute(routeName);
                 }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Spaces
               </Link>
-              <Link
-                to="/newsletter"
-                onMouseEnter={() => {
-                  const routeName = getRouteNameForPrefetch('/newsletter');
-                  if (routeName) prefetchRoute(routeName);
-                }}
+              <a
+                href={CONSTANT_CONTACT_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
                 Newsletter
-              </Link>
+              </a>
             </nav>
           </div>
 
@@ -188,26 +181,19 @@ export const Footer = () => {
           <div className="space-y-4 col-span-1 lg:col-span-3">
             <h3 className="font-display text-lg tracking-wide">Newsletter</h3>
             <p className="text-sm text-brand-cream/80">
-              Subscribe to receive updates and special offers
+              Be the first to know about our seasonal menus, exclusive wine
+              releases, special events, and limited-time offers. Our newsletter
+              brings the taste of Provence directly to your inbox.
             </p>
-            <form className="space-y-2" onSubmit={handleSubscribe}>
-              <input
-                type="email"
-                value={userEmail}
-                onChange={(e) => {
-                  setUserEmail((e.target as HTMLInputElement).value);
-                }}
-                placeholder="Your email address"
-                className="w-full rounded-md border border-brand-beige/30 bg-brand-navy/50 px-3 py-2 text-sm text-brand-cream placeholder-brand-cream/50 focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold"
-                required
-              />
-              <button
-                type="submit"
-                className="w-full rounded-md bg-brand-gold px-4 py-2 text-sm font-medium text-brand-navy hover:bg-brand-gold/90 transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
+            <a
+              href={CONSTANT_CONTACT_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm text-header break-all hover:text-brand-gold transition-colors"
+            >
+              <Newspaper className="h-4 w-4" aria-hidden="true" />
+              Subscribe
+            </a>
           </div>
         </div>
       </div>
