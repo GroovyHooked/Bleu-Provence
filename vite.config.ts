@@ -52,10 +52,34 @@ function postBuildTransformHtml(
           const jsPath = match[1];
           html = html.replace(
             match[0],
-            `<link rel="modulepreload" href="${jsPath}">\n${match[0]}`,
+            `<link rel="modulepreload" href="${jsPath}" crossorigin>\n${match[0]}`,
           );
         } else {
           console.warn("⚠️ Aucun fichier JS principal trouvé dans index.html");
+        }
+
+        // Ajouter modulepreload statiques pour chunks critiques home (réduit chaîne LCP)
+        const manifestPath = path.resolve(__dirname, "dist/manifest.json");
+        if (fs.existsSync(manifestPath)) {
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
+          const criticalPatterns = [
+            'page-index',
+            'components-home',
+            'vendor-ui-core',
+            'vendor-preact',
+            'vendor-router'
+          ];
+          criticalPatterns.forEach(pattern => {
+            Object.values(manifest).forEach((entry: any) => {
+              if (entry.file && entry.file.includes(pattern)) {
+                const preloadLink = `<link rel="modulepreload" href="/assets/${entry.file}" crossorigin>`;
+                if (!html.includes(preloadLink)) {
+                  html = html.replace(/<\/head>/, `${preloadLink}\n</head>`);
+                }
+              }
+            });
+          });
+          console.log("✅ Ajouté modulepreload pour chunks critiques LCP");
         }
 
         // Writes the modified file
@@ -115,19 +139,16 @@ export default defineConfig(({ mode }) => ({
             ) {
               return "vendor-router";
             }
-            if (id.includes("@tanstack/react-query")) {
-              return "vendor-query";
-            }
+            // Fusionner petits vendors critiques UI (lucide, radix, query-core, utils) en un chunk
             if (
+              id.includes("lucide-react") ||
+              id.includes("@radix-ui/") ||
+              id.includes("@tanstack/react-query") ||
               id.includes("clsx") ||
               id.includes("tailwind-merge") ||
               id.includes("class-variance-authority")
             ) {
-              return "vendor-utils";
-            }
-            // Regrouper TOUS les composants Radix UI dans un seul chunk
-            if (id.includes("@radix-ui/")) {
-              return "vendor-radix-ui";
+              return "vendor-ui-core";
             }
             // Autres dépendances node_modules regroupées par package
             const match = id.match(/node_modules\/(@[^/]+\/[^/]+|[^/]+)/);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, type JSX } from "preact/compat";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonBase } from "@/constants/buttonStyles";
@@ -47,6 +47,7 @@ export const Navigation = ({
   isTopbarSliderVisible,
 }: NavigationProps): JSX.Element => {
   const isMobile = variant === "mobile";
+  const location = useLocation();
   const { prefetchRoute } = usePrefetch();
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -104,11 +105,15 @@ export const Navigation = ({
   };
 
   const prefetchIfNeeded = useCallback((href: string): void => {
+    // Skip prefetch on home to avoid loading unnecessary chunks during LCP
+    if (location.pathname === '/') {
+      return;
+    }
     const routeName = getRouteNameForPrefetch(href);
     if (routeName) {
       prefetchRoute(routeName);
     }
-  }, [prefetchRoute]);
+  }, [prefetchRoute, location.pathname]);
 
   const containerClasses = cn(
     isMobile
