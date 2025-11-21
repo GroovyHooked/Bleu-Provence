@@ -3,6 +3,7 @@ import { defineConfig, Plugin } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
 import { adapter, analyzer } from "vite-bundle-analyzer";
+import compression from 'vite-plugin-compression';
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import preact from "@preact/preset-vite";
 import path from "path";
@@ -130,7 +131,10 @@ export default defineConfig(({ mode }) => ({
         manualChunks: (id) => {
           // Librairies principales
           if (id.includes("node_modules")) {
-            if (id.includes("preact/") || id.includes("preact-render-to-string/")) {
+            if (
+              id.includes("preact/") ||
+              id.includes("preact-render-to-string/")
+            ) {
               return "vendor-preact";
             }
             if (
@@ -224,6 +228,21 @@ export default defineConfig(({ mode }) => ({
         plugins: [{ name: "removeViewBox" }, { name: "sortAttrs" }],
       },
     }),
+    // Brotli + gzip compression for ~70% reduction in asset size 
+    compression({
+      verbose: true,
+      disable: false,
+      threshold: 10240,
+      algorithm: "brotliCompress",
+      ext: ".br",
+    }),
+    compression({
+      verbose: true,
+      disable: false,
+      threshold: 10240,
+      algorithm: "gzip",
+      ext: ".gz",
+    }),
     dynamicLcpPlugin({
       configPath: "./lcp.config.json",
       manifestPath: "dist/.vite/manifest.json",
@@ -236,7 +255,7 @@ export default defineConfig(({ mode }) => ({
     adapter(
       analyzer({
         analyzerMode: "static", // Generates a static HTML report
-        openAnalyzer: false, // 
+        openAnalyzer: false, //
       }),
     ),
   ],
