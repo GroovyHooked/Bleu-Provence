@@ -53,7 +53,7 @@ export const Navigation = ({
 
   // Scroll animation to indicate that there is more content
   useEffect(() => {
-    if (isMobile && isOpen && navRef.current) {
+    if (isOpen && navRef.current) {
       // Delay to allow the DOM to load after the menu opens
       const timeoutId = setTimeout(() => {
         const navElement = navRef.current;
