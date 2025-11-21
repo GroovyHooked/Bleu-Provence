@@ -109,16 +109,14 @@
     />
 
     <!-- Load JavaScript with defer and low priority -->
-    <!-- App entry: In production, Vite will inject built JS. During dev, this path is fine. -->
     <script type="module" src="/client/main.tsx" defer></script>
-    <!-- Optionally, for production-only builds ensure index.html from dist references /assets/*.js -->
   </head>
 
   <body>
     <div id="root">
-      <!-- <div class="loading-fallback"> -->
       <!-- Simple loading state that appears instantly -->
-      <!-- <div style="text-align: center; padding: 2rem">
+      <div class="loading-fallback">
+        <div style="text-align: center; padding: 2rem">
           <h1
             style="
               font-family:
@@ -132,7 +130,7 @@
           </h1>
           <p style="color: hsl(226 41% 16%)">Loading.......</p>
         </div>
-      </div> -->
+      </div>
       <noscript>
         <style>
           .loading-fallback {
