@@ -241,7 +241,7 @@ export default function Spaces() {
       {/* CTA Section */}
       <section
         id="cta-section"
-        className="flex flex-col justify-center scroll-mt-[75px] bg-brand-navy py-20 text-brand-cream h-[500px]"
+        className="flex flex-col justify-center scroll-mt-[75px] border-b-[0.5px] bg-brand-navy py-20 text-brand-cream h-[500px]"
       >
         <div className="mx-auto max-w-4xl px-4 text-center md:px-8">
           <Reveal>
