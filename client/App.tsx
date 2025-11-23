@@ -97,7 +97,14 @@ function AppRoutes() {
             </Suspense>
           }
         />
-        {/* <Route path="newsletter" element={<Newsletter />} /> */}
+        {/* <Route
+          path="newsletter"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Newsletter />
+            </Suspense>
+          }
+        /> */}
         <Route
           path="*"
           element={

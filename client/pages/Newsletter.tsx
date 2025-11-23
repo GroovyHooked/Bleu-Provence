@@ -12,8 +12,6 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import wineRoom from "@/assets/images/spaces/wine-room.jpg";
 import wineRoomWebp from "@/assets/images/spaces/wine-room.webp";
 import wineRoom480 from "@/assets/images/spaces/wine-room-480.jpg";
@@ -240,12 +238,12 @@ export default function Newsletter() {
                     >
                       <div className="space-y-2">
                         <div>
-                          <Label
+                          <label
                             htmlFor="email1"
                             className="text-brand-navy font-medium"
                           >
                             Email Address *
-                          </Label>
+                          </label>
                           <Input
                             id="email1"
                             type="email"
@@ -262,12 +260,12 @@ export default function Newsletter() {
                         </div>
 
                         <div>
-                          <Label
+                          <label
                             htmlFor="email2"
                             className="text-brand-navy font-medium"
                           >
                             Confirm Email Address *
-                          </Label>
+                          </label>
                           <Input
                             id="email2"
                             type="email"
@@ -284,12 +282,12 @@ export default function Newsletter() {
                         </div>
 
                         <div>
-                          <Label
+                          <label
                             htmlFor="firstname"
                             className="text-brand-navy font-medium"
                           >
                             Firstname *
-                          </Label>
+                          </label>
                           <Input
                             id="firstname"
                             type="text"
@@ -306,12 +304,12 @@ export default function Newsletter() {
                         </div>
 
                         <div>
-                          <Label
+                          <label
                             htmlFor="lastname"
                             className="text-brand-navy font-medium"
                           >
                             Lastname *
-                          </Label>
+                          </label>
                           <Input
                             id="lastname"
                             type="text"
@@ -328,12 +326,12 @@ export default function Newsletter() {
                         </div>
 
                         <div>
-                          <Label
+                          <label
                             htmlFor="phone"
                             className="text-brand-navy font-medium"
                           >
                             Phone Number (Optional)
-                          </Label>
+                          </label>
                           <Input
                             id="phone"
                             type="tel"
@@ -351,18 +349,20 @@ export default function Newsletter() {
 
                       <div className="space-y-2">
                         <div className="flex items-start space-x-2">
-                          <Checkbox
+                          <input
                             id="consent"
+                            type="checkbox"
+                            name="consent"
                             required
-                            className="mt-1 data-[state=checked]:bg-brand-gold data-[state=checked]:border-brand-gold"
+                            className="peer mt-1 h-4 w-4 rounded border-2 border-brand-gold/30 bg-white focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 checked:bg-brand-gold checked:border-brand-gold checked:hover:bg-brand-gold hover:border-brand-gold/80 transition-all disabled:cursor-not-allowed disabled:opacity-50"
                           />
-                          <Label
+                          <label
                             htmlFor="consent"
-                            className="text-sm text-brand-navy/80 leading-relaxed"
+                            className="text-sm text-brand-navy/80 leading-relaxed cursor-pointer peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex-1"
                           >
                             I agree to receive marketing communications from
                             Bleu Provence
-                          </Label>
+                          </label>
                         </div>
 
                         <div className="rounded-lg border border-brand-gold/20 bg-brand-cream/50 p-4 h-[80px] overflow-scroll">

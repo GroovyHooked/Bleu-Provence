@@ -156,10 +156,8 @@ export default defineConfig(({ mode }) => ({
             if (
               id.includes("lucide-react") ||
               id.includes("@radix-ui/") ||
-              id.includes("@tanstack/react-query") ||
               id.includes("clsx") ||
-              id.includes("tailwind-merge") ||
-              id.includes("class-variance-authority")
+              id.includes("tailwind-merge")
             ) {
               return "vendor-ui-core";
             }
