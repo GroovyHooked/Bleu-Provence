@@ -8,8 +8,6 @@ import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
 import { Instagram } from "../ui/InstagramSvg";
 export const Footer = () => {
-  const navigate = useNavigate();
-  const [userEmail, setUserEmail] = useState("");
   const { prefetchRoute } = usePrefetch();
 
   // Fonction pour déterminer si un href nécessite un prefetch
@@ -24,12 +22,6 @@ export const Footer = () => {
     return routeMap[href] || null;
   };
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (userEmail) {
-      navigate(`/newsletter?email=${encodeURIComponent(userEmail)}`);
-    }
-  };
 
   return (
     <footer className="bg-brand-navy text-brand-cream">

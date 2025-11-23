@@ -95,37 +95,5 @@
         }
       ]
     }
-  ],
-
-  "/newsletter": [
-    {
-      "type": "image/webp",
-      "images": [
-        {
-          "path": "/client/assets/images/spaces/wine-room-480.webp",
-          "width": 480
-        },
-        {
-          "path": "/client/assets/images/spaces/wine-room-768.webp",
-          "width": 768
-        },
-        {
-          "path": "/client/assets/images/spaces/wine-room-1024.webp",
-          "width": 1024
-        },
-        {
-          "path": "/client/assets/images/spaces/wine-room-1440.webp",
-          "width": 1440
-        },
-        {
-          "path": "/client/assets/images/spaces/wine-room-1920.webp",
-          "width": 1920
-        },
-        {
-          "image": "/client/assets/images/spaces/wine-room.webp",
-          "type": "image/webp"
-        }
-      ]
-    }
   ]
 }
