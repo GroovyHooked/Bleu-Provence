@@ -8,7 +8,6 @@ import {
   lazy,
   Suspense,
 } from "preact/compat";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 const SpeedInsights = lazy(() =>
   import("@vercel/speed-insights/react").then(
@@ -28,8 +27,6 @@ const Farm = lazy(() => import("./pages/Farm"));
 const Spaces = lazy(() => import("./pages/Spaces"));
 // const Newsletter = lazy(() => import("./pages/Newsletter"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-
-const queryClient = new QueryClient();
 
 interface MenuContextValue {
   isMenuOpen: boolean;
@@ -156,7 +153,6 @@ export default function App() {
   return (
     <TopbarSliderContext.Provider value={topbarSliderValue}>
       <MenuContext.Provider value={menuValue}>
-        <QueryClientProvider client={queryClient}>
           {shouldLoadAnalytics && (
             <Suspense fallback={null}>
               <SpeedInsights />
@@ -165,7 +161,6 @@ export default function App() {
           <BrowserRouter>
             <AppRoutes />
           </BrowserRouter>
-        </QueryClientProvider>
       </MenuContext.Provider>
     </TopbarSliderContext.Provider>
   );
