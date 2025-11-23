@@ -131,28 +131,28 @@ export default defineConfig(({ mode }) => ({
         manualChunks: (id) => {
           // Librairies principales
           if (id.includes("node_modules")) {
-            // Isolate analytics packages to prevent them from being in critical path
-            // These will be loaded asynchronously after page interactive
-            if (id.includes("@vercel/analytics")) {
-              return "vendor-vercel-analytics";
-            }
-            if (id.includes("@vercel/speed-insights")) {
-              return "vendor-vercel-speed-insights";
+            // ✅ Analytics fusionnés (non-critique, chargé après page interactive)
+            if (
+              id.includes("@vercel/analytics") ||
+              id.includes("@vercel/speed-insights")
+            ) {
+              return "vendor-analytics";
             }
 
+            // Core framework (critique)
             if (
               id.includes("preact/") ||
               id.includes("preact-render-to-string/")
             ) {
               return "vendor-preact";
             }
-            if (
-              id.includes("react-router") ||
-              id.includes("set-cookie-parser")
-            ) {
+
+            // Routing (critique)
+            if (id.includes("react-router")) {
               return "vendor-router";
             }
-            // Fusionner petits vendors critiques UI (lucide, radix, query-core, utils) en un chunk
+
+            // UI core libraries (critique - utilisé partout)
             if (
               id.includes("lucide-react") ||
               id.includes("@radix-ui/") ||
@@ -161,12 +161,9 @@ export default defineConfig(({ mode }) => ({
             ) {
               return "vendor-ui-core";
             }
-            // Autres dépendances node_modules regroupées par package
-            const match = id.match(/node_modules\/(@[^/]+\/[^/]+|[^/]+)/);
-            if (match) {
-              return `vendor-${match[1].replace("@", "")}`;
-            }
-            return "vendor-others";
+
+            // ✅ Tout le reste des vendors fusionnés (TanStack, set-cookie-parser, etc.)
+            return "vendor-shared";
           }
 
           // Pages de l'application (déjà lazy-loadées dans App.tsx)
@@ -180,15 +177,9 @@ export default defineConfig(({ mode }) => ({
             return "components-home";
           }
 
-          // Composants partagés
+          // ✅ Composants partagés fusionnés (layout + ui + other)
           if (id.includes("/components/")) {
-            if (id.includes("/components/layout/")) {
-              return "components-layout";
-            }
-            if (id.includes("/components/ui/")) {
-              return "components-ui";
-            }
-            return "components-other";
+            return "components-shared";
           }
         },
       },
