@@ -131,6 +131,15 @@ export default defineConfig(({ mode }) => ({
         manualChunks: (id) => {
           // Librairies principales
           if (id.includes("node_modules")) {
+            // Isolate analytics packages to prevent them from being in critical path
+            // These will be loaded asynchronously after page interactive
+            if (id.includes("@vercel/analytics")) {
+              return "vendor-vercel-analytics";
+            }
+            if (id.includes("@vercel/speed-insights")) {
+              return "vendor-vercel-speed-insights";
+            }
+
             if (
               id.includes("preact/") ||
               id.includes("preact-render-to-string/")
