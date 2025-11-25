@@ -5,6 +5,7 @@ export const knownPaths = [
   "/spaces",
   "/newsletter",
   "/farm",
+  "/blog",
 ] as const;
 
 export const PHILOSOPHY_VALUES = [

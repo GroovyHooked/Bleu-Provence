@@ -25,6 +25,8 @@ const GiftCard = lazy(() => import("./pages/GiftCard"));
 const Menu = lazy(() => import("./pages/Menu"));
 const Farm = lazy(() => import("./pages/Farm"));
 const Spaces = lazy(() => import("./pages/Spaces"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 // const Newsletter = lazy(() => import("./pages/Newsletter"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -97,6 +99,22 @@ function AppRoutes() {
             </Suspense>
           }
         />
+        <Route
+          path="blog"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Blog />
+            </Suspense>
+          }
+        />
+        <Route
+          path="blog/:slug"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <BlogPost />
+            </Suspense>
+          }
+        />
         {/* <Route
           path="newsletter"
           element={
@@ -160,14 +178,14 @@ export default function App() {
   return (
     <TopbarSliderContext.Provider value={topbarSliderValue}>
       <MenuContext.Provider value={menuValue}>
-          {shouldLoadAnalytics && (
-            <Suspense fallback={null}>
-              <SpeedInsights />
-            </Suspense>
-          )}
-          <BrowserRouter>
-            <AppRoutes />
-          </BrowserRouter>
+        {shouldLoadAnalytics && (
+          <Suspense fallback={null}>
+            <SpeedInsights />
+          </Suspense>
+        )}
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
       </MenuContext.Provider>
     </TopbarSliderContext.Provider>
   );

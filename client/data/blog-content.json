@@ -1,0 +1,92 @@
+{
+    "events": [
+        {
+          "id": "summer-wine-tasting",
+          "title": "Summer Rosé Tasting",
+          "slug": "summer-rose-tasting",
+          "excerpt": "Discover the origins of the flavors that define our menu, from olive oil to aromatic herbs.",
+          "content": "<p>Provence cuisine is the result of the warm, dry Mediterranean climate; the rugged landscape, good for grazing sheep and goats; and the abundance of seafood on the coast. The basic ingredients are olives and olive oil, garlic, sardines, rockfish, sea urchins and octopus, lamb and goat, chickpeas, and local fruits such as grapes, peaches, apricots, strawberries, cherries, and the famous melons of Cavaillon.</p><h2>The Trinity of Provence</h2><p>At the heart of Provençal cooking is a trinity of basic ingredients: olive oil, garlic, and tomatoes. These three are used in almost every dish, providing the base flavor profile that is instantly recognizable.</p>",
+          "description": "Join us for an exclusive evening tasting the finest Rosés from Provence. Complimentary appetizers included.",
+          "startDate": "2025-12-15T18:00:00",
+          "endDate": "2025-12-15T21:00:00",
+          "image": "/images/blog/Coq-au-Vin.webp",
+          "link": "#reservation",
+          "active": true
+        },
+        {
+          "id": "bastille-day-2025",
+          "title": "Bastille Day Celebration",
+          "slug": "bastille-day-2025",
+          "excerpt": "Discover the origins of the flavors that define our menu, from olive oil to aromatic herbs.",
+          "content": "<p>Provence cuisine is the result of the warm, dry Mediterranean climate; the rugged landscape, good for grazing sheep and goats; and the abundance of seafood on the coast. The basic ingredients are olives and olive oil, garlic, sardines, rockfish, sea urchins and octopus, lamb and goat, chickpeas, and local fruits such as grapes, peaches, apricots, strawberries, cherries, and the famous melons of Cavaillon.</p><h2>The Trinity of Provence</h2><p>At the heart of Provençal cooking is a trinity of basic ingredients: olive oil, garlic, and tomatoes. These three are used in almost every dish, providing the base flavor profile that is instantly recognizable.</p>",
+          "description": "Celebrate French National Day with a special 3-course menu and live music.",
+          "startDate": "2025-12-14T12:00:00",
+          "endDate": "2025-12-14T22:00:00",
+          "image": "/images/blog/Coq-au-Vin.webp",
+          "link": "#reservation",
+          "active": true
+        }
+    ],
+    "articles": [
+      {
+        "id": "1",
+        "slug": "history-of-provence-cuisine",
+        "title": "The Rich History of Provence Cuisine",
+        "excerpt": "Discover the origins of the flavors that define our menu, from olive oil to aromatic herbs.",
+        "content": "<p>Provence cuisine is the result of the warm, dry Mediterranean climate; the rugged landscape, good for grazing sheep and goats; and the abundance of seafood on the coast. The basic ingredients are olives and olive oil, garlic, sardines, rockfish, sea urchins and octopus, lamb and goat, chickpeas, and local fruits such as grapes, peaches, apricots, strawberries, cherries, and the famous melons of Cavaillon.</p><h2>The Trinity of Provence</h2><p>At the heart of Provençal cooking is a trinity of basic ingredients: olive oil, garlic, and tomatoes. These three are used in almost every dish, providing the base flavor profile that is instantly recognizable.</p>",
+        "date": "2025-05-20",
+        "image": "/images/blog/Coq-au-Vin.webp",
+        "author": "Chef Gaspard"
+      },
+      {
+        "id": "2",
+        "slug": "perfect-wine-pairing",
+        "title": "Guide to Perfect Wine Pairing",
+        "excerpt": "Learn how to select the perfect wine to complement your meal, whether it's seafood or lamb.",
+        "content": "<p>Pairing wine with food is an art form that can elevate a good meal to a great one. The general rule of 'white with fish, red with meat' is a good starting point, but there is so much more to explore.</p><h2>Rosé: The Versatile Choice</h2><p>In Provence, Rosé is not just a summer drink; it's a way of life. Its acidity and fruitiness make it an excellent pair for garlic-heavy dishes like Aioli or Bouillabaisse.</p>",
+        "date": "2025-06-01",
+        "image": "/images/blog/Bouillabaisse.webp",
+        "author": "Sommelier Clément"
+      },
+      {
+        "id": "3",
+        "slug": "history-of-provence-cuisine",
+        "title": "The Rich History of Provence Cuisine",
+        "excerpt": "Discover the origins of the flavors that define our menu, from olive oil to aromatic herbs.",
+        "content": "<p>Provence cuisine is the result of the warm, dry Mediterranean climate; the rugged landscape, good for grazing sheep and goats; and the abundance of seafood on the coast. The basic ingredients are olives and olive oil, garlic, sardines, rockfish, sea urchins and octopus, lamb and goat, chickpeas, and local fruits such as grapes, peaches, apricots, strawberries, cherries, and the famous melons of Cavaillon.</p><h2>The Trinity of Provence</h2><p>At the heart of Provençal cooking is a trinity of basic ingredients: olive oil, garlic, and tomatoes. These three are used in almost every dish, providing the base flavor profile that is instantly recognizable.</p>",
+        "date": "2025-05-20",
+        "image": "/images/blog/Coq-au-Vin.webp",
+        "author": "Chef Gaspard"
+      },
+      {
+        "id": "4",
+        "slug": "perfect-wine-pairing",
+        "title": "Guide to Perfect Wine Pairing",
+        "excerpt": "Learn how to select the perfect wine to complement your meal, whether it's seafood or lamb.",
+        "content": "<p>Pairing wine with food is an art form that can elevate a good meal to a great one. The general rule of 'white with fish, red with meat' is a good starting point, but there is so much more to explore.</p><h2>Rosé: The Versatile Choice</h2><p>In Provence, Rosé is not just a summer drink; it's a way of life. Its acidity and fruitiness make it an excellent pair for garlic-heavy dishes like Aioli or Bouillabaisse.</p>",
+        "date": "2025-06-01",
+        "image": "/images/blog/Bouillabaisse.webp",
+        "author": "Sommelier Clément"
+      },
+      {
+        "id": "5",
+        "slug": "history-of-provence-cuisine",
+        "title": "The Rich History of Provence Cuisine",
+        "excerpt": "Discover the origins of the flavors that define our menu, from olive oil to aromatic herbs.",
+        "content": "<p>Provence cuisine is the result of the warm, dry Mediterranean climate; the rugged landscape, good for grazing sheep and goats; and the abundance of seafood on the coast. The basic ingredients are olives and olive oil, garlic, sardines, rockfish, sea urchins and octopus, lamb and goat, chickpeas, and local fruits such as grapes, peaches, apricots, strawberries, cherries, and the famous melons of Cavaillon.</p><h2>The Trinity of Provence</h2><p>At the heart of Provençal cooking is a trinity of basic ingredients: olive oil, garlic, and tomatoes. These three are used in almost every dish, providing the base flavor profile that is instantly recognizable.</p>",
+        "date": "2025-05-20",
+        "image": "/images/blog/Coq-au-Vin.webp",
+        "author": "Chef Gaspard"
+      },
+      {
+        "id": "6",
+        "slug": "perfect-wine-pairing",
+        "title": "Guide to Perfect Wine Pairing",
+        "excerpt": "Learn how to select the perfect wine to complement your meal, whether it's seafood or lamb.",
+        "content": "<p>Pairing wine with food is an art form that can elevate a good meal to a great one. The general rule of 'white with fish, red with meat' is a good starting point, but there is so much more to explore.</p><h2>Rosé: The Versatile Choice</h2><p>In Provence, Rosé is not just a summer drink; it's a way of life. Its acidity and fruitiness make it an excellent pair for garlic-heavy dishes like Aioli or Bouillabaisse.</p>",
+        "date": "2025-06-01",
+        "image": "/images/blog/Bouillabaisse.webp",
+        "author": "Sommelier Clément"
+      }
+    ]
+}

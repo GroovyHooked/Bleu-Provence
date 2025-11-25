@@ -1,0 +1,105 @@
+import { useMemo } from "preact/compat";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { Reveal } from "@/components/Reveal";
+import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { EventCard } from "@/components/ui/EventCard";
+import { ArticleCard } from "@/components/ui/ArticleCard";
+import blogData from "@/data/blog-content.json";
+
+interface CommonPost {
+  title: string;
+  excerpt: string;
+  content: string;
+  image: string;
+}
+
+interface Article extends CommonPost {
+  id: string;
+  slug: string;
+  date: string;
+  author: string;
+}
+
+interface Event extends CommonPost {
+  id: string;
+  slug: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  link: string;
+  active: boolean;
+}
+
+export default function Blog() {
+    useDocumentHead({
+        title: "News & Events | Bleu Provence Naples",
+        description: "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
+        keywords: "Bleu Provence events, Naples French restaurant news, culinary blog, wine tasting events",
+    });
+
+    const activeEvents = useMemo(() => {
+        const now = new Date();
+        return (blogData.events as Event[] || []).filter((event: Event) => {
+            const endDate = new Date(event.endDate);
+            console.log(event.active && endDate >= now);
+            
+            return event.active && endDate >= now;
+        });
+    }, []) as Event[];
+
+    const articles = useMemo(() => {
+        return (blogData.articles as Article[] || []).sort((a: Article, b: Article) => {
+            return new Date(b.date).getTime() - new Date(a.date).getTime();
+        });
+    }, []) as Article[];
+
+    return (
+        <PageLayout mainClassName="bg-brand-cream/70">
+            <section className="pt-32 pb-16 md:pt-40 md:pb-24">
+                <div className="container mx-auto px-4">
+                    <Reveal className="mx-auto max-w-3xl text-center mb-16">
+                        <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
+                            Stay Connected
+                        </p>
+                        <h1 className="mt-4 font-display font-semibold text-4xl text-brand-navy md:text-5xl">
+                            News & Events
+                        </h1>
+                        <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
+                            Discover our latest culinary creations, upcoming wine tastings, and special events.
+                        </p>
+                    </Reveal>
+
+                    {/* Events Section */}
+                    {activeEvents.length > 0 && (
+                        <div className="mb-20">
+                            <Reveal>
+                                <h2 className="mb-8 font-display text-2xl font-semibold text-brand-navy border-b border-brand-gold/20 pb-4">
+                                    Upcoming Events
+                                </h2>
+                            </Reveal>
+                            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                                {activeEvents.map((event) => (
+                                    <EventCard key={event.id} event={event} />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Articles Section */}
+                    <div>
+                        <Reveal>
+                            <h2 className="mb-8 font-display text-2xl font-semibold text-brand-navy border-b border-brand-gold/20 pb-4">
+                                Latest Articles
+                            </h2>
+                        </Reveal>
+                        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                            {articles.map((article) => (
+                                <ArticleCard key={article.id} article={article} />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </PageLayout>
+    );
+}

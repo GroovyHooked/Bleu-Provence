@@ -123,6 +123,16 @@ export const Footer = () => {
               >
                 Spaces
               </Link>
+              <Link
+                to="/blog"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch("/blog");
+                  if (routeName) prefetchRoute(routeName);
+                }}
+                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+              >
+                Blog
+              </Link>
               <a
                 href={CONSTANT_CONTACT_LINK}
                 target="_blank"
@@ -142,7 +152,10 @@ export const Footer = () => {
                 href={`tel:${CONTACT_INFO.phoneRaw}`}
                 className="flex items-center gap-2 text-header hover:text-brand-gold transition-colors"
               >
-                <Phone className="h-4 w-4 text-brand-cream" aria-hidden="true" />{" "}
+                <Phone
+                  className="h-4 w-4 text-brand-cream"
+                  aria-hidden="true"
+                />{" "}
                 {CONTACT_INFO.phoneFormatted}
               </a>
               <a
@@ -158,11 +171,17 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
               >
-                <MapPin className="mt-1 h-4 w-4 text-brand-cream" aria-hidden="true" />
+                <MapPin
+                  className="mt-1 h-4 w-4 text-brand-cream"
+                  aria-hidden="true"
+                />
                 {CONTACT_INFO.location.address}
               </a>
               <p className="flex items-start gap-2">
-                <Clock className="mt-1 h-4 w-4 text-brand-cream" aria-hidden="true" />
+                <Clock
+                  className="mt-1 h-4 w-4 text-brand-cream"
+                  aria-hidden="true"
+                />
                 Sunday – Thursday : 5pm – 9pm <br />
                 Friday – Saturday : 5pm – 10pm
               </p>
@@ -183,7 +202,10 @@ export const Footer = () => {
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-header break-all hover:text-brand-gold transition-colors"
             >
-              <Newspaper className="h-4 w-4 text-brand-cream" aria-hidden="true" />
+              <Newspaper
+                className="h-4 w-4 text-brand-cream"
+                aria-hidden="true"
+              />
               Subscribe
             </a>
           </div>

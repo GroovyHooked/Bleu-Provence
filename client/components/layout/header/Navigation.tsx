@@ -22,6 +22,7 @@ const navItems: NavItem[] = [
   { label: "Gift Card", href: "/giftcard" },
   { label: "Farm", href: "/farm" },
   { label: "Spaces", href: "/spaces" },
+  { label: "News & Events", href: "/blog" },
   {
     label: "Newsletter",
     href: CONSTANT_CONTACT_LINK,
@@ -82,8 +83,8 @@ export const Navigation = ({
             localStorage.setItem("hasScrolled", "true");
 
             // Animation: scroll down then back up to indicate more content
-            setTimeout(scrollToBottom, 300);
-            setTimeout(scrollToTop, 800);
+            setTimeout(scrollToBottom, 500);
+            setTimeout(scrollToTop, 1300);
           }
         }
       }, 100); // Short delay to ensure that the DOM is rendered
@@ -99,6 +100,7 @@ export const Navigation = ({
       "/giftcard": "GiftCard",
       "/farm": "Farm",
       "/spaces": "Spaces",
+      "/blog": "Blog",
       // "/newsletter": "Newsletter",
     };
     return routeMap[href] || null;
