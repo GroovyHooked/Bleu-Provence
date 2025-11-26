@@ -7,27 +7,27 @@ import { ArticleCard } from "@/components/ui/ArticleCard";
 import blogData from "@/data/blog-content.json";
 
 interface CommonPost {
-  title: string;
-  excerpt: string;
-  content: string;
-  image: string;
+    title: string;
+    excerpt: string;
+    content: string;
+    image: string;
 }
 
 interface Article extends CommonPost {
-  id: string;
-  slug: string;
-  date: string;
-  author: string;
+    id: string;
+    slug: string;
+    date: string;
+    author: string;
 }
 
 interface Event extends CommonPost {
-  id: string;
-  slug: string;
-  description: string;
-  startDate: string;
-  endDate: string;
-  link: string;
-  active: boolean;
+    id: string;
+    slug: string;
+    description: string;
+    startDate: string;
+    endDate: string;
+    link: string;
+    active: boolean;
 }
 
 export default function Blog() {
@@ -39,12 +39,12 @@ export default function Blog() {
 
     const activeEvents = useMemo(() => {
         const now = new Date();
-        return (blogData.events as Event[] || []).filter((event: Event) => {
-            const endDate = new Date(event.endDate);
-            console.log(event.active && endDate >= now);
-            
-            return event.active && endDate >= now;
-        });
+        return (blogData.events as Event[] || [])
+            .filter((event: Event) => {
+                const endDate = new Date(event.endDate);
+                return event.active && endDate >= now;
+            })
+            .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
     }, []) as Event[];
 
     const articles = useMemo(() => {

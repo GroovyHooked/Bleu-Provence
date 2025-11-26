@@ -5,67 +5,69 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 
 interface EventCardProps {
-    event: {
-        id: string;
-        title: string;
-        slug: string;
-        description: string;
-        startDate: string;
-        endDate: string;
-        image: string;
-        link: string;
-        active: boolean;
-    };
-    className?: string;
+  event: {
+    id: string;
+    title: string;
+    slug: string;
+    description: string;
+    startDate: string;
+    endDate: string;
+    image: string;
+    link: string;
+    active: boolean;
+  };
+  className?: string;
 }
 
 export function EventCard({ event, className }: EventCardProps) {
-    const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-        });
-    };
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+    });
+  };
 
-    return (
-      <Reveal
-        className={cn(
-          "group relative overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-xl",
-          className,
-        )}
-      >
-        <div className="aspect-[16/9] overflow-hidden">
-          <ImageOptimized
-            src={event.image}
-            alt={event.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            width={600}
-            height={338}
-          />
-          <div className="absolute top-4 left-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-white shadow-sm">
-            Event
-          </div>
+  return (
+    <Reveal
+      className={cn(
+        "group relative overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-xl",
+        className,
+      )}
+    >
+      <div className="aspect-[16/9] overflow-hidden">
+        <ImageOptimized
+          src={event.image}
+          alt={event.title}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          width={600}
+          height={338}
+        />
+        <div className="absolute top-4 left-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-white shadow-sm">
+          Event
         </div>
-        <div className="p-6">
-          <div className="mb-3 flex items-center gap-2 text-sm font-medium text-brand-gold">
-            <Calendar className="h-4 w-4" />
-            <span>
-              {formatDate(event.startDate)} - {formatDate(event.endDate)}
-            </span>
-          </div>
-          <h3 className="mb-2 font-display text-xl font-bold text-brand-navy group-hover:text-brand-gold transition-colors">
-            {event.title}
-          </h3>
-          <p className="mb-4 line-clamp-2 text-sm text-brand-navy/70">
-            {event.description}
-          </p>
-          <Link
-            to={`/blog/${event.slug}`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-gold"
-          >
-            View Details <ArrowRight className="h-4 w-4" />
-          </Link>
+      </div>
+      <div className="p-6">
+        <div className="mb-3 flex items-center gap-2 text-sm font-medium text-brand-gold">
+          <Calendar className="h-4 w-4" />
+          <span>
+            {event.startDate === event.endDate
+              ? formatDate(event.startDate)
+              : `${formatDate(event.startDate)} - ${formatDate(event.endDate)}`}
+          </span>
         </div>
-      </Reveal>
-    );
+        <h3 className="mb-2 font-display text-xl font-bold text-brand-navy group-hover:text-brand-gold transition-colors">
+          {event.title}
+        </h3>
+        <p className="mb-4 line-clamp-2 text-sm text-brand-navy/70">
+          {event.description}
+        </p>
+        <Link
+          to={`/blog/${event.slug}`}
+          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-gold"
+        >
+          View Details <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </Reveal>
+  );
 }
