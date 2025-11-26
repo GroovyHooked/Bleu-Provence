@@ -35,13 +35,16 @@ export function EventCard({ event, className }: EventCardProps) {
       )}
     >
       <div className="aspect-[16/9] overflow-hidden">
-        <ImageOptimized
-          src={event.image}
-          alt={event.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          width={600}
-          height={338}
-        />
+        <Link to={`/blog/${event.slug}`} className="aspect-[3/2] overflow-hidden block">
+
+          <ImageOptimized
+            src={event.image}
+            alt={event.title}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            width={600}
+            height={338}
+          />
+        </Link>
         <div className="absolute top-4 left-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-white shadow-sm">
           Event
         </div>
@@ -55,9 +58,11 @@ export function EventCard({ event, className }: EventCardProps) {
               : `${formatDate(event.startDate)} - ${formatDate(event.endDate)}`}
           </span>
         </div>
+        <Link to={`/blog/${event.slug}`}>
         <h3 className="mb-2 font-display text-xl font-bold text-brand-navy group-hover:text-brand-gold transition-colors">
           {event.title}
         </h3>
+        </Link>
         <p className="mb-4 line-clamp-2 text-sm text-brand-navy/70">
           {event.description}
         </p>
