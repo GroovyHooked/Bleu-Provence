@@ -4,12 +4,10 @@ import { Reveal } from "@/components/Reveal";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { EventCard } from "@/components/ui/EventCard";
 import { ArticleCard } from "@/components/ui/ArticleCard";
-import blogData from "@/data/blog-content.json";
 
 interface CommonPost {
     title: string;
     excerpt: string;
-    content: string;
     image: string;
 }
 
@@ -38,20 +36,39 @@ export default function Blog() {
     });
 
     const activeEvents = useMemo(() => {
+        const eventModules = import.meta.glob('/client/content/events/*.mdx', { eager: true });
         const now = new Date();
-        return (blogData.events as Event[] || [])
-            .filter((event: Event) => {
+
+        return Object.entries(eventModules)
+            .map(([path, mod]: [string, any]) => {
+                const slug = path.split('/').pop()?.replace('.mdx', '') || '';
+                return {
+                    id: slug,
+                    slug,
+                    ...mod.frontmatter
+                } as Event;
+            })
+            .filter((event) => {
                 const endDate = new Date(event.endDate);
                 return event.active && endDate >= now;
             })
             .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
-    }, []) as Event[];
+    }, []);
 
     const articles = useMemo(() => {
-        return (blogData.articles as Article[] || []).sort((a: Article, b: Article) => {
-            return new Date(b.date).getTime() - new Date(a.date).getTime();
-        });
-    }, []) as Article[];
+        const articleModules = import.meta.glob('/client/content/articles/*.mdx', { eager: true });
+
+        return Object.entries(articleModules)
+            .map(([path, mod]: [string, any]) => {
+                const slug = path.split('/').pop()?.replace('.mdx', '') || '';
+                return {
+                    id: slug,
+                    slug,
+                    ...mod.frontmatter
+                } as Article;
+            })
+            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    }, []);
 
     return (
         <PageLayout mainClassName="bg-brand-cream/70">

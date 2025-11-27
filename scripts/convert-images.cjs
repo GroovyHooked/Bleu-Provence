@@ -7,8 +7,9 @@ const execAsync = promisify(exec);
 
 // Configuration
 const IMAGE_DIRS = [
-  'client/assets/images',
-  'public'
+  'public/images/blog',
+  // 'client/assets/images',
+  // 'public'
 ];
 
 const SUPPORTED_EXTENSIONS = ['.jpg', '.jpeg', '.png'];

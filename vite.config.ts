@@ -7,6 +7,10 @@ import compression from 'vite-plugin-compression';
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import preact from "@preact/preset-vite";
 import path from "path";
+import mdx from '@mdx-js/rollup';
+import remarkGfm from 'remark-gfm';
+import remarkFrontmatter from 'remark-frontmatter';
+import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 
 function postBuildTransformHtml(
   options: { isProduction: boolean } = { isProduction: true },
@@ -211,6 +215,11 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     preact(),
+    mdx({
+      jsxImportSource: 'preact',
+      remarkPlugins: [remarkGfm, remarkFrontmatter, [remarkMdxFrontmatter, { name: 'frontmatter' }]],
+      providerImportSource: "@mdx-js/react",
+    }),
     ViteImageOptimizer({
       jpg: {
         quality: 75, // Lower quality to reduce size

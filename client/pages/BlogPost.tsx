@@ -1,29 +1,23 @@
-import { useMemo } from "preact/compat";
+import { useState, useEffect } from "preact/compat";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
-import blogData from "@/data/blog-content.json";
 
 interface CommonPost {
   title: string;
   excerpt: string;
-  content: string;
   image: string;
 }
 
 interface Article extends CommonPost {
-  id: string;
-  slug: string;
   date: string;
   author: string;
 }
 
 interface Event extends CommonPost {
-  id: string;
-  slug: string;
   description: string;
   startDate: string;
   endDate: string;
@@ -35,24 +29,68 @@ type Post = Article | Event;
 
 export default function BlogPost() {
 
-    const { slug } = useParams();
-    console.log("Current slug:", slug);
+  const { slug } = useParams();
+  const [Content, setContent] = useState<any>(null);
+  const [meta, setMeta] = useState<Post | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  const article = useMemo<Post | undefined>(() => {
-    return (blogData.articles as Article[] | undefined)?.find((a: Article) => a.slug === slug) ||
-           (blogData.events as Event[] | undefined)?.find((e: Event) => e.slug === slug);
+  useEffect(() => {
+    const loadContent = async () => {
+      if (!slug) return;
+      setLoading(true);
+      setError(false);
+
+      try {
+        const articles = import.meta.glob('/client/content/articles/*.mdx');
+        const events = import.meta.glob('/client/content/events/*.mdx');
+
+        const articlePath = `/client/content/articles/${slug}.mdx`;
+        const eventPath = `/client/content/events/${slug}.mdx`;
+
+        let loader = articles[articlePath];
+        if (!loader) {
+          loader = events[eventPath];
+        }
+
+        if (loader) {
+          const mod: any = await loader();
+          setContent(() => mod.default);
+          setMeta(mod.frontmatter);
+        } else {
+          setError(true);
+        }
+      } catch (e) {
+        console.error("Error loading post:", e);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadContent();
   }, [slug]);
 
   useDocumentHead({
-    title: article ? `${article.title} | Bleu Provence` : "Article Not Found",
-    description: article?.excerpt || "Article not found",
-    keywords: article
-      ? `${article.title}, Bleu Provence blog, culinary news`
+    title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
+    description: meta?.excerpt || "Loading...",
+    keywords: meta
+      ? `${meta.title}, Bleu Provence blog, culinary news`
       : "Bleu Provence, blog",
   });
 
-    if (!article) {
-      console.log("Article not found");
+  if (loading) {
+    return (
+      <PageLayout mainClassName="bg-brand-cream/70">
+        <div className="pt-32 pb-16 md:pt-40 md:pb-24 text-center">
+          <p>Loading...</p>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  if (error || !meta || !Content) {
+    console.log("Article not found");
     return <Navigate to="/blog" replace />;
   }
 
@@ -70,8 +108,8 @@ export default function BlogPost() {
 
             <div className="aspect-[21/9] overflow-hidden rounded-2xl shadow-lg mb-10">
               <ImageOptimized
-                src={article.image}
-                alt={article.title}
+                src={meta.image}
+                alt={meta.title}
                 className="h-full w-full object-cover"
                 width={1200}
                 height={514}
@@ -83,8 +121,8 @@ export default function BlogPost() {
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-brand-gold" />
                 {(() => {
-                  const isArticle = 'author' in article!;
-                  const dateStr = isArticle ? (article as Article).date : (article as Event).startDate;
+                  const isArticle = 'author' in meta;
+                  const dateStr = isArticle ? (meta as Article).date : (meta as Event).startDate;
                   return new Date(dateStr).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
@@ -92,24 +130,23 @@ export default function BlogPost() {
                   });
                 })()}
               </div>
-              {'author' in article! && (
+              {'author' in meta && (
                 <div className="flex items-center gap-2">
                   <User className="h-4 w-4 text-brand-gold" />
-                  {(article as Article).author}
+                  {(meta as Article).author}
                 </div>
               )}
             </div>
 
             <h1 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight">
-              {article.title}
+              {meta.title}
             </h1>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div
-              className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none"
-              dangerouslySetInnerHTML={{ __html: article.content }}
-            />
+            <div className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none">
+              <Content />
+            </div>
           </Reveal>
         </div>
       </article>
