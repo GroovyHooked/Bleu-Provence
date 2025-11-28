@@ -92,7 +92,7 @@ export default function Blog() {
                         <div className="mb-20">
                             <Reveal>
                                 <h2 className="mb-8 font-display text-2xl font-semibold text-brand-navy border-b border-brand-gold/20 pb-4">
-                                    Upcoming Events
+                                    Current & Upcoming Events
                                 </h2>
                             </Reveal>
                             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
