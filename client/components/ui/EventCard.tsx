@@ -13,6 +13,7 @@ interface EventCardProps {
     startDate: string;
     endDate: string;
     image: string;
+    fallbackImg: string;
     link: string;
     active: boolean;
   };
@@ -35,10 +36,13 @@ export function EventCard({ event, className }: EventCardProps) {
       )}
     >
       <div className="aspect-[16/9] overflow-hidden">
-        <Link to={`/blog/${event.slug}`} className="aspect-[3/2] overflow-hidden block">
-
+        <Link
+          to={`/blog/${event.slug}`}
+          className="aspect-[3/2] overflow-hidden block"
+        >
           <ImageOptimized
             src={event.image}
+            fallbackSrc={event.fallbackImg}
             alt={event.title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             width={600}
@@ -59,9 +63,9 @@ export function EventCard({ event, className }: EventCardProps) {
           </span>
         </div>
         <Link to={`/blog/${event.slug}`}>
-        <h3 className="mb-2 font-display text-xl font-bold text-brand-navy group-hover:text-brand-gold transition-colors">
-          {event.title}
-        </h3>
+          <h3 className="mb-2 font-display text-xl font-bold text-brand-navy group-hover:text-brand-gold transition-colors">
+            {event.title}
+          </h3>
         </Link>
         <p className="mb-4 line-clamp-2 text-sm text-brand-navy/70">
           {event.description}

@@ -11,6 +11,7 @@ interface CommonPost {
   title: string;
   excerpt: string;
   image: string;
+  fallbackImg: string;
 }
 
 interface Article extends CommonPost {
@@ -112,8 +113,12 @@ export default function BlogPost() {
             <div className="aspect-[21/9] overflow-hidden rounded-2xl shadow-lg mb-10">
               <ImageOptimized
                 src={meta.image}
+                fallbackSrc={meta.fallbackImg}
                 alt={meta.title}
-                className={cn("h-full w-full object-cover object-bottom", meta.class)}
+                className={cn(
+                  "h-full w-full object-cover object-bottom",
+                  meta.class,
+                )}
                 width={1200}
                 height={514}
                 fetchPriority="high"
@@ -124,8 +129,10 @@ export default function BlogPost() {
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-brand-gold" />
                 {(() => {
-                  const isArticle = 'author' in meta;
-                  const dateStr = isArticle ? (meta as Article).date : (meta as Event).startDate;
+                  const isArticle = "author" in meta;
+                  const dateStr = isArticle
+                    ? (meta as Article).date
+                    : (meta as Event).startDate;
                   return new Date(dateStr).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
@@ -133,7 +140,7 @@ export default function BlogPost() {
                   });
                 })()}
               </div>
-              {'author' in meta && (
+              {"author" in meta && (
                 <div className="flex items-center gap-2">
                   <User className="h-4 w-4 text-brand-gold" />
                   {(meta as Article).author}

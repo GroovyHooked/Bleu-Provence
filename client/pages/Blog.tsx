@@ -9,6 +9,7 @@ interface CommonPost {
     title: string;
     excerpt: string;
     image: string;
+    fallbackImg: string;
 }
 
 interface Article extends CommonPost {
