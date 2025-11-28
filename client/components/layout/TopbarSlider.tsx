@@ -1,6 +1,8 @@
 import { useState, useEffect } from "preact/compat";
+import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RESY_LINK } from "@/constants/contact";
 
 
 interface TopbarSliderProps {
@@ -18,10 +20,11 @@ export const TopbarSlider = ({
 
   // Sample slides data - you can replace this with your actual content
   const slides = [
-    "20% OFF your entire check daily 5–6pm",
-    "New Menu Available - Try our seasonal dishes",
-    "Reserve your table for the weekend",
-    "Happy Hour: 5 PM - 7 PM daily",
+    {text: "20% OFF your entire check daily 5 PM - 5:30 PM", href: ""},
+    {text: "New Menu Available - Try our seasonal dishes", href: "/menu"},
+    {text: "Discover the Chef's Beef Wellington", href: "/blog/beef-wellington"},
+    {text: "Reserve your table for the weekend", href: RESY_LINK, external: true},
+    {text: "Happy Hour: 5 PM - 6 PM daily", href: ""},
   ];
 
   useEffect(() => {
@@ -47,7 +50,25 @@ export const TopbarSlider = ({
         >
           {slides.map((slide, index) => (
             <div key={index} className="flex-shrink-0 w-full text-center px-4">
-              <span className="text-sm font-800 font-josefin">{slide}</span>
+              {!slide.href ? (
+                <span className="text-sm font-800 font-josefin">{slide.text}</span>
+              ) : slide.external ? (
+                <a
+                  href={slide.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
+                >
+                  {slide.text}
+                </a>
+              ) : (
+                <Link
+                  to={slide.href}
+                  className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
+                >
+                  {slide.text}
+                </Link>
+              )}
             </div>
           ))}
         </div>

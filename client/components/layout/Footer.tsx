@@ -1,5 +1,4 @@
-import { useState } from "preact/compat";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, Clock, Newspaper } from "lucide-react";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
@@ -7,6 +6,7 @@ import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
 import { Instagram } from "../ui/InstagramSvg";
+
 export const Footer = () => {
   const { prefetchRoute } = usePrefetch();
 
