@@ -153,7 +153,7 @@ export default function BlogPost() {
             </h1>
           </Reveal>
 
-          <Reveal delay={0.2}>
+          <Reveal>
             <div className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none">
               <Content />
             </div>
