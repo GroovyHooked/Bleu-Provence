@@ -1,6 +1,7 @@
 import { useState, useEffect } from "preact/compat";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -15,6 +16,7 @@ interface CommonPost {
 interface Article extends CommonPost {
   date: string;
   author: string;
+  class: string;
 }
 
 interface Event extends CommonPost {
@@ -23,6 +25,7 @@ interface Event extends CommonPost {
   endDate: string;
   link: string;
   active: boolean;
+  class: string;
 }
 
 type Post = Article | Event;
@@ -110,7 +113,7 @@ export default function BlogPost() {
               <ImageOptimized
                 src={meta.image}
                 alt={meta.title}
-                className="h-full w-full object-cover"
+                className={cn("h-full w-full object-cover object-bottom", meta.class)}
                 width={1200}
                 height={514}
                 fetchPriority="high"
