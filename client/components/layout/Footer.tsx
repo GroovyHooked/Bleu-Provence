@@ -131,7 +131,7 @@ export const Footer = () => {
                 }}
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
               >
-                Blog
+                News & Events
               </Link>
               <a
                 href={CONSTANT_CONTACT_LINK}
