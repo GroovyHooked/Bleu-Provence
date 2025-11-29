@@ -72,52 +72,59 @@ export default function Blog() {
     }, []);
 
     return (
-        <PageLayout mainClassName="bg-brand-cream/70">
-            <section className="pt-32 pb-16 md:pt-40 md:pb-24">
-                <div className="container mx-auto px-4">
-                    <Reveal className="mx-auto max-w-3xl text-center mb-16">
-                        <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
-                            Stay Connected
-                        </p>
-                        <h1 className="mt-4 font-display font-semibold text-4xl text-brand-navy md:text-5xl">
-                            News & Events
-                        </h1>
-                        <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
-                            Discover our latest culinary creations, upcoming wine tastings, and special events.
-                        </p>
-                    </Reveal>
+      <PageLayout mainClassName="bg-brand-cream/70">
+        <section className="pt-32 pb-16 md:pt-40 md:pb-24">
+          <div className="container mx-auto px-4">
+            <Reveal className="mx-auto max-w-3xl text-center mb-16">
+              <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
+                Stay Connected
+              </p>
+              <h1 className="mt-4 font-display font-semibold text-4xl text-brand-navy md:text-5xl">
+                News & Events
+              </h1>
+              <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
+                Discover our latest culinary creations, upcoming wine tastings,
+                and special events.
+              </p>
+            </Reveal>
 
-                    {/* Events Section */}
-                    {activeEvents.length > 0 && (
-                        <div className="mb-20">
-                            <Reveal>
-                                <h2 className="mb-8 font-display text-2xl font-semibold text-brand-navy border-b border-brand-gold/20 pb-4">
-                                    Current & Upcoming Events
-                                </h2>
-                            </Reveal>
-                            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                                {activeEvents.map((event) => (
-                                    <EventCard key={event.id} event={event} />
-                                ))}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Articles Section */}
-                    <div>
-                        <Reveal>
-                            <h2 className="mb-8 font-display text-2xl font-semibold text-brand-navy border-b border-brand-gold/20 pb-4">
-                                Latest Articles
-                            </h2>
-                        </Reveal>
-                        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                            {articles.map((article) => (
-                                <ArticleCard key={article.id} article={article} />
-                            ))}
-                        </div>
-                    </div>
+            {/* Events Section */}
+            {activeEvents.length > 0 && (
+              <div className="mb-20">
+                <Reveal>
+                  <h2 className="mb-8 font-display text-2xl font-semibold text-brand-navy border-b border-brand-gold/20 pb-4">
+                    Current & Upcoming Events
+                  </h2>
+                </Reveal>
+                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                  {activeEvents.map((event, index) => (
+                    <EventCard
+                      key={event.id}
+                      event={event}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding={index === 0 ? "async" : "auto"}
+                      fetchPriority={index === 0 ? "high" : "auto"}
+                    />
+                  ))}
                 </div>
-            </section>
-        </PageLayout>
+              </div>
+            )}
+
+            {/* Articles Section */}
+            <div>
+              <Reveal>
+                <h2 className="mb-8 font-display text-2xl font-semibold text-brand-navy border-b border-brand-gold/20 pb-4">
+                  Latest Articles
+                </h2>
+              </Reveal>
+              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {articles.map((article) => (
+                  <ArticleCard key={article.id} article={article} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </PageLayout>
     );
 }

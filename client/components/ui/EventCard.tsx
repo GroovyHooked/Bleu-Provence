@@ -18,9 +18,18 @@ interface EventCardProps {
     active: boolean;
   };
   className?: string;
+  loading?: "lazy" | "eager";
+  decoding?: "async" | "sync" | "auto";
+  fetchPriority?: "high" | "low" | "auto";
 }
 
-export function EventCard({ event, className }: EventCardProps) {
+export function EventCard({
+  event,
+  className,
+  loading = "lazy",
+  decoding = "async",
+  fetchPriority = "auto",
+}: EventCardProps) {
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("en-US", {
       month: "short",
@@ -45,8 +54,11 @@ export function EventCard({ event, className }: EventCardProps) {
             fallbackSrc={event.fallbackImg}
             alt={event.title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading={loading}
+            decoding={decoding}
             width={600}
             height={338}
+            fetchPriority={fetchPriority}
           />
         </Link>
         <div className="absolute top-4 left-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-white shadow-sm">
