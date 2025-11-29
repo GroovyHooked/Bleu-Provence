@@ -120,17 +120,15 @@ export const Header = ({
       aria-label="Site header"
       className={cn(
         isScrolled
-          ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 h-[75px] bg-brand-header opacity-100 visible"
+          ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
           : isMenuOpen && isMobile
             ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
             : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
         isTopbarSliderVisible && "mt-10",
-        isOnPage.menu && !isScrolled && "border-b-[0.5px] border-brand-navy",
+        (isOnPage.menu || isOnPage.blog || isOnPage.notfound)  && "bg-brand-header",
         isOnPage.giftcard &&
           !isScrolled &&
           "border-b-[0.5px] border-brand-gold",
-        isOnPage.notfound && "bg-brand-header",
-        isOnPage.blog && "bg-brand-header",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
@@ -143,12 +141,7 @@ export const Header = ({
             aria-controls={
               deviceType.isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
-            className={cn(
-              "md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center",
-              isOnPage.menu &&
-                !isScrolled &&
-                "text-brand-cream bg-brand-navy hover:bg-brand-header",
-            )}
+            className="md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center"
           />
 
           {/* Burger button for mobile */}
@@ -159,12 +152,7 @@ export const Header = ({
             aria-controls={
               deviceType.isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
-            className={cn(
-              "md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center",
-              isOnPage.menu &&
-                !isScrolled &&
-                "text-brand-cream bg-brand-navy hover:bg-brand-header",
-            )}
+            className="md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center"
           />
 
           <Link
@@ -189,9 +177,7 @@ export const Header = ({
                 alt="Bleu Provence Logo"
                 className={cn(
                   "h-8 xs-xs:h-10 md:h-12 w-auto md:-translate-y-1",
-                  isHeaderLogoWhite()
-                    ? "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100"
-                    : "",
+                  isHeaderLogoWhite() && "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100",
                 )}
                 width={400}
                 height={200}
@@ -225,7 +211,6 @@ export const Header = ({
             className={cn(
               buttonBase,
               "hidden sm-sm:flex text-sm md:text-base gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
-              isOnPage.menu && !isScrolled && "text-brand-navy",
             )}
           >
             Shop Wine
