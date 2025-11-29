@@ -24,7 +24,7 @@ export const TopbarSlider = ({
     {text: "New Menu Available - Try our seasonal dishes", href: "/menu"},
     {text: "Discover the Chef's Beef Wellington", href: "/blog/beef-wellington"},
     {text: "Reserve your table for the weekend", href: RESY_LINK, external: true},
-    {text: "Happy Hour: 5 PM - 6 PM daily", href: ""},
+    {text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour"},
   ];
 
   useEffect(() => {
