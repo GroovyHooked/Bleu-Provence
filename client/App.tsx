@@ -16,6 +16,14 @@ const SpeedInsights = lazy(() =>
     }),
   ),
 );
+
+const Analytics = lazy(() =>
+  import("@vercel/analytics/react").then(
+    ({ Analytics: AnalyticsComponent }) => ({
+      default: AnalyticsComponent,
+    }),
+  ),
+);
 import { TopbarSliderContext } from "@/components/layout/PageLayout";
 
 // Not lazy loaded as it is the main page
@@ -181,6 +189,7 @@ export default function App() {
         {shouldLoadAnalytics && (
           <Suspense fallback={null}>
             <SpeedInsights />
+            <Analytics />
           </Suspense>
         )}
         <BrowserRouter>
