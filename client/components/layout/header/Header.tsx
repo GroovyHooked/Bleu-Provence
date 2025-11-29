@@ -152,7 +152,7 @@ export const Header = ({
             aria-controls={
               deviceType.isDesktop ? "sidebar-navigation" : "mobile-navigation"
             }
-            className="md:hidden hover:text-brand-gold w-10 h-10 flex items-center justify-center"
+            className="md:hidden w-10 h-10 flex items-center justify-center"
           />
 
           <Link
