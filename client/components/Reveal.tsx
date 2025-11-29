@@ -12,14 +12,12 @@ type RevealProps<T extends ElementType> = {
   as?: T;
   children: ReactNode;
   className?: string;
-  delay?: number;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
 
 export const Reveal = <T extends ElementType = "div">({
   as,
   children,
   className,
-  delay = 0,
   ...props
 }: RevealProps<T>) => {
   const Component = (as ?? "div") as ElementType;
@@ -55,7 +53,6 @@ export const Reveal = <T extends ElementType = "div">({
         isVisible && "opacity-100 translate-y-0 animate-fade-up",
         className,
       )}
-      style={{ animationDelay: `${delay}s` }}
       {...props}
     >
       {children}

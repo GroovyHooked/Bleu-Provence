@@ -457,8 +457,8 @@ export default function Newsletter() {
                     "Receive invitations to exclusive wine tastings, chef's table dinners, and special events.",
                   icon: "⭐",
                 },
-              ].map((benefit, index) => (
-                <Reveal key={benefit.title} delay={index * 0.1}>
+              ].map((benefit) => (
+                <Reveal key={benefit.title}>
                   <div className="rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur text-center">
                     <div className="text-4xl mb-4">{benefit.icon}</div>
                     <h3 className="text-xl font-semibold text-brand-gold mb-3">

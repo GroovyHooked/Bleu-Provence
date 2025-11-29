@@ -3,7 +3,6 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 
@@ -102,7 +101,7 @@ export default function BlogPost() {
     <PageLayout mainClassName="bg-brand-cream/70">
       <article className="pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="container mx-auto px-4 max-w-4xl">
-          <Reveal className="mb-8">
+          <div className="mb-8">
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy/60 hover:text-brand-gold transition-colors mb-8"
@@ -151,13 +150,11 @@ export default function BlogPost() {
             <h1 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight">
               {meta.title}
             </h1>
-          </Reveal>
+          </div>
 
-          <Reveal>
-            <div className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none">
-              <Content />
-            </div>
-          </Reveal>
+          <div className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none">
+            <Content />
+          </div>
         </div>
       </article>
     </PageLayout>
