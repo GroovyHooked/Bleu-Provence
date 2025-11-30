@@ -2,13 +2,18 @@ import { useState, useEffect } from "preact/compat";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { RESY_LINK } from "@/constants/contact";
 
 
 interface TopbarSliderProps {
   isScrolled: boolean;
   isTopbarSliderVisible: boolean;
   setIsTopbarSliderVisible: (visible: boolean) => void;
+}
+
+interface Slide {
+  text: string;
+  href?: string;
+  external?: boolean;
 }
 
 export const TopbarSlider = ({
@@ -19,11 +24,10 @@ export const TopbarSlider = ({
   const [currentSlide, setCurrentSlide] = useState<number>(0);
 
   // Sample slides data - you can replace this with your actual content
-  const slides = [
-    {text: "20% OFF your entire check daily 5 PM - 5:30 PM", href: ""},
+  const slides: Slide[] = [
+    {text: "20% OFF your entire check daily 5 PM - 5:30 PM", href: "/blog/early-dining"},
     {text: "New Menu Available - Try our seasonal dishes", href: "/menu"},
     {text: "Discover the Chef's Beef Wellington", href: "/blog/beef-wellington"},
-    {text: "Reserve your table for the weekend", href: RESY_LINK, external: true},
     {text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour"},
   ];
 
