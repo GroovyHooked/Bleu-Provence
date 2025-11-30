@@ -8,6 +8,7 @@ interface TopbarSliderProps {
   isScrolled: boolean;
   isTopbarSliderVisible: boolean;
   setIsTopbarSliderVisible: (visible: boolean) => void;
+  setIsMenuOpen: (open: boolean) => void;
 }
 
 interface Slide {
@@ -20,6 +21,7 @@ export const TopbarSlider = ({
   isScrolled,
   isTopbarSliderVisible,
   setIsTopbarSliderVisible,
+  setIsMenuOpen,
 }: TopbarSliderProps) => {
   const [currentSlide, setCurrentSlide] = useState<number>(0);
 
@@ -59,6 +61,9 @@ export const TopbarSlider = ({
               ) : slide.external ? (
                 <a
                   href={slide.href}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                  }}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
@@ -68,6 +73,9 @@ export const TopbarSlider = ({
               ) : (
                 <Link
                   to={slide.href}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                  }}
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
                 >
                   {slide.text}

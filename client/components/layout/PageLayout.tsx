@@ -94,6 +94,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
           isScrolled={isScrolled}
           isTopbarSliderVisible={isTopbarSliderVisible}
           setIsTopbarSliderVisible={setIsTopbarSliderVisible}
+          setIsMenuOpen={setIsMenuOpen}
         />
         <Header
           isScrolled={isScrolled}
