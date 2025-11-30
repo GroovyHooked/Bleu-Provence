@@ -1,6 +1,7 @@
 import { useMemo } from "preact/compat";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { EventCard } from "@/components/ui/EventCard";
 import { ArticleCard } from "@/components/ui/ArticleCard";
@@ -125,6 +126,7 @@ export default function Blog() {
             </div>
           </div>
         </section>
+        <BackToTopButton />
       </PageLayout>
     );
 }

@@ -2,6 +2,7 @@ import { useState, useEffect } from "preact/compat";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
@@ -157,6 +158,7 @@ export default function BlogPost() {
           </div>
         </div>
       </article>
+      <BackToTopButton />
     </PageLayout>
   );
 }
