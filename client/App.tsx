@@ -24,6 +24,9 @@ const Analytics = lazy(() =>
     }),
   ),
 );
+
+import UmamiAnalytics from "./components/umami/UmamiAnalytics";
+
 import { TopbarSliderContext } from "@/components/layout/PageLayout";
 
 // Not lazy loaded as it is the main page
@@ -190,6 +193,7 @@ export default function App() {
           <Suspense fallback={null}>
             <SpeedInsights />
             <Analytics />
+            <UmamiAnalytics />
           </Suspense>
         )}
         <BrowserRouter>
