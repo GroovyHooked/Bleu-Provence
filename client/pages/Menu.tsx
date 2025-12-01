@@ -37,7 +37,7 @@ const MenuNavigation = memo(() => {
             href={section.href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('menu_click_book')}
+            onClick={() => trackEvent('ui_menu_click_book_table')}
             className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
           >
             {section.name}

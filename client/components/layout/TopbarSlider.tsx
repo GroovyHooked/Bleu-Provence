@@ -65,7 +65,7 @@ export const TopbarSlider = ({
                   href={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
-                    trackEvent('topbar_click_slide', { text: slide.text, href: slide.href });
+                    trackEvent('ui_topbar_click_slide', { text: slide.text, href: slide.href });
                   }}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -78,7 +78,7 @@ export const TopbarSlider = ({
                   to={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
-                    trackEvent('topbar_click_slide', { text: slide.text, href: slide.href });
+                    trackEvent('ui_topbar_click_slide', { text: slide.text, href: slide.href });
                   }}
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
                 >

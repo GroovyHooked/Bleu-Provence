@@ -258,7 +258,7 @@ export default function Spaces() {
           <Reveal className="mt-8 flex flex-col items-center">
             <a
               href={`tel:${CONTACT_INFO.phoneRaw}`}
-              onClick={() => trackEvent('spaces_click_book')}
+              onClick={() => trackEvent('spaces_click_book_table')}
               className={cn(
                 buttonPrimary,
                 "bg-brand-gold hover:bg-brand-gold/90 mb-2",
@@ -269,7 +269,7 @@ export default function Spaces() {
             </a>
             <a
               href="mailto:bleuprovencenaple.com"
-              onClick={() => trackEvent('spaces_click_inquire')}
+              onClick={() => trackEvent('spaces_click_inquiry_email')}
               className={cn(
                 buttonSecondary,
                 "text-brand-gold hover:text-white mt-2",

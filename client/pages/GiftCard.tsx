@@ -118,7 +118,7 @@ export default function GiftCard() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
-                      trackEvent('global_click_gift_card_purchase', { path: window.location.pathname });
+                      trackEvent('giftcard_click_purchase', { path: window.location.pathname });
                     }}
                     className={cn(
                       buttonPrimary,
@@ -136,7 +136,7 @@ export default function GiftCard() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
-                      trackEvent('global_click_gift_card_balance', { path: window.location.pathname });
+                      trackEvent('giftcard_click_balance_check', { path: window.location.pathname });
                     }}
                     className={cn(
                       buttonSecondary,

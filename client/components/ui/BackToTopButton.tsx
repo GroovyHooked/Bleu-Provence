@@ -28,7 +28,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = () => {
       top: 0,
       behavior: "smooth",
     });
-    trackEvent('global_click_back_to_top', { path: window.location.pathname });
+    trackEvent('ui_click_back_to_top', { path: window.location.pathname });
   };
 
   return (

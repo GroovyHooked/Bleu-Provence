@@ -248,14 +248,14 @@ export default function Farm() {
               </p>
             </Reveal>
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link to="/menu" className={buttonPrimary} onClick={() => trackEvent('farm_click_shop_wine')}>
+              <Link to="/menu" className={buttonPrimary} onClick={() => trackEvent('farm_click_view_menu')}>
                 View Our Menu
               </Link>
               <a
                 href={RESY_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('farm_click_book')}
+                onClick={() => trackEvent('farm_click_book_table')}
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",

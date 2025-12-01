@@ -206,7 +206,7 @@ export const Navigation = ({
                       e.preventDefault();
                       onClose();
                       handleNav(item.href);
-                      trackEvent('navigation_click_link', { label: item.label, href: item.href });
+                      trackEvent('ui_navigation_click_link', { label: item.label, href: item.href });
                     }}
                     className={cn(
                       "py-1 ml-2",
@@ -231,7 +231,7 @@ export const Navigation = ({
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent('navigation_click_link', { label: item.label, href: item.href, external: true })}
+                    onClick={() => trackEvent('ui_navigation_click_link', { label: item.label, href: item.href, external: true })}
                     className={cn(
                       "py-1 ml-2",
                       baseLinkClasses,
@@ -255,7 +255,7 @@ export const Navigation = ({
               rel="noopener noreferrer"
               onClick={() => {
                 onClose();
-                trackEvent('navigation_click_cta', { label: 'Book a Table', href: RESY_LINK });
+                trackEvent('ui_navigation_click_cta_book_table', { label: 'Book a Table', href: RESY_LINK });
               }}
               className={cn(
                 "duration-700",
@@ -277,7 +277,7 @@ export const Navigation = ({
               rel="noopener noreferrer"
               onClick={() => {
                 onClose();
-                trackEvent('navigation_click_cta', { label: 'Shop Wine Online', href: 'https://www.bleuprovencefinewines.com/' });
+                trackEvent('ui_navigation_click_cta_wines_shop', { label: 'Shop Wine Online', href: 'https://www.bleuprovencefinewines.com/' });
               }}
               className={cn(
                 "duration-700",
@@ -299,7 +299,7 @@ export const Navigation = ({
               rel="noopener noreferrer"
               onClick={() => {
                 onClose();
-                trackEvent('navigation_click_cta', { label: 'Buy A Gift Card', href: 'https://www.toasttab.com/bleu-provence/giftcards' });
+                trackEvent('ui_navigation_click_cta_giftcard', { label: 'Buy A Gift Card', href: 'https://www.toasttab.com/bleu-provence/giftcards' });
               }}
               className={cn(
                 buttonBase,

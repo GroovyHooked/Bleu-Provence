@@ -19,7 +19,7 @@ export const BurgerButton = ({
 
   const handleClick = () => {
     onClick();
-    trackEvent('navigation_click_menu_toggle', { state: isOpen ? 'closed' : 'open' });
+    trackEvent('ui_navigation_click_menu_toggle', { state: isOpen ? 'closed' : 'open' });
   };
 
   return (

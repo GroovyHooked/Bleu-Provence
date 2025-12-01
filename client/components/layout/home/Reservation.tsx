@@ -35,7 +35,7 @@ export default function Reservation() {
             href={RESY_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('home_click_reservation_book')}
+            onClick={() => trackEvent('home_reservation_click_book_table')}
             className={buttonPrimary}
           >
             Book a Table
@@ -45,7 +45,7 @@ export default function Reservation() {
             href={WINE_LIST_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('home_click_reservation_wines')}
+            onClick={() => trackEvent('home_reservation_click_wines_shop')}
             className={cn(buttonSecondary, "text-brand-navy border-brand-gold")}
           >
             Explore Our Wines
@@ -62,7 +62,7 @@ export default function Reservation() {
               href={CONTACT_INFO.location.mapLink}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('home_click_contact', { type: 'map' })}
+              onClick={() => trackEvent('home_reservation_click_contact_map')}
             >
               <MapPin
                 className="mt-1 h-5 w-5 flex-shrink-0 text-brand-gold"
@@ -100,7 +100,7 @@ export default function Reservation() {
             <a
               href={`tel:${CONTACT_INFO.phoneRaw}`}
               className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
-              onClick={() => trackEvent('home_click_contact', { type: 'phone' })}
+              onClick={() => trackEvent('home_reservation_click_contact_phone')}
             >
               <Phone className="h-5 w-5 text-brand-gold" aria-hidden="true" />{" "}
               {CONTACT_INFO.phoneFormatted}
@@ -108,7 +108,7 @@ export default function Reservation() {
             <a
               href="mailto:bleuprovencenaples@hotmail.com"
               className="flex items-start gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
-              onClick={() => trackEvent('home_click_contact', { type: 'email' })}
+              onClick={() => trackEvent('home_reservation_click_contact_email')}
             >
               <Mail
                 className="h-5 w-5 flex-shrink-0 text-brand-gold"

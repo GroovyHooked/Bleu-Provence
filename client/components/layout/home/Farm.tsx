@@ -68,7 +68,7 @@ export default function Farm() {
             <div className="flex justify-center items-center grow">
               <Link
                 to="/farm"
-                onClick={() => trackEvent('home_click_farm_cta')}
+                onClick={() => trackEvent('home_farm_click_cta')}
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",

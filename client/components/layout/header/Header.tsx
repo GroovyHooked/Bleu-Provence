@@ -168,7 +168,7 @@ export const Header = ({
               } else {
                 scrollToId("home");
               }
-              trackEvent('header_click_logo');
+              trackEvent('ui_header_click_logo');
             }}
             className="font-[900] font-display text-xl xs:text-2xl tracking-wide "
             aria-label="Back to home page"
@@ -227,7 +227,7 @@ export const Header = ({
               href="https://www.toasttab.com/bleu-provence/giftcards"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('header_click_cta', { label: 'Gift Card', href: 'https://www.toasttab.com/bleu-provence/giftcards' })}
+              onClick={() => trackEvent('ui_header_click_giftcard')}
               className={cn(
                 buttonBase,
                 "text-xs xs-xs:text-sm md:text-base hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
