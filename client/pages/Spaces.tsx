@@ -33,11 +33,13 @@ import mainDiningRoom1920 from "@/assets/images/spaces/main-dining-room-1920.jpg
 import mainDiningRoomWebp1920 from "@/assets/images/spaces/main-dining-room-1920.webp";
 import wineCellarImage from "@/assets/images/spaces/wine-room.jpg";
 import wineCellarImageWebp from "@/assets/images/spaces/wine-room.webp";
+import { useUmami } from "@/hooks/useUmami";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
 export default function Spaces() {
   const deviceType = useWhichDevice();
+  const { trackEvent } = useUmami();
 
   useDocumentHead({
     title: "Bleu Provence | Private Events & Spaces",
@@ -256,6 +258,7 @@ export default function Spaces() {
           <Reveal className="mt-8 flex flex-col items-center">
             <a
               href={`tel:${CONTACT_INFO.phoneRaw}`}
+              onClick={() => trackEvent('spaces_click_book')}
               className={cn(
                 buttonPrimary,
                 "bg-brand-gold hover:bg-brand-gold/90 mb-2",
@@ -266,6 +269,7 @@ export default function Spaces() {
             </a>
             <a
               href="mailto:bleuprovencenaple.com"
+              onClick={() => trackEvent('spaces_click_inquire')}
               className={cn(
                 buttonSecondary,
                 "text-brand-gold hover:text-white mt-2",

@@ -17,6 +17,7 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import dataGiftCard from "@/data/giftcard.json";
 import giftcardImage from "@/assets/images/giftcard/gift-card.png";
 import giftcardImageWebp from "@/assets/images/giftcard/gift-card.webp";
+import { useUmami } from "@/hooks/useUmami";
 
 // Mappage des chaînes d'icônes aux composants
 const iconMap = {
@@ -26,6 +27,7 @@ const iconMap = {
 };
 
 export default function GiftCard() {
+  const { trackEvent } = useUmami();
 
   const isMobile = useIsMobile();
 
@@ -115,6 +117,9 @@ export default function GiftCard() {
                     href="https://www.toasttab.com/bleu-provence/giftcards"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      trackEvent('global_click_gift_card_purchase', { path: window.location.pathname });
+                    }}
                     className={cn(
                       buttonPrimary,
                       "w-full justify-center sm:w-auto text-center",
@@ -130,6 +135,9 @@ export default function GiftCard() {
                     href="https://www.toasttab.com/bleu-provence/findcard"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      trackEvent('global_click_gift_card_balance', { path: window.location.pathname });
+                    }}
                     className={cn(
                       buttonSecondary,
                       "w-full justify-center sm:w-auto text-center",

@@ -34,12 +34,14 @@ import cariotFamily1440 from "@/assets/images/farm/CariotFamily-1440.jpg";
 import cariotFamilyWebp1440 from "@/assets/images/farm/CariotFamily-1440.webp";
 import cariotFamily1920 from "@/assets/images/farm/CariotFamily-1920.jpg";
 import cariotFamilyWebp1920 from "@/assets/images/farm/CariotFamily-1920.webp";
+import { useUmami } from "@/hooks/useUmami";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
 
 export default function Farm() {
   const deviceType = useWhichDevice();
+  const { trackEvent } = useUmami();
 
   useDocumentHead({
     title: "Our Farm | Bleu Provence | Sustainable Agriculture",
@@ -246,13 +248,14 @@ export default function Farm() {
               </p>
             </Reveal>
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link to="/menu" className={buttonPrimary}>
+              <Link to="/menu" className={buttonPrimary} onClick={() => trackEvent('farm_click_shop_wine')}>
                 View Our Menu
               </Link>
               <a
                 href={RESY_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('farm_click_book')}
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",

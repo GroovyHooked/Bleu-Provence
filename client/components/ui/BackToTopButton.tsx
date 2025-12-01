@@ -2,6 +2,7 @@ import { useState, useEffect } from "preact/compat";
 import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMenu } from "@/App";
+import { useUmami } from "@/hooks/useUmami";
 interface BackToTopButtonProps {
   // Component without props for now - interface maintained for scalability
 }
@@ -9,6 +10,7 @@ interface BackToTopButtonProps {
 export const BackToTopButton: React.FC<BackToTopButtonProps> = () => {
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
   const { isMenuOpen } = useMenu();
+  const { trackEvent } = useUmami();
 
   useEffect(() => {
     // Handle scroll for back-to-top button
@@ -26,6 +28,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = () => {
       top: 0,
       behavior: "smooth",
     });
+    trackEvent('global_click_back_to_top', { path: window.location.pathname });
   };
 
   return (

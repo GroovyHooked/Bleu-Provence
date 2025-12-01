@@ -6,6 +6,7 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { useUmami } from "@/hooks/useUmami";
 
 interface CommonPost {
   title: string;
@@ -32,6 +33,7 @@ interface Event extends CommonPost {
 type Post = Article | Event;
 
 export default function BlogPost() {
+  const { trackEvent } = useUmami();
 
   const { slug } = useParams();
   const [Content, setContent] = useState<any>(null);
@@ -105,6 +107,7 @@ export default function BlogPost() {
           <div className="mb-8">
             <Link
               to="/blog"
+              onClick={() => trackEvent('blog_click_back')}
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy/60 hover:text-brand-gold transition-colors mb-8"
             >
               <ArrowLeft className="h-4 w-4" /> Back to News & Events
@@ -153,7 +156,19 @@ export default function BlogPost() {
             </h1>
           </div>
 
-          <div className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none">
+          <div 
+            className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none"
+            onClick={(e) => {
+              const target = e.target as HTMLElement;
+              const link = target.closest('a');
+              if (link) {
+                trackEvent('blog_click_content_link', { 
+                  text: link.innerText, 
+                  href: link.getAttribute('href') 
+                });
+              }
+            }}
+          >
             <Content />
           </div>
         </div>
