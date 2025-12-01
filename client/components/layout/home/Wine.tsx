@@ -7,9 +7,11 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { WINE_LIST_LINK } from "@/constants/contact";
 import jacquesAndWineImage from "@/assets/images/home/Jacques.jpg";
 import jacquesAndWineImageWebp from "@/assets/images/home/Jacques.webp";
+import { useUmami } from "@/hooks/useUmami";
 
 export default function WineSection() {
   const { isTopbarSliderVisible } = useTopbarSlider();
+  const { trackEvent } = useUmami();
 
   return (
     <section

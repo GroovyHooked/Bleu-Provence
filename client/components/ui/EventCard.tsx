@@ -3,6 +3,7 @@ import { Calendar, ArrowRight } from "lucide-react";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { useUmami } from "@/hooks/useUmami";
 
 interface EventCardProps {
   event: {
@@ -30,6 +31,8 @@ export function EventCard({
   decoding = "async",
   fetchPriority = "auto",
 }: EventCardProps) {
+  const { trackEvent } = useUmami();
+
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("en-US", {
       month: "short",
@@ -47,6 +50,7 @@ export function EventCard({
       <div className="aspect-[16/9] overflow-hidden">
         <Link
           to={`/blog/${event.slug}`}
+          onClick={() => trackEvent('event_click_card', { event_name: event.title })}
           className="aspect-[3/2] overflow-hidden block"
         >
           <ImageOptimized
@@ -74,7 +78,7 @@ export function EventCard({
               : `${formatDate(event.startDate)} - ${formatDate(event.endDate)}`}
           </span>
         </div>
-        <Link to={`/blog/${event.slug}`}>
+        <Link to={`/blog/${event.slug}`} onClick={() => trackEvent('event_click_card', { event_name: event.title })}>
           <h3 className="mb-2 font-display text-xl font-bold text-brand-navy group-hover:text-brand-gold transition-colors">
             {event.title}
           </h3>
@@ -84,6 +88,7 @@ export function EventCard({
         </p>
         <Link
           to={`/blog/${event.slug}`}
+          onClick={() => trackEvent('event_click_card', { event_name: event.title })}
           className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-gold"
         >
           View Details <ArrowRight className="h-4 w-4" />

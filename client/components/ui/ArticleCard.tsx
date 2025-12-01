@@ -3,6 +3,7 @@ import { Clock, User } from "lucide-react";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { useUmami } from "@/hooks/useUmami";
 
 interface ArticleCardProps {
   article: {
@@ -19,6 +20,8 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article, className }: ArticleCardProps) {
+    const { trackEvent } = useUmami();
+
     return (
       <Reveal
         className={cn(
@@ -28,6 +31,7 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
       >
         <Link
           to={`/blog/${article.slug}`}
+          onClick={() => trackEvent('blog_click_article', { article_title: article.title })}
           className="aspect-[3/2] overflow-hidden block"
         >
           <ImageOptimized
@@ -54,7 +58,7 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
               {article.author}
             </div>
           </div>
-          <Link to={`/blog/${article.slug}`}>
+          <Link to={`/blog/${article.slug}`} onClick={() => trackEvent('blog_click_article', { article_title: article.title })}>
             <h3 className="mb-3 font-display text-xl font-bold text-brand-navy transition-colors group-hover:text-brand-gold">
               {article.title}
             </h3>
@@ -64,6 +68,7 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
           </p>
           <Link
             to={`/blog/${article.slug}`}
+            onClick={() => trackEvent('blog_click_article', { article_title: article.title })}
             className="mt-auto inline-flex items-center text-sm font-semibold text-brand-gold transition-colors hover:text-brand-navy"
           >
             Read Article

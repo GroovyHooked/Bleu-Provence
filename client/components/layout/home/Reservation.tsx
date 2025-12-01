@@ -10,8 +10,10 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { CONTACT_INFO, RESY_LINK, WINE_LIST_LINK } from "@/constants/contact";
+import { useUmami } from "@/hooks/useUmami";
 
 export default function Reservation() {
+  const { trackEvent } = useUmami();
   return (
     <section id="reservation" className="bg-brand-cream/70 py-24">
       <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
@@ -33,6 +35,7 @@ export default function Reservation() {
             href={RESY_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('home_click_reservation_book')}
             className={buttonPrimary}
           >
             Book a Table
@@ -42,6 +45,7 @@ export default function Reservation() {
             href={WINE_LIST_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('home_click_reservation_wines')}
             className={cn(buttonSecondary, "text-brand-navy border-brand-gold")}
           >
             Explore Our Wines
@@ -58,6 +62,7 @@ export default function Reservation() {
               href={CONTACT_INFO.location.mapLink}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('home_click_contact', { type: 'map' })}
             >
               <MapPin
                 className="mt-1 h-5 w-5 flex-shrink-0 text-brand-gold"
@@ -95,6 +100,7 @@ export default function Reservation() {
             <a
               href={`tel:${CONTACT_INFO.phoneRaw}`}
               className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
+              onClick={() => trackEvent('home_click_contact', { type: 'phone' })}
             >
               <Phone className="h-5 w-5 text-brand-gold" aria-hidden="true" />{" "}
               {CONTACT_INFO.phoneFormatted}
@@ -102,6 +108,7 @@ export default function Reservation() {
             <a
               href="mailto:bleuprovencenaples@hotmail.com"
               className="flex items-start gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
+              onClick={() => trackEvent('home_click_contact', { type: 'email' })}
             >
               <Mail
                 className="h-5 w-5 flex-shrink-0 text-brand-gold"

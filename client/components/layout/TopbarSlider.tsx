@@ -2,6 +2,7 @@ import { useState, useEffect } from "preact/compat";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useUmami } from "@/hooks/useUmami";
 
 
 interface TopbarSliderProps {
@@ -24,6 +25,7 @@ export const TopbarSlider = ({
   setIsMenuOpen,
 }: TopbarSliderProps) => {
   const [currentSlide, setCurrentSlide] = useState<number>(0);
+  const { trackEvent } = useUmami();
 
   // Sample slides data - you can replace this with your actual content
   const slides: Slide[] = [
@@ -63,6 +65,7 @@ export const TopbarSlider = ({
                   href={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
+                    trackEvent('topbar_click_slide', { text: slide.text, href: slide.href });
                   }}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -75,6 +78,7 @@ export const TopbarSlider = ({
                   to={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
+                    trackEvent('topbar_click_slide', { text: slide.text, href: slide.href });
                   }}
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
                 >

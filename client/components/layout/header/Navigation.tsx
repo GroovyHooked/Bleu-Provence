@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { buttonBase } from "@/constants/buttonStyles";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { RESY_LINK, CONSTANT_CONTACT_LINK } from "@/constants/contact";
+import { useUmami } from "@/hooks/useUmami";
 
 interface NavItem {
   label: string;
@@ -50,6 +51,7 @@ export const Navigation = ({
   const isMobile = variant === "mobile";
   const location = useLocation();
   const { prefetchRoute } = usePrefetch();
+  const { trackEvent } = useUmami();
   const navRef = useRef<HTMLDivElement>(null);
 
   // Scroll animation to indicate that there is more content
@@ -204,6 +206,7 @@ export const Navigation = ({
                       e.preventDefault();
                       onClose();
                       handleNav(item.href);
+                      trackEvent('navigation_click_link', { label: item.label, href: item.href });
                     }}
                     className={cn(
                       "py-1 ml-2",
@@ -228,6 +231,7 @@ export const Navigation = ({
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('navigation_click_link', { label: item.label, href: item.href, external: true })}
                     className={cn(
                       "py-1 ml-2",
                       baseLinkClasses,
@@ -249,7 +253,10 @@ export const Navigation = ({
               href={RESY_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={onClose}
+              onClick={() => {
+                onClose();
+                trackEvent('navigation_click_cta', { label: 'Book a Table', href: RESY_LINK });
+              }}
               className={cn(
                 "duration-700",
                 buttonBase,
@@ -268,7 +275,10 @@ export const Navigation = ({
               href="https://www.bleuprovencefinewines.com/"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={onClose}
+              onClick={() => {
+                onClose();
+                trackEvent('navigation_click_cta', { label: 'Shop Wine Online', href: 'https://www.bleuprovencefinewines.com/' });
+              }}
               className={cn(
                 "duration-700",
                 buttonBase,
@@ -287,7 +297,10 @@ export const Navigation = ({
               href="https://www.toasttab.com/bleu-provence/giftcards"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={onClose}
+              onClick={() => {
+                onClose();
+                trackEvent('navigation_click_cta', { label: 'Buy A Gift Card', href: 'https://www.toasttab.com/bleu-provence/giftcards' });
+              }}
               className={cn(
                 buttonBase,
                 "bg-brand-navy duration-700",

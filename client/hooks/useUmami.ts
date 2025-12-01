@@ -1,0 +1,29 @@
+import { useCallback } from 'preact/compat';
+
+declare global {
+  interface Window {
+    umami?: {
+      track: (eventName: string, eventData?: Record<string, any>) => void;
+    };
+  }
+}
+
+export const useUmami = () => {
+  const trackEvent = useCallback((eventName: string, eventData?: Record<string, any>) => {
+    if (import.meta.env.DEV) {
+      console.log('Umami Event:', eventName, eventData);
+      return;
+    }
+
+    try {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(eventName, eventData);
+      }
+    } catch (error) {
+      // Fail silently in production
+      console.error('Umami tracking error:', error);
+    }
+  }, []);
+
+  return { trackEvent };
+};

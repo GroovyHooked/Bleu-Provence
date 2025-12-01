@@ -12,6 +12,7 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
 import { Input } from "@/components/ui/input";
+import { useUmami } from "@/hooks/useUmami";
 import wineRoom from "@/assets/images/spaces/wine-room.jpg";
 import wineRoomWebp from "@/assets/images/spaces/wine-room.webp";
 import wineRoom480 from "@/assets/images/spaces/wine-room-480.jpg";
@@ -46,6 +47,7 @@ type BackgroundStyle = React.CSSProperties;
 export default function Newsletter() {
   const deviceType = useWhichDevice();
   const [searchParams] = useSearchParams();
+  const { trackEvent } = useUmami();
 
   const [email1, setEmail1] = useState<string>("");
   const [email2, setEmail2] = useState<string>("");
@@ -126,6 +128,7 @@ export default function Newsletter() {
       }
 
       setIsSubmitted(true);
+      trackEvent('newsletter_submit_success');
     } catch (err) {
       // Display the specific error message returned by the server
       const errorMessage =
@@ -133,6 +136,7 @@ export default function Newsletter() {
           ? err.message
           : "An error occurred while subscribing";
       setError(errorMessage);
+      trackEvent('newsletter_submit_error', { error: errorMessage });
     } finally {
       setIsSubmitting(false);
     }

@@ -6,9 +6,11 @@ import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
 import { Instagram } from "../ui/InstagramSvg";
+import { useUmami } from "@/hooks/useUmami";
 
 export const Footer = () => {
   const { prefetchRoute } = usePrefetch();
+  const { trackEvent } = useUmami();
 
   // Fonction pour déterminer si un href nécessite un prefetch
   const getRouteNameForPrefetch = (href: string): string | null => {
@@ -40,6 +42,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Facebook"
+                onClick={() => trackEvent('footer_click_social', { platform: 'Facebook' })}
               >
                 <Facebook className="h-6 w-6" />
               </a>
@@ -49,6 +52,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Instagram"
+                onClick={() => trackEvent('footer_click_social', { platform: 'Instagram' })}
               >
                 <Instagram className="h-6 w-6" />
               </a>
@@ -58,6 +62,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="X (Twitter)"
+                onClick={() => trackEvent('footer_click_social', { platform: 'X' })}
               >
                 <XLogo className="h-6 w-6" />
               </a>
@@ -67,6 +72,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="text-white hover:text-brand-gold transition-colors"
                 aria-label="Linkedin"
+                onClick={() => trackEvent('footer_click_social', { platform: 'Linkedin' })}
               >
                 <Linkedin className="h-[25px] w-[25px]" />
               </a>
@@ -80,6 +86,7 @@ export const Footer = () => {
               <Link
                 to="/"
                 className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                onClick={() => trackEvent('footer_click_nav', { label: 'Home', href: '/' })}
               >
                 Home
               </Link>
@@ -151,6 +158,7 @@ export const Footer = () => {
               <a
                 href={`tel:${CONTACT_INFO.phoneRaw}`}
                 className="flex items-center gap-2 text-header hover:text-brand-gold transition-colors"
+                onClick={() => trackEvent('footer_click_contact', { type: 'phone' })}
               >
                 <Phone
                   className="h-4 w-4 text-brand-cream"
@@ -161,6 +169,7 @@ export const Footer = () => {
               <a
                 href="mailto:bleuprovencenaples@hotmail.com"
                 className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
+                onClick={() => trackEvent('footer_click_contact', { type: 'email' })}
               >
                 <Mail className="h-4 w-4 text-brand-cream" aria-hidden="true" />
                 {CONTACT_INFO.email}
@@ -170,6 +179,7 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
+                onClick={() => trackEvent('footer_click_contact', { type: 'map' })}
               >
                 <MapPin
                   className="mt-1 h-4 w-4 text-brand-cream"
@@ -201,6 +211,7 @@ export const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-header break-all hover:text-brand-gold transition-colors"
+              onClick={() => trackEvent('footer_click_newsletter')}
             >
               <Newspaper
                 className="h-4 w-4 text-brand-cream"

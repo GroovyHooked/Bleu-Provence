@@ -1,5 +1,6 @@
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useUmami } from "@/hooks/useUmami";
 
 interface BurgerButtonProps {
   isOpen: boolean;
@@ -14,10 +15,17 @@ export const BurgerButton = ({
   className,
   ariaLabel 
 }: BurgerButtonProps) => {
+  const { trackEvent } = useUmami();
+
+  const handleClick = () => {
+    onClick();
+    trackEvent('navigation_click_menu_toggle', { state: isOpen ? 'closed' : 'open' });
+  };
+
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={handleClick}
       className={cn(
         "rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold w-10 h-10 items-center justify-center",
         className

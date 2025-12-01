@@ -6,9 +6,11 @@ import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import fruits from "@/assets/images/home/fruits.png";
 import fruitsWebp from "@/assets/images/home/fruits.webp";
+import { useUmami } from "@/hooks/useUmami";
 
 export default function Farm() {
   const { isTopbarSliderVisible } = useTopbarSlider();
+  const { trackEvent } = useUmami();
 
   return (
     <section
@@ -66,6 +68,7 @@ export default function Farm() {
             <div className="flex justify-center items-center grow">
               <Link
                 to="/farm"
+                onClick={() => trackEvent('home_click_farm_cta')}
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",
