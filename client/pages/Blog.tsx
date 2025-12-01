@@ -1,4 +1,4 @@
-import { useMemo } from "preact/compat";
+import { useMemo, useEffect } from "preact/compat";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
@@ -36,6 +36,21 @@ export default function Blog() {
         description: "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
         keywords: "Bleu Provence events, Naples French restaurant news, culinary blog, wine tasting events",
     });
+
+    useEffect(() => {
+      const scrollPos = sessionStorage.getItem('blogScrollPos');
+      if (scrollPos !== null) {
+        requestAnimationFrame(() => {
+          window.scrollTo(0, Number(scrollPos));
+        });
+      }
+    }, []);
+
+    useEffect(() => {
+      return () => {
+        sessionStorage.setItem('blogScrollPos', window.scrollY.toString());
+      };
+    }, []);
 
     const activeEvents = useMemo(() => {
         const eventModules = import.meta.glob('/client/content/events/*.mdx', { eager: true });
