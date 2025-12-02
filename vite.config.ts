@@ -136,12 +136,12 @@ export default defineConfig(({ mode }) => ({
           // Librairies principales
           if (id.includes("node_modules")) {
             // ✅ Analytics fusionnés (non-critique, chargé après page interactive)
-            if (
-              id.includes("@vercel/analytics") ||
-              id.includes("@vercel/speed-insights")
-            ) {
-              return "vendor-analytics";
-            }
+            // if (
+            //   id.includes("@vercel/analytics") ||
+            //   id.includes("@vercel/speed-insights")
+            // ) {
+            //   return "vendor-analytics";
+            // }
 
             // Core framework (critique)
             if (
