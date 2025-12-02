@@ -63,6 +63,7 @@ export default function Menu() {
       "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
     keywords:
       "French restaurant menu, Provence cuisine, farm-to-table Naples, French bistro menu, seafood menu, wine pairing, traditional French dishes, Bleu Provence menu",
+    canonical: "/menu"
   });
 
   // Memoize sections to prevent re-rendering when isTopbarSliderVisible changes

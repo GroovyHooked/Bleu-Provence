@@ -78,6 +78,7 @@ export default function Newsletter() {
       "Sign up for our newsletter to receive the latest news, special offers, and information about Bleu Provence French restaurant and Bleu Provence Fine Wines retail store.",
     keywords:
       "Bleu Provence newsletter, restaurant updates, wine specials, French cuisine news, Naples FL dining",
+    canonical: "/newsletter"
   });
 
   const backgroundStyle = useMemo<BackgroundStyle>(

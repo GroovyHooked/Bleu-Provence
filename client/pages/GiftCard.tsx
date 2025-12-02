@@ -37,6 +37,7 @@ export default function GiftCard() {
       "Bleu Provence gift card capture the spirit of Provence with flexible digital and physical options for every celebration.",
     keywords:
       "Bleu Provence gift card, digital gift card, physical gift card, Naples dining gift, French bistro gift",
+    canonical: "/gift-card"
   });
 
   return (

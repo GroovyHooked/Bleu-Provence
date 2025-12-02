@@ -4,13 +4,14 @@ interface DocumentHeadOptions {
   title: string;
   description: string;
   keywords: string;
+  canonical?: string;
 }
 
 /**
  * Hook personnalisé pour gérer les métadonnées du document (title, description, keywords)
  * avec restauration automatique lors du démontage du composant
  */
-export function useDocumentHead({ title, description, keywords }: DocumentHeadOptions) {
+export function useDocumentHead({ title, description, keywords, canonical }: DocumentHeadOptions) {
   // Mémorisation de la fonction ensureMeta pour éviter la recréation à chaque rendu
   const ensureMeta = useCallback((name: string) => {
     let element = document.querySelector<HTMLMetaElement>(
@@ -42,6 +43,24 @@ export function useDocumentHead({ title, description, keywords }: DocumentHeadOp
     };
   }, [ensureMeta]);
 
+  // Gestion du canonical link
+  const canonicalData = useMemo(() => {
+    let element = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    let created = false;
+    let previousHref: string | null = null;
+
+    if (!element) {
+      element = document.createElement("link") as HTMLLinkElement;
+      element.setAttribute("rel", "canonical");
+      document.head.appendChild(element);
+      created = true;
+    } else {
+      previousHref = element.getAttribute("href");
+    }
+
+    return { element, created, previousHref };
+  }, []);
+
   useEffect(() => {
     const previousTitle = document.title;
 
@@ -49,6 +68,10 @@ export function useDocumentHead({ title, description, keywords }: DocumentHeadOp
     document.title = title;
     metaData.descriptionMeta.element.setAttribute("content", description);
     metaData.keywordsMeta.element.setAttribute("content", keywords);
+
+    if (canonical !== undefined) {
+      canonicalData.element.setAttribute("href", canonical);
+    }
 
     return () => {
       // Restauration des valeurs précédentes
@@ -69,6 +92,13 @@ export function useDocumentHead({ title, description, keywords }: DocumentHeadOp
       } else {
         metaData.keywordsMeta.element.removeAttribute("content");
       }
+
+      // Restauration canonical
+      if (canonicalData.previousHref !== null) {
+        canonicalData.element.setAttribute("href", canonicalData.previousHref);
+      } else if (canonicalData.created) {
+        canonicalData.element.remove();
+      }
     };
-  }, [title, description, keywords, metaData]);
+  }, [title, description, keywords, metaData, canonical, canonicalData]);
 }

@@ -83,6 +83,7 @@ export default function BlogPost() {
     keywords: meta
       ? `${meta.title}, Bleu Provence blog, culinary news`
       : "Bleu Provence, blog",
+    canonical: `/blog/${slug}`,
   });
 
   if (loading) {

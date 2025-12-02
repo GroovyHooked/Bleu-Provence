@@ -35,6 +35,7 @@ export default function Blog() {
         title: "News & Events | Bleu Provence Naples",
         description: "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
         keywords: "Bleu Provence events, Naples French restaurant news, culinary blog, wine tasting events",
+        canonical: "/blog"
     });
 
     useEffect(() => {
