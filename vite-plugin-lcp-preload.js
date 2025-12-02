@@ -100,7 +100,9 @@ export default function dynamicLcpPlugin(options = {}) {
 
               const config = ${JSON.stringify(resolvedConfig)};
               const path = window.location.pathname;
-              const entries = config[path] || config["/"];
+              const entries = config[path];
+
+              if (!entries) return;
 
               (Array.isArray(entries) ? entries : [entries]).forEach(entry => {
                 if (!entry) return;
