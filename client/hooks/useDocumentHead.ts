@@ -70,7 +70,8 @@ export function useDocumentHead({ title, description, keywords, canonical }: Doc
     metaData.keywordsMeta.element.setAttribute("content", keywords);
 
     if (canonical !== undefined) {
-      canonicalData.element.setAttribute("href", canonical);
+      const absCanonical = canonical.startsWith('/') ? `${window.location.origin}${canonical}` : canonical;
+      canonicalData.element.setAttribute("href", absCanonical);
     }
 
     return () => {
