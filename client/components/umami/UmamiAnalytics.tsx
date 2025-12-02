@@ -2,9 +2,13 @@ import { useEffect } from 'preact/compat';
 
 const UmamiAnalytics = () => {
   useEffect(() => {
-    // Ne pas tracker en développement
     if (import.meta.env.DEV) {
       console.log('Umami: Mode développement, tracking désactivé');
+      return;
+    }
+
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('disableUmami') === 'true') {
+      console.log('Umami: Désactivé via localStorage');
       return;
     }
 
