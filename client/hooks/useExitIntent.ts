@@ -20,12 +20,19 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
   const { isDesktop, isMobile, isTablet } = deviceType;
   const [showPopup, setShowPopup] = useState(false);
   const hasTriggeredRef = useRef(false);
+  const onTriggerCleanupsRef = useRef<(() => void)[]>([]);
 
   // 1. Initialization logic (sessionStorage)
   useEffect(() => {
-    // Use sessionStorage for the current session
-    if (sessionStorage.getItem("newsletterPopupSeen") === "true") {
-      hasTriggeredRef.current = true;
+    // Use sessionStorage for the current session (guarded)
+    try {
+      if (typeof window !== "undefined" && "sessionStorage" in window) {
+        if (sessionStorage.getItem("newsletterPopupSeen") === "true") {
+          hasTriggeredRef.current = true;
+        }
+      }
+    } catch (e) {
+      // Ignore storage errors (e.g., privacy mode)
     }
   }, []);
 
@@ -33,9 +40,23 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
   const triggerPopup = useCallback(() => {
     if (!hasTriggeredRef.current && !showPopup) {
       console.log("Popup triggered!");
-      sessionStorage.setItem("newsletterPopupSeen", "true");
+      // Persist trigger state (guarded)
+      try {
+        if (typeof window !== "undefined" && "sessionStorage" in window) {
+          sessionStorage.setItem("newsletterPopupSeen", "true");
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
       hasTriggeredRef.current = true;
       setShowPopup(true);
+      // Proactively cleanup timers/listeners when triggered
+      onTriggerCleanupsRef.current.forEach((fn) => {
+        try {
+          fn();
+        } catch {}
+      });
+      onTriggerCleanupsRef.current = [];
     }
   }, [showPopup]);
 
@@ -45,20 +66,25 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
     if (hasTriggeredRef.current || typeof window === "undefined") return;
 
     let cleanupFunctions: (() => void)[] = [];
+    // reset on-trigger cleanup refs before wiring new listeners/timers
+    onTriggerCleanupsRef.current = [];
 
     // --- DESKTOP SCENARIO ---
     if (isDesktop) {
-      const handleMouseLeave = (event: MouseEvent) => {
-        // Detecting when the mouse leaves the window from the top
-        if (event.clientY <= threshold) {
+      const handleMouseOut = (event: MouseEvent) => {
+        // Detect when the pointer leaves the document from the top
+        const related = (event as MouseEvent).relatedTarget as Node | null;
+        if (related === null && event.clientY <= threshold) {
           triggerPopup();
+          // remove immediately after triggering
+          document.removeEventListener("mouseout", handleMouseOut);
         }
       };
 
-      document.addEventListener("mouseleave", handleMouseLeave);
-      cleanupFunctions.push(() =>
-        document.removeEventListener("mouseleave", handleMouseLeave),
-      );
+      document.addEventListener("mouseout", handleMouseOut);
+      const remove = () => document.removeEventListener("mouseout", handleMouseOut);
+      cleanupFunctions.push(remove);
+      onTriggerCleanupsRef.current.push(remove);
     }
 
     // --- MOBILE/TABLET SCENARIO ---
@@ -66,9 +92,12 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
       // a) TIME-based triggering
       const timer = setTimeout(() => {
         triggerPopup();
+        clearTimeout(timer);
       }, MOBILE_TIME_ON_PAGE_MS); // 45 seconds
 
-      cleanupFunctions.push(() => clearTimeout(timer));
+      const clearTimer = () => clearTimeout(timer);
+      cleanupFunctions.push(clearTimer);
+      onTriggerCleanupsRef.current.push(clearTimer);
 
       // b) Triggering based on SCROLLING
       const handleScroll = () => {
@@ -91,9 +120,9 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
       };
 
       window.addEventListener("scroll", handleScroll, { passive: true });
-      cleanupFunctions.push(() =>
-        window.removeEventListener("scroll", handleScroll),
-      );
+      const removeScroll = () => window.removeEventListener("scroll", handleScroll);
+      cleanupFunctions.push(removeScroll);
+      onTriggerCleanupsRef.current.push(removeScroll);
     }
 
     // 4. Unified cleaning function
