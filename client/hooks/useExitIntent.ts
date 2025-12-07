@@ -1,14 +1,13 @@
-import { useEffect, useState, useCallback, useRef } from "preact/compat";
-
-const MOBILE_SCROLL_PERCENTAGE = 85;
-const MOBILE_TIME_ON_PAGE_MS = 45000;
+import { useEffect, useState, useCallback, useRef } from "preact/hooks";
+import {
+  MOBILE_SCROLL_PERCENTAGE,
+  MOBILE_TIME_ON_PAGE_MS,
+} from "@/constants/constants.ts";
 
 type DeviceType = {
   isMobile: boolean;
   isTablet: boolean;
   isDesktop: boolean;
-  isLandscape: boolean;
-  isPortrait: boolean;
 };
 // --------------------------------------------------------------------------
 
@@ -87,12 +86,11 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
             triggerPopup();
             // Remove the earpiece after triggering to scroll
             window.removeEventListener("scroll", handleScroll);
-            // On peut aussi retirer la fonction de nettoyage associée ici si on veut
           }
         }
       };
 
-      window.addEventListener("scroll", handleScroll);
+      window.addEventListener("scroll", handleScroll, { passive: true });
       cleanupFunctions.push(() =>
         window.removeEventListener("scroll", handleScroll),
       );
