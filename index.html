@@ -16,6 +16,11 @@
     <meta name="robots" content="index,follow" />
 
     <!-- PWA/Browser UI -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-title" content="Bleu Provence" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-touch-icon" href="/app_icon.png" />
     <meta name="theme-color" content="#5D83C6" />
     <script>
     window.__MANIFEST = {
@@ -27,18 +32,12 @@
       "display": "standalone",
       "start_url": "/",
       "scope": "/",
-      "icons": [
+      "icons": [  
         {
-          "src": "/favicon.ico",
+          "src": "/app_icon.png",
           "sizes": "any",
-          "type": "image/x-icon",
-          "purpose": "any maskable"
-        },
-        {
-          "src": "/assets/images/header/Bleu-Provence-simple-logo.png",
-          "sizes": "512x512",
           "type": "image/png",
-          "purpose": "maskable"
+          "purpose": "any maskable"
         }
       ]
     };
