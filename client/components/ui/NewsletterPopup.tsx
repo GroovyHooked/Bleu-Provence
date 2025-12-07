@@ -23,7 +23,7 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
             {/* Close button */}
             <button
               onClick={onClose}
-              className="absolute -top-6 right-2 z-10 w-10 h-10 rounded-full bg-brand-navy backdrop-blur-sm border border-white hover:border-brand-navy flex items-center justify-center text-brand-cream hover:text-brand-navy hover:bg-white hover:shadow-md transition-all duration-200 text-xl font-bold"
+              className="absolute -top-6 right-2 z-10 w-10 h-10 rounded-full bg-brand-header backdrop-blur-sm border border-white hover:border-brand-header flex items-center justify-center text-brand-cream hover:text-brand-navy hover:bg-white hover:shadow-md transition-all duration-200 text-xl font-bold"
               aria-label="Fermer"
             >
               ×
@@ -58,7 +58,7 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
                 href={CONSTANT_CONTACT_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full bg-brand-navy text-white text-center font-semibold text-lg py-4 px-8 rounded-xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 transform"
+                className="block w-full bg-brand-header text-white text-center font-semibold text-lg py-4 px-8 rounded-xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 transform"
               >
                 Sign up for free
               </a>
