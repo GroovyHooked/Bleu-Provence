@@ -1,4 +1,4 @@
-import { useMemo, useEffect } from "preact/compat";
+import { useMemo, useEffect } from "preact/hooks";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";

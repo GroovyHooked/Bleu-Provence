@@ -1,4 +1,4 @@
-import { type ReactNode, createContext, useContext, useState, useEffect, useCallback, useMemo, lazy, Suspense } from "preact/compat";
+import { type ReactNode, createContext, useContext, useState, useEffect, useCallback, useMemo } from "preact/compat";
 import { useLocation } from "react-router-dom";
 import { TopbarSlider } from "./TopbarSlider";
 import { Header } from "./header/Header";

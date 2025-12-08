@@ -1,4 +1,4 @@
-import { useCallback } from 'preact/compat';
+import { useCallback } from 'preact/hooks';
 
 declare global {
   interface Window {

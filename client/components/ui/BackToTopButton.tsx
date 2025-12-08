@@ -1,4 +1,4 @@
-import { useState, useEffect } from "preact/compat";
+import { useState, useEffect } from "preact/hooks";
 import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMenu } from "@/App";

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback, type JSX } from "preact/compat";
+import { useEffect, useRef, useCallback } from "preact/hooks";
 import { Link, useLocation } from "react-router-dom";
 import { SquareArrowOutUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -47,7 +47,7 @@ export const Navigation = ({
   variant,
   handleNav,
   isTopbarSliderVisible,
-}: NavigationProps): JSX.Element => {
+}: NavigationProps) => {
   const isMobile = variant === "mobile";
   const location = useLocation();
   const { prefetchRoute } = usePrefetch();

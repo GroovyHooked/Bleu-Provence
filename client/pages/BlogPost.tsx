@@ -1,4 +1,4 @@
-import { useState, useEffect } from "preact/compat";
+import { useState, useEffect } from "preact/hooks";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { cn } from "@/lib/utils";

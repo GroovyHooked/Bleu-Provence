@@ -1,4 +1,4 @@
-import { useEffect } from "preact/compat";
+import { useEffect } from "preact/hooks";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";

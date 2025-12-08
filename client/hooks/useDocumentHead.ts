@@ -1,4 +1,4 @@
-import { useEffect, useCallback, useMemo } from "preact/compat";
+import { useEffect, useCallback, useMemo } from "preact/hooks";
 
 interface DocumentHeadOptions {
   title: string;

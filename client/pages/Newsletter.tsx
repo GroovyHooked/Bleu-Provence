@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "preact/compat";
+import { useMemo, useState, useEffect } from "preact/hooks";
 import { useSearchParams } from "react-router-dom";
 import { Mail, Phone, CheckCircle2, Loader2 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
