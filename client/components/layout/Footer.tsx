@@ -1,19 +1,23 @@
 import { Link } from "react-router-dom";
-import { Mail, MapPin, Phone, Clock, Newspaper, Download } from "lucide-react";
+import { PWAInstallModal } from "@/components/ui/PWAInstallModal";
+import { useIsIOS } from "@/hooks/useIsIOS";
 import { usePrefetch } from "@/hooks/usePrefetch";
+import { useUmami } from "@/hooks/useUmami";
+import { Download, Mail, MapPin, Newspaper, Phone, Clock } from "lucide-react";
+import { useEffect, useState } from "preact/hooks";
 import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
 import { Instagram } from "../ui/InstagramSvg";
-import { useUmami } from "@/hooks/useUmami";
-import { useState, useEffect } from "preact/hooks";
 
 export const Footer = () => {
   const { prefetchRoute } = usePrefetch();
   const { trackEvent } = useUmami();
 
+  const { isIOS, isStandalone } = useIsIOS();
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [showIOSModal, setShowIOSModal] = useState(false);
 
   useEffect(() => {
     const handler = (e: any) => {
@@ -32,6 +36,12 @@ export const Footer = () => {
 
   const installPWA = async () => {
     trackEvent("ui_footer_pwa_install_click");
+    
+    if (isIOS) {
+      setShowIOSModal(true);
+      return;
+    }
+
     if (!deferredPrompt) {
       return;
     }
@@ -64,7 +74,7 @@ export const Footer = () => {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-11">
           {/* Brand Section */}
           <div className="col-span-1 lg:col-span-3">
-          <div className="flex flex-col justify-between h-full">
+          <div className="flex flex-col justify-between h-44 md:h-full">
             <div className="space-y-4">
             <p className="font-display text-2xl tracking-wide">Bleu Provence</p>
             <p className="text-sm text-brand-cream/80">
@@ -127,8 +137,8 @@ export const Footer = () => {
                 </a>
               </div>
               </div>
-              <div className="mb-6">
-                {deferredPrompt && (
+              <div className="md:mb-6">
+                {(deferredPrompt || (isIOS && !isStandalone)) && (
                   <button
                     type="button"
                     onClick={installPWA}
@@ -288,6 +298,7 @@ export const Footer = () => {
       <div className="border-t border-white/10 py-6 text-center text-sm text-brand-cream/60">
         © {new Date().getFullYear()} Bleu Provence. All rights reserved.
       </div>
+      {showIOSModal && <PWAInstallModal onClose={() => setShowIOSModal(false)} />}
     </footer>
   );
 };
