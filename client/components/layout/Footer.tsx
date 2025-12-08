@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { PWAInstallModal } from "@/components/ui/PWAInstallModal";
-import { useIsIOS } from "@/hooks/useIsIOS";
+import { useIsAppleSafari } from "@/hooks/useIsIOS";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { useUmami } from "@/hooks/useUmami";
 import { Download, Mail, MapPin, Newspaper, Phone, Clock } from "lucide-react";
@@ -15,7 +15,7 @@ export const Footer = () => {
   const { prefetchRoute } = usePrefetch();
   const { trackEvent } = useUmami();
 
-  const { isIOS, isStandalone } = useIsIOS();
+  const { isAppleSafari, isStandalone } = useIsAppleSafari();
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showIOSModal, setShowIOSModal] = useState(false);
 
@@ -37,7 +37,7 @@ export const Footer = () => {
   const installPWA = async () => {
     trackEvent("ui_footer_pwa_install_click");
     
-    if (isIOS) {
+    if (isAppleSafari) {
       setShowIOSModal(true);
       return;
     }
@@ -138,7 +138,7 @@ export const Footer = () => {
               </div>
               </div>
               <div className="md:mb-6">
-                {(deferredPrompt || (isIOS && !isStandalone)) && (
+                {!isStandalone && (
                   <button
                     type="button"
                     onClick={installPWA}

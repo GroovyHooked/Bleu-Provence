@@ -1,10 +1,12 @@
 import { Share, PlusSquare, X } from "lucide-react";
+import { useIsAppleSafari } from "@/hooks/useIsIOS";
 
 interface PWAInstallModalProps {
   onClose: () => void;
 }
 
 export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
+  const { isMobileApple } = useIsAppleSafari();
   return (
     <>
       {/* Backdrop */}
@@ -35,7 +37,7 @@ export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
                 Install Bleu Provence
               </h3>
               <p className="text-brand-cream/80 text-sm">
-                Install our app on your iPhone for a better experience.
+                Install our app on your {isMobileApple ? "iPhone/iPad" : "Mac"} for a better experience.
               </p>
             </div>
 
@@ -47,7 +49,7 @@ export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
                 <div>
                   <p className="text-brand-cream text-sm font-medium">Step 1</p>
                   <p className="text-brand-cream/70 text-sm">
-                    Tap the <span className="text-brand-gold">Share</span> button in your browser menu bar.
+                    {isMobileApple ? "Tap the" : "Click the"} <span className="text-brand-gold">Share</span> button {isMobileApple ? "in your browser menu bar" : "at the top right of your browser"}.
                   </p>
                 </div>
               </div>
@@ -59,7 +61,7 @@ export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
                 <div>
                   <p className="text-brand-cream text-sm font-medium">Step 2</p>
                   <p className="text-brand-cream/70 text-sm">
-                    Scroll down and select <span className="text-brand-gold">Add to Home Screen</span>.
+                    {isMobileApple ? "Scroll down and select" : "Select"} <span className="text-brand-gold">{isMobileApple ? "Add to Home Screen" : "Add to Dock"}</span>.
                   </p>
                 </div>
               </div>

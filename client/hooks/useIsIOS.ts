@@ -1,14 +1,17 @@
 import { useState, useEffect } from "preact/hooks";
 
-export const useIsIOS = () => {
-  const [isIOS, setIsIOS] = useState(false);
+export const useIsAppleSafari = () => {
+  const [isAppleSafari, setIsAppleSafari] = useState(false);
+  const [isMobileApple, setIsMobileApple] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
     // Detect iOS
     const userAgent = window.navigator.userAgent.toLowerCase();
-    const isIosDevice = /iphone|ipad|ipod/.test(userAgent);
-    setIsIOS(isIosDevice);
+    const isAppleSafariDevice = /iphone|ipad|ipod|macintosh.*version.*safari/.test(userAgent);
+    const isMobileAppleDevice = /iphone|ipad|ipod/.test(userAgent);
+    setIsAppleSafari(isAppleSafariDevice);
+    setIsMobileApple(isMobileAppleDevice);
 
     // Detect standalone mode (PWA installed)
     const isStandaloneMode =
@@ -19,5 +22,5 @@ export const useIsIOS = () => {
     setIsStandalone(isStandaloneMode);
   }, []);
 
-  return { isIOS, isStandalone };
+  return { isAppleSafari, isMobileApple, isStandalone };
 };
