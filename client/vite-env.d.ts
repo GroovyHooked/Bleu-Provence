@@ -25,3 +25,7 @@ interface Window {
   };
   __MANIFEST_LOADED?: boolean;
 }
+
+interface Navigator {
+  standalone?: boolean;
+}

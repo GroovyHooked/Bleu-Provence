@@ -16,13 +16,19 @@ export const useUmami = () => {
     }
 
     if (typeof localStorage !== 'undefined' && localStorage.getItem('disableUmami') === 'true') {
-      console.log('Umami Event désactivé via localStorage:', eventName, eventData);
+      console.log(
+        "Umami Event disabled via localStorage:",
+        eventName,
+        eventData,
+      );
       return;
     }
 
     try {
       if (window.umami && typeof window.umami.track === 'function') {
-        window.umami.track(eventName, eventData);
+        const isPWA =
+          window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+        isPWA ? window.umami.track(`pwa_${eventName}`, eventData) : window.umami.track(eventName, eventData)
       }
     } catch (error) {
       // Fail silently in production
