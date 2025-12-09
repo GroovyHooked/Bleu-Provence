@@ -22,8 +22,6 @@ export const Footer = () => {
   useEffect(() => {
     const handler = (e: any) => {
       e.preventDefault();
-      console.log("deferredPrompt", e);
-      
       setDeferredPrompt(e);
     };
 
@@ -43,6 +41,7 @@ export const Footer = () => {
     }
 
     if (!deferredPrompt) {
+       console.log("DEBUG: No deferred prompt");
       return;
     }
 

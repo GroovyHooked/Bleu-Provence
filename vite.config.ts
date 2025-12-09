@@ -3,6 +3,7 @@ import { defineConfig, Plugin } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
 import { adapter, analyzer } from "vite-bundle-analyzer";
+import { VitePWA } from "vite-plugin-pwa";
 import compression from 'vite-plugin-compression';
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import preact from "@preact/preset-vite";
@@ -216,8 +217,12 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     preact(),
     mdx({
-      jsxImportSource: 'preact',
-      remarkPlugins: [remarkGfm, remarkFrontmatter, [remarkMdxFrontmatter, { name: 'frontmatter' }]],
+      jsxImportSource: "preact",
+      remarkPlugins: [
+        remarkGfm,
+        remarkFrontmatter,
+        [remarkMdxFrontmatter, { name: "frontmatter" }],
+      ],
       providerImportSource: "@mdx-js/react",
     }),
     ViteImageOptimizer({
@@ -265,6 +270,44 @@ export default defineConfig(({ mode }) => ({
         openAnalyzer: false, //
       }),
     ),
+    VitePWA({
+      registerType: "autoUpdate",
+      manifest: {
+        name: "Bleu Provence",
+        short_name: "Bleu Provence",
+        description: "Bleu Provence is a French family restaurant in Naples Florida offering authentic Provence cuisine, terroir wines, and farm-to-table dining since 1999.",
+        theme_color: "#5D83C6",
+        background_color: "#f5e8c7",
+        display: "standalone",
+        start_url: "/",
+        scope: "/",
+        icons: [
+          {
+            src: "/apple-touch-icon.png",
+            sizes: "180x180",
+            type: "image/png"
+          },
+          {
+            src: "/icon-192.png",
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any maskable"
+          },
+          {
+            src: "/icon-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          },
+          {
+            src: "/app_icon.png",
+            sizes: "278x278",
+            type: "image/png",
+            purpose: "any"
+          }
+        ]
+      },
+    }),
   ],
   resolve: {
     alias: {
