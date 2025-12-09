@@ -4,14 +4,14 @@ import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
 import { adapter, analyzer } from "vite-bundle-analyzer";
 import { VitePWA } from "vite-plugin-pwa";
-import compression from 'vite-plugin-compression';
+import compression from "vite-plugin-compression";
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import preact from "@preact/preset-vite";
 import path from "path";
-import mdx from '@mdx-js/rollup';
-import remarkGfm from 'remark-gfm';
-import remarkFrontmatter from 'remark-frontmatter';
-import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
+import mdx from "@mdx-js/rollup";
+import remarkGfm from "remark-gfm";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 
 function postBuildTransformHtml(
   options: { isProduction: boolean } = { isProduction: true },
@@ -69,13 +69,13 @@ function postBuildTransformHtml(
         if (fs.existsSync(manifestPath)) {
           const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
           const criticalPatterns = [
-            'page-index',
-            'components-home',
-            'vendor-ui-core',
-            'vendor-preact',
-            'vendor-router'
+            "page-index",
+            "components-home",
+            "vendor-ui-core",
+            "vendor-preact",
+            "vendor-router",
           ];
-          criticalPatterns.forEach(pattern => {
+          criticalPatterns.forEach((pattern) => {
             Object.values(manifest).forEach((entry: any) => {
               if (entry.file && entry.file.includes(pattern)) {
                 const preloadLink = `<link rel="modulepreload" href="/assets/${entry.file}" crossorigin>`;
@@ -137,12 +137,12 @@ export default defineConfig(({ mode }) => ({
           // Librairies principales
           if (id.includes("node_modules")) {
             // ✅ Analytics fusionnés (non-critique, chargé après page interactive)
-            // if (
-            //   id.includes("@vercel/analytics") ||
-            //   id.includes("@vercel/speed-insights")
-            // ) {
-            //   return "vendor-analytics";
-            // }
+            if (
+              id.includes("@vercel/analytics") ||
+              id.includes("@vercel/speed-insights")
+            ) {
+              return "vendor-analytics";
+            }
 
             // Core framework (critique)
             if (
@@ -240,7 +240,7 @@ export default defineConfig(({ mode }) => ({
         plugins: [{ name: "removeViewBox" }, { name: "sortAttrs" }],
       },
     }),
-    // Brotli + gzip compression for ~70% reduction in asset size 
+    // Brotli + gzip compression for ~70% reduction in asset size
     compression({
       verbose: true,
       disable: false,
@@ -275,7 +275,8 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: "Bleu Provence",
         short_name: "Bleu Provence",
-        description: "Bleu Provence is a French family restaurant in Naples Florida offering authentic Provence cuisine, terroir wines, and farm-to-table dining since 1999.",
+        description:
+          "Bleu Provence is a French family restaurant in Naples Florida offering authentic Provence cuisine, terroir wines, and farm-to-table dining since 1999.",
         theme_color: "#5D83C6",
         background_color: "#f5e8c7",
         display: "standalone",
@@ -285,27 +286,27 @@ export default defineConfig(({ mode }) => ({
           {
             src: "/apple-touch-icon.png",
             sizes: "180x180",
-            type: "image/png"
+            type: "image/png",
           },
           {
             src: "/icon-192.png",
             sizes: "192x192",
             type: "image/png",
-            purpose: "any maskable"
+            purpose: "any maskable",
           },
           {
             src: "/icon-512.png",
             sizes: "512x512",
             type: "image/png",
-            purpose: "any maskable"
+            purpose: "any maskable",
           },
           {
             src: "/app_icon.png",
             sizes: "278x278",
             type: "image/png",
-            purpose: "any"
-          }
-        ]
+            purpose: "any",
+          },
+        ],
       },
     }),
   ],

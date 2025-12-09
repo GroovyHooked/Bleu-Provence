@@ -12,13 +12,13 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useWhichDevice } from "./hooks/use-mobile";
 import { useExitIntent } from "./hooks/useExitIntent";
 
-// const SpeedInsights = lazy(() =>
-//   import("@vercel/speed-insights/react").then(
-//     ({ SpeedInsights: SpeedInsightsComponent }) => ({
-//       default: SpeedInsightsComponent,
-//     }),
-//   ),
-// );
+const SpeedInsights = lazy(() =>
+  import("@vercel/speed-insights/react").then(
+    ({ SpeedInsights: SpeedInsightsComponent }) => ({
+      default: SpeedInsightsComponent,
+    }),
+  ),
+);
 
 // const Analytics = lazy(() =>
 //   import("@vercel/analytics/react").then(
@@ -223,8 +223,8 @@ export default function App() {
       <MenuContext.Provider value={menuValue}>
         {shouldLoadAnalytics && (
           <Suspense fallback={null}>
-            {/* <SpeedInsights />
-            <Analytics /> */}
+            <SpeedInsights />
+            {/*<Analytics /> */}
             <UmamiAnalytics />
           </Suspense>
         )}
