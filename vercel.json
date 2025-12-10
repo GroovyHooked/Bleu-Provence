@@ -4,6 +4,73 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/dinner",
+      "destination": "/menu",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#our-story",
+      "permanent": true
+    },
+    {
+      "source": "/wine-store",
+      "destination": "/#wine",
+      "permanent": true
+    },
+    {
+      "source": "/wine-list",
+      "destination": "/#wine",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/private-events",
+      "destination": "/spaces",
+      "permanent": true
+    },
+    {
+      "source": "/gift-cards",
+      "destination": "/giftcard",
+      "permanent": true
+    },
+    {
+      "source": "/recipes",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/valentines-day-lunch",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pairing",
+      "destination": "/blog/food-wine-pairing",
+      "permanent": true
+    },
+    {
+      "source": "/early-dining",
+      "destination": "/blog/early-dining",
+      "permanent": true
+    },
+    {
+      "source": "/reservations",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
