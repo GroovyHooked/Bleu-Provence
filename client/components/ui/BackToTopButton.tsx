@@ -36,7 +36,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = () => {
       onClick={scrollToTop}
       className={cn(
         isMenuOpen ? "hidden" : "fixed",
-        "bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold shadow-lg transition-all duration-300 hover:bg-brand-header",
+        "bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold shadow-lg transition-all duration-300 md:hover:bg-brand-header",
         showBackToTop ? "opacity-100" : "pointer-events-none opacity-0",
       )}
       aria-label="Back to top"
