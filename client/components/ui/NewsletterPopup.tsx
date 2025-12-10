@@ -1,5 +1,6 @@
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { CONSTANT_CONTACT_LINK } from "@/constants/contact";
+import { useUmami } from "@/hooks/useUmami";
 import newsLetterPopupImg from "@/assets/images/newsletter/team.jpg";
 import newsLetterPopupImgWebp from "@/assets/images/newsletter/team.webp";
 
@@ -8,6 +9,7 @@ interface NewsletterPopupProps {
 }
 
 export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
+  const { trackEvent } = useUmami();
   return (
     <>
       {/* Backdrop */}
@@ -22,7 +24,10 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
           <div className="relative p-6 md:p-8 mt-8">
             {/* Close button */}
             <button
-              onClick={onClose}
+              onClick={() => {
+                trackEvent("ui_newsletter_popup_close_click");
+                onClose();
+              }}
               className="absolute -top-6 right-2 z-10 w-10 h-10 rounded-full bg-brand-header backdrop-blur-sm border border-white hover:border-brand-header flex items-center justify-center text-brand-cream hover:text-brand-navy hover:bg-white hover:shadow-md transition-all duration-200 text-xl font-bold"
               aria-label="Fermer"
             >
@@ -58,6 +63,7 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
                 href={CONSTANT_CONTACT_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("ui_newsletter_popup_subscribe_click", { href: CONSTANT_CONTACT_LINK })}
                 className="block w-full bg-brand-header text-white text-center font-semibold text-lg py-4 px-8 rounded-xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 transform"
               >
                 Sign up for free

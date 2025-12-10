@@ -1,5 +1,6 @@
 import { Share, PlusSquare, X } from "lucide-react";
 import { useIsAppleSafari } from "@/hooks/useIsIOS";
+import { useUmami } from "@/hooks/useUmami";
 
 interface PWAInstallModalProps {
   onClose: () => void;
@@ -7,6 +8,7 @@ interface PWAInstallModalProps {
 
 export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
   const { isMobileApple } = useIsAppleSafari();
+  const { trackEvent } = useUmami();
   return (
     <>
       {/* Backdrop */}
@@ -24,7 +26,10 @@ export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
         >
           {/* Close button */}
           <button
-            onClick={onClose}
+            onClick={() => {
+              trackEvent("ui_pwa_modal_close_click");
+              onClose();
+            }}
             className="absolute top-4 right-4 text-brand-cream/60 hover:text-brand-gold transition-colors"
             aria-label="Close"
           >
@@ -68,7 +73,10 @@ export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
             </div>
 
             <button
-              onClick={onClose}
+              onClick={() => {
+                trackEvent("ui_pwa_modal_got_it_click");
+                onClose();
+              }}
               className="w-full bg-brand-gold text-brand-navy font-medium py-3 rounded-lg hover:bg-brand-gold/90 transition-colors"
             >
               Got it
