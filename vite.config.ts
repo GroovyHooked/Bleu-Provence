@@ -308,6 +308,9 @@ export default defineConfig(({ mode }) => ({
           },
         ],
       },
+      workbox: {
+        navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
+      },
     }),
   ],
   resolve: {
