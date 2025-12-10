@@ -1,5 +1,5 @@
 import { Share, PlusSquare, X } from "lucide-react";
-import { useIsAppleSafari } from "@/hooks/useIsIOS";
+import { useWhichBrowser } from "@/hooks/useBrowserContext";
 import { useUmami } from "@/hooks/useUmami";
 
 interface PWAInstallModalProps {
@@ -7,7 +7,7 @@ interface PWAInstallModalProps {
 }
 
 export const PWAInstallModal = ({ onClose }: PWAInstallModalProps) => {
-  const { isMobileApple } = useIsAppleSafari();
+  const { isMobileApple } = useWhichBrowser();
   const { trackEvent } = useUmami();
   return (
     <>
