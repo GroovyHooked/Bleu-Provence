@@ -71,6 +71,7 @@ function postBuildTransformHtml(
           const criticalPatterns = [
             "page-index",
             "components-home",
+            "components-shared",
             "vendor-ui-core",
             "vendor-preact",
             "vendor-router",
@@ -169,12 +170,6 @@ export default defineConfig(({ mode }) => ({
 
             // ✅ Tout le reste des vendors fusionnés (TanStack, set-cookie-parser, etc.)
             return "vendor-shared";
-          }
-
-          // Pages de l'application (déjà lazy-loadées dans App.tsx)
-          if (id.includes("/pages/")) {
-            const pageName = id.split("/pages/")[1].split(".")[0].toLowerCase();
-            return `page-${pageName}`;
           }
 
           // Composants de la page d'accueil (lazy-loadés pour améliorer LCP)

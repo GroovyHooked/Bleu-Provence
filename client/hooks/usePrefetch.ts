@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback } from 'preact/hooks';
 
 // Cache pour éviter les prefetchs multiples
 const prefetchedRoutes = new Set<string>();
@@ -12,7 +12,29 @@ export const usePrefetch = () => {
 
     const prefetchPage = async () => {
       try {
-        await import(`../pages/${routeName}.tsx`);
+        switch (routeName) {
+          case 'Menu':
+            await import('../pages/Menu');
+            break;
+          case 'GiftCard':
+            await import('../pages/GiftCard');
+            break;
+          case 'Farm':
+            await import('../pages/Farm');
+            break;
+          case 'Spaces':
+            await import('../pages/Spaces');
+            break;
+          case 'Blog':
+            await import('../pages/Blog');
+            break;
+          case 'Newsletter':
+            await import('../pages/Newsletter');
+            break;
+          default:
+            console.warn(`No prefetch defined for route: ${routeName}`);
+            return;
+        }
         prefetchedRoutes.add(routeName);
       } catch (error) {
         console.warn(`Failed to prefetch route: ${routeName}`, error);
