@@ -20,14 +20,6 @@ const SpeedInsights = lazy(() =>
   ),
 );
 
-// const Analytics = lazy(() =>
-//   import("@vercel/analytics/react").then(
-//     ({ Analytics: AnalyticsComponent }) => ({
-//       default: AnalyticsComponent,
-//     }),
-//   ),
-// );
-
 import UmamiAnalytics from "./components/umami/UmamiAnalytics";
 import NewsletterPopup from "./components/ui/NewsletterPopup";
 
@@ -42,7 +34,6 @@ const Farm = lazy(() => import("./pages/Farm"));
 const Spaces = lazy(() => import("./pages/Spaces"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
-// const Newsletter = lazy(() => import("./pages/Newsletter"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 interface MenuContextValue {
@@ -128,14 +119,6 @@ function AppRoutes() {
             </Suspense>
           }
         />
-        {/* <Route
-          path="newsletter"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Newsletter />
-            </Suspense>
-          }
-        /> */}
         <Route
           path="*"
           element={
@@ -199,7 +182,6 @@ export default function App() {
         {shouldLoadAnalytics && (
           <Suspense fallback={null}>
             <SpeedInsights />
-            {/*<Analytics /> */}
             <UmamiAnalytics />
           </Suspense>
         )}
