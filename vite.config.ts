@@ -271,6 +271,7 @@ export default defineConfig(({ mode }) => ({
       }),
     ),
     VitePWA({
+      injectRegister: "inline",
       registerType: "autoUpdate",
       manifest: {
         name: "Bleu Provence",
