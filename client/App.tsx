@@ -172,31 +172,6 @@ export default function App() {
     }
   }, []);
 
-  useEffect(() => {
-    // Lazy load full manifest if not already inline or for dynamic merge
-    if (!window.__MANIFEST_LOADED) {
-      const loadManifest = () => {
-        fetch("/manifest.json")
-          .then((r) => r.json())
-          .then((data) => {
-            window.__MANIFEST = { ...window.__MANIFEST, ...data };
-            window.__MANIFEST_LOADED = true;
-            // Optional: trigger PWA events such as install prompt
-            if ("BeforeInstallPromptEvent" in window) {
-              // Custom logic if needed
-            }
-          })
-          .catch((err) => console.warn("Manifest fallback failed:", err));
-      };
-
-      if (typeof requestIdleCallback !== "undefined") {
-        requestIdleCallback(loadManifest, { timeout: 1500 });
-      } else {
-        setTimeout(loadManifest, 1500);
-      }
-    }
-  }, []);
-
   const handleSetTopBarSliderVisible = useCallback((visible: boolean) => {
     setIsTopbarSliderVisible(visible);
     if (!visible) {
