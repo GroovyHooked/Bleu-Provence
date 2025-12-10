@@ -18,6 +18,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+   <url>
+    <loc>https://bleuprovencenaples.com/farm</loc>
+    <lastmod>2025-11-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://bleuprovencenaples.com/spaces</loc>
     <lastmod>2025-11-13</lastmod>
@@ -25,13 +31,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bleuprovencenaples.com/newsletter</loc>
-    <lastmod>2025-11-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bleuprovencenaples.com/farm</loc>
+    <loc>https://bleuprovencenaples.com/blog</loc>
     <lastmod>2025-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
