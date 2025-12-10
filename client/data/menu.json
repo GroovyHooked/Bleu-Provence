@@ -69,15 +69,15 @@
       "items": [
         {
           "name": "Seared Foie Gras",
-          "nameFr": "Foie Gras Poêlé avec Gastrique au Vin Rouge à la Cannelle, pain aux Bananes Grillé, Chutney de Bananes et de Curry June",
-          "description": "Cinnamon Red Wine Gastrique, Toasted Banana Bread, Yellow Curry-Banana Chutney",
+          "nameFr": "Foie Gras Poêlé servi avec de la Brioche grillée, confiture de papaye, gastrique au vin rouge et à la cannelle",
+          "description": "Toasted Brioche, Papaya Jam, Cinnamon Red Wine Gastrique",
           "price": "$28.99"
         },
         {
           "name": "Escargot",
           "nameFr": "Escargot de Bourgogne, Beurre à l'Ail et au Persil",
           "description": "(6) Cooked in White Burgundy, Garlic and Parsley Butter",
-          "price": "$18.99",
+          "price": "$19.99",
           "glutenFree": true
         },
         {
@@ -94,6 +94,13 @@
           "glutenFree": true
         },
         {
+          "name": "Frog Legs",
+          "nameFr": "Cuisses de Grenouilles Sautées à la Persillade Beurre à l'ail et au persil, accompagnées d'une onctueuse purée d'ail",
+          "description": "Sautéed with Garlic and Parsley Butter on a Bed of Creamy Garlic Purée",
+          "price": "$24.99",
+          "glutenFree": true
+        },
+        {
           "name": "Pan-Grilled Mussels",
           "nameFr": "Moules Grillées a l’ail et au Persil",
           "description": "Lemon, Garlic and Parsley",
@@ -104,7 +111,7 @@
           "name": "Lysielle's Lorraine",
           "nameFr": "Quiche au Bacon et au Gruyère accompagné d’une Salade Mixte",
           "description": "Quiche with Bacon and Gruyere Cheese served with Mixed Salad",
-          "price": "$19.99"
+          "price": "$20.99"
         },
         {
           "name": "Homemade Smoked Salmon Carpaccio",
@@ -148,8 +155,8 @@
         },
         {
           "name": "Moules-Frites",
-          "nameFr": "Moules Poêlées au Citron, servies avec Frites. Choix de Sauce Ail Persil ou Sauce Bourride au Safran",
-          "description": "Pan-Grilled Mussels with Lemon, served with French Fries. Choice of Garlic Parsley Sauce or Saffron Bourride Sauce",
+          "nameFr": "Moules Poêlées au Citron, servi avec des frites et une sauce à l'ail et au persil",
+          "description": "Pan-Grilled Mussels with Lemon, served with French Fries and Garlic Parsley Sauce",
           "price": "$40.99"
         },
         {
@@ -174,8 +181,8 @@
         },
         {
           "name": "Duck Leg Confit",
-          "nameFr": "Confit de Cuisse de Canard, Sauce aux Figues et au Porto, servie avec une Mousseline de Patate Douce Fumée, et Panisse Niçoise aux Pois Chiches",
-          "description": "Fig and Porto Wine Sauce, served with Smoked Sweet Potato Mousseline and Chickpea Panisse Niçoise",
+          "nameFr": "Confit de Cuisse de Canard Servie avec sa demi-glace à l'orange et aux baies, une mousseline onctueuse de patate douce fumée et une panisse niçoise de pois chiches",
+          "description": "Orange and Berries Demi-Glace, served with Smoked Sweet Potato Mousseline and Chickpeas Panisse Niçoise",
           "price": "$44.99"
         },
         {
@@ -208,8 +215,8 @@
         },
         {
           "name": "Côte de Boeuf A la Bordelaise (26oz)",
-          "nameFr": "Côte de bœuf à la bordelaise (à partager) : côte de bœuf grillée avec os, servie avec frites au parmesan, broccolini et sauce bordelaise",
-          "description": "To-Share : Grilled Prime Bone-in Ribeye with Parmesan Pommes Frites, Broccolini, and Bordelaise Sauce",
+          "nameFr": "Côte de bœuf à la bordelaise (pour deux personnes) : côte de bœuf grillée avec os, servie avec frites au parmesan, broccolini et sauce bordelaise",
+          "description": "For two: Grilled Prime Bone-in Ribeye with Parmesan Pommes Frites, Broccolini, and Bordelaise Sauce",
           "price": "$144.99"
         },
         {
@@ -304,8 +311,8 @@
         },
         {
           "name": "Ice Cream & Sorbets",
-          "nameFr": "Vanille, Chocolat, Noix de Coco, Framboise",
-          "description": "Vanilla, Chocolate, Coconut, Raspberry",
+          "nameFr": "Vanilla, Chocolate, Strawberry, Raspberry, Lemon",
+          "description": "Vanille, chocolat, fraise, framboise, citron",
           "priceText": true,
           "price": ["1 Scoop $6", "2 Scoops $11", "3 Scoops $15.50"]
         },
