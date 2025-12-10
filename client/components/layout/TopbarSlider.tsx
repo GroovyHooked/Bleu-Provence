@@ -92,6 +92,7 @@ export const TopbarSlider = ({
       <div
         className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
         onClick={() => {
+          trackEvent('ui_topbar_click_close');
           setIsTopbarSliderVisible(false);
         }}
       >
