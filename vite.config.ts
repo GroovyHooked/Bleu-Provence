@@ -40,14 +40,7 @@ function postBuildTransformHtml(
           );
         }
 
-        // Find the blocking CSS tag and make it non-blocking
-        html = html.replace(
-          /<link rel="stylesheet"[^>]*href="([^"]+index-[^"]+\.css)"[^>]*>/,
-          (_, href) => `
-          <link rel="preload" href="${href}" as="style">
-          <link rel="stylesheet" href="${href}" media="print" onload="this.media='all'">
-          <noscript><link rel="stylesheet" href="${href}"></noscript>`,
-        );
+
 
         // Find the main Vite script and add a modulepreload link
         const match = html.match(

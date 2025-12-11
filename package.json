@@ -12,7 +12,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "NODE_ENV=production vite build && cp dist/.vite/manifest.json dist/manifest.json",
+    "build": "NODE_ENV=production vite build && cp dist/.vite/manifest.json dist/manifest.json && npm run generate:critical",
+    "generate:critical": "node scripts/generate-critical.js",
     "preview": "vite preview",
     "serve:dist": "serve -s dist",
     "test": "vitest --run",
@@ -38,6 +39,7 @@
     "@types/express": "^5.0.3",
     "@types/node": "^24.2.1",
     "autoprefixer": "^10.4.21",
+    "critical": "^7.2.1",
     "glob": "^11.0.3",
     "lightningcss": "^1.30.2",
     "nodemon": "^3.1.10",
