@@ -63,15 +63,14 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   }, [onScroll, onResize]);
 
   const isOnPage = {
-    home: typeof window !== "undefined" && pathname === "/",
-    menu: typeof window !== "undefined" && pathname === "/menu",
-    giftcard: typeof window !== "undefined" && pathname === "/giftcard",
-    spaces: typeof window !== "undefined" && pathname === "/spaces",
-    newsletter: typeof window !== "undefined" && pathname === "/newsletter",
-    farm: typeof window !== "undefined" && pathname === "/farm",
-    blog: typeof window !== "undefined" && pathname === "/blog",
-    notfound:
-      typeof window !== "undefined" && !knownPaths.includes(pathname as any),
+    home: pathname === "/",
+    menu: pathname === "/menu",
+    giftcard: pathname === "/giftcard",
+    spaces: pathname === "/spaces",
+    newsletter: pathname === "/newsletter",
+    farm: pathname === "/farm",
+    blog: pathname === "/blog" || pathname.startsWith("/blog/"),
+    notfound: !knownPaths.includes(pathname as any),
   };
 
   const padding = (): string | undefined => {
