@@ -65,13 +65,13 @@ export default function Farm() {
               <strong className="text-gold">pure, peak flavor</strong>, truly a
               <strong className="text-brand-navy"> journey from our soil to your plate</strong>.
             </p>
-            <div className="flex justify-center items-center grow">
+            <div className="flex justify-center md:justify-start items-center grow">
               <Link
                 to="/farm"
                 onClick={() => trackEvent('home_farm_click_cta')}
                 className={cn(
                   buttonSecondary,
-                  "text-brand-navy border-brand-gold",
+                  "text-brand-navy border-brand-navy hover:bg-brand-navy hover:text-brand-cream",
                 )}
               >
                 Explore Our Farm

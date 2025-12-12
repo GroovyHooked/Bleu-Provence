@@ -1,4 +1,5 @@
 import { Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
@@ -61,7 +62,9 @@ export default function Philosophy() {
                 fresh, raw, and unprocessed ingredients
               </strong>
               . Many of our products come directly from our{" "}
-              <strong className="text-brand-cream">farm</strong>, ensuring
+              <Link to="/farm" className="underline decoration-1 underline-offset-4 hover:text-brand-gold transition-colors">
+                <strong className="text-brand-cream">farm</strong>
+              </Link>, ensuring
               <strong className="text-brand-cream">
                 {" "}
                 unmatched flavors and freshness
@@ -79,7 +82,9 @@ export default function Philosophy() {
               </strong>{" "}
               to
               <strong className="text-brand-cream"> delicate herbs</strong>, our
-              <strong className="text-brand-cream"> cuisine</strong> celebrates
+              <Link to="/menu" className="underline decoration-1 underline-offset-4 hover:text-brand-gold transition-colors">
+                <strong className="text-brand-cream"> cuisine</strong>
+              </Link> celebrates
               <strong className="text-brand-cream">
                 {" "}
                 Provençal tradition and excellence

@@ -4,6 +4,9 @@ import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import familyImage from "@/assets/images/home/Kevin_Clement-small.jpg";
 import familyImageWebp from "@/assets/images/home/Kevin_Clement-small.webp";
+import { Link } from "react-router-dom";
+import { buttonSecondary } from "@/constants/buttonStyles";
+import { MoveRight } from "lucide-react";
 
 export default function OurStory() {
   const { isTopbarSliderVisible } = useTopbarSlider();
@@ -60,6 +63,15 @@ export default function OurStory() {
             </strong>
             .
           </p>
+          <div className="pt-2 text-center md:text-left">
+            <Link
+              to="/menu"
+              className={cn(buttonSecondary, "text-brand-navy border-brand-navy hover:bg-brand-navy hover:text-brand-cream")}
+            >
+              View Our Menu
+            </Link>
+          </div>
+
         </Reveal>
         <Reveal className="relative -mt-10 md:mt-0">
           <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
