@@ -141,9 +141,16 @@ export default function App() {
   const [shouldLoadAnalytics, setShouldLoadAnalytics] = useState(false);
 
   useEffect(() => {
-    // Check sessionStorage on mount to determine if slider was previously closed in this session
-    const wasClosed = sessionStorage.getItem("topbarSliderClosed");
-    setIsTopbarSliderVisible(wasClosed !== "true");
+    // Defer sessionStorage check to after first stable paint to prevent CLS during hydration
+    // Double rAF ensures we're past the initial layout measurement
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const wasClosed = sessionStorage.getItem("topbarSliderClosed");
+        if (wasClosed === "true") {
+          setIsTopbarSliderVisible(false);
+        }
+      });
+    });
 
     // Defer SpeedInsights loading to not block LCP
     if (typeof requestIdleCallback !== "undefined") {

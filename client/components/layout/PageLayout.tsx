@@ -103,7 +103,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
           isOnPage={isOnPage}
           isTopbarSliderVisible={isTopbarSliderVisible}
         />
-        <main className={cn("flex-1", padding(), mainClassName)}>
+        <main className={cn("flex-1 transition-[padding] duration-200", padding(), mainClassName)}>
           {children}
 
         </main>
