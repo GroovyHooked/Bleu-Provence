@@ -4,7 +4,7 @@ import { SquareArrowOutUpRight } from "lucide-react";
 import { Navigation } from "./Navigation";
 import { cn } from "@/lib/utils";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { useWhichDevice, useIsMobile } from "@/hooks/use-mobile";
+
 import { BurgerButton } from "./BurgerButton";
 import { buttonBase } from "@/constants/buttonStyles";
 import { RESY_LINK } from "@/constants/contact";
@@ -19,8 +19,6 @@ export const Header = ({
   isMenuOpen,
   setIsMenuOpen,
 }) => {
-  const isMobile = useIsMobile();
-  const deviceType = useWhichDevice();
   const { trackEvent } = useUmami();
 
   const { hash, pathname } = useLocation();
@@ -121,11 +119,8 @@ export const Header = ({
     <header
       aria-label="Site header"
       className={cn(
-        isScrolled
-          ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
-          : isMenuOpen && isMobile
-            ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
-            : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-200",
+        isScrolled || isMenuOpen ? "bg-brand-header opacity-100 visible" : "bg-transparent",
         isTopbarSliderVisible && "mt-10",
         (isOnPage.menu || isOnPage.blog || isOnPage.notfound)  && "bg-brand-header",
         isOnPage.giftcard &&
@@ -140,9 +135,7 @@ export const Header = ({
             isOpen={isMenuOpen}
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
-            aria-controls={
-              deviceType.isDesktop ? "sidebar-navigation" : "mobile-navigation"
-            }
+            aria-controls="sidebar-navigation"
             className="md:flex hidden hover:text-brand-gold w-10 h-10 items-center justify-center"
           />
 
@@ -151,9 +144,7 @@ export const Header = ({
             isOpen={isMenuOpen}
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
-            aria-controls={
-              deviceType.isDesktop ? "sidebar-navigation" : "mobile-navigation"
-            }
+            aria-controls="mobile-navigation"
             className="md:hidden w-10 h-10 flex items-center justify-center"
           />
 
@@ -250,17 +241,19 @@ export const Header = ({
         </div>
       </div>
 
-      {/* Navigation - only mount the relevant variant for current viewport */}
-      {deviceType.isDesktop || deviceType.isTablet ? (
-        <Navigation
-          isTopbarSliderVisible={isTopbarSliderVisible}
-          isOpen={isMenuOpen}
-          onClose={closeMenu}
-          variant="sidebar"
-          handleNav={handleNav}
-        />
-      ) : (
-        isMenuOpen && (
+      {/* Navigation - render both variants, CSS handles visibility */}
+      {/* Sidebar navigation - hidden on mobile, visible on md+ */}
+      <Navigation
+        isTopbarSliderVisible={isTopbarSliderVisible}
+        isOpen={isMenuOpen}
+        onClose={closeMenu}
+        variant="sidebar"
+        handleNav={handleNav}
+      />
+
+      {/* Mobile navigation - visible on mobile only, hidden on md+ */}
+      {isMenuOpen && (
+        <div className="md:hidden">
           <Navigation
             isTopbarSliderVisible={isTopbarSliderVisible}
             isOpen={isMenuOpen}
@@ -268,11 +261,11 @@ export const Header = ({
             variant="mobile"
             handleNav={handleNav}
           />
-        )
+        </div>
       )}
 
-      {/* Overlay to close the sidebar when clicking outside */}
-      {isMenuOpen && (deviceType.isDesktop || deviceType.isTablet) && (
+      {/* Overlay to close the sidebar when clicking outside - CSS handles visibility */}
+      {isMenuOpen && (
         <div
           className={cn(
             "fixed z-30 bg-black/50 md:block hidden",
