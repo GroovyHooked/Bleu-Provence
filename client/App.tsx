@@ -141,16 +141,8 @@ export default function App() {
   const [shouldLoadAnalytics, setShouldLoadAnalytics] = useState(false);
 
   useEffect(() => {
-    // Defer sessionStorage check to after first stable paint to prevent CLS during hydration
-    // Double rAF ensures we're past the initial layout measurement
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const wasClosed = sessionStorage.getItem("topbarSliderClosed");
-        if (wasClosed === "true") {
-          setIsTopbarSliderVisible(false);
-        }
-      });
-    });
+    // Note: TopbarSlider state is NOT persisted to sessionStorage to avoid CLS during SSR hydration.
+    // The slider will always show on first load, user can close it, but it resets on refresh.
 
     // Defer SpeedInsights loading to not block LCP
     if (typeof requestIdleCallback !== "undefined") {
@@ -164,10 +156,7 @@ export default function App() {
 
   const handleSetTopBarSliderVisible = useCallback((visible: boolean) => {
     setIsTopbarSliderVisible(visible);
-    if (!visible) {
-      // When closed, store in sessionStorage
-      sessionStorage.setItem("topbarSliderClosed", "true");
-    }
+    // Note: Not persisting to sessionStorage to avoid CLS during SSR hydration
   }, []);
 
   const topbarSliderValue = useMemo(
