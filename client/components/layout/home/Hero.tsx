@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { useWhichDevice } from "@/hooks/use-mobile";
+
 import heroImage from "@/assets/images/home/Bouillabaisse.jpg";
 import heroImageWebp from "@/assets/images/home/Bouillabaisse.webp";
 import heroImage480 from "@/assets/images/home/Bouillabaisse-480.jpg";
@@ -17,7 +17,6 @@ import heroImageWebp1920 from "@/assets/images/home/Bouillabaisse-1920.webp";
 import logoImage from "@/assets/images/home/logo_bleu_provence.png";
 import logoImageWebp from "@/assets/images/home/logo_bleu_provence.webp";
 export default function Hero() {
-  const deviceType = useWhichDevice();
 
   return (
     <section
@@ -31,7 +30,7 @@ export default function Hero() {
           fallbackSrc={heroImage1024} // Passe la version JPG par défaut (pour l'<img> de repli)
           srcSetFallback={`${heroImage480} 480w, ${heroImage768} 768w, ${heroImage1024} 1024w, ${heroImage1440} 1440w, ${heroImage1920} 1920w, ${heroImage} 2500w`}
           alt="Elegant dining room at Bleu Provence with warm lighting"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover aspect-[2500/1667]"
           loading="eager"
           decoding="async"
           sizes="100vw"
@@ -47,7 +46,7 @@ export default function Hero() {
             src={logoImageWebp}
             fallbackSrc={logoImage}
             alt="Bleu Provence Logo"
-            className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
+            className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover aspect-[2/1]"
             width={900}
             height={450}
             loading="eager"
