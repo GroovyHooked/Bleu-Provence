@@ -22,8 +22,12 @@ export default function Hero() {
     <section
       id="home"
       className="scroll-mt-[75px] relative flex min-h-screen items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+      style={{ minHeight: "100vh", position: "relative" }}
     >
-      <div className="absolute inset-0">
+      <div
+        className="absolute inset-0"
+        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+      >
         <ImageOptimized
           src={heroImageWebp1024} // Passe la version WebP par défaut (pour la première <source>)
           srcSet={`${heroImageWebp480} 480w, ${heroImageWebp768} 768w, ${heroImageWebp1024} 1024w, ${heroImageWebp1440} 1440w, ${heroImageWebp1920} 1920w, ${heroImageWebp} 2500w`}
@@ -31,7 +35,7 @@ export default function Hero() {
           srcSetFallback={`${heroImage480} 480w, ${heroImage768} 768w, ${heroImage1024} 1024w, ${heroImage1440} 1440w, ${heroImage1920} 1920w, ${heroImage} 2500w`}
           alt="Elegant dining room at Bleu Provence with warm lighting"
           className="h-full w-full object-cover"
-          style={{ aspectRatio: "2500/1667" }}
+          style={{ aspectRatio: "2500/1667", width: "100%", height: "100%", objectFit: "cover" }}
           loading="eager"
           decoding="async"
           sizes="100vw"
