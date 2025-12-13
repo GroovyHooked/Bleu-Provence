@@ -105,13 +105,6 @@
       #root {
         min-height: 100vh;
       }
-      .loading-fallback {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: hsl(35 52% 95%);
-      }
     </style>
 
     <!-- Preload critical fonts -->
@@ -137,29 +130,7 @@
 
   <body>
     <div id="root">
-      <!-- Simple loading state that appears instantly -->
-      <div class="loading-fallback">
-        <div style="text-align: center; padding: 2rem">
-          <h1
-            style="
-              font-family:
-                Playfair Display,
-                serif;
-              color: hsl(225 45% 20%);
-              margin-bottom: 1rem;
-            "
-          >
-            Bleu Provence
-          </h1>
-          <p style="color: hsl(226 41% 16%)">Loading...</p>
-        </div>
-      </div>
       <noscript>
-        <style>
-          .loading-fallback {
-            display: none !important;
-          }
-        </style>
         <p style="text-align: center; padding: 1rem">
           JavaScript is disabled. Please enable JavaScript to experience the
           site.
