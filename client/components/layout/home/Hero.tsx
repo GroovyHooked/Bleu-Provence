@@ -25,7 +25,7 @@ export default function Hero() {
       style={{ minHeight: "100vh", position: "relative" }}
     >
       <div
-        className="absolute inset-0"
+        className="hero-bg absolute inset-0"
         style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
       >
         <ImageOptimized
@@ -34,7 +34,7 @@ export default function Hero() {
           fallbackSrc={heroImage1024} // Passe la version JPG par défaut (pour l'<img> de repli)
           srcSetFallback={`${heroImage480} 480w, ${heroImage768} 768w, ${heroImage1024} 1024w, ${heroImage1440} 1440w, ${heroImage1920} 1920w, ${heroImage} 2500w`}
           alt="Elegant dining room at Bleu Provence with warm lighting"
-          className="h-full w-full object-cover"
+          className="hero-img h-full w-full object-cover"
           style={{ aspectRatio: "2500/1667", width: "100%", height: "100%", objectFit: "cover" }}
           loading="eager"
           decoding="async"
@@ -43,15 +43,15 @@ export default function Hero() {
           height={1667}
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
+        <div className="overlay absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
       </div>
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 -mt-24">
+      <div className="content relative z-10 mx-auto max-w-4xl flex flex-col items-center px-4 text-center text-brand-cream md:px-8 -mt-24">
         <Reveal initiallyVisible className="">
           <ImageOptimized
             src={logoImageWebp}
             fallbackSrc={logoImage}
             alt="Bleu Provence Logo"
-            className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
+            className="logo w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
             style={{ aspectRatio: "5/2" }}
             width={900}
             height={450}
@@ -59,7 +59,7 @@ export default function Hero() {
             fetchPriority="high"
           />
         </Reveal>
-        <Reveal initiallyVisible className="flex items-center gap-4 text-sm uppercase text-brand-gold h-8 md:h-10 leading-tight">
+        <Reveal initiallyVisible className="text-gold flex items-center gap-4 text-sm uppercase text-brand-gold h-8 md:h-10 leading-tight">
           <p className="font-architects text-[0.8rem] font-[500] uppercase tracking-[0.25em] text-brand-cream drop-shadow-lg">
             Cariot Family · Since 1999
           </p>

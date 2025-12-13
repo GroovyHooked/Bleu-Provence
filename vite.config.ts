@@ -41,14 +41,13 @@ function postBuildTransformHtml(
           );
         }
 
-        // TODO: CSS non-blocking causait FOUC/CLS sur home SPA → désactivé temporairement
-        // html = html.replace(
-        //   /<link rel="stylesheet"[^>]*href="([^"]+index-[^"]+\.css)"[^>]*>/,
-        //   (_, href) => `
-        //   <link rel="preload" href="${href}" as="style">
-        //   <link rel="stylesheet" href="${href}" media="print" onload="this.media='all'">
-        //   <noscript><link rel="stylesheet" href="${href}"></noscript>`,
-        // );
+        html = html.replace(
+          /<link rel="stylesheet"[^>]*href="([^"]+index-[^"]+\.css)"[^>]*>/,
+          (_, href) => `
+          <link rel="preload" href="${href}" as="style">
+          <link rel="stylesheet" href="${href}" media="print" onload="this.media='all'">
+          <noscript><link rel="stylesheet" href="${href}"></noscript>`,
+        );
 
         // Find the main Vite script and add a modulepreload link
         const match = html.match(
@@ -89,6 +88,20 @@ function postBuildTransformHtml(
           });
           console.log("✅ Ajouté modulepreload pour chunks critiques LCP");
         }
+
+        // Inline critical CSS Hero/Header (anti-FOUC)
+        const criticalCSS = `
+                            <style>
+                            section#home { min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; pb-8 pt-8 md:pb-0 md:pt-0; }
+                            .hero-bg { position: absolute; inset: 0; }
+                            .hero-img { h-full w-full object-cover; aspect-ratio: 2500/1667; }
+                            .overlay { position: absolute; inset: 0; bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30; }
+                            .content { relative z-10 mx-auto max-w-4xl flex flex-col items-center px-4 text-center text-brand-cream md:px-8 -mt-24; }
+                            .logo { w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover; aspect-ratio: 5/2; }
+                            .text-gold { flex items-center gap-4 text-sm uppercase text-brand-gold h-8 md:h-10 leading-tight; }
+                            .font-architects { font-family: Architects Daughter, cursive; font-size: 0.8rem; font-weight: 500; uppercase tracking-[0.25em] text-brand-cream drop-shadow-lg; }
+                            </style>`;
+        html = html.replace(/<\/head>/, criticalCSS + "\n</head>");
 
         // Writes the modified file
         fs.writeFileSync(indexPath, html, "utf-8");
