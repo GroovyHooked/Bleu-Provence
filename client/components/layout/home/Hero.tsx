@@ -48,7 +48,7 @@ export default function Hero() {
             fallbackSrc={logoImage}
             alt="Bleu Provence Logo"
             className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
-            style={{ aspectRatio: "2/1" }}
+            style={{ aspectRatio: "5/2" }}
             width={900}
             height={450}
             loading="eager"
