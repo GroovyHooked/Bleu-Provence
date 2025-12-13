@@ -12,17 +12,19 @@ type RevealProps<T extends ElementType> = {
   as?: T;
   children: ReactNode;
   className?: string;
+  initiallyVisible?: boolean;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
 
 export const Reveal = <T extends ElementType = "div">({
   as,
   children,
   className,
+  initiallyVisible,
   ...props
 }: RevealProps<T>) => {
   const Component = (as ?? "div") as ElementType;
   const ref = useRef<HTMLElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(initiallyVisible ?? false);
 
   useEffect(() => {
     const element = ref.current;
@@ -49,8 +51,8 @@ export const Reveal = <T extends ElementType = "div">({
     <Component
       ref={ref as never}
       className={cn(
-        "opacity-0 translate-y-6 transition duration-700 ease-out will-change-transform",
-        isVisible && "opacity-100 translate-y-0 animate-fade-up",
+        "opacity-0 scale-95 transition-all duration-700 ease-out will-change-transform",
+        isVisible && "opacity-100 scale-100",
         className,
       )}
       {...props}
