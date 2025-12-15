@@ -116,7 +116,7 @@ export default function BlogPost() {
               <ArrowLeft className="h-4 w-4" /> Back to News & Events
             </Link>
 
-            <div className="aspect-[3/2] overflow-hidden rounded-2xl shadow-lg mb-10">
+            <div className="h-[240px] overflow-hidden rounded-2xl shadow-lg mb-10">
               <ImageOptimized
                 src={meta.image}
                 fallbackSrc={meta.fallbackImg}
