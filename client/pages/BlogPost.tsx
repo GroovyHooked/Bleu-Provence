@@ -125,6 +125,9 @@ export default function BlogPost() {
                   "h-full w-full object-cover object-bottom",
                   meta.class,
                 )}
+                loading="eager"
+                decoding="async"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 width={1200}
                 height={514}
                 fetchPriority="high"
