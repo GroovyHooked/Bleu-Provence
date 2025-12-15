@@ -3,7 +3,7 @@ import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
-  content: ["./client/**/*.{ts,tsx}"],
+  content: ["./client/**/*.{ts,tsx,mdx}"],
   prefix: "",
   theme: {
     screens: {
