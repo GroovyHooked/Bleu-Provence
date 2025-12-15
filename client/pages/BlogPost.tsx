@@ -19,6 +19,7 @@ interface Article extends CommonPost {
   date: string;
   author: string;
   class: string;
+  isArticle: boolean;
 }
 
 interface Event extends CommonPost {
@@ -28,6 +29,7 @@ interface Event extends CommonPost {
   link: string;
   active: boolean;
   class: string;
+  author?: string;
 }
 
 type Post = Article | Event;
@@ -133,7 +135,7 @@ export default function BlogPost() {
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-brand-gold" />
                 {(() => {
-                  const isArticle = "author" in meta;
+                  const isArticle = "isArticle" in meta;
                   const dateStr = isArticle
                     ? (meta as Article).date
                     : (meta as Event).startDate;
@@ -144,12 +146,12 @@ export default function BlogPost() {
                   });
                 })()}
               </div>
-              {"author" in meta && (
+              
                 <div className="flex items-center gap-2">
                   <User className="h-4 w-4 text-brand-gold" />
-                  {(meta as Article).author}
+                 {"date" in meta ? (meta as Article).author : (meta as Event).author}
                 </div>
-              )}
+   
             </div>
 
             <h1 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight">
