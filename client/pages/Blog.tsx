@@ -49,7 +49,11 @@ export default function Blog() {
 
     useEffect(() => {
       return () => {
-        sessionStorage.setItem('blogScrollPos', window.scrollY.toString());
+        if (!window.location.pathname.startsWith('/blog')) {
+          sessionStorage.setItem('blogScrollPos', '0');
+        } else {
+          sessionStorage.setItem('blogScrollPos', window.scrollY.toString());
+        }
       };
     }, []);
 
