@@ -31,7 +31,7 @@ export const TopbarSlider = ({
   const slides: Slide[] = [
     {text: "20% OFF your entire check daily 5 PM - 5:30 PM", href: "/blog/early-dining"},
     {text: "New Menu Available - Try our seasonal dishes", href: "/menu"},
-    {text: "Discover the Chef's Beef Wellington", href: "/blog/beef-wellington"},
+    {text: "Discover our Christmas Eve Specials", href: "/blog/christmas-eves-specials"},
     {text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour"},
   ];
 
