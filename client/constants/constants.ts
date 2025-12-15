@@ -16,4 +16,4 @@ export const PHILOSOPHY_VALUES = [
 ] as const;
 
 export const MOBILE_SCROLL_PERCENTAGE = 85 as const;
-export const MOBILE_TIME_ON_PAGE_MS = 30000 as const;
+export const MOBILE_TIME_ON_PAGE_MS = 45000 as const;
