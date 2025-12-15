@@ -165,10 +165,15 @@ export default function BlogPost() {
           <div 
             className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none"
             onClick={(e) => {
+              console.log(e);
+              
               const target = e.target as HTMLElement;
               const link = target.closest('a');
               if (link) {
-                trackEvent('blog_click_internal_link', {
+                const isExternalLink = link.getAttribute('target') === '_blank';
+                const linkAttrStr = isExternalLink ? 'external' : 'internal';
+                
+                trackEvent(`blog_click_${linkAttrStr}_link`, {
                   text: link.innerText,
                   href: link.getAttribute('href') 
                 });
