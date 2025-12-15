@@ -121,9 +121,11 @@ export default function BlogPost() {
                 src={meta.image}
                 fallbackSrc={meta.fallbackImg}
                 alt={meta.title}
+                style={{
+                  objectPosition: meta.class,
+                }}
                 className={cn(
-                  "h-full w-full object-cover object-bottom",
-                  meta.class,
+                  "h-full w-full object-cover object-bottom"
                 )}
                 loading="eager"
                 decoding="async"

@@ -11,6 +11,7 @@ interface ImageOptimizedProps {
   fallbackSrc?: string; // Optional fallback (e.g., JPG/PNG)
   srcSetFallback?: string; // srcSet for fallback images
   fetchPriority?: "high" | "low" | "auto";
+  style?: React.CSSProperties;
 }
 
 export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
