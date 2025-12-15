@@ -70,7 +70,7 @@ export default function Blog() {
                 const endDate = new Date(event.endDate);
                 return event.active && endDate >= now;
             })
-            .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
+            .sort((a, b) => new Date(a.endDate).getTime() - new Date(b.endDate).getTime());
     }, []);
 
     const articles = useMemo(() => {
