@@ -174,17 +174,19 @@ export const Header = ({
             aria-label="Back to home page"
           >
             {isLogoDisplayed() && (
-              <ImageOptimized
-                src={simpleLogoWebp}
-                fallbackSrc={simpleLogo}
-                alt="Bleu Provence Logo"
-                className={cn(
-                  "h-8 xs-xs:h-10 md:h-12 w-auto md:-translate-y-1",
-                  isHeaderLogoWhite() && "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100",
-                )}
-                width={400}
-                height={200}
-              />
+              <div className="h-8 xs-xs:h-10 md:h-12 w-[120px] xs-xs:w-[150px] md:w-[180px]">
+                <ImageOptimized
+                  src={simpleLogoWebp}
+                  fallbackSrc={simpleLogo}
+                  alt="Bleu Provence Logo"
+                  className={cn(
+                    "h-full w-full object-contain md:-translate-y-1",
+                    isHeaderLogoWhite() && "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100",
+                  )}
+                  width={380}
+                  height={150}
+                />
+              </div>
             )}
             <span className="sr-only">Home page</span>
           </Link>
