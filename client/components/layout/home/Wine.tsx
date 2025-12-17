@@ -49,6 +49,7 @@ export default function WineSection() {
                 href={WINE_LIST_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("ui_home_click_check_wine_list")}
                 className={cn(
                   buttonSecondary,
                   "text-brand-gold border-brand-gold text-center",
@@ -64,6 +65,7 @@ export default function WineSection() {
                 href="https://www.bleuprovencefinewines.com/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("ui_home_click_shop_wine_online")}
                 className={cn(
                   buttonSecondary,
                   "text-brand-gold border-brand-gold text-center",
