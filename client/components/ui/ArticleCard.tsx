@@ -17,9 +17,18 @@ interface ArticleCardProps {
     author: string;
   };
   className?: string;
+  loading?: "lazy" | "eager";
+  decoding?: "async" | "sync" | "auto";
+  fetchPriority?: "high" | "low" | "auto";
 }
 
-export function ArticleCard({ article, className }: ArticleCardProps) {
+export function ArticleCard({
+  article,
+  className,
+  loading = "lazy",
+  decoding = "async",
+  fetchPriority = "auto",
+}: ArticleCardProps) {
     const { trackEvent } = useUmami();
 
     return (
@@ -39,6 +48,9 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
             fallbackSrc={article.fallbackImg}
             alt={article.title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading={loading}
+            decoding={decoding}
+            fetchPriority={fetchPriority}
             width={600}
             height={400}
           />
