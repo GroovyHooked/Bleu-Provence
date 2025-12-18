@@ -88,9 +88,33 @@ export default function BlogPost() {
   if (loading) {
     return (
       <PageLayout mainClassName="bg-brand-cream/70">
-        <div className="pt-32 pb-16 md:pt-40 md:pb-24 text-center">
-          <p>Loading...</p>
-        </div>
+        <article className="pt-32 pb-16 md:pt-40 md:pb-24">
+          <div className="container mx-auto px-4 max-w-4xl">
+            {/* Skeleton for back link */}
+            <div className="h-4 w-32 bg-brand-navy/10 rounded mb-8 animate-pulse" />
+            
+            {/* Skeleton for image */}
+            <div className="h-[240px] overflow-hidden rounded-2xl bg-brand-navy/10 mb-10 animate-pulse" />
+            
+            {/* Skeleton for metadata */}
+            <div className="flex gap-6 mb-6">
+              <div className="h-4 w-24 bg-brand-navy/10 rounded animate-pulse" />
+              <div className="h-4 w-20 bg-brand-navy/10 rounded animate-pulse" />
+            </div>
+            
+            {/* Skeleton for title */}
+            <div className="h-12 md:h-14 w-3/4 bg-brand-navy/10 rounded mb-8 animate-pulse" />
+            
+            {/* Skeleton for content */}
+            <div className="space-y-4">
+              <div className="h-4 w-full bg-brand-navy/10 rounded animate-pulse" />
+              <div className="h-4 w-5/6 bg-brand-navy/10 rounded animate-pulse" />
+              <div className="h-4 w-4/5 bg-brand-navy/10 rounded animate-pulse" />
+              <div className="h-4 w-full bg-brand-navy/10 rounded animate-pulse" />
+              <div className="h-4 w-3/4 bg-brand-navy/10 rounded animate-pulse" />
+            </div>
+          </div>
+        </article>
       </PageLayout>
     );
   }

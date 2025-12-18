@@ -72,7 +72,7 @@ export const Footer = () => {
 
 
   return (
-    <footer className="bg-brand-navy text-brand-cream">
+    <footer className="bg-brand-navy text-brand-cream min-h-[400px] md:min-h-[300px]">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-11">
           {/* Brand Section */}
@@ -161,7 +161,7 @@ export const Footer = () => {
             <nav className="space-y-2 text-sm">
               <Link
                 to="/"
-                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
                 onClick={() => trackEvent("ui_footer_click_nav_home")}
               >
                 Home
@@ -172,7 +172,7 @@ export const Footer = () => {
                   const routeName = getRouteNameForPrefetch("/menu");
                   if (routeName) prefetchRoute(routeName);
                 }}
-                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 Menu
               </Link>
@@ -182,7 +182,7 @@ export const Footer = () => {
                   const routeName = getRouteNameForPrefetch("/farm");
                   if (routeName) prefetchRoute(routeName);
                 }}
-                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 Farm
               </Link>
@@ -192,7 +192,7 @@ export const Footer = () => {
                   const routeName = getRouteNameForPrefetch("/giftcard");
                   if (routeName) prefetchRoute(routeName);
                 }}
-                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 Giftcard
               </Link>
@@ -202,7 +202,7 @@ export const Footer = () => {
                   const routeName = getRouteNameForPrefetch("/spaces");
                   if (routeName) prefetchRoute(routeName);
                 }}
-                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 Spaces
               </Link>
@@ -212,7 +212,7 @@ export const Footer = () => {
                   const routeName = getRouteNameForPrefetch("/blog");
                   if (routeName) prefetchRoute(routeName);
                 }}
-                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                className="block w-24 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 News & Events
               </Link>
@@ -220,7 +220,7 @@ export const Footer = () => {
                 href={CONSTANT_CONTACT_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-brand-cream/80 hover:text-brand-gold transition-colors"
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 Newsletter
               </a>
