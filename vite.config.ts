@@ -29,7 +29,7 @@ function postBuildTransformHtml(
           // Add security policies for production
           const securityPolicies = `
               <!-- Security policies -->
-              <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is/ 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is/ https://api-gateway.umami.dev/; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live; upgrade-insecure-requests">
+              <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is/ https://t.contentsquare.net https://*.contentsquare.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is/ https://api-gateway.umami.dev/ https://*.contentsquare.net; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live; upgrade-insecure-requests">
               <meta name="referrer" content="strict-origin-when-cross-origin">
           `;
 
