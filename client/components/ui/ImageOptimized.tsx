@@ -2,6 +2,7 @@ interface ImageOptimizedProps {
   src: string;
   srcSet?: string;
   alt: string;
+  title?: string;
   className?: string;
   loading?: "lazy" | "eager";
   decoding?: "async" | "sync" | "auto";
@@ -18,6 +19,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   src,
   srcSet,
   alt,
+  title,
   className,
   loading = "lazy",
   decoding = "async",
@@ -53,6 +55,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
         src={src}
         srcSet={srcSet}
         alt={alt}
+        title={title}
         className={className}
         loading={loading}
         decoding={decoding}
@@ -78,6 +81,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
         src={fallbackSrc || src}
         srcSet={srcSetFallback || srcSet}
         alt={alt}
+        title={title}
         className={className}
         loading={loading}
         decoding={decoding}

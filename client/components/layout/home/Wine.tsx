@@ -119,6 +119,7 @@ export default function WineSection() {
                 src={jacquesAndWineImageWebp}
                 fallbackSrc={jacquesAndWineImage}
                 alt="Jacques Cariot showcasing Bleu Provence wines"
+                title="Jacques Cariot in the Wine Cellar"
                 className="w-full max-h-[700px] md:max-h-[400px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
                 width={1200}
                 height={1600}

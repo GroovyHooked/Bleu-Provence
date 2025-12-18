@@ -31,6 +31,7 @@ export default function Hero() {
           fallbackSrc={heroImage1024} // Passe la version JPG par défaut (pour l'<img> de repli)
           srcSetFallback={`${heroImage480} 480w, ${heroImage768} 768w, ${heroImage1024} 1024w, ${heroImage1440} 1440w, ${heroImage1920} 1920w, ${heroImage} 2500w`}
           alt="Elegant dining room at Bleu Provence with warm lighting"
+          title="Bouillabaisse at Bleu Provence"
           className="h-full w-full object-cover"
           loading="eager"
           decoding="async"
@@ -47,6 +48,7 @@ export default function Hero() {
             src={logoImageWebp}
             fallbackSrc={logoImage}
             alt="Bleu Provence Logo"
+            title="Bleu Provence Logo"
             className="w-full max-w-[900px] xl:max-w-[900px] h-auto rounded-2xl object-cover"
             width={900}
             height={450}

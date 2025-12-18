@@ -178,6 +178,7 @@ export const Header = ({
                 src={simpleLogoWebp}
                 fallbackSrc={simpleLogo}
                 alt="Bleu Provence Logo"
+                title="Bleu Provence Logo"
                 className={cn(
                   "h-8 xs-xs:h-10 md:h-12 w-auto md:-translate-y-1",
                   isHeaderLogoWhite() && "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100",

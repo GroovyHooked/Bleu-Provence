@@ -40,6 +40,7 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
                 src={newsLetterPopupImgWebp}
                 fallbackSrc={newsLetterPopupImg}
                 alt="Bleu Provence team"
+                title="Bleu Provence Team"
                 className="w-full h-32 md:h-40 object-cover rounded-xl shadow-lg"
                 width={500}
                 height={200}

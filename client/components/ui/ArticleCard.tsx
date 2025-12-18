@@ -47,6 +47,7 @@ export function ArticleCard({
             src={article.image}
             fallbackSrc={article.fallbackImg}
             alt={article.title}
+            title={article.title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading={loading}
             decoding={decoding}

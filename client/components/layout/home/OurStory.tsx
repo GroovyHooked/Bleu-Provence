@@ -67,6 +67,7 @@ export default function OurStory() {
             src={familyImageWebp}
             fallbackSrc={familyImage}
             alt="The Cariot family at Bleu Provence with smiles and warmth"
+            title="Clément and Kevin Cariot"
             className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-square"
             width={1200}
             height={1200}

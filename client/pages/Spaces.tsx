@@ -74,6 +74,7 @@ export default function Spaces() {
             fallbackSrc={mainDiningRoom1024} // Passe la version JPG par défaut (pour l'<img> de repli)
             srcSetFallback={`${mainDiningRoom480} 480w, ${mainDiningRoom768} 768w, ${mainDiningRoom1024} 1024w, ${mainDiningRoom1440} 1440w, ${mainDiningRoom1920} 1920w, ${mainDiningRoom} 2500w`}
             alt="Elegant dining spaces at Bleu Provence"
+            title="Main Dining Room at Bleu Provence"
             className="h-full w-full object-cover"
             loading="eager"
             decoding="async"

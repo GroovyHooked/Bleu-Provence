@@ -71,20 +71,21 @@ export default function Farm() {
           className="scroll-mt-[75px] relative flex min-h-[100vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
-            <ImageOptimized
-              src={cariotFamilyWebp1024} // Passe la version WebP par défaut (pour la première <source>)
-              srcSet={`${cariotFamilyWebp480} 480w, ${cariotFamilyWebp768} 768w, ${cariotFamilyWebp1024} 1024w, ${cariotFamilyWebp1440} 1440w, ${cariotFamilyWebp1920} 1920w, ${cariotFamilyWebp} 2500w`}
-              fallbackSrc={cariotFamily1024} // Passe la version JPG par défaut (pour l'<img> de repli)
-              srcSetFallback={`${cariotFamily480} 480w, ${cariotFamily768} 768w, ${cariotFamily1024} 1024w, ${cariotFamily1440} 1440w, ${cariotFamily1920} 1920w, ${cariotFamily} 2500w`}
-              alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
-              className="h-full w-full object-cover"
-              loading="eager"
-              decoding="async"
-              sizes="100vw"
-              width={2500}
-              height={1667}
-              fetchPriority="high"
-            />
+              <ImageOptimized
+                src={cariotFamilyWebp1024} // Passe la version WebP par défaut (pour la première <source>)
+                srcSet={`${cariotFamilyWebp480} 480w, ${cariotFamilyWebp768} 768w, ${cariotFamilyWebp1024} 1024w, ${cariotFamilyWebp1440} 1440w, ${cariotFamilyWebp1920} 1920w, ${cariotFamilyWebp} 2500w`}
+                fallbackSrc={cariotFamily1024} // Passe la version JPG par défaut (pour l'<img> de repli)
+                srcSetFallback={`${cariotFamily480} 480w, ${cariotFamily768} 768w, ${cariotFamily1024} 1024w, ${cariotFamily1440} 1440w, ${cariotFamily1920} 1920w, ${cariotFamily} 2500w`}
+                alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
+                title="Sanctuary Organic Farm Landscape"
+                className="h-full w-full object-cover"
+                loading="eager"
+                decoding="async"
+                sizes="100vw"
+                width={2500}
+                height={1667}
+                fetchPriority="high"
+              />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
@@ -150,6 +151,7 @@ export default function Farm() {
                 src={chefBasketWepb}
                 fallbackSrc={chefBasket}
                 alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
+                title="Chef with Fresh Harvest"
                 className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
                 width={1200}
                 height={1600}

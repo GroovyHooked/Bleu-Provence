@@ -104,6 +104,7 @@ export default function GiftCard() {
                     src={giftcardImageWebp}
                     fallbackSrc={giftcardImage}
                     alt="Bleu Provence Gift Card"
+                    title="Bleu Provence Gift Card"
                     className="h-full w-full object-cover"
                     width={1200}
                     height={800}

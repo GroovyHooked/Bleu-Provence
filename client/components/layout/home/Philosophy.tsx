@@ -27,6 +27,7 @@ export default function Philosophy() {
               src={coqAuVinWebp}
               fallbackSrc={coqAuVin}
               alt="Fresh pate dish showcasing Bleu Provence's culinary artistry"
+              title="Coq au Vin - Traditional French Cuisine"
               className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
               width={1200}
               height={1600}

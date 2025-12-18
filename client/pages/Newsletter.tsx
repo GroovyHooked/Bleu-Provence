@@ -156,6 +156,7 @@ export default function Newsletter() {
               fallbackSrc={wineRoom1024} // Passe la version JPG par défaut (pour l'<img> de repli)
               srcSetFallback={`${wineRoom480} 480w, ${wineRoom768} 768w, ${wineRoom1024} 1024w, ${wineRoom1440} 1440w, ${wineRoom1920} 1920w, ${wineRoom} 2500w`}
               alt="Elegant wine cellar at Bleu Provence"
+              title="Bleu Provence Wine Cellar"
               className="h-full w-full object-cover"
               loading="eager"
               decoding="async"

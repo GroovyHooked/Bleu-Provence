@@ -118,6 +118,7 @@ export default function BlogPost() {
                 src={meta.image}
                 fallbackSrc={meta.fallbackImg}
                 alt={meta.title}
+                title={meta.title}
                 style={{
                   objectPosition: meta.class,
                 }}

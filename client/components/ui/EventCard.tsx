@@ -57,6 +57,7 @@ export function EventCard({
             src={event.image}
             fallbackSrc={event.fallbackImg}
             alt={event.title}
+            title={event.title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading={loading}
             decoding={decoding}
