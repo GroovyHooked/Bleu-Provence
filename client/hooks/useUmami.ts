@@ -26,9 +26,17 @@ export const useUmami = () => {
 
     try {
       if (window.umami && typeof window.umami.track === 'function') {
-        const isPWA =
-          window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-        isPWA ? window.umami.track(`pwa_${eventName}`, eventData) : window.umami.track(eventName, eventData)
+        const track = () => {
+          const isPWA = window.matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
+          const name = isPWA ? `pwa_${eventName}` : eventName;
+          window.umami.track(name, eventData);
+        };
+
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(track, { timeout: 200 });
+        } else {
+          setTimeout(track, 0);
+        }
       }
     } catch (error) {
       // Fail silently in production

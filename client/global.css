@@ -151,3 +151,8 @@
     color: hsl(var(--primary-foreground));
   }
 }
+
+/* Optimisations INP mobile */
+button, [role="button"], a[href], .touch-manipulation {
+  touch-action: manipulation;
+}
