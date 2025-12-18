@@ -178,9 +178,9 @@ export const Navigation = ({
               <X className="h-6 w-6 hover:text-brand-gold" />
             </button>
 
-            <h2 className="font-[900] font-display text-2xl text-brand-cream">
+            <div className="font-[900] font-display text-2xl text-brand-cream">
               Menu
-            </h2>
+            </div>
           </div>
         )}
 
