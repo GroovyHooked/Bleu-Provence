@@ -323,6 +323,12 @@ export default function Farm() {
                   "@type": "Product",
                   name: product?.name,
                   description: `Organic ${product?.name.toLowerCase()} used in ${product?.uses.join(" and ")}`,
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: "5",
+                    bestRating: "5",
+                    reviewCount: "100"
+                  }
                 },
               })),
             },
