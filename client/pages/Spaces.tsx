@@ -44,7 +44,7 @@ export default function Spaces() {
   useDocumentHead({
     title: "Bleu Provence | Private Events & Spaces",
     description:
-      "Discover our elegant private spaces at Bleu Provence - The Main Dining Room, The Crayton Room, and The Wine Cellar. Perfect for weddings, corporate events, and special celebrations.",
+      "Discover our elegant private spaces at Bleu Provence. Perfect for weddings, corporate events, and special celebrations.",
     canonical: "/spaces"
   });
 
