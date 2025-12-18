@@ -12,13 +12,13 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useWhichDevice } from "./hooks/use-mobile";
 import { useExitIntent } from "./hooks/useExitIntent";
 
-const SpeedInsights = lazy(() =>
-  import("@vercel/speed-insights/react").then(
-    ({ SpeedInsights: SpeedInsightsComponent }) => ({
-      default: SpeedInsightsComponent,
-    }),
-  ),
-);
+// const SpeedInsights = lazy(() =>
+//   import("@vercel/speed-insights/react").then(
+//     ({ SpeedInsights: SpeedInsightsComponent }) => ({
+//       default: SpeedInsightsComponent,
+//     }),
+//   ),
+// );
 
 import UmamiAnalytics from "./components/umami/UmamiAnalytics";
 import NewsletterPopup from "./components/ui/NewsletterPopup";
@@ -145,7 +145,7 @@ export default function App() {
     const wasClosed = sessionStorage.getItem("topbarSliderClosed");
     setIsTopbarSliderVisible(wasClosed !== "true");
 
-    // Defer SpeedInsights loading to not block LCP
+    // Defer Analytics loading to not block LCP
     if (typeof requestIdleCallback !== "undefined") {
       requestIdleCallback(() => setShouldLoadAnalytics(true), {
         timeout: 2000,
@@ -181,7 +181,7 @@ export default function App() {
       <MenuContext.Provider value={menuValue}>
         {shouldLoadAnalytics && (
           <Suspense fallback={null}>
-            <SpeedInsights />
+            {/* <SpeedInsights /> */}
             <UmamiAnalytics />
           </Suspense>
         )}
