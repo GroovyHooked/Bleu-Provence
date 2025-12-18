@@ -154,8 +154,17 @@
     <!-- Load JavaScript with defer and low priority -->
     <script type="module" src="/client/main.tsx" defer></script>
 
-    <!-- ContentSquare Analytics -->
-    <script src="https://t.contentsquare.net/uxa/9208dc5f4c0fe.js"></script>
+    <!-- ContentSquare Analytics - Loaded after page is interactive to avoid render-blocking -->
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var cs = document.createElement("script");
+          cs.src = "https://t.contentsquare.net/uxa/9208dc5f4c0fe.js";
+          cs.async = true;
+          document.head.appendChild(cs);
+        }, 2000); // Delay 2s after load to prioritize user experience
+      });
+    </script>
   </head>
 
   <body>
