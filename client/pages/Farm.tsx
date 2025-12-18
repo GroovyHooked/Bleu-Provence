@@ -47,8 +47,6 @@ export default function Farm() {
     title: "Our Farm | Bleu Provence | Sustainable Agriculture",
     description:
       "Discover our 10-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
-    keywords:
-      "organic farm, sustainable agriculture, farm-to-table, natural farming, fresh produce, moon cycles, no pesticides",
     canonical: "/farm"
   });
 

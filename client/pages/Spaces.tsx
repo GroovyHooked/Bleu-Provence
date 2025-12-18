@@ -45,8 +45,6 @@ export default function Spaces() {
     title: "Bleu Provence | Private Events & Spaces",
     description:
       "Discover our elegant private spaces at Bleu Provence - The Main Dining Room, The Crayton Room, and The Wine Cellar. Perfect for weddings, corporate events, and special celebrations.",
-    keywords:
-      "private events, wedding venue, corporate events, private dining, event spaces, Bleu Provence",
     canonical: "/spaces"
   });
 

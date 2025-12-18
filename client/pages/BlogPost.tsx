@@ -82,9 +82,6 @@ export default function BlogPost() {
   useDocumentHead({
     title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
     description: meta?.excerpt || "Loading...",
-    keywords: meta
-      ? `${meta.title}, Bleu Provence blog, culinary news`
-      : "Bleu Provence, blog",
     canonical: `/blog/${slug}`,
   });
 

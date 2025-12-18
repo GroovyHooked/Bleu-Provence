@@ -21,8 +21,6 @@ export default function Index(): JSX.Element {
       "Bleu Provence | French Restaurant Naples FL | Family-Owned Since 1999",
     description:
       "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, and 3,000+ wine selections.",
-    keywords:
-      "French restaurant Naples, Bleu Provence, French cuisine Florida, Provence restaurant, farm-to-table Naples, wine cellar, family restaurant, fine dining Naples",
     canonical: "/"
   });
 
