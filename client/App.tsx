@@ -21,7 +21,9 @@ import { useExitIntent } from "./hooks/useExitIntent";
 // );
 
 import UmamiAnalytics from "./components/umami/UmamiAnalytics";
-import NewsletterPopup from "./components/ui/NewsletterPopup";
+
+// Lazy load newsletter popup to avoid blocking interactions
+const NewsletterPopup = lazy(() => import("./components/ui/NewsletterPopup"));
 
 import { TopbarSliderContext } from "@/components/layout/PageLayout";
 
@@ -187,7 +189,11 @@ export default function App() {
         )}
         <BrowserRouter>
           <AppRoutes />
-          {showPopup && <NewsletterPopup onClose={hidePopup} />}
+          {showPopup && (
+            <Suspense fallback={null}>
+              <NewsletterPopup onClose={hidePopup} />
+            </Suspense>
+          )}
         </BrowserRouter>
       </MenuContext.Provider>
     </TopbarSliderContext.Provider>

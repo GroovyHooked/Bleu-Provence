@@ -99,8 +99,20 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
       cleanupFunctions.push(clearTimer);
       onTriggerCleanupsRef.current.push(clearTimer);
 
-      // b) Triggering based on SCROLLING
-      const handleScroll = () => {
+      // Throttle utility to limit scroll handler frequency
+      const throttle = <T extends (...args: unknown[]) => void>(fn: T, ms: number) => {
+        let lastCall = 0;
+        return (...args: Parameters<T>) => {
+          const now = Date.now();
+          if (now - lastCall >= ms) {
+            lastCall = now;
+            fn(...args);
+          }
+        };
+      };
+
+      // b) Triggering based on SCROLLING (throttled to max 1 call per 100ms)
+      const handleScroll = throttle(() => {
         const scrollHeight = document.documentElement.scrollHeight;
         const viewportHeight = window.innerHeight;
         const scrolledY = window.scrollY;
@@ -113,11 +125,11 @@ export function useExitIntent(deviceType: DeviceType, threshold = 20) {
 
           if (scrollPercent >= MOBILE_SCROLL_PERCENTAGE) {
             triggerPopup();
-            // Remove the earpiece after triggering to scroll
+            // Remove the listener after triggering
             window.removeEventListener("scroll", handleScroll);
           }
         }
-      };
+      }, 100);
 
       window.addEventListener("scroll", handleScroll, { passive: true });
       const removeScroll = () => window.removeEventListener("scroll", handleScroll);

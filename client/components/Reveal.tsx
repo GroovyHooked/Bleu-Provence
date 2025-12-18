@@ -49,7 +49,7 @@ export const Reveal = <T extends ElementType = "div">({
     <Component
       ref={ref as never}
       className={cn(
-        "opacity-0 translate-y-6 transition duration-700 ease-out will-change-transform",
+        "opacity-0 translate-y-6 transition duration-700 ease-out",
         isVisible && "opacity-100 translate-y-0 animate-fade-up",
         className,
       )}

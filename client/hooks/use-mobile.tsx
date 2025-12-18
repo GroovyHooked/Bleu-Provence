@@ -43,6 +43,15 @@ export function useWhichDevice(): DeviceType {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    // Debounce utility to prevent excessive re-renders during resize
+    const debounce = <T extends (...args: unknown[]) => void>(fn: T, ms: number) => {
+      let timeoutId: ReturnType<typeof setTimeout>;
+      return (...args: Parameters<T>) => {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => fn(...args), ms);
+      };
+    };
+
     const mobileQuery = window.matchMedia(
       `(max-width: ${MOBILE_BREAKPOINT - 1}px)`,
     );
@@ -53,7 +62,8 @@ export function useWhichDevice(): DeviceType {
       `(min-width: ${TABLET_BREAKPOINT}px)`,
     );
 
-    const handleChange = () => setDeviceType(getDeviceType());
+    // Debounced handler for resize/orientation events (150ms delay)
+    const handleChange = debounce(() => setDeviceType(getDeviceType()), 150);
 
     handleChange(); // Ensure correct initial value
 
