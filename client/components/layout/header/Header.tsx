@@ -212,6 +212,7 @@ export const Header = ({
             href="https://www.bleuprovencefinewines.com/"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('ui_header_click_shop_wine')}
             className={cn(
               buttonBase,
               "hidden sm-sm:flex text-sm md:text-base gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
