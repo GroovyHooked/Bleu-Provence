@@ -71,6 +71,7 @@ export default function OurStory() {
             className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-square"
             width={1200}
             height={1200}
+            fetchPriority="low"
             loading="lazy"
           />
         </Reveal>
