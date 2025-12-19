@@ -80,7 +80,7 @@ function postBuildTransformHtml(
           criticalPatterns.forEach((pattern) => {
             Object.values(manifest).forEach((entry: any) => {
               if (entry.file && entry.file.includes(pattern)) {
-                const preloadLink = `<link rel="modulepreload" href="/assets/${entry.file}" crossorigin>`;
+                const preloadLink = `<link rel="modulepreload" href="/${entry.file}" crossorigin>`;
                 if (!html.includes(preloadLink)) {
                   html = html.replace(/<\/head>/, `${preloadLink}\n</head>`);
                 }
