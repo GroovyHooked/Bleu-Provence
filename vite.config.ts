@@ -6,6 +6,7 @@ import { adapter, analyzer } from "vite-bundle-analyzer";
 import { VitePWA } from "vite-plugin-pwa";
 import compression from "vite-plugin-compression";
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
+import webfontDownload from "vite-plugin-webfont-dl";
 import preact from "@preact/preset-vite";
 import path from "path";
 import mdx from "@mdx-js/rollup";
@@ -29,7 +30,7 @@ function postBuildTransformHtml(
           // Add security policies for production
           const securityPolicies = `
               <!-- Security policies -->
-              <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is/ https://*.contentsquare.net 'unsafe-inline' blob:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is/ https://api-gateway.umami.dev/ https://*.contentsquare.net https://*.contentsquare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live https://*.contentsquare.net; upgrade-insecure-requests">
+              <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is/ https://*.contentsquare.net 'unsafe-inline' blob:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is/ https://api-gateway.umami.dev/ https://*.contentsquare.net https://*.contentsquare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live https://*.contentsquare.net; upgrade-insecure-requests">
               <meta name="referrer" content="strict-origin-when-cross-origin">
           `;
 
@@ -250,6 +251,9 @@ export default defineConfig(({ mode }) => ({
       algorithm: "gzip",
       ext: ".gz",
     }),
+    webfontDownload([
+      "https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Josefin+Sans:wght@700&family=Architects+Daughter&display=swap",
+    ]),
     dynamicLcpPlugin({
       configPath: "./lcp.config.json",
       manifestPath: "dist/.vite/manifest.json",

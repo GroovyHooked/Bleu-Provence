@@ -58,6 +58,7 @@
     "vite-plugin-compression": "^0.5.1",
     "vite-plugin-image-optimizer": "^2.0.2",
     "vite-plugin-pwa": "^1.2.0",
+    "vite-plugin-webfont-dl": "^3.11.1",
     "vitest": "^3.2.4"
   }
 }
