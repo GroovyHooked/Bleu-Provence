@@ -130,6 +130,19 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is/ https://*.contentsquare.net 'unsafe-inline' blob:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is/ https://api-gateway.umami.dev/ https://*.contentsquare.net https://*.contentsquare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live https://*.contentsquare.net; upgrade-insecure-requests"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }
