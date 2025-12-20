@@ -307,6 +307,7 @@ export default defineConfig(({ mode }) => ({
           },
         ],
       },
+      includeAssets: ['**/*.{png,jpg,jpeg,svg,webp,ico}'],
       workbox: {
         navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
       },
