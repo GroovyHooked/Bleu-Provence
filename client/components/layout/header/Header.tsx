@@ -185,6 +185,8 @@ export const Header = ({
                 )}
                 width={400}
                 height={200}
+                loading={!isOnPage.home ? "eager" : "lazy"}
+                fetchPriority={!isOnPage.home ? "high" : "low"}
               />
             )}
             <span className="sr-only">Home page</span>
