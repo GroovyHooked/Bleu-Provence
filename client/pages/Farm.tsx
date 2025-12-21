@@ -305,7 +305,7 @@ export default function Farm() {
             "@type": "Farm",
             name: "Bleu Provence Farm",
             description:
-              "65-acre organic farm in Corkscrew Swamp providing fresh produce for Bleu Provence restaurant using sustainable farming methods.",
+              "65-acre organic farm in Corkscrew Swamp providing fresh produce exclusively for Bleu Provence restaurant using sustainable farming methods.",
             address: {
               "@type": "PostalAddress",
               addressLocality: "Corkscrew Swamp",
@@ -314,24 +314,16 @@ export default function Farm() {
             },
             url: "https://bleuprovencenaples.com/farm",
             telephone: CONTACT_INFO.phoneFormatted,
-            hasOfferCatalog: {
-              "@type": "OfferCatalog",
-              name: "Farm Products",
-              itemListElement: (farmData.farmProducts ?? []).map((product) => ({
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Product",
-                  name: product?.name,
-                  description: `Organic ${product?.name.toLowerCase()} used in ${product?.uses.join(" and ")}`,
-                  aggregateRating: {
-                    "@type": "AggregateRating",
-                    ratingValue: "5",
-                    bestRating: "5",
-                    reviewCount: "100"
-                  }
-                },
-              })),
+            parentOrganization: {
+              "@type": "Restaurant",
+              name: "Bleu Provence",
+              url: "https://bleuprovencenaples.com"
             },
+            knowsAbout: (farmData.farmProducts ?? []).map((product) => ({
+              "@type": "Product",
+              name: product?.name,
+              description: `Fresh organic ${product?.name.toLowerCase()} ingredients used in ${product?.uses.join(" and ")} at Bleu Provence restaurant.`
+            })),
           }),
         }}
       />
