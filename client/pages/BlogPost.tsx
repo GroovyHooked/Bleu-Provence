@@ -1,4 +1,4 @@
-import { useState, useEffect } from "preact/hooks";
+import { useState, useEffect, useMemo } from "preact/hooks";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
+import { useJsonLd } from "@/hooks/useJsonLd";
 
 interface CommonPost {
   title: string;
@@ -84,6 +85,37 @@ export default function BlogPost() {
     description: meta?.excerpt || "Loading...",
     canonical: `/blog/${slug}`,
   });
+
+  const breadcrumbSchema = useMemo(() => {
+    if (!meta || !slug) return null;
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": window.location.origin
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "News & Events",
+          "item": `${window.location.origin}/blog`
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": meta.title,
+          "item": `${window.location.origin}/blog/${slug}`
+        }
+      ]
+    };
+  }, [meta, slug]);
+
+  useJsonLd(breadcrumbSchema);
 
   if (loading) {
     return (
