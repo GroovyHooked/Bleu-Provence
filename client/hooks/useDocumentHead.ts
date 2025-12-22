@@ -4,13 +4,14 @@ interface DocumentHeadOptions {
   title: string;
   description: string;
   canonical?: string;
+  jsonLd?: Record<string, any> | null;
 }
 
 /**
  * Custom hook to manage document metadata (title, description, canonical)
  * with automatic restoration when the component is removed
  */
-export function useDocumentHead({ title, description, canonical }: DocumentHeadOptions) {
+export function useDocumentHead({ title, description, canonical, jsonLd }: DocumentHeadOptions) {
   // Caching the ensureMeta function to avoid mounting it each time it is rendered
   const ensureMeta = useCallback((name: string) => {
     let element = document.querySelector<HTMLMetaElement>(
@@ -56,6 +57,24 @@ export function useDocumentHead({ title, description, canonical }: DocumentHeadO
     return { element, created, previousHref };
   }, []);
 
+  // Storing JSON-LD script data
+  const jsonLdData = useMemo(() => {
+    let element = document.querySelector('script[type="application/ld+json"]') as HTMLScriptElement | null;
+    let created = false;
+    let previousText: string | null = null;
+
+    if (!element) {
+      element = document.createElement("script") as HTMLScriptElement;
+      element.setAttribute("type", "application/ld+json");
+      document.head.appendChild(element);
+      created = true;
+    } else {
+      previousText = element.textContent || null;
+    }
+
+    return { element, created, previousText };
+  }, []);
+
   useEffect(() => {
     const previousTitle = document.title;
 
@@ -66,6 +85,15 @@ export function useDocumentHead({ title, description, canonical }: DocumentHeadO
     if (canonical !== undefined) {
       const absCanonical = canonical.startsWith('/') ? `${window.location.origin}${canonical}` : canonical;
       canonicalData.element.setAttribute("href", absCanonical);
+    }
+
+    // Setting JSON-LD
+    if (jsonLd !== undefined) {
+      if (jsonLd) {
+        jsonLdData.element.textContent = JSON.stringify(jsonLd);
+      } else {
+        jsonLdData.element.textContent = '';
+      }
     }
 
     return () => {
@@ -80,13 +108,21 @@ export function useDocumentHead({ title, description, canonical }: DocumentHeadO
         metaData.descriptionMeta.element.removeAttribute("content");
       }
 
-
       // Restoring canonical
       if (canonicalData.previousHref !== null) {
         canonicalData.element.setAttribute("href", canonicalData.previousHref);
       } else if (canonicalData.created) {
         canonicalData.element.remove();
       }
+
+      // Restoring JSON-LD
+      if (jsonLdData.previousText !== null) {
+        jsonLdData.element.textContent = jsonLdData.previousText;
+      } else if (jsonLdData.created) {
+        jsonLdData.element.remove();
+      } else {
+        jsonLdData.element.textContent = '';
+      }
     };
-  }, [title, description, metaData, canonical, canonicalData]);
+  }, [title, description, canonical, jsonLd, metaData, canonicalData, jsonLdData]);
 }

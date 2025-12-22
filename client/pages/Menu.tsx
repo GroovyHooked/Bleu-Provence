@@ -10,7 +10,6 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import menuData from "@/data/menu.json";
 import "@/menu-styles.css";
 import { useUmami } from "@/hooks/useUmami";
-import { useJsonLd } from "@/hooks/useJsonLd";
 import { generateMenuSchema } from "@/lib/menu-schema";
 
 // Memoized navigation component to prevent unnecessary re-renders
@@ -58,16 +57,17 @@ const MenuNavigation = memo(() => {
 export default function Menu() {
   const { isTopbarSliderVisible } = useTopbarSlider();
 
+  const menuSchema = useMemo(() => generateMenuSchema(menuData), []);
+
   useDocumentHead({
     title:
       "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
     description:
       "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
-    canonical: "/menu"
+    canonical: "/menu",
+    jsonLd: menuSchema
   });
 
-  const menuSchema = useMemo(() => generateMenuSchema(menuData), []);
-  useJsonLd(menuSchema);
 
   // Memoize sections to prevent re-rendering when isTopbarSliderVisible changes
   const memoizedSections = useMemo(() => {
