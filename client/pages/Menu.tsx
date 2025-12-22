@@ -67,7 +67,7 @@ export default function Menu() {
   });
 
   const menuSchema = useMemo(() => generateMenuSchema(menuData), []);
-  // useJsonLd(menuSchema);
+  useJsonLd(menuSchema);
 
   // Memoize sections to prevent re-rendering when isTopbarSliderVisible changes
   const memoizedSections = useMemo(() => {
@@ -88,7 +88,6 @@ export default function Menu() {
   }, [isTopbarSliderVisible]);
 
   return (
-    <>
     <PageLayout mainClassName="bg-brand-cream/70">
       <h1 className="sr-only">
         Menu Bleu Provence - Authentic French Cuisine in Naples, Florida
@@ -158,12 +157,5 @@ export default function Menu() {
       </section>
       <BackToTopButton />
     </PageLayout>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(menuSchema),
-      }}
-    />
-    </>
   );
 }
