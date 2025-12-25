@@ -1,0 +1,72 @@
+---
+title: "New Year’s Eve Specials"
+startDate: "2025-12-31T12:00:00"
+endDate: "2025-12-31T12:00:00"
+excerpt: "Celebrate New Year’s Eve at Bleu Provence in Naples, FL. Enjoy Chef Gaspard’s New Year’s Eve Culinary Celebration & award-winning wine list. Reserve your table today!"
+image: "/images/blog/wine-nye.webp"
+fallbackImg: "/images/blog/wine-nye.jpg"
+author: "Bleu Provence Team"
+link: "#reservation"
+class: "50% 70%"
+active: true
+---
+
+import { Link } from "react-router-dom";
+import { SquareArrowOutUpRight } from 'lucide-react';
+import { ImageOptimized } from "@/components/ui/ImageOptimized";
+import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
+
+<div className="relative flex justify-center items-center -mt-8 xs-sm:-mt-2">
+<ImageOptimized src="/images/blog/open-the-champagne-bottle.webp" width={300} height={300} alt="New Year’s Eve Specials" title="New Year Fruits Celebration" className="md:absolute object-cover" style={{ top: "-100px", right: "-25px",  width: "154px", height: "154px" }}/>
+</div>
+<h2 className="text-2xl md:text-3xl text-brand-navy mt-8 md:mt-0 mb-8 font-display">Chef Gaspard’s New Year’s Eve Culinary Celebration</h2>
+
+<p className="text-brand-navy/80 leading-relaxed mb-12 text-base">As the year draws to a close, Bleu Provence invites you to welcome the New Year with grace, flavor, and Champagne sparkle.&nbsp;For this most elegant evening,&nbsp;Chef&nbsp;Gaspard&nbsp;has created an exclusive selection of&nbsp;New Year’s Eve Specials,&nbsp;an ode to&nbsp;Provençal artistry&nbsp;and&nbsp;seasonal excellence.&nbsp;Designed to accompany our&nbsp;regular à la carte menu,&nbsp;each dish reflects our&nbsp;commitment to refinement, indulgence,&nbsp;and the joy of celebrating life’s most memorable moments around the table.</p>
+
+<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Appetizer</h2>
+
+<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Hand-Cut Wagyu Tartare</h3>
+<p className="text-center text-brand-navy leading-relaxed">Topped with Ossetra caviar, capers, green onions, shallots, Parmesan, a hint of Tabasco, and served with crisp toast point.</p>
+<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$48.99</p>
+
+<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Japanese Pan-Sautéed Hokkaido Scallops</h3>
+<p className="text-center text-brand-navy leading-relaxed">Served with a sea urchin sauce, parsnip mousseline, finger lime, and a garnish of garden flowers.</p>
+<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$35.99</p>
+
+<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Main Course</h2>
+
+<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Wild Whole Dover Sole, Meunière Style</h3>
+<p className="text-center text-brand-navy leading-relaxed">Cooked in a creamy lemon–caper sauce, topped with shaved bottarga, served with velvety potato purée, and steamed asparagus.</p>
+<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$88.99</p>
+
+<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Australian Wagyu Tournedos Rossini</h3>
+<p className="text-center text-brand-navy leading-relaxed">Topped with foie gras on toasted brioche, finished with a rich black truffle Madeira jus, served with a gratinated celery gratin.</p>
+<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$92.99</p>
+
+<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Dessert</h2>
+
+<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Baked Alaska</h3>
+<p className="text-center text-brand-navy leading-relaxed">Lemon custard and strawberry ice cream encased in a delicate meringue, flambéed tableside with Grand Marnier.</p>
+<p className="text-center text-brand-navy font-bold mb-10 leading-relaxed">$28.99</p>
+
+<h2 className="text-2xl font-bold text-brand-navy font-display mb-6">A Sophisticated Celebration of New Beginnings</h2>
+<p className="text-brand-navy/80 leading-relaxed mb-8 text-base max-w-2xl">Nestled in the timeless atmosphere of our elegant French bistro, Bleu Provence invites you to bid farewell to 2025 and embrace the promise of a new year in true Provençal style.&nbsp;Let&nbsp;Chef&nbsp;Gaspard’s&nbsp;creations and our award-winning wine selection&nbsp;set the tone for an evening of elegance, delight, and joie de vivre.</p>
+
+<p className="text-brand-navy/80 leading-relaxed mb-8 text-base max-w-2xl">As always, our pricing reflects our dedication to sourcing the finest seasonal and artisanal ingredients, confirmed upon final preparation of the evening’s offerings.</p>
+
+<h2 className="text-xl font-bold text-brand-navy font-display mb-4">Reserve Your New Year’s Eve Celebration in Naples</h2>
+
+<p className="text-brand-navy/80 leading-relaxed mb-8 text-base max-w-2xl">New Year’s Eve at Bleu Provence is one of the most anticipated evenings of the year.&nbsp;We invite you to&nbsp;reserve your table early&nbsp;and celebrate the arrival of 2026&nbsp;with exquisite cuisine, exceptional wines, and the warmth of Provençal hospitality.</p>
+
+<p className="text-sm opacity-75 mt-4">Bleu Provence – Naples, Florida</p>
+
+<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+<a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+    Book a Table
+    <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
+</a>
+<Link to="/menu" className={buttonPrimary}>
+    Check Our Menu
+</Link>
+</div>
