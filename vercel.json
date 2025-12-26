@@ -11,6 +11,21 @@
       "permanent": true
     },
     {
+      "source": "/wine-club",
+      "destination": "/#wine",
+      "permanent": true
+    },
+    {
+      "source": "/mothers-day",
+      "destination": "/blog",
+      "permanent": true
+    },
+     {
+      "source": "/valentines-day",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/#our-story",
       "permanent": true
