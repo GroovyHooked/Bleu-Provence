@@ -200,17 +200,10 @@
       "subtitle": "GRILLED & SAUTÉED MEATS",
       "items": [
         {
-          "name": "Wagyu New York Strip Steak (12oz)",
-          "nameFr": "Contre-filet de Bœuf Wagyu Servi avec un Gratin Dauphinois à la truffe, Asperges grillées et Sauce aux morilles",
-          "description": "Served with Truffle Gratin Dauphinois, Grilled Asparagus and Morels Mushrooms Sauce",
-          "price": "$68.99",
-          "glutenFree": true
-        },
-        {
           "name": "Creekstone Farm Filet Mignon (7oz)",
           "nameFr": "Filet Mignon de la Ferme Creekstone Accompli de Pommes de Terre Fingerling Écrasées à l’Ail, Épinards Sautéés et Sauce au Poivre Vert",
           "description": "Served with Smashed Garlic Fingerling Potatoes, Sautéed Spinach, Green Peppercorn Sauce",
-          "price": "$55.99",
+          "price": "$56.99",
           "glutenFree": true
         },
         {
