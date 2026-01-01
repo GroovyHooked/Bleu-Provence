@@ -309,7 +309,52 @@ export default defineConfig(({ mode }) => ({
       },
       includeAssets: ['**/*.{png,jpg,jpeg,svg,webp,ico}'],
       workbox: {
+        // Forces the new SW to take control immediately
+        skipWaiting: true,
+        clientsClaim: true,
         navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
+        // Do not cache default navigation
+        navigateFallback: null,
+        // Cache optimization strategy per resource type
+        runtimeCaching: [
+          {
+            // Pages HTML: Network-first (always search for the latest version)
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'pages-cache',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60, // 1 heure max
+              },
+              networkTimeoutSeconds: 3,
+            },
+          },
+          {
+            // Assets JS/CSS with hash: Cache-first (immutable)
+            urlPattern: /\/assets\/.*\.(js|css)$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'assets-cache',
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
+              },
+            },
+          },
+          {
+            // Images: Stale-while-revalidate (fast but checks in the background)
+            urlPattern: /\.(png|jpg|jpeg|svg|webp|ico)$/,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'images-cache',
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+              },
+            },
+          },
+        ],
       },
     }),
   ],
