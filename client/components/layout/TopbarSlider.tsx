@@ -33,6 +33,7 @@ export const TopbarSlider = ({
     {text: "New Menu Available - Try our seasonal dishes", href: "/menu"},
     {text: "Discover our New Year's Eve Specials", href: "/blog/new-years-eve-specials"},
     {text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour"},
+    {text: "Bleu Provence will be closed on January 3rd"},
   ];
 
   useEffect(() => {
