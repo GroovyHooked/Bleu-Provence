@@ -5,6 +5,8 @@ import { buttonSecondary } from "@/constants/buttonStyles";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { WINE_LIST_LINK } from "@/constants/contact";
+import finewinesLogo from "@/assets/images/home/finewines_logo.png";
+import finewinesLogoWebp from "@/assets/images/home/finewines_logo.webp";
 import jacquesAndWineImage from "@/assets/images/home/Jacques.jpg";
 import jacquesAndWineImageWebp from "@/assets/images/home/Jacques.webp";
 import { useUmami } from "@/hooks/useUmami";
@@ -26,9 +28,16 @@ export default function WineSection() {
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 md:grid-cols-2 md:px-8 md:gap-20">
           <Reveal className="flex flex-col justify-around space-y-6 h-full order-1 md:order-2">
-            <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90">
-              Our Wine Cellar
-            </p>
+            <ImageOptimized
+              src={finewinesLogoWebp}
+              fallbackSrc={finewinesLogo}
+              alt="Bleu Provence Fine Wines logo"
+              title="Bleu Provence Fine Wines"
+              className="-mt-14 md:-mb-10 mx-auto md:scale-[0.7]"
+              width={396}
+              height={204}
+              loading="lazy"
+            />
             <h2 className="text-3xl md:text-4xl font-light">
               Our <strong className="font-extrabold">passion</strong> for{" "}
               <strong className="font-extrabold">wine</strong> honors{" "}
