@@ -39,6 +39,10 @@ export const TopbarSlider = ({
       text: "Uncover Bleu Provence’s Tapenade Recipe",
       href: "/blog/artisanal-black-olive-provencal-tapenade",
     },
+    {
+      text: "Clément Cariot's Sparkling Wine Secrets",
+      href: "/blog/unique-sparkling-wines",
+    },
   ];
 
   useEffect(() => {
