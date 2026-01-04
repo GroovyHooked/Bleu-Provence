@@ -26,9 +26,9 @@ export default function Hero() {
     >
       <div className="absolute inset-0">
         <ImageOptimized
-          src={heroImageWebp1024} // Passe la version WebP par défaut (pour la première <source>)
+          src={heroImageWebp1024}
           srcSet={`${heroImageWebp480} 480w, ${heroImageWebp768} 768w, ${heroImageWebp1024} 1024w, ${heroImageWebp1440} 1440w, ${heroImageWebp1920} 1920w, ${heroImageWebp} 2500w`}
-          fallbackSrc={heroImage1024} // Passe la version JPG par défaut (pour l'<img> de repli)
+          fallbackSrc={heroImage1024}
           srcSetFallback={`${heroImage480} 480w, ${heroImage768} 768w, ${heroImage1024} 1024w, ${heroImage1440} 1440w, ${heroImage1920} 1920w, ${heroImage} 2500w`}
           alt="Elegant dining room at Bleu Provence with warm lighting"
           title="Bouillabaisse at Bleu Provence"
