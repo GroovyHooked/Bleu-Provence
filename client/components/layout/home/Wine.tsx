@@ -1,4 +1,4 @@
-import { Sparkles, SquareArrowOutUpRight, Wine } from "lucide-react";
+import { Sparkles, Wine } from "lucide-react";
 import { useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { buttonSecondary } from "@/constants/buttonStyles";
@@ -38,16 +38,26 @@ export default function WineSection() {
             <p className="text-base leading-relaxed text-brand-cream/80">
               Our wine list features over{" "}
               <strong className="text-brand-cream">3,000</strong>
-              <strong className="text-brand-cream"> carefully selected references</strong>. A tribute to
+              <strong className="text-brand-cream">
+                {" "}
+                carefully selected references
+              </strong>
+              . A tribute to
               <strong className="text-brand-cream"> artisan winemakers</strong>,
               devoted to their craft and their land.{" "}
-              <strong className="text-brand-cream">Authentic terroir wines</strong>, chosen to
-              <strong className="text-brand-cream"> elevate every dish and every moment</strong>.
+              <strong className="text-brand-cream">
+                Authentic terroir wines
+              </strong>
+              , chosen to
+              <strong className="text-brand-cream">
+                {" "}
+                elevate every dish and every moment
+              </strong>
+              .
             </p>
             <div className="flex flex-col lg:flex-row gap-4 mt-6 items-center justify-center md-lg:justify-between">
               <a
                 href={WINE_LIST_LINK}
-                target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("ui_home_click_check_wine_list")}
                 className={cn(
@@ -56,14 +66,9 @@ export default function WineSection() {
                 )}
               >
                 <p className="text-nowrap">Check Our Wine List</p>
-                <SquareArrowOutUpRight
-                  className="h-4 w-4 mt-1"
-                  aria-hidden="true"
-                />
               </a>
               <a
                 href="https://www.bleuprovencefinewines.com/"
-                target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("ui_home_click_shop_wine_online")}
                 className={cn(
@@ -72,11 +77,6 @@ export default function WineSection() {
                 )}
               >
                 <p className="text-nowrap">Shop Wine Online</p>
-
-                <SquareArrowOutUpRight
-                  className="h-4 w-4 mt-1"
-                  aria-hidden="true"
-                />
               </a>
             </div>
             <div className="grid gap-6 sm:grid-cols-2">
@@ -145,4 +145,4 @@ export default function WineSection() {
       </div>
     </section>
   );
-};
+}

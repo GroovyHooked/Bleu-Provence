@@ -1,10 +1,4 @@
-import {
-  Clock,
-  Gift,
-  MapPin,
-  Sparkles,
-  SquareArrowOutUpRight,
-} from "lucide-react";
+import { Clock, Gift, MapPin, Sparkles } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -35,7 +29,7 @@ export default function GiftCard() {
     title: "Bleu Provence | Gift Card",
     description:
       "Bleu Provence gift card capture the spirit of Provence with flexible digital and physical options for every celebration.",
-    canonical: "/gift-card"
+    canonical: "/gift-card",
   });
 
   return (
@@ -115,10 +109,11 @@ export default function GiftCard() {
                 <Reveal className="flex flex-col items-center justify-center gap-3 sm:flex-row md:flex-col order-1 md:order-2">
                   <a
                     href="https://www.toasttab.com/bleu-provence/giftcards"
-                    target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
-                      trackEvent('giftcard_click_purchase', { path: window.location.pathname });
+                      trackEvent("giftcard_click_purchase", {
+                        path: window.location.pathname,
+                      });
                     }}
                     className={cn(
                       buttonPrimary,
@@ -126,17 +121,14 @@ export default function GiftCard() {
                     )}
                   >
                     Purchase Digital Gift Card Now
-                    <SquareArrowOutUpRight
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
                   </a>
                   <a
                     href="https://www.toasttab.com/bleu-provence/findcard"
-                    target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
-                      trackEvent('giftcard_click_balance_check', { path: window.location.pathname });
+                      trackEvent("giftcard_click_balance_check", {
+                        path: window.location.pathname,
+                      });
                     }}
                     className={cn(
                       buttonSecondary,
@@ -144,10 +136,6 @@ export default function GiftCard() {
                     )}
                   >
                     Check Balance / Add Funds
-                    <SquareArrowOutUpRight
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
                   </a>
                 </Reveal>
               </div>

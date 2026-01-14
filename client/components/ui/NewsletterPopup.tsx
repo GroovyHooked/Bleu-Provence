@@ -62,9 +62,12 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
             <div className="mt-8">
               <a
                 href={CONSTANT_CONTACT_LINK}
-                target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent("ui_newsletter_popup_subscribe_click", { href: CONSTANT_CONTACT_LINK })}
+                onClick={() =>
+                  trackEvent("ui_newsletter_popup_subscribe_click", {
+                    href: CONSTANT_CONTACT_LINK,
+                  })
+                }
                 className="block w-full bg-brand-header text-white text-center font-semibold text-lg py-4 px-8 rounded-xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 transform"
               >
                 Sign up for free

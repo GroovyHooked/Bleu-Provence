@@ -1,6 +1,6 @@
 import { useEffect, useCallback } from "preact/hooks";
 import { useLocation, useNavigate, Link } from "react-router-dom";
-import { SquareArrowOutUpRight } from "lucide-react";
+
 import { Navigation } from "./Navigation";
 import { cn } from "@/lib/utils";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -34,12 +34,16 @@ export const Header = ({
   };
 
   const isHeaderLogoWhite = () => {
-    if ((isOnPage.giftcard || isOnPage.spaces || isOnPage.farm) && !isScrolled && isMenuOpen) {
+    if (
+      (isOnPage.giftcard || isOnPage.spaces || isOnPage.farm) &&
+      !isScrolled &&
+      isMenuOpen
+    ) {
       return false;
     }
-     if (isOnPage.blog && !isScrolled && !isOnPage.notfound) {
-       return false;
-     }
+    if (isOnPage.blog && !isScrolled && !isOnPage.notfound) {
+      return false;
+    }
     if (!isOnPage.menu && !isScrolled && !isOnPage.notfound) {
       return true;
     }
@@ -65,21 +69,24 @@ export const Header = ({
     tryScroll(15);
   }, []);
 
-  const handleNav = useCallback((href: string) => {
-    if (href.includes("#")) {
-      const sectionId = href.split("#")[1];
+  const handleNav = useCallback(
+    (href: string) => {
+      if (href.includes("#")) {
+        const sectionId = href.split("#")[1];
 
-      if (pathname !== "/") {
-        localStorage.setItem("scrollToSection", sectionId);
-        navigate("/");
-        return;
+        if (pathname !== "/") {
+          localStorage.setItem("scrollToSection", sectionId);
+          navigate("/");
+          return;
+        }
+
+        scrollToId(sectionId);
+      } else {
+        navigate(href);
       }
-
-      scrollToId(sectionId);
-    } else {
-      navigate(href);
-    }
-  }, [pathname, navigate, scrollToId]);
+    },
+    [pathname, navigate, scrollToId],
+  );
 
   useEffect(() => {
     // Check if we have a stored section to scroll to (from another page)
@@ -105,7 +112,6 @@ export const Header = ({
     }
   }, [hash, pathname]); // Dépendances : hash et pathname pour réagir aux changements de route
 
-
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.body.classList.toggle("overflow-hidden", isMenuOpen);
@@ -114,7 +120,10 @@ export const Header = ({
     };
   }, [isMenuOpen]);
 
-  const toggleMenu = useCallback(() => setIsMenuOpen((prev) => !prev), [setIsMenuOpen]);
+  const toggleMenu = useCallback(
+    () => setIsMenuOpen((prev) => !prev),
+    [setIsMenuOpen],
+  );
   const closeMenu = useCallback(() => setIsMenuOpen(false), [setIsMenuOpen]);
 
   return (
@@ -127,7 +136,8 @@ export const Header = ({
             ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
             : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
         isTopbarSliderVisible && "mt-10",
-        (isOnPage.menu || isOnPage.blog || isOnPage.notfound)  && "bg-brand-header",
+        (isOnPage.menu || isOnPage.blog || isOnPage.notfound) &&
+          "bg-brand-header",
         isOnPage.giftcard &&
           !isScrolled &&
           "border-b-[0.5px] border-brand-gold",
@@ -168,7 +178,7 @@ export const Header = ({
               } else {
                 scrollToId("home");
               }
-              trackEvent('ui_header_click_logo');
+              trackEvent("ui_header_click_logo");
             }}
             className="font-[900] font-display text-xl xs:text-2xl tracking-wide "
             aria-label="Back to home page"
@@ -181,7 +191,8 @@ export const Header = ({
                 title="Bleu Provence Logo"
                 className={cn(
                   "h-8 xs-xs:h-10 md:h-12 w-auto md:-translate-y-1",
-                  isHeaderLogoWhite() && "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100",
+                  isHeaderLogoWhite() &&
+                    "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100",
                 )}
                 width={400}
                 height={200}
@@ -196,7 +207,6 @@ export const Header = ({
         <div className="flex items-center gap-2 lg:gap-3">
           <a
             href={RESY_LINK}
-            target="_blank"
             rel="noopener noreferrer"
             className={cn(
               buttonBase,
@@ -204,34 +214,24 @@ export const Header = ({
             )}
           >
             Book a Table
-            <SquareArrowOutUpRight
-              className="h-3 w-3 mt-0.5"
-              aria-hidden="true"
-            />
           </a>
 
           <a
             href="https://www.bleuprovencefinewines.com/"
-            target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('ui_header_click_shop_wine')}
+            onClick={() => trackEvent("ui_header_click_shop_wine")}
             className={cn(
               buttonBase,
               "hidden sm-sm:flex text-sm md:text-base gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
             )}
           >
             Shop Wine
-            <SquareArrowOutUpRight
-              className="h-3 w-3 mt-0.5"
-              aria-hidden="true"
-            />
           </a>
           {pathname !== "/giftcard" && (
             <a
               href="https://www.toasttab.com/bleu-provence/giftcards"
-              target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('ui_header_click_giftcard')}
+              onClick={() => trackEvent("ui_header_click_giftcard")}
               className={cn(
                 buttonBase,
                 "text-xs xs-xs:text-sm md:text-base hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
@@ -245,10 +245,6 @@ export const Header = ({
               )}
             >
               Gift Card
-              <SquareArrowOutUpRight
-                className="h-3 w-3 mt-0.5"
-                aria-hidden="true"
-              />
             </a>
           )}
         </div>

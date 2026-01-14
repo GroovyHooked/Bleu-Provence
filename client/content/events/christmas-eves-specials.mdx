@@ -12,7 +12,6 @@ active: true
 ---
 
 import { Link } from "react-router-dom";
-import { SquareArrowOutUpRight } from 'lucide-react';
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { RESY_LINK } from "@/constants/contact";
@@ -62,9 +61,8 @@ import { RESY_LINK } from "@/constants/contact";
 <p className="text-sm opacity-75 mt-4">Bleu Provence – Naples, Florida</p>
 
 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+<a href={RESY_LINK} rel="noopener noreferrer" className={buttonPrimary}>
     Book a Table
-    <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
 </a>
 <Link to="/menu" className={buttonPrimary}>
     Check Our Menu

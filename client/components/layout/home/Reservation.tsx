@@ -1,11 +1,4 @@
-import {
-  SquareArrowOutUpRight,
-  CircleParking,
-  MapPin,
-  Clock,
-  Phone,
-  Mail,
-} from "lucide-react";
+import { CircleParking, MapPin, Clock, Phone, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
@@ -33,23 +26,19 @@ export default function Reservation() {
         <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href={RESY_LINK}
-            target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('home_reservation_click_book_table')}
+            onClick={() => trackEvent("home_reservation_click_book_table")}
             className={buttonPrimary}
           >
             Book a Table
-            <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href={WINE_LIST_LINK}
-            target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('home_reservation_click_wines_list')}
+            onClick={() => trackEvent("home_reservation_click_wines_list")}
             className={cn(buttonSecondary, "text-brand-navy border-brand-gold")}
           >
             Explore Our Wines
-            <SquareArrowOutUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </Reveal>
         <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">
@@ -60,9 +49,8 @@ export default function Reservation() {
             <a
               className="flex items-start gap-2 text-sm text-brand-navy/80"
               href={CONTACT_INFO.location.mapLink}
-              target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('home_reservation_click_contact_map')}
+              onClick={() => trackEvent("home_reservation_click_contact_map")}
             >
               <MapPin
                 className="mt-1 h-5 w-5 flex-shrink-0 text-brand-gold"
@@ -100,7 +88,7 @@ export default function Reservation() {
             <a
               href={`tel:${CONTACT_INFO.phoneRaw}`}
               className="flex items-center gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
-              onClick={() => trackEvent('home_reservation_click_contact_phone')}
+              onClick={() => trackEvent("home_reservation_click_contact_phone")}
             >
               <Phone className="h-5 w-5 text-brand-gold" aria-hidden="true" />{" "}
               {CONTACT_INFO.phoneFormatted}
@@ -108,7 +96,7 @@ export default function Reservation() {
             <a
               href="mailto:bleuprovencenaples@hotmail.com"
               className="flex items-start gap-2 text-sm text-brand-navy/80 transition hover:text-brand-gold"
-              onClick={() => trackEvent('home_reservation_click_contact_email')}
+              onClick={() => trackEvent("home_reservation_click_contact_email")}
             >
               <Mail
                 className="h-5 w-5 flex-shrink-0 text-brand-gold"
@@ -121,4 +109,4 @@ export default function Reservation() {
       </div>
     </section>
   );
-};
+}

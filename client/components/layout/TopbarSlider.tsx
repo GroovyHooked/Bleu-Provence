@@ -4,7 +4,6 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUmami } from "@/hooks/useUmami";
 
-
 interface TopbarSliderProps {
   isScrolled: boolean;
   isTopbarSliderVisible: boolean;
@@ -69,15 +68,19 @@ export const TopbarSlider = ({
           {slides.map((slide, index) => (
             <div key={index} className="flex-shrink-0 w-full text-center px-4">
               {!slide.href ? (
-                <span className="text-sm font-800 font-josefin">{slide.text}</span>
+                <span className="text-sm font-800 font-josefin">
+                  {slide.text}
+                </span>
               ) : slide.external ? (
                 <a
                   href={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
-                    trackEvent('ui_topbar_click_slide', { text: slide.text, href: slide.href });
+                    trackEvent("ui_topbar_click_slide", {
+                      text: slide.text,
+                      href: slide.href,
+                    });
                   }}
-                  target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
                 >
@@ -88,7 +91,10 @@ export const TopbarSlider = ({
                   to={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
-                    trackEvent('ui_topbar_click_slide', { text: slide.text, href: slide.href });
+                    trackEvent("ui_topbar_click_slide", {
+                      text: slide.text,
+                      href: slide.href,
+                    });
                   }}
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
                 >
@@ -102,7 +108,7 @@ export const TopbarSlider = ({
       <div
         className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
         onClick={() => {
-          trackEvent('ui_topbar_click_close');
+          trackEvent("ui_topbar_click_close");
           setIsTopbarSliderVisible(false);
         }}
       >
