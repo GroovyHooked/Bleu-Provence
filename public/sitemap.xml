@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet</loc>
-    <lastmod>2025-10-12</lastmod>
+    <lastmod>2026-01-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -81,6 +81,12 @@
   <url>
     <loc>https://www.bleuprovencenaples.com/blog/happy-hour</loc>
     <lastmod>2025-10-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bleuprovencenaples.com/blog/unique-sparkling-wines</loc>
+    <lastmod>2025-31-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
