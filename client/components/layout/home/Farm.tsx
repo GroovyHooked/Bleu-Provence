@@ -83,7 +83,7 @@ export default function Farm() {
                 onClick={() => trackEvent('home_farm_click_cta')}
                 className={cn(
                   buttonSecondary,
-                  "text-brand-navy border-brand-gold",
+                  "text-brand-navy border-brand-navy hover:text-brand-cream hover:bg-brand-navy",
                 )}
               >
                 Explore Our Farm
