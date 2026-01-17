@@ -1,6 +1,6 @@
 import { useMemo, memo } from "preact/compat";
 import { Link } from "react-router-dom";
-import { SquareArrowOutUpRight, Utensils } from "lucide-react";
+import { Utensils } from "lucide-react";
 import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
@@ -36,16 +36,11 @@ const MenuNavigation = memo(() => {
           <a
             key={section.id}
             href={section.href}
-            target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('ui_menu_click_book_table')}
+            onClick={() => trackEvent("ui_menu_click_book_table")}
             className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
           >
             {section.name}
-            <SquareArrowOutUpRight
-              className="h-3 w-3 mt-[3px]"
-              aria-hidden="true"
-            />
           </a>
         ),
       )}
@@ -65,9 +60,8 @@ export default function Menu() {
     description:
       "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
     canonical: "/menu",
-    jsonLd: menuSchema
+    jsonLd: menuSchema,
   });
-
 
   // Memoize sections to prevent re-rendering when isTopbarSliderVisible changes
   const memoizedSections = useMemo(() => {

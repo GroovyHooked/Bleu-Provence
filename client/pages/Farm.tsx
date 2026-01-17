@@ -1,11 +1,6 @@
 import { useMemo } from "preact/hooks";
 import { Link } from "react-router-dom";
-import {
-  CircleParking,
-  MapPin,
-  Phone,
-  SquareArrowOutUpRight,
-} from "lucide-react";
+import { CircleParking, MapPin, Phone } from "lucide-react";
 import { CONTACT_INFO, RESY_LINK } from "@/constants/contact";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -47,20 +42,14 @@ export default function Farm() {
     title: "Our Farm | Bleu Provence | Sustainable Agriculture",
     description:
       "Discover our 10-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
-    canonical: "/farm"
+    canonical: "/farm",
   });
 
-  const backgroundStyle =
-    useMemo<BackgroundStyle>(
-      () =>
-        background(
-          !deviceType.isMobile,
-          vegetablesWebp,
-          vegetables,
-          deviceType,
-        ),
-      [deviceType, vegetablesWebp, vegetables],
-    );
+  const backgroundStyle = useMemo<BackgroundStyle>(
+    () =>
+      background(!deviceType.isMobile, vegetablesWebp, vegetables, deviceType),
+    [deviceType, vegetablesWebp, vegetables],
+  );
 
   return (
     <>
@@ -71,21 +60,21 @@ export default function Farm() {
           className="scroll-mt-[75px] relative flex min-h-[100vh] items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
         >
           <div className="absolute inset-0">
-              <ImageOptimized
-                src={cariotFamilyWebp1024} // Passe la version WebP par défaut (pour la première <source>)
-                srcSet={`${cariotFamilyWebp480} 480w, ${cariotFamilyWebp768} 768w, ${cariotFamilyWebp1024} 1024w, ${cariotFamilyWebp1440} 1440w, ${cariotFamilyWebp1920} 1920w, ${cariotFamilyWebp} 2500w`}
-                fallbackSrc={cariotFamily1024} // Passe la version JPG par défaut (pour l'<img> de repli)
-                srcSetFallback={`${cariotFamily480} 480w, ${cariotFamily768} 768w, ${cariotFamily1024} 1024w, ${cariotFamily1440} 1440w, ${cariotFamily1920} 1920w, ${cariotFamily} 2500w`}
-                alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
-                title="Sanctuary Organic Farm Landscape"
-                className="h-full w-full object-cover"
-                loading="eager"
-                decoding="async"
-                sizes="100vw"
-                width={2500}
-                height={1667}
-                fetchPriority="high"
-              />
+            <ImageOptimized
+              src={cariotFamilyWebp1024} // Passe la version WebP par défaut (pour la première <source>)
+              srcSet={`${cariotFamilyWebp480} 480w, ${cariotFamilyWebp768} 768w, ${cariotFamilyWebp1024} 1024w, ${cariotFamilyWebp1440} 1440w, ${cariotFamilyWebp1920} 1920w, ${cariotFamilyWebp} 2500w`}
+              fallbackSrc={cariotFamily1024} // Passe la version JPG par défaut (pour l'<img> de repli)
+              srcSetFallback={`${cariotFamily480} 480w, ${cariotFamily768} 768w, ${cariotFamily1024} 1024w, ${cariotFamily1440} 1440w, ${cariotFamily1920} 1920w, ${cariotFamily} 2500w`}
+              alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
+              title="Sanctuary Organic Farm Landscape"
+              className="h-full w-full object-cover"
+              loading="eager"
+              decoding="async"
+              sizes="100vw"
+              width={2500}
+              height={1667}
+              fetchPriority="high"
+            />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
           </div>
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
@@ -249,24 +238,23 @@ export default function Farm() {
               </p>
             </Reveal>
             <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link to="/menu" className={buttonPrimary} onClick={() => trackEvent('farm_click_view_menu')}>
+              <Link
+                to="/menu"
+                className={buttonPrimary}
+                onClick={() => trackEvent("farm_click_view_menu")}
+              >
                 View Our Menu
               </Link>
               <a
                 href={RESY_LINK}
-                target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('farm_click_book_table')}
+                onClick={() => trackEvent("farm_click_book_table")}
                 className={cn(
                   buttonSecondary,
                   "text-brand-navy border-brand-gold",
                 )}
               >
                 Make a Reservation
-                <SquareArrowOutUpRight
-                  className="h-3 w-3 mt-0.5"
-                  aria-hidden="true"
-                />
               </a>
             </Reveal>
             <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">
@@ -317,12 +305,12 @@ export default function Farm() {
             parentOrganization: {
               "@type": "Restaurant",
               name: "Bleu Provence",
-              url: "https://bleuprovencenaples.com"
+              url: "https://bleuprovencenaples.com",
             },
             knowsAbout: (farmData.farmProducts ?? []).map((product) => ({
               "@type": "Product",
               name: product?.name,
-              description: `Fresh organic ${product?.name.toLowerCase()} ingredients used in ${product?.uses.join(" and ")} at Bleu Provence restaurant.`
+              description: `Fresh organic ${product?.name.toLowerCase()} ingredients used in ${product?.uses.join(" and ")} at Bleu Provence restaurant.`,
             })),
           }),
         }}

@@ -15,11 +15,13 @@ export const Footer = () => {
   const { prefetchRoute } = usePrefetch();
   const { trackEvent } = useUmami();
 
-  const { isAppleSafari,
+  const {
+    isAppleSafari,
     isStandalone,
     isFirefoxDesktop,
     isBraveDesktop,
-    isInAppBrowser, } = useWhichBrowser();
+    isInAppBrowser,
+  } = useWhichBrowser();
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showIOSModal, setShowIOSModal] = useState(false);
 
@@ -38,14 +40,14 @@ export const Footer = () => {
 
   const installPWA = async () => {
     trackEvent("ui_footer_pwa_install_click");
-    
+
     if (isAppleSafari) {
       setShowIOSModal(true);
       return;
     }
 
     if (!deferredPrompt) {
-       console.log("DEBUG: No deferred prompt");
+      console.log("DEBUG: No deferred prompt");
       return;
     }
 
@@ -70,87 +72,88 @@ export const Footer = () => {
     return routeMap[href] || null;
   };
 
-
   return (
     <footer className="bg-brand-navy text-brand-cream min-h-[400px] md:min-h-[300px]">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-11">
           {/* Brand Section */}
           <div className="col-span-1 lg:col-span-3">
-          <div className="flex flex-col justify-between h-44 md:h-full">
-            <div className="space-y-4">
-            <p className="font-display text-2xl tracking-wide">Bleu Provence</p>
-            <p className="text-sm text-brand-cream/80">
-              Cariot Family · Since 1999
-            </p>
-              <div className="flex space-x-4">
-                <a
-                  href="https://www.facebook.com/bleuprovencenaples"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-brand-gold transition-colors"
-                  aria-label="Facebook"
-                  onClick={() =>
-                    trackEvent("ui_footer_click_social", {
-                      platform: "Facebook",
-                    })
-                  }
-                >
-                  <Facebook className="h-6 w-6" />
-                </a>
-                <a
-                  href="https://www.instagram.com/bleuprovencenaples"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-brand-gold transition-colors"
-                  aria-label="Instagram"
-                  onClick={() =>
-                    trackEvent("ui_footer_click_social", {
-                      platform: "Instagram",
-                    })
-                  }
-                >
-                  <Instagram className="h-6 w-6" />
-                </a>
-                <a
-                  href="https://x.com/BleuProvenceUS"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-brand-gold transition-colors"
-                  aria-label="X (Twitter)"
-                  onClick={() =>
-                    trackEvent("ui_footer_click_social", { platform: "X" })
-                  }
-                >
-                  <XLogo className="h-6 w-6" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-brand-gold transition-colors"
-                  aria-label="Linkedin"
-                  onClick={() =>
-                    trackEvent("ui_footer_click_social", {
-                      platform: "Linkedin",
-                    })
-                  }
-                >
-                  <Linkedin className="h-[25px] w-[25px]" />
-                </a>
-              </div>
+            <div className="flex flex-col justify-between h-44 md:h-full">
+              <div className="space-y-4">
+                <p className="font-display text-2xl tracking-wide">
+                  Bleu Provence
+                </p>
+                <p className="text-sm text-brand-cream/80">
+                  Cariot Family · Since 1999
+                </p>
+                <div className="flex space-x-4">
+                  <a
+                    href="https://www.facebook.com/bleuprovencenaples"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-brand-gold transition-colors"
+                    aria-label="Visit our Facebook page (external site)"
+                    onClick={() =>
+                      trackEvent("ui_footer_click_social", {
+                        platform: "Facebook",
+                      })
+                    }
+                  >
+                    <Facebook className="h-6 w-6" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/bleuprovencenaples"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-brand-gold transition-colors"
+                    aria-label="Visit our Instagram page (external site)"
+                    onClick={() =>
+                      trackEvent("ui_footer_click_social", {
+                        platform: "Instagram",
+                      })
+                    }
+                  >
+                    <Instagram className="h-6 w-6" />
+                  </a>
+                  <a
+                    href="https://x.com/BleuProvenceUS"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-brand-gold transition-colors"
+                    aria-label="Visit our X profile (external site)"
+                    onClick={() =>
+                      trackEvent("ui_footer_click_social", { platform: "X" })
+                    }
+                  >
+                    <XLogo className="h-6 w-6" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-brand-gold transition-colors"
+                    aria-label="Visit our LinkedIn page (external site)"
+                    onClick={() =>
+                      trackEvent("ui_footer_click_social", {
+                        platform: "Linkedin",
+                      })
+                    }
+                  >
+                    <Linkedin className="h-[25px] w-[25px]" />
+                  </a>
+                </div>
               </div>
               <div className="md:mb-6">
-                {!isStandalone && !isFirefoxDesktop && !isBraveDesktop && !isInAppBrowser && (isAppleSafari || !!deferredPrompt) && (
-                  <button
-                    type="button"
-                    onClick={installPWA}
-                    className="border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-navy px-3 py-1.5 rounded-md text-base font-medium transition-all flex items-center gap-1 whitespace-nowrap"
-                  >
-                    <Download className="h-4 w-4" />
-                    Install the app
-                  </button>
-                )}
+                {!isStandalone &&
+                  !isFirefoxDesktop &&
+                  !isBraveDesktop &&
+                  !isInAppBrowser &&
+                  (isAppleSafari || !!deferredPrompt) && (
+                    <button
+                      type="button"
+                      onClick={installPWA}
+                      className="border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-navy px-3 py-1.5 rounded-md text-base font-medium transition-all flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <Download className="h-4 w-4" />
+                      Install the app
+                    </button>
+                  )}
               </div>
             </div>
           </div>
@@ -218,7 +221,6 @@ export const Footer = () => {
               </Link>
               <a
                 href={CONSTANT_CONTACT_LINK}
-                target="_blank"
                 rel="noopener noreferrer"
                 className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
@@ -252,7 +254,6 @@ export const Footer = () => {
               </a>
               <a
                 href={CONTACT_INFO.location.mapLink}
-                target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-header break-all hover:text-brand-gold transition-colors"
                 onClick={() => trackEvent("ui_footer_click_contact_map")}
@@ -284,7 +285,6 @@ export const Footer = () => {
             </p>
             <a
               href={CONSTANT_CONTACT_LINK}
-              target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-header break-all hover:text-brand-gold transition-colors"
               onClick={() => trackEvent("ui_footer_click_newsletter")}
@@ -301,7 +301,9 @@ export const Footer = () => {
       <div className="border-t border-white/10 py-6 text-center text-sm text-brand-cream/60">
         © {new Date().getFullYear()} Bleu Provence. All rights reserved.
       </div>
-      {showIOSModal && <PWAInstallModal onClose={() => setShowIOSModal(false)} />}
+      {showIOSModal && (
+        <PWAInstallModal onClose={() => setShowIOSModal(false)} />
+      )}
     </footer>
   );
 };

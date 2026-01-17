@@ -4,7 +4,6 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUmami } from "@/hooks/useUmami";
 
-
 interface TopbarSliderProps {
   isScrolled: boolean;
   isTopbarSliderVisible: boolean;
@@ -29,10 +28,20 @@ export const TopbarSlider = ({
 
   // Sample slides data - you can replace this with your actual content
   const slides: Slide[] = [
-    {text: "20% OFF your entire check daily 5 PM - 5:30 PM", href: "/blog/early-dining"},
-    {text: "New Menu Available - Try our seasonal dishes", href: "/menu"},
-    {text: "Discover our New Year's Eve Specials", href: "/blog/new-years-eve-specials"},
-    {text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour"},
+    {
+      text: "20% OFF your entire check daily 5 PM - 5:30 PM",
+      href: "/blog/early-dining",
+    },
+    { text: "New Menu Available - Try our seasonal dishes", href: "/menu" },
+    { text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour" },
+    {
+      text: "Uncover Bleu Provence’s Tapenade Recipe",
+      href: "/blog/artisanal-black-olive-provencal-tapenade",
+    },
+    {
+      text: "Clément Cariot's Sparkling Wine Secrets",
+      href: "/blog/unique-sparkling-wines",
+    },
   ];
 
   useEffect(() => {
@@ -59,15 +68,19 @@ export const TopbarSlider = ({
           {slides.map((slide, index) => (
             <div key={index} className="flex-shrink-0 w-full text-center px-4">
               {!slide.href ? (
-                <span className="text-sm font-800 font-josefin">{slide.text}</span>
+                <span className="text-sm font-800 font-josefin">
+                  {slide.text}
+                </span>
               ) : slide.external ? (
                 <a
                   href={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
-                    trackEvent('ui_topbar_click_slide', { text: slide.text, href: slide.href });
+                    trackEvent("ui_topbar_click_slide", {
+                      text: slide.text,
+                      href: slide.href,
+                    });
                   }}
-                  target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
                 >
@@ -78,7 +91,10 @@ export const TopbarSlider = ({
                   to={slide.href}
                   onClick={() => {
                     setIsMenuOpen(false);
-                    trackEvent('ui_topbar_click_slide', { text: slide.text, href: slide.href });
+                    trackEvent("ui_topbar_click_slide", {
+                      text: slide.text,
+                      href: slide.href,
+                    });
                   }}
                   className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
                 >
@@ -92,7 +108,7 @@ export const TopbarSlider = ({
       <div
         className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
         onClick={() => {
-          trackEvent('ui_topbar_click_close');
+          trackEvent("ui_topbar_click_close");
           setIsTopbarSliderVisible(false);
         }}
       >

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useCallback } from "preact/hooks";
 import { Link, useLocation } from "react-router-dom";
-import { SquareArrowOutUpRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonBase } from "@/constants/buttonStyles";
 import { usePrefetch } from "@/hooks/usePrefetch";
@@ -108,16 +108,19 @@ export const Navigation = ({
     return routeMap[href] || null;
   };
 
-  const prefetchIfNeeded = useCallback((href: string): void => {
-    // Skip prefetch on home to avoid loading unnecessary chunks during LCP
-    if (location.pathname === '/') {
-      return;
-    }
-    const routeName = getRouteNameForPrefetch(href);
-    if (routeName) {
-      prefetchRoute(routeName);
-    }
-  }, [prefetchRoute, location.pathname]);
+  const prefetchIfNeeded = useCallback(
+    (href: string): void => {
+      // Skip prefetch on home to avoid loading unnecessary chunks during LCP
+      if (location.pathname === "/") {
+        return;
+      }
+      const routeName = getRouteNameForPrefetch(href);
+      if (routeName) {
+        prefetchRoute(routeName);
+      }
+    },
+    [prefetchRoute, location.pathname],
+  );
 
   const containerClasses = cn(
     isMobile
@@ -206,7 +209,10 @@ export const Navigation = ({
                       e.preventDefault();
                       onClose();
                       handleNav(item.href);
-                      trackEvent('ui_navigation_click_link', { label: item.label, href: item.href });
+                      trackEvent("ui_navigation_click_link", {
+                        label: item.label,
+                        href: item.href,
+                      });
                     }}
                     className={cn(
                       "py-1 ml-2",
@@ -229,9 +235,14 @@ export const Navigation = ({
                 >
                   <a
                     href={item.href}
-                    target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent('ui_navigation_click_link', { label: item.label, href: item.href, external: true })}
+                    onClick={() =>
+                      trackEvent("ui_navigation_click_link", {
+                        label: item.label,
+                        href: item.href,
+                        external: true,
+                      })
+                    }
                     className={cn(
                       "py-1 ml-2",
                       baseLinkClasses,
@@ -251,11 +262,13 @@ export const Navigation = ({
           <div className={buttonWrapperClasses}>
             <a
               href={RESY_LINK}
-              target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
                 onClose();
-                trackEvent('ui_navigation_click_cta_book_table', { label: 'Book a Table', href: RESY_LINK });
+                trackEvent("ui_navigation_click_cta_book_table", {
+                  label: "Book a Table",
+                  href: RESY_LINK,
+                });
               }}
               className={cn(
                 "duration-700",
@@ -266,18 +279,16 @@ export const Navigation = ({
               )}
             >
               Book a Table
-              <SquareArrowOutUpRight
-                className="h-3 w-3 mt-0.5"
-                aria-hidden="true"
-              />
             </a>
             <a
               href="https://www.bleuprovencefinewines.com/"
-              target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
                 onClose();
-                trackEvent('ui_navigation_click_cta_wines_shop', { label: 'Shop Wine Online', href: 'https://www.bleuprovencefinewines.com/' });
+                trackEvent("ui_navigation_click_cta_wines_shop", {
+                  label: "Shop Wine Online",
+                  href: "https://www.bleuprovencefinewines.com/",
+                });
               }}
               className={cn(
                 "duration-700",
@@ -288,18 +299,16 @@ export const Navigation = ({
               )}
             >
               Shop Wine Online
-              <SquareArrowOutUpRight
-                className="h-3 w-3 mt-0.5"
-                aria-hidden="true"
-              />
             </a>
             <a
               href="https://www.toasttab.com/bleu-provence/giftcards"
-              target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
                 onClose();
-                trackEvent('ui_navigation_click_cta_giftcard', { label: 'Buy A Gift Card', href: 'https://www.toasttab.com/bleu-provence/giftcards' });
+                trackEvent("ui_navigation_click_cta_giftcard", {
+                  label: "Buy A Gift Card",
+                  href: "https://www.toasttab.com/bleu-provence/giftcards",
+                });
               }}
               className={cn(
                 buttonBase,
@@ -310,10 +319,6 @@ export const Navigation = ({
               )}
             >
               Buy A Gift Card
-              <SquareArrowOutUpRight
-                className="h-3 w-3 mt-0.5"
-                aria-hidden="true"
-              />
             </a>
           </div>
         </div>
