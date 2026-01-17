@@ -64,14 +64,14 @@ export default function WineSection() {
               </strong>
               .
             </p>
-            <div className="flex flex-col lg:flex-row gap-4 mt-6 items-center justify-center md-lg:justify-between">
+            <div className="flex flex-col md:flex-row gap-4 items-center justify-center md-lg:justify-around">
               <a
                 href={WINE_LIST_LINK}
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("ui_home_click_check_wine_list")}
                 className={cn(
                   buttonSecondary,
-                  "text-brand-gold border-brand-gold text-center",
+                  "text-brand-gold border-brand-gold text-center md:px-4 lg:px-6",
                 )}
               >
                 <p className="text-nowrap">Check Our Wine List</p>
@@ -82,7 +82,7 @@ export default function WineSection() {
                 onClick={() => trackEvent("ui_home_click_shop_wine_online")}
                 className={cn(
                   buttonSecondary,
-                  "text-brand-gold border-brand-gold text-center",
+                  "text-brand-gold border-brand-gold text-center px-8 md:px-4 lg:px-6",
                 )}
               >
                 <p className="text-nowrap">Shop Wine Online</p>
@@ -131,7 +131,7 @@ export default function WineSection() {
                 fallbackSrc={jacquesAndWineImage}
                 alt="Jacques Cariot showcasing Bleu Provence wines"
                 title="Jacques Cariot in the Wine Cellar"
-                className="w-full max-h-[700px] md:max-h-[400px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
+                className="w-full max-h-[700px] md:max-h-[450px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
                 width={1200}
                 height={1600}
                 loading="lazy"
