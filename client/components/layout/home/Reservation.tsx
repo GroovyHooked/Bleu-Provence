@@ -36,7 +36,7 @@ export default function Reservation() {
             href={WINE_LIST_LINK}
             rel="noopener noreferrer"
             onClick={() => trackEvent("home_reservation_click_wines_list")}
-            className={cn(buttonSecondary, "text-brand-navy border-brand-gold")}
+            className={cn(buttonSecondary, "text-brand-navy border-brand-navy hover:text-brand-cream hover:bg-brand-navy")}
           >
             Explore Our Wines
           </a>
