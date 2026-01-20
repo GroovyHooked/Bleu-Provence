@@ -35,6 +35,10 @@ export const TopbarSlider = ({
     { text: "New Menu Available - Try our seasonal dishes", href: "/menu" },
     { text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour" },
     {
+      text: "Feb 1 Only: Chef Gaspard’s Wagyu Beef Wellington",
+      href: "/blog/beef-wellington",
+    },
+    {
       text: "Uncover Bleu Provence’s Tapenade Recipe",
       href: "/blog/artisanal-black-olive-provencal-tapenade",
     },
