@@ -28,16 +28,9 @@
         },
         {
           "name": "Porcini Mushroom & Chestnut Velouté",
-          "nameFr": "Velouté de Champignons et de Châtaignes Fini Avec de l'Huile de Truffe Blanche",
-          "description": "Finished with White Truffle Oil",
+          "nameFr": "Velouté de Champignons et de Châtaignes Garni Avec de l'Huile de Truffe Blanche",
+          "description": "Garnished with White Truffle Oil",
           "price": "$15.99",
-          "glutenFree": true
-        },
-        {
-          "name": "Mesclun Mixed Green Salad",
-          "nameFr": "Mesclun Salade Verte avec Melon, Concombres, Tomates Cerises, Échalotes, Olives et Vinaigrette Balsamique au Basilic",
-          "description": "Cantaloupe, Cucumbers, Cherry Tomatoes, Shallots, Olives and a Balsamic Basil Vinaigrette",
-          "price": "$14.99",
           "glutenFree": true
         },
         {
@@ -59,6 +52,13 @@
           "nameFr": "Salade Croustillante de Chèvre au Pistou Roquette, Pomme, Pois Gourmands, Échalotes, Pancetta, Amandes et Vinaigrette à la Moutarde au Miel",
           "description": "Arugula, Apple, Snow Peas, Shallots, Pancetta, Almonds and Honey Mustard Vinaigrette",
           "price": "$18.99"
+        },
+        {
+          "name": "Mesclun Mixed Green Salad",
+          "nameFr": "Mesclun Salade Verte avec Melon, Concombres, Tomates Cerises, Échalotes, Olives et Vinaigrette Balsamique au Basilic",
+          "description": "Cantaloupe, Cucumbers, Cherry Tomatoes, Shallots, Olives and a Balsamic Basil Vinaigrette",
+          "price": "$14.99",
+          "glutenFree": true
         }
       ]
     },
@@ -74,17 +74,17 @@
           "price": "$28.99"
         },
         {
+          "name": "Tuna Tartare",
+          "nameFr": "Tartare de Thon, Guacamole, Échalotes, Tomates, Coriandre, Radis, Jalapeño et Marinade Soja-Gingembre-Citron Vert",
+          "description": "Guacamole, Shallots, Tomatoes, Cilantro, Radish, Jalapeño, Soy Ginger Lime Marinade",
+          "price": "$23.99"
+        },
+        {
           "name": "Escargot",
           "nameFr": "Escargot de Bourgogne, Beurre à l'Ail et au Persil",
           "description": "(6) Cooked in White Burgundy, Garlic and Parsley Butter",
           "price": "$19.99",
           "glutenFree": true
-        },
-        {
-          "name": "Tuna Tartare",
-          "nameFr": "Tartare de Thon, Guacamole, Échalotes, Tomates, Coriandre, Radis, Jalapeño et Marinade Soja-Gingembre-Citron Vert",
-          "description": "Guacamole, Shallots, Tomatoes, Cilantro, Radish, Jalapeño, Soy Ginger Lime Marinade",
-          "price": "$23.99"
         },
         {
           "name": "Roasted Maine Lobster",
@@ -94,11 +94,10 @@
           "glutenFree": true
         },
         {
-          "name": "Frog Legs",
-          "nameFr": "Cuisses de Grenouilles Sautées à la Persillade Beurre à l'ail et au persil, Accompagnées d'une Onctueuse Purée d'Ail",
-          "description": "Sautéed with Garlic and Parsley Butter on a Bed of Creamy Garlic Purée",
-          "price": "$24.99",
-          "glutenFree": true
+          "name": "Grilled Scallops on the Shell",
+          "nameFr": "Saint-Jacques Grillées sur la Coquille Servies sur un lit de salicorne et nappées d’un beurre blanc au piment de Cayenne",
+          "description": "Served on a bed of Sea Bean and Topped with Cayenne Pepper Beurre Blanc",
+          "price": "$24.99"
         },
         {
           "name": "Pan-Grilled Mussels",
@@ -108,17 +107,17 @@
           "glutenFree": true
         },
         {
-          "name": "Lysielle's Lorraine",
-          "nameFr": "Quiche au Bacon et au Gruyère Accompagnée d’une Salade Mixte",
-          "description": "Quiche with Bacon and Gruyere Cheese served with Mixed Salad",
-          "price": "$20.99"
-        },
-        {
           "name": "Homemade Smoked Salmon Carpaccio",
           "nameFr": "Carpaccio de Saumon Fumé Maison, Huile d'Olive Infusée au Citron, Câpres Frites, Oignons Rouges et Sorbet Citron",
           "description": "Lemon Infused Olive Oil, Fried Capers, Red Onions, and Lemon Sorbet",
           "price": "$18.99",
           "glutenFree": true
+        },
+        {
+          "name": "Lysielle's Lorraine",
+          "nameFr": "Quiche au Bacon et au Gruyère Accompagnée d’une Salade Mixte",
+          "description": "Quiche with Bacon and Gruyere Cheese served with Mixed Salad",
+          "price": "$20.99"
         },
         {
           "name": "Cheese Plate",
@@ -147,6 +146,13 @@
           "price": "$44.99"
         },
         {
+          "name": "Gulf Shrimp A la Provençale",
+          "nameFr": "Crevettes du Golfe à la Provençale, Risotto au Carnaroli, Petits Pois Français, Huile de chou frisé et Sauce Homardine",
+          "description": "Carnaroli Risotto, French Peas and Kale Oil, Lobster Homardine Sauce",
+          "price": "$43.99",
+          "glutenFree": true
+        },
+        {
           "name": "Loup de Mer",
           "nameFr": "Loup de Mer grillé avec Peau à la Plancha, Sauce Citronnée aux Câpres, Fenouil Gratiné au Parmesan",
           "description": "Mediterranean Sea Bass grilled skin-on à la Plancha, served with Lemon Caper Sauce and Parmesan Gratinated Fennel",
@@ -158,13 +164,6 @@
           "nameFr": "Moules Poêlées au Citron, Servi avec des Frites et une Sauce à l'ail et au Persil",
           "description": "Pan-Grilled Mussels with Lemon, served with French Fries and Garlic Parsley Sauce",
           "price": "$40.99"
-        },
-        {
-          "name": "Gulf Shrimp A la Provençale",
-          "nameFr": "Crevettes du Golfe à la Provençale, Risotto au Carnaroli, Petits Pois Français et Huile de Kale et Sauce Homardine",
-          "description": "Carnaroli Risotto, French Peas and Kale Oil, Lobster Homardine Sauce",
-          "price": "$43.99",
-          "glutenFree": true
         }
       ]
     },
@@ -177,7 +176,7 @@
           "name": "Wagyu Short Ribs Bourguignon",
           "nameFr": "Boeuf Bourguignon au Wagyu Braisé dans une Reduction de Vin Rouge, servi avec une Purée de Pommes de Terre et Champignons Sautéés",
           "description": "Braised in a Red Wine Reduction, Served with Potato Purée and Sautéed Mushrooms",
-          "price": "$52.99"
+          "price": "$53.99"
         },
         {
           "name": "Duck Leg Confit",
@@ -187,8 +186,8 @@
         },
         {
           "name": "Lamb Parmentier",
-          "nameFr": "Parmentier d'Agneau Agneau Braisé à l'ail et au Thym, Sauce Tomate, garni d'une Mousseline de Pommes de Terre Crémeuse Gratinée",  
-          "description": "Braised Lamb with Garlic and Thyme, Tomato Sauce, topped with a Gratinated Creamy Potato Mousseline",
+          "nameFr": "Hachis Parmentier d’Agneau braisé à la tomate, à l’ail et au thym, couronné d’une mousseline de pommes de terre crémeuse gratinée",  
+          "description": "Braised Lamb with Tomato, Garlic and Thyme, topped with Gratinated Creamy Potato Mousseline",
           "price": "$43.99",
           "glutenFree": true
         }
@@ -207,16 +206,16 @@
           "glutenFree": true
         },
         {
-          "name": "Côte de Boeuf A la Bordelaise (26oz)",
-          "nameFr": "Côte de Bœuf à la Bordelaise (pour deux personnes) : Côte de Bœuf Grillée avec os, servie avec gratin dauphinois à la truffe, asperges grillées et sauce bordelaise",
-          "description": "For two: Grilled Prime Bone-in Ribeye Served with Truffle Gratin Dauphinois, Grilled Asparagus, and Bordelaise Sauce",
-          "price": "$144.99"
-        },
-        {
           "name": "Steak Tartare",
           "nameFr": "Steak Tartare de Filet Mignon avec Câpres, Échalotes, Parmesan, Persil, Tomates Séchées, Pignons de Pin et Notre Sauce Signature servis avec des Frites",
           "description": "Chopped Wagyu Filet Mignon with Capers, Shallots, Parmesan, Parsley, Sundried Tomato, Pinenuts and our Signature Sauce Served with French Fries",
           "price": "$44.99"
+        },
+        {
+          "name": "Côte de Boeuf A la Bordelaise (26oz)",
+          "nameFr": "Côte de Bœuf à la Bordelaise (pour deux personnes) : Côte de Bœuf Grillée avec os, servie avec gratin dauphinois à la truffe, asperges grillées et sauce bordelaise",
+          "description": "For two: Grilled Prime Bone-in Ribeye Served with Truffle Gratin Dauphinois, Grilled Asparagus, and Bordelaise Sauce",
+          "price": "$144.99"
         }
       ]
     },
@@ -227,7 +226,7 @@
         {
           "name": "Provençal Ratatouille",
           "nameFr": "Lasagne à la Provençale avec Tomate, Aubergine, Gratiné Chèvre et Parmesan",
-          "description": "with a Skewer of Grilled Artichokes and Baby Potatoes",
+          "description": "Served with a Skewer of Grilled Artichokes and Baby Potatoes",
           "price": "$33.99",
           "glutenFree": true
         }
@@ -266,22 +265,28 @@
       "title": "DESSERTS",
       "items": [
         {
-          "name": "Honey Lavender Crème Brûlée",
-          "nameFr": "Crème Brûlée Infusée à la Lavande",
-          "description": "",
-          "price": "$14.50",
-          "glutenFree": true
+          "name": "Flan Pâtissier",
+          "nameFr": "Flan pâtissier à la vanille accompagné d’un coulis de framboise",
+          "description": "Vanilla Custard Pie with Raspberry Coulis",
+          "price": "$14.50"
         },
         {
-          "name": "Warm Chocolate Cake",
-          "nameFr": "Fondant au Chocolat avec sa Boule de Glace au Chocolat, servi avec une Crème Anglaise Dulcey Caramélisée",
-          "description": "Topped with Chocolate Ice Cream, Served with Caramelized Dulcey Crème Anglaise",
-          "price": "$15.50"
+          "name": "Infused Honey Lavender Crème Brûlée",
+          "nameFr": "Crème Brûlée au Miel Infusé et à la Lavande À accompagner d’un Sauternes Roumieu-Lacoste 2019 Ou d’un Cognac Meukow Vanille 13",
+          "description": "Paired with Roumieu-Lacoste Sauternes 2019 or Paired with Meukow Vanilla Cognac 13",
+          "price": "$14.50",
+          "glutenFree": true
         },
         {
           "name": "Profiteroles",
           "nameFr": "Servi avec une Glace à la Vanille, une Sauce au Chocolat et des Amandes Effilées",
           "description": "Served with Vanilla Ice Cream, Chocolate Sauce and Shaved Almonds",
+          "price": "$14.50"
+        },
+        {
+          "name": "Lemon Strawberry Sablé Breton",
+          "nameFr": "Sablé breton beurré, crémeux au citron",
+          "description": "Buttery Breton Shortbread, Lemon Crémeux",
           "price": "$14.50"
         },
         {
@@ -291,10 +296,10 @@
           "price": "$15.50"
         },
         {
-          "name": "Flan Pâtissier",
-          "nameFr": "Flan pâtissier à la vanille accompagné d’un coulis de framboise",
-          "description": "Vanilla Custard Pie with Raspberry Coulis",
-          "price": "$14.50"
+          "name": "Warm Chocolate Cake",
+          "nameFr": "Fondant au Chocolat avec sa Boule de Glace au Chocolat, servi avec une Crème Anglaise Dulcey Caramélisée",
+          "description": "Topped with Chocolate Ice Cream, Served with Caramelized Dulcey Crème Anglaise",
+          "price": "$15.50"
         },
         {
           "name": "Crêpe Suzette",
