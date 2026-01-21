@@ -5,8 +5,8 @@ import { buttonSecondary } from "@/constants/buttonStyles";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { WINE_LIST_LINK } from "@/constants/contact";
-import finewinesLogo from "@/assets/images/home/finewines_logo.png";
-import finewinesLogoWebp from "@/assets/images/home/finewines_logo.webp";
+import fineWinesLogo from "@/assets/images/home/finewines_logo.png";
+import fineWinesLogoWebp from "@/assets/images/home/finewines_logo.webp";
 import jacquesAndWineImage from "@/assets/images/home/Jacques.jpg";
 import jacquesAndWineImageWebp from "@/assets/images/home/Jacques.webp";
 import { useUmami } from "@/hooks/useUmami";
@@ -29,8 +29,8 @@ export default function WineSection() {
         <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 md:grid-cols-2 md:px-8 md:gap-20">
           <Reveal className="flex flex-col justify-around space-y-6 h-full order-1 md:order-2">
             <ImageOptimized
-              src={finewinesLogoWebp}
-              fallbackSrc={finewinesLogo}
+              src={fineWinesLogoWebp}
+              fallbackSrc={fineWinesLogo}
               alt="Bleu Provence Fine Wines logo"
               title="Bleu Provence Fine Wines"
               className="-mt-14 md:-mb-10 mx-auto md:scale-[0.7]"

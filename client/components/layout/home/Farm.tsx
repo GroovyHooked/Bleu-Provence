@@ -6,10 +6,8 @@ import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import fruits from "@/assets/images/home/fruits.png";
 import fruitsWebp from "@/assets/images/home/fruits.webp";
-import farmLogo from "@/assets/images/home/farm_logo.png";
-import farmLogoWebp from "@/assets/images/home/farm_logo.webp";
-import farmLogo2L from "@/assets/images/home/farm_logo_2L.png";
-import farmLogo2LWebp from "@/assets/images/home/farm_logo_2L.webp";
+import farmLogo from "@/assets/images/home/farm_logo_2L.png";
+import farmLogoWebp from "@/assets/images/home/farm_logo_2L.webp";
 import { useUmami } from "@/hooks/useUmami";
 
 export default function Farm() {
@@ -43,8 +41,8 @@ export default function Farm() {
           </Reveal>
           <Reveal className="flex flex-col space-y-6 h-full">
             <ImageOptimized
-              src={farmLogo2LWebp}
-              fallbackSrc={farmLogo2L}
+              src={farmLogoWebp}
+              fallbackSrc={farmLogo}
               alt="Sanctuary Organic Farm logo"
               title="Sanctuary Organic Farm"
               className="-mt-14 mb-6 w-[300px] md:w-[250px] mx-auto"
