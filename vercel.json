@@ -88,6 +88,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -98,7 +102,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
+          "value": "public, s-maxage=3600, stale-while-revalidate"
         }
       ]
     },
@@ -107,7 +111,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
+          "value": "public, s-maxage=3600, stale-while-revalidate"
         }
       ]
     },
@@ -116,7 +120,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=59"
+          "value": "public, s-maxage=3600, stale-while-revalidate"
         }
       ]
     },
@@ -125,7 +129,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
+          "value": "public, s-maxage=3600, stale-while-revalidate"
         }
       ]
     },

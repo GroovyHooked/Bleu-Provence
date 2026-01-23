@@ -1,23 +1,27 @@
-import { useMemo, memo } from "preact/compat";
+import { useMemo, memo, useEffect } from "preact/compat";
 import { Link } from "react-router-dom";
-import { Utensils } from "lucide-react";
+import { Utensils, RefreshCw } from "lucide-react";
 import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import menuData from "@/data/menu.json";
 import "@/menu-styles.css";
 import { useUmami } from "@/hooks/useUmami";
 import { generateMenuSchema } from "@/lib/menu-schema";
+import { signal } from "@preact/signals";
+import menuDataJson from "@/data/menu.json";
+
+// Dynamic menu data fetch (init with local JSON)
+const menuDataSignal = signal<any>(menuDataJson);
 
 // Memoized navigation component to prevent unnecessary re-renders
-const MenuNavigation = memo(() => {
+const MenuNavigation = memo(({ menu }: { menu: any[] }) => {
   const { trackEvent } = useUmami();
   return (
     <div className="flex md:flex-wrap md:justify-center gap-2 md:gap-3 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
-      {(menuData.menu ?? []).map((section) =>
+      {(menu ?? []).map((section) =>
         !section.href ? (
           <Link
             key={section.id}
@@ -51,8 +55,48 @@ const MenuNavigation = memo(() => {
 
 export default function Menu() {
   const { isTopbarSliderVisible } = useTopbarSlider();
+  const isAdmin =
+    typeof window !== "undefined" && localStorage.getItem("admin") === "true";
 
-  const menuSchema = useMemo(() => generateMenuSchema(menuData), []);
+  useEffect(() => {
+    // Fetch menu data if not already loaded (skip in dev to avoid source fetching)
+    if (!import.meta.env.DEV && !menuDataSignal.value) {
+      fetch("/api/menu")
+        .then((res) => res.json())
+        .then((data) => {
+          menuDataSignal.value = data;
+        })
+        .catch((err) => console.error("Failed to load menu", err));
+    }
+  }, []);
+
+  const menuData = menuDataSignal.value;
+  const menuSchema = useMemo(
+    () => (menuData ? generateMenuSchema(menuData) : {}),
+    [menuData],
+  );
+
+  const handlePurge = async () => {
+    if (!confirm("Purge 'menu' cache?")) return;
+    try {
+      const res = await fetch("/api/revalidate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tag: "menu" }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        alert("Purged 'menu' tag successfully!");
+        // Re-fetch to update local view
+        const dataRes = await fetch("/api/menu?t=" + Date.now());
+        menuDataSignal.value = await dataRes.json();
+      } else {
+        alert("Purge failed: " + JSON.stringify(json));
+      }
+    } catch (e) {
+      alert("Error purging: " + e);
+    }
+  };
 
   useDocumentHead({
     title:
@@ -65,7 +109,8 @@ export default function Menu() {
 
   // Memoize sections to prevent re-rendering when isTopbarSliderVisible changes
   const memoizedSections = useMemo(() => {
-    return (menuData.sections ?? []).map((section) => {
+    if (!menuData) return null;
+    return (menuData.sections ?? []).map((section: any) => {
       return (
         <div
           key={section?.id}
@@ -79,13 +124,35 @@ export default function Menu() {
         </div>
       );
     });
-  }, [isTopbarSliderVisible]);
+  }, [isTopbarSliderVisible, menuData]);
+
+  if (!menuData) {
+    return (
+      <PageLayout mainClassName="bg-brand-cream/70">
+        <section className="min-h-screen flex items-center justify-center pt-20">
+          <div className="text-brand-navy animate-pulse">Loading Menu...</div>
+        </section>
+      </PageLayout>
+    );
+  }
 
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
       <h1 className="sr-only">
         Menu Bleu Provence - Authentic French Cuisine in Naples, Florida
       </h1>
+
+      {/* Admin Purge */}
+      {isAdmin && (
+        <div className="fixed bottom-4 right-4 z-50">
+          <button
+            onClick={handlePurge}
+            className="flex items-center gap-2 bg-red-600 text-white px-4 py-2 rounded-full shadow-lg hover:bg-red-700 transition"
+          >
+            <RefreshCw className="h-4 w-4" /> Purge Menu
+          </button>
+        </div>
+      )}
 
       {/* Menu Content */}
       <section
@@ -119,7 +186,7 @@ export default function Menu() {
                 <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-brand-cream/80 to-transparent z-10 pointer-events-none md:hidden"></div>
 
                 {/* Scrollable container on mobile, flex-wrap on larger screens */}
-                <MenuNavigation />
+                <MenuNavigation menu={menuData.menu} />
               </div>
             </div>
             {/* Menu Sections */}
