@@ -1,12 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 export const config = {
   runtime: 'nodejs',
 };
 
-export default async function handler(req, res) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { slug } = req.query;
 
   if (!slug || Array.isArray(slug)) {

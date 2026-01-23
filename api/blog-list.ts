@@ -1,12 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 export const config = {
   runtime: 'nodejs',
 };
 
-export default function handler(req, res) {
+export default function handler(req: VercelRequest, res: VercelResponse) {
   const articlesDir = path.join(process.cwd(), 'client/content/articles');
   const eventsDir = path.join(process.cwd(), 'client/content/events');
 
@@ -32,7 +33,7 @@ export default function handler(req, res) {
   }
 }
 
-function getPosts(dir, type) {
+function getPosts(dir: string, type: string) {
   if (!fs.existsSync(dir)) return [];
   const files = fs.readdirSync(dir);
   return files
