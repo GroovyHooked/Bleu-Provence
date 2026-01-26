@@ -10,7 +10,9 @@ link: "#reservation"
 class: "50% 64%"
 active: true
 ---
-
+import { Link } from "react-router-dom";
+import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
 <p className="text-[18px] font-300 leading-relaxed">At Bleu Provence, we believe life's most refined pleasures deserve to be celebrated <strong>daily</strong>. It is in this spirit that we invite you to join our <strong>daily ritual: Happy Hour at the bar, from 5 PM to 6 PM</strong>, where <strong>French elegance</strong> meets <strong>warm and discreet conviviality</strong>.</p>
 
@@ -90,3 +92,12 @@ active: true
 <br />
 
 <p className="text-[18px] font-bold leading-relaxed">Bleu Provence – Naples, Florida</p>
+
+<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+<a href={RESY_LINK} rel="noopener noreferrer" className={buttonPrimary}>
+    Book a Table
+</a>
+<Link to="/menu" className={buttonPrimary}>
+    Check Our Menu
+</Link>
+</div>
