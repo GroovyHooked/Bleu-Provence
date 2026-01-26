@@ -52,7 +52,7 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
               <h2 className="font-display text-2xl md:text-3xl font-black text-brand-navy leading-tight">
                 Don't leave without our Provençal secrets!{" "}
               </h2>
-              <p className="text-gray-700 text-sm md:text-base leading-relaxed max-w-xs mx-auto">
+              <p className="text-gray-700 text-base md:text-base leading-relaxed max-w-xs mx-auto">
                 Receive our exclusive offers, authentic recipes, and invitations
                 to unique events at Bleu Provence.
               </p>
@@ -75,7 +75,7 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
             </div>
 
             {/* Subtle note */}
-            <p className="mt-4 text-xs text-gray-500 text-center">
+            <p className="mt-4 text-sm text-gray-500 text-center">
               No spam, a promise from Provence!
             </p>
           </div>
