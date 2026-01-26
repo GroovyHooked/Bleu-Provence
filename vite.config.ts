@@ -251,7 +251,7 @@ export default defineConfig(({ mode }) => ({
       ext: ".gz",
     }),
     webfontDownload([
-      "https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Josefin+Sans:wght@700&family=Architects+Daughter&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Josefin+Sans:wght@700&family=Architects+Daughter&display=swap",
     ]),
     dynamicLcpPlugin({
       configPath: "./lcp.config.json",
