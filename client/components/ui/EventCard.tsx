@@ -71,7 +71,7 @@ export function EventCard({
         </div>
       </div>
       <div className="p-6">
-        <div className="mb-3 flex items-center gap-2 text-sm font-medium text-brand-gold">
+        <div className="mb-3 flex items-center gap-2 text-base font-medium text-brand-gold">
           <Calendar className="h-4 w-4" />
           <span>
             {event.startDate === event.endDate
@@ -90,7 +90,7 @@ export function EventCard({
         <Link
           to={`/blog/${event.slug}`}
           onClick={() => trackEvent('event_click_card', { event_name: event.title })}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-gold"
+          className="inline-flex items-center gap-2 text-base font-semibold text-brand-navy transition-colors hover:text-brand-gold"
         >
           View Details <ArrowRight className="h-4 w-4" />
         </Link>

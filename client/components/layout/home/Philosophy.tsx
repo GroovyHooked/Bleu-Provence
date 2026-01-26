@@ -48,7 +48,7 @@ export default function Philosophy() {
                 fresh local ingredients
               </strong>
             </h2>
-            <p className="text-base leading-relaxed text-brand-cream/80">
+            <p className="text-lg leading-relaxed text-brand-cream/80">
               <strong className="text-brand-cream">Bleu Provence</strong>{" "}
               embodies the true spirit of the
               <strong className="text-brand-cream"> French bistro</strong>:
@@ -69,7 +69,7 @@ export default function Philosophy() {
               </strong>
               .
             </p>
-            <p className="text-base leading-relaxed text-brand-cream/80">
+            <p className="text-lg leading-relaxed text-brand-cream/80">
               Every dish tells the story of
               <strong className="text-brand-cream"> homemade flavor</strong> and
               <strong className="text-brand-cream"> authentic terroir</strong>.

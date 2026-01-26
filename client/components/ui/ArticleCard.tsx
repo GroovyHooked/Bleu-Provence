@@ -57,7 +57,7 @@ export function ArticleCard({
           />
         </Link>
         <div className="flex flex-1 flex-col p-6">
-          <div className="mb-3 flex items-center gap-4 text-xs text-brand-navy/60">
+          <div className="mb-3 flex items-center gap-4 text-sm text-brand-navy/60">
             <div className="flex items-center gap-1">
               <Clock className="h-3 w-3" />
               {new Date(article.date).toLocaleDateString("en-US", {
@@ -76,13 +76,13 @@ export function ArticleCard({
               {article.title}
             </h3>
           </Link>
-          <p className="mb-6 line-clamp-3 flex-1 text-sm leading-relaxed text-brand-navy/70">
+          <p className="mb-6 line-clamp-3 flex-1 text-base leading-relaxed text-brand-navy/70">
             {article.excerpt}
           </p>
           <Link
             to={`/blog/${article.slug}`}
             onClick={() => trackEvent('blog_click_article', { article_title: article.title })}
-            className="mt-auto inline-flex items-center text-sm font-semibold text-brand-gold transition-colors hover:text-brand-navy"
+            className="mt-auto inline-flex items-center text-base font-semibold text-brand-gold transition-colors hover:text-brand-navy"
           >
             Read Article
           </Link>

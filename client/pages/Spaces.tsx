@@ -163,7 +163,7 @@ export default function Spaces() {
                 <h2 className="text-3xl font-semibold text-brand-navy md:text-4xl">
                   Our Services
                 </h2>
-                <p className="mt-4 text-brand-navy/80">
+                <p className="mt-4 text-lg text-brand-navy/80">
                   Everything you need for a seamless and memorable event
                   experience.
                 </p>
@@ -178,7 +178,7 @@ export default function Spaces() {
                     {(service?.items ?? []).map((item) => (
                       <div key={item} className="flex items-start gap-3">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 text-brand-gold flex-shrink-0" />
-                        <span className="text-sm text-brand-navy/80">
+                        <span className="text-base text-brand-navy/80">
                           {item}
                         </span>
                       </div>
@@ -194,7 +194,7 @@ export default function Spaces() {
                 <h3 className="text-xl font-semibold text-brand-navy">
                   Recommendations
                 </h3>
-                <p className="text-brand-navy/80">
+                <p className="text-lg text-brand-navy/80">
                   We will be happy to connect you with our trusted partners:
                 </p>
                 <div className="grid gap-3">
@@ -204,7 +204,7 @@ export default function Spaces() {
                       className="flex items-center gap-3"
                     >
                       <Sparkles className="h-4 w-4 text-brand-gold" />
-                      <span className="text-sm font-medium text-brand-navy/80">
+                      <span className="text-base font-medium text-brand-navy/80">
                         {recommendation}
                       </span>
                     </div>
@@ -220,14 +220,14 @@ export default function Spaces() {
                   {(spaceData.pricingOptions ?? []).map((option) => (
                     <div key={option} className="flex items-center gap-3">
                       <Wine className="h-4 w-4 text-brand-gold" />
-                      <span className="text-sm font-medium text-brand-navy/80">
+                      <span className="text-base font-medium text-brand-navy/80">
                         {option}
                       </span>
                     </div>
                   ))}
                 </div>
                 <div className="rounded-2xl bg-brand-navy/5 p-6">
-                  <p className="text-sm text-brand-navy/80">
+                  <p className="text-base text-brand-navy/80">
                     <strong>Note:</strong> All options require a minimum food
                     and beverage expenditure, exclusive of 6% tax, with a
                     mandatory gratuity of at least 20%. Pricing is subject to

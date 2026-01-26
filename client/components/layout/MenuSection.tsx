@@ -30,7 +30,7 @@ const MenuItem = memo(({ item, index, sectionId }: MenuItemProps) => {
         {/* Header row with name, gluten-free label, and price */}
         <div className="flex justify-between items-start mb-2">
           <div className="flex items-center flex-1 flex-wrap">
-            <h3 className="text-xl font-display text-brand-navy mr-2">
+            <h3 className="text-2xl font-display text-brand-navy mr-2">
               {item.name}
             </h3>
             {item.glutenFree && (
@@ -71,15 +71,15 @@ const MenuItem = memo(({ item, index, sectionId }: MenuItemProps) => {
           }
         >
           {item.nameFr && (
-            <p className="text-sm text-brand-navy/80 italic mt-1">
+            <p className="text-base text-brand-navy/80 italic mt-1">
               {item.nameFr}
             </p>
           )}
-          <p className="text-sm text-brand-navy/80 mt-2 max-w-2xl">
+          <p className="text-base text-brand-navy/80 mt-2 max-w-2xl">
             {item.description}
           </p>
           {item.descriptionFr && (
-            <p className="text-sm text-brand-navy/70 italic mt-1 max-w-2xl">
+            <p className="text-base text-brand-navy/70 italic mt-1 max-w-2xl">
               {item.descriptionFr}
             </p>
           )}

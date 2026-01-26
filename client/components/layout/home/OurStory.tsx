@@ -27,7 +27,7 @@ export default function OurStory() {
             A <strong>French restaurant</strong> rooted in
             <strong> authenticity</strong> and <strong>hospitality</strong>
           </h2>
-          <p className="text-base leading-relaxed text-brand-navy/80">
+          <p className="text-lg leading-relaxed text-brand-navy/80">
             Since <strong className="text-brand-navy">1999</strong>,
             <strong className="text-brand-navy"> Bleu Provence</strong> has been
             a
@@ -42,7 +42,7 @@ export default function OurStory() {
             with the same
             <strong className="text-brand-navy"> passion</strong>.
           </p>
-          <p className="text-base leading-relaxed opacity-90">
+          <p className="text-lg leading-relaxed opacity-90">
             A <strong className="text-brand-navy">family restaurant</strong>{" "}
             where
             <strong className="text-brand-navy"> authenticity</strong>,

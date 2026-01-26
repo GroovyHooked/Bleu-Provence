@@ -83,7 +83,7 @@ export const Footer = () => {
                 <p className="font-display text-2xl tracking-wide">
                   Bleu Provence
                 </p>
-                <p className="text-sm text-brand-cream/80">
+                <p className="text-base text-brand-cream/80">
                   Cariot Family · Since 1999
                 </p>
                 <div className="flex space-x-4">
@@ -161,7 +161,7 @@ export const Footer = () => {
           {/* Navigation Section */}
           <div className="space-y-4 col-span-1 lg:col-span-2">
             <h3 className="font-display text-lg tracking-wide">Navigation</h3>
-            <nav className="space-y-2 text-sm">
+            <nav className="space-y-2 text-base">
               <Link
                 to="/"
                 className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
@@ -232,7 +232,7 @@ export const Footer = () => {
           {/* Contact Section */}
           <div className="space-y-4 col-span-1 lg:col-span-3">
             <h3 className="font-display text-lg tracking-wide">Contact</h3>
-            <div className="space-y-2 text-sm text-brand-cream/80">
+            <div className="space-y-2 text-base text-brand-cream/80">
               <a
                 href={`tel:${CONTACT_INFO.phoneRaw}`}
                 className="flex items-center gap-2 text-header hover:text-brand-gold transition-colors"
@@ -278,7 +278,7 @@ export const Footer = () => {
           {/* Newsletter Section */}
           <div className="space-y-4 col-span-1 lg:col-span-3">
             <h3 className="font-display text-lg tracking-wide">Newsletter</h3>
-            <p className="text-sm text-brand-cream/80">
+            <p className="text-base text-brand-cream/80">
               Be the first to know about our seasonal menus, exclusive wine
               releases, special events, and limited-time offers. Our newsletter
               brings the taste of Provence directly to your inbox.
@@ -286,7 +286,7 @@ export const Footer = () => {
             <a
               href={CONSTANT_CONTACT_LINK}
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-header break-all hover:text-brand-gold transition-colors"
+              className="flex items-center gap-2 text-base text-header break-all hover:text-brand-gold transition-colors"
               onClick={() => trackEvent("ui_footer_click_newsletter")}
             >
               <Newspaper

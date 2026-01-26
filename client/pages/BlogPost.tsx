@@ -164,7 +164,7 @@ export default function BlogPost() {
             <Link
               to="/blog"
               onClick={() => trackEvent('blog_click_back_to_list')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy/60 hover:text-brand-gold transition-colors mb-8"
+              className="inline-flex items-center gap-2 text-base font-semibold text-brand-navy/60 hover:text-brand-gold transition-colors mb-8"
             >
               <ArrowLeft className="h-4 w-4" /> Back to News & Events
             </Link>
@@ -190,7 +190,7 @@ export default function BlogPost() {
               />
             </div>
 
-            <div className="flex flex-wrap gap-6 text-sm font-medium text-brand-navy/60 mb-6">
+            <div className="flex flex-wrap gap-6 text-base font-medium text-brand-navy/60 mb-6">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-brand-gold" />
                 {(() => {

@@ -110,7 +110,7 @@ export default function Farm() {
                 From <strong>Soil to Plate</strong> — Where{" "}
                 <strong>Every Dish Begins</strong>
               </h2>
-              <p className="text-base leading-relaxed text-brand-navy/80">
+              <p className="text-lg leading-relaxed text-brand-navy/80">
                 Every harvest here tells a story. Every dish tells it again. Our
                 65-acre farm in Corkscrew Swamp, where a portion is dedicated to
                 cultivation, is more than just a source of ingredients—it's the
@@ -118,7 +118,7 @@ export default function Farm() {
                 fields when he can, letting the season's bounty inspire our
                 daily specials and seasonal menus.
               </p>
-              <p className="text-base leading-relaxed text-brand-navy/80">
+              <p className="text-lg leading-relaxed text-brand-navy/80">
                 Depending on the farm’s harvest, papayas may become jam for foie
                 gras or citrus sauce for black grouper. Sweet potatoes might
                 turn into crisp chips, while berries, mangoes, or passionfruit
@@ -126,7 +126,7 @@ export default function Farm() {
                 often anchor our ratatouille, reflecting the chef’s creative use
                 of fresh, seasonal ingredients.
               </p>
-              <p className="text-base leading-relaxed text-brand-navy/80">
+              <p className="text-lg leading-relaxed text-brand-navy/80">
                 No chemical products or pesticides are ever used. Everything is
                 grown in harmony with nature and the rhythms of the moon—guided
                 by respect for the land, not control over it. From this soil,
@@ -168,7 +168,7 @@ export default function Farm() {
                 </h2>
               </Reveal>
               <Reveal>
-                <p className="mt-6 max-w-2xl mx-auto text-base leading-relaxed text-brand-navy/80">
+                <p className="mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-brand-navy/80">
                   Discover some example of seasonal treasures that make their
                   way from our farm to your table, each ingredient carefully
                   selected for its flavor and quality.
@@ -231,7 +231,7 @@ export default function Farm() {
               <h2 className="text-3xl text-brand-navy md:text-4xl">
                 Ready to Taste the Difference?
               </h2>
-              <p className="text-base leading-relaxed text-brand-navy/80">
+              <p className="text-lg leading-relaxed text-brand-navy/80">
                 Visit Bleu Provence and experience dishes crafted from
                 ingredients grown on our farm. Each plate tells the story of our
                 commitment to sustainable farming and exceptional flavor.
@@ -259,13 +259,13 @@ export default function Farm() {
             </Reveal>
             <Reveal className="mt-12 grid gap-8 text-left sm:grid-cols-3">
               <div className="md:flex md:justify-center">
-                <p className="flex items-start gap-2 text-sm text-brand-navy/80">
+                <p className="flex items-start gap-2 text-base text-brand-navy/80">
                   <MapPin className="mt-0.5 h-4 w-4 text-brand-gold" />
                   {CONTACT_INFO.location.address}
                 </p>
               </div>
               <div className="md:flex md:justify-center">
-                <p className="flex items-start gap-2 text-sm text-brand-navy/80">
+                <p className="flex items-start gap-2 text-base text-brand-navy/80">
                   <CircleParking className="mt-0.5 h-4 w-4 text-brand-gold" />
                   Complimentary Valet Parking
                 </p>
@@ -273,7 +273,7 @@ export default function Farm() {
               <div className="md:flex md:justify-center">
                 <a
                   href={`tel:${CONTACT_INFO.phoneRaw}`}
-                  className="flex items-start gap-2 text-sm text-brand-navy/80 hover:text-brand-gold transition-colors"
+                  className="flex items-start gap-2 text-base text-brand-navy/80 hover:text-brand-gold transition-colors"
                 >
                   <Phone className="mt-0.5 h-4 w-4 text-brand-gold" />
                   {CONTACT_INFO.phoneFormatted}

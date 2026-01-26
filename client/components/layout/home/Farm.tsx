@@ -54,7 +54,7 @@ export default function Farm() {
               A s<strong>ustainable</strong> approach rooted in{" "}
               <strong>nature</strong> and <strong>flavor</strong>
             </h2>
-            <p className="text-base leading-relaxed text-brand-navy/80">
+            <p className="text-lg leading-relaxed text-brand-navy/80">
               Nestled in Corkscrew Swamp, our <strong className="text-brand-navy">65-acre farm</strong> is
               more than a source of ingredients—it's the{" "}
               <strong className="text-brand-navy">heart of our culinary philosophy</strong>. Here, we use{" "}
@@ -63,7 +63,7 @@ export default function Farm() {
               <strong className="text-brand-navy"> rhythms of the moon</strong> guide our harvest, not
               control it.
             </p>
-            <p className="text-base leading-relaxed text-brand-navy/80">
+            <p className="text-lg leading-relaxed text-brand-navy/80">
               This <strong className="text-brand-navy">dedication to nature</strong> means every ingredient
               tells a story. The <strong className="text-brand-navy">chef visits the fields</strong>,
               letting the

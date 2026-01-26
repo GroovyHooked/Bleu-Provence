@@ -62,13 +62,13 @@ export default function GiftCard() {
                     <div className="mt-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand-gold/20 text-brand-gold md:hidden md-lg:flex">
                       <Gift className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <span className="text-sm font-medium text-brand-cream/90">
+                    <span className="text-base font-medium text-brand-cream/90">
                       {point}
                     </span>
                   </Reveal>
                 ))}
               </div>
-              <Reveal className="text-base leading-relaxed text-brand-cream/85 bg-white/5 rounded-2xl p-4">
+              <Reveal className="text-lg leading-relaxed text-brand-cream/85 bg-white/5 rounded-2xl p-4">
                 Get Started: Click below to buy a Digital Gift Card or reach out
                 to us at{" "}
                 <a
@@ -153,7 +153,7 @@ export default function GiftCard() {
             <h2 className="mt-4 font-display text-3xl text-brand-navy md:text-4xl">
               Share Provence-inspired experiences with the people you cherish
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-brand-navy/80">
+            <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
               Each gift card is an invitation to savor refined Provençal
               cuisine, a world-class wine cellar, and warm family hospitality on
               the Gulf Coast.
@@ -177,7 +177,7 @@ export default function GiftCard() {
                         {title}
                       </span>
                     </div>
-                    <p className="text-sm leading-relaxed text-brand-navy/80">
+                    <p className="text-base leading-relaxed text-brand-navy/80">
                       {description}
                     </p>
                   </Reveal>
@@ -193,12 +193,12 @@ export default function GiftCard() {
               <p className="text-lg font-medium text-brand-navy">
                 {CONTACT_INFO.location.address}
               </p>
-              <p className="text-sm leading-relaxed text-brand-navy/70">
+              <p className="text-base leading-relaxed text-brand-navy/70">
                 Make an evening of it—pair your gift card with a reservation and
                 enjoy the ambience of our coastal bistro.
               </p>
             </div>
-            <div className="flex items-center gap-4 rounded-full border border-brand-gold/30 bg-white/70 px-6 py-3 text-sm font-semibold text-brand-navy">
+            <div className="flex items-center gap-4 rounded-full border border-brand-gold/30 bg-white/70 px-6 py-3 text-base font-semibold text-brand-navy">
               <MapPin className="h-5 w-5 text-brand-gold" aria-hidden="true" />
               Complimentary valet parking available nightly
             </div>

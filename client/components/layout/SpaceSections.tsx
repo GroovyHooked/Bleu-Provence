@@ -60,21 +60,21 @@ export const SpaceSections = () => {
                         }
                       }}
                     >
-                      <span className="inline-flex items-center gap-5 xs-xs:gap-2 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 md:text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold">
+                      <span className="inline-flex items-center gap-5 xs-xs:gap-2 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-base font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold">
                         <Users className="h-5 w-5" />
                         {space?.capacity}
                       </span>
                     </Link>
                   </div>
                 </div>
-                <p className="text-base leading-relaxed text-brand-navy/80">
+                <p className="text-lg leading-relaxed text-brand-navy/80">
                   {space?.description}
                 </p>
                 <div className="grid gap-3">
                   {space?.features.map((feature) => (
                     <div key={feature} className="flex items-center gap-3">
                       <CheckCircle2 className="h-4 w-4 text-brand-gold" />
-                      <span className="text-sm font-medium text-brand-navy/80">
+                      <span className="text-base font-medium text-brand-navy/80">
                         {feature}
                       </span>
                     </div>

@@ -22,7 +22,7 @@ const MenuNavigation = memo(() => {
           <Link
             key={section.id}
             to={`#${section.id}`}
-            className="inline-flex items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+            className="inline-flex items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-base font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
             onClick={(e) => {
               e.preventDefault();
               document.getElementById(section.id)?.scrollIntoView({
@@ -38,7 +38,7 @@ const MenuNavigation = memo(() => {
             href={section.href}
             rel="noopener noreferrer"
             onClick={() => trackEvent("ui_menu_click_book_table")}
-            className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-sm font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+            className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-base font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
           >
             {section.name}
           </a>
@@ -102,7 +102,7 @@ export default function Menu() {
             <h2 className="mt-4 font-display font-semibold text-3xl text-brand-navy md:text-4xl">
               A Taste of Provence in Every Dish
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-brand-navy/80">
+            <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
               Our menu celebrates the rich culinary traditions of Provence,
               featuring fresh seafood, locally-sourced ingredients, and
               authentic French techniques passed down through generations.
@@ -134,12 +134,12 @@ export default function Menu() {
               <p className="text-lg font-medium text-brand-navy">
                 Our menu changes seasonally to showcase the freshest ingredients
               </p>
-              <p className="text-sm leading-relaxed text-brand-navy/70">
+              <p className="text-base leading-relaxed text-brand-navy/70">
                 For special dietary requirements or allergies, please inform
                 your server.
               </p>
             </div>
-            <div className="flex items-center gap-4 rounded-full border border-brand-gold/30 bg-white/70 px-6 py-3 text-sm font-semibold text-brand-navy">
+            <div className="flex items-center gap-4 rounded-full border border-brand-gold/30 bg-white/70 px-6 py-3 text-base font-semibold text-brand-navy">
               <Utensils
                 className="h-5 w-5 text-brand-gold"
                 aria-hidden="true"

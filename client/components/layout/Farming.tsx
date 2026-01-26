@@ -29,7 +29,7 @@ export const FarmingPhilosophy = () => {
                     <h3 className="text-xl font-semibold text-brand-gold mb-3">
                       {principle?.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-brand-cream/80">
+                    <p className="text-base leading-relaxed text-brand-cream/80">
                       {principle?.description}
                     </p>
                   </Reveal>
@@ -55,7 +55,7 @@ export const Ingredients = () => {
             {product?.uses.map((use, useIndex) => (
               <li
                 key={useIndex}
-                className="flex items-center gap-2 text-sm text-brand-navy/70"
+                className="flex items-center gap-2 text-base text-brand-navy/70"
               >
                 <CheckCircle2 className="h-4 w-4 text-brand-gold" />
                 {use}

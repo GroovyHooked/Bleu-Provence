@@ -44,7 +44,7 @@ export default function WineSection() {
               <strong className="font-extrabold">artisan</strong> winemakers and{" "}
               <strong className="font-extrabold">terroir</strong> distinctions
             </h2>
-            <p className="text-base leading-relaxed text-brand-cream/80">
+            <p className="text-lg leading-relaxed text-brand-cream/80">
               Our wine list features over{" "}
               <strong className="text-brand-cream">3,000</strong>
               <strong className="text-brand-cream">
@@ -141,7 +141,7 @@ export default function WineSection() {
               <h3 className="text-3xl font-semibold text-brand-gold">
                 Wine Award Legacy
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-brand-cream/80">
+              <p className="mt-4 text-base leading-relaxed text-brand-cream/80">
                 For 20 years since 2005, our restaurant has been honored with
                 prestigious wine awards, celebrating our curated selection of
                 rare vintages and organic Provence wines. Our sommeliers craft
