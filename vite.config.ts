@@ -111,6 +111,10 @@ export default defineConfig(({ mode }) => ({
     },
     allowedHosts: ["semigeometrically-unluminescent-deadra.ngrok-free.dev"],
   },
+  // Inject build timestamp for cache debugging
+  define: {
+    '__BUILD_TIMESTAMP__': JSON.stringify(new Date().toISOString()),
+  },
   build: {
     outDir: "dist",
     assetsDir: "assets",
@@ -312,6 +316,8 @@ export default defineConfig(({ mode }) => ({
         // Forces the new SW to take control immediately
         skipWaiting: true,
         clientsClaim: true,
+        // Automatically remove outdated caches from previous builds
+        cleanupOutdatedCaches: true,
         navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
         // Do not cache default navigation
         navigateFallback: null,
