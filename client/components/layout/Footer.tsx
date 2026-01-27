@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
-import { PWAInstallModal } from "@/components/ui/PWAInstallModal";
 import { useWhichBrowser } from "@/hooks/useBrowserContext";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { useUmami } from "@/hooks/useUmami";
-import { Download, Mail, MapPin, Newspaper, Phone, Clock } from "lucide-react";
+import { Mail, MapPin, Newspaper, Phone, Clock } from "lucide-react";
 import { useEffect, useState } from "preact/hooks";
 import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
@@ -37,28 +36,6 @@ export const Footer = () => {
       window.removeEventListener("beforeinstallprompt", handler as any);
     };
   }, []);
-
-  const installPWA = async () => {
-    trackEvent("ui_footer_pwa_install_click");
-
-    if (isAppleSafari) {
-      setShowIOSModal(true);
-      return;
-    }
-
-    if (!deferredPrompt) {
-      console.log("DEBUG: No deferred prompt");
-      return;
-    }
-
-    deferredPrompt.prompt();
-
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === "accepted") {
-      trackEvent("ui_footer_pwa_install_accepted");
-      setDeferredPrompt(null);
-    }
-  };
 
   // Fonction pour déterminer si un href nécessite un prefetch
   const getRouteNameForPrefetch = (href: string): string | null => {
@@ -138,22 +115,6 @@ export const Footer = () => {
                     <Linkedin className="h-[25px] w-[25px]" />
                   </a>
                 </div>
-              </div>
-              <div className="md:mb-6">
-                {!isStandalone &&
-                  !isFirefoxDesktop &&
-                  !isBraveDesktop &&
-                  !isInAppBrowser &&
-                  (isAppleSafari || !!deferredPrompt) && (
-                    <button
-                      type="button"
-                      onClick={installPWA}
-                      className="border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-navy px-3 py-1.5 rounded-md text-base font-medium transition-all flex items-center gap-1 whitespace-nowrap"
-                    >
-                      <Download className="h-4 w-4" />
-                      Install the app
-                    </button>
-                  )}
               </div>
             </div>
           </div>
@@ -301,9 +262,6 @@ export const Footer = () => {
       <div className="border-t border-white/10 py-6 text-center text-sm text-brand-cream/60">
         © {new Date().getFullYear()} Bleu Provence. All rights reserved.
       </div>
-      {showIOSModal && (
-        <PWAInstallModal onClose={() => setShowIOSModal(false)} />
-      )}
     </footer>
   );
 };

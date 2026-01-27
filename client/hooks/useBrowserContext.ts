@@ -43,14 +43,6 @@ export const useWhichBrowser = () => {
     setIsAppleSafari(isAppleSafariDevice);
     setIsMobileApple(isMobileAppleDevice);
 
-    // Detect standalone mode (PWA installed)
-    const isPWAInstalled =
-      typeof window !== "undefined"
-        ? window.matchMedia("(display-mode: standalone)").matches ||
-          !!(navigator as any).standalone
-        : false;
-
-    setIsStandalone(isPWAInstalled);
   }, []);
 
   return {

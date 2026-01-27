@@ -135,6 +135,29 @@
       }
     </style>
 
+    <!-- Unregister any existing Service Workers (PWA removed) -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then(function (registrations) {
+            registrations.forEach(function (registration) {
+              registration.unregister();
+              console.log("[SW] Unregistered:", registration.scope);
+            });
+          });
+        // Clear old PWA caches
+        if ("caches" in window) {
+          caches.keys().then(function (names) {
+            names.forEach(function (name) {
+              caches.delete(name);
+              console.log("[Cache] Deleted:", name);
+            });
+          });
+        }
+      }
+    </script>
+
     <!-- Load JavaScript with defer and low priority -->
     <script type="module" src="/client/main.tsx" defer></script>
 

@@ -26,9 +26,7 @@ export const useUmami = () => {
 
     try {
       if (window.umami && typeof window.umami.track === 'function') {
-        const isPWA =
-          window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-        isPWA ? window.umami.track(`pwa_${eventName}`, eventData) : window.umami.track(eventName, eventData)
+        window.umami.track(eventName, eventData)
       }
     } catch (error) {
       // Fail silently in production

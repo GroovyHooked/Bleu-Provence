@@ -3,7 +3,6 @@ import { defineConfig, Plugin } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
 import { adapter, analyzer } from "vite-bundle-analyzer";
-import { VitePWA } from "vite-plugin-pwa";
 import compression from "vite-plugin-compression";
 import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import webfontDownload from "vite-plugin-webfont-dl";
@@ -277,97 +276,6 @@ export default defineConfig(({ mode }) => ({
         openAnalyzer: false, //
       }),
     ),
-    VitePWA({
-      injectRegister: "inline",
-      registerType: "autoUpdate",
-      manifest: {
-        name: "Bleu Provence",
-        short_name: "Bleu Provence",
-        description:
-          "Bleu Provence is a French family restaurant in Naples Florida offering authentic Provence cuisine, terroir wines, and farm-to-table dining since 1999.",
-        theme_color: "#5D83C6",
-        background_color: "#f5e8c7",
-        display: "standalone",
-        start_url: "/",
-        scope: "/",
-        icons: [
-          {
-            src: "/apple-touch-icon.png",
-            sizes: "180x180",
-            type: "image/png",
-          },
-          {
-            src: "/icon-192.png",
-            sizes: "192x192",
-            type: "image/png",
-            purpose: "any maskable",
-          },
-          {
-            src: "/icon-512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable",
-          },
-          {
-            src: "/app_icon.png",
-            sizes: "278x278",
-            type: "image/png",
-            purpose: "any",
-          },
-        ],
-      },
-      includeAssets: ['**/*.{png,jpg,jpeg,svg,webp,ico}'],
-      workbox: {
-        // Forces the new SW to take control immediately
-        skipWaiting: true,
-        clientsClaim: true,
-        // Automatically remove outdated caches from previous builds
-        cleanupOutdatedCaches: true,
-        navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
-        // Do not cache default navigation
-        navigateFallback: null,
-        // Cache optimization strategy per resource type
-        runtimeCaching: [
-          {
-            // Pages HTML: Network-first (always search for the latest version)
-            urlPattern: ({ request }) => request.mode === 'navigate',
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'pages-cache',
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60, // 1 heure max
-              },
-              networkTimeoutSeconds: 3,
-            },
-          },
-          {
-            // Assets JS/CSS with hash: Cache-first (immutable)
-            urlPattern: /\/assets\/.*\.(js|css)$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'assets-cache',
-              expiration: {
-                maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
-              },
-            },
-          },
-          {
-            // Images: Stale-while-revalidate (fast but checks in the background)
-            urlPattern: /\.(png|jpg|jpeg|svg|webp|ico)$/,
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'images-cache',
-              expiration: {
-                maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
-              },
-            },
-          },
-        ],
-      },
-    }),
   ],
   resolve: {
     alias: {
