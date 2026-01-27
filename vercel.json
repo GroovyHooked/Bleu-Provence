@@ -94,42 +94,6 @@
   ],
   "headers": [
     {
-      "source": "/index.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
-        }
-      ]
-    },
-    {
-      "source": "/menu",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=59"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
-        }
-      ]
-    },
-    {
       "source": "/assets/:path*",
       "headers": [
         {
@@ -143,6 +107,37 @@
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/workbox-:path*.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -165,15 +160,6 @@
       ]
     },
     {
-      "source": "/(.*)\\.(jpg|jpeg|png|gif|webp|ico|svg)$",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
       "source": "/images/blog/(.*)",
       "headers": [
         {
@@ -183,15 +169,11 @@
       ]
     },
     {
-      "source": "/sw.js",
+      "source": "/(.*)\\.(jpg|jpeg|png|gif|webp|ico|svg)$",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        },
-        {
-          "key": "Service-Worker-Allowed",
-          "value": "/"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -209,8 +191,30 @@
       ]
     },
     {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/menu",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=59"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
+        },
         {
           "key": "Content-Security-Policy",
           "value": "frame-ancestors 'self'; default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is/ https://*.contentsquare.net 'unsafe-inline' blob:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is/ https://api-gateway.umami.dev/ https://*.contentsquare.net https://*.contentsquare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live https://*.contentsquare.net; upgrade-insecure-requests"

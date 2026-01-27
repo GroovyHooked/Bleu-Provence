@@ -89,6 +89,11 @@ function postBuildTransformHtml(
           console.log("✅ Ajouté modulepreload pour chunks critiques LCP");
         }
 
+        // Replace build timestamp placeholder for cache debugging
+        const buildTimestamp = new Date().toISOString();
+        html = html.replace(/__BUILD_TIMESTAMP__/g, buildTimestamp);
+        console.log(`✅ Build timestamp injected: ${buildTimestamp}`);
+
         // Writes the modified file
         fs.writeFileSync(indexPath, html, "utf-8");
         console.log(
