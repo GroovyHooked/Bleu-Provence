@@ -4,14 +4,14 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
-import Hero from "@/components/layout/home/Hero";
+import Hero from "@/pages/home/Hero";
 
 // Lazy load components below the fold for better LCP
-const OurStory = lazy(() => import("@/components/layout/home/OurStory"));
-const Philosophy = lazy(() => import("@/components/layout/home/Philosophy"));
-const Farm = lazy(() => import("@/components/layout/home/Farm"));
-const WineSection = lazy(() => import("@/components/layout/home/Wine"));
-const Reservation = lazy(() => import("@/components/layout/home/Reservation"));
+const OurStory = lazy(() => import("@/pages/home/OurStory"));
+const Philosophy = lazy(() => import("@/pages/home/Philosophy"));
+const Farm = lazy(() => import("@/pages/home/Farm"));
+const WineSection = lazy(() => import("@/pages/home/Wine"));
+const Reservation = lazy(() => import("@/pages/home/Reservation"));
 
 export default function Index(): JSX.Element {
   const localBusinessSchema = useMemo(() => businessSchema(), []);
