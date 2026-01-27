@@ -70,7 +70,7 @@ export function EventCard({
           Event
         </div>
       </div>
-      <div className="p-6">
+      <div className="flex flex-col justify-between h-[45%] p-6">
         <div className="mb-3 flex items-center gap-2 text-base font-medium text-brand-gold">
           <Calendar className="h-4 w-4" />
           <span>
