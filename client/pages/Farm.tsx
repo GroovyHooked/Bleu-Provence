@@ -251,7 +251,7 @@ export default function Farm() {
                 onClick={() => trackEvent("farm_click_book_table")}
                 className={cn(
                   buttonSecondary,
-                  "text-brand-navy border-brand-gold",
+                 "text-brand-navy border-brand-navy hover:text-brand-cream hover:bg-brand-navy",
                 )}
               >
                 Make a Reservation
