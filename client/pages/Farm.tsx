@@ -307,11 +307,6 @@ export default function Farm() {
               name: "Bleu Provence",
               url: "https://bleuprovencenaples.com",
             },
-            knowsAbout: (farmData.farmProducts ?? []).map((product) => ({
-              "@type": "Product",
-              name: product?.name,
-              description: `Fresh organic ${product?.name.toLowerCase()} ingredients used in ${product?.uses.join(" and ")} at Bleu Provence restaurant.`,
-            })),
           }),
         }}
       />
