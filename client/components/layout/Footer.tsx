@@ -54,8 +54,8 @@ export const Footer = () => {
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-11">
           {/* Brand Section */}
-          <div className="col-span-1 lg:col-span-3">
-            <div className="flex flex-col justify-between h-44 md:h-full">
+          <div className="space-y-4 col-span-1 lg:col-span-3">
+            <div className="flex flex-col justify-between md:h-full">
               <div className="space-y-4">
                 <p className="font-display text-2xl tracking-wide">
                   Bleu Provence
