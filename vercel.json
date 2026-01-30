@@ -67,7 +67,7 @@
     },
     {
       "source": "/valentines-day-lunch",
-      "destination": "/",
+      "destination": "/blog/valentines-day-specials",
       "permanent": true
     },
     {
