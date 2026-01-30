@@ -128,15 +128,7 @@
         }
       ]
     },
-    {
-      "source": "/images/blog/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
+
     {
       "source": "/(.*)\\.(jpg|jpeg|png|gif|webp|ico|svg)$",
       "headers": [
@@ -164,7 +156,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -173,7 +165,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=59"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -182,7 +174,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=60"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         },
         {
           "key": "Content-Security-Policy",
