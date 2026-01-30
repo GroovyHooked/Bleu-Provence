@@ -29,6 +29,10 @@ export const TopbarSlider = ({
   // Sample slides data - you can replace this with your actual content
   const slides: Slide[] = [
     {
+      text: "Valentine’s Day: One Night of Romance",
+      href: "/blog/valentines-day-specials",
+    },
+    {
       text: "20% OFF your entire check daily 5 PM - 5:30 PM",
       href: "/blog/early-dining",
     },
