@@ -213,7 +213,7 @@ export default function BlogPost() {
    
             </div>
 
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight">
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-8 leading-tight">
               {meta.title}
             </h1>
           </div>

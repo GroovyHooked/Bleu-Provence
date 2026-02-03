@@ -69,6 +69,11 @@ export function EventCard({
         <div className="absolute top-4 left-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-white shadow-sm">
           Event
         </div>
+        {event.slug.includes('-2') && (
+          <div className="absolute top-12 left-4 rounded-full bg-red-500 px-3 py-1 text-xs font-bold text-white shadow-sm">
+            New
+          </div>
+        )}
       </div>
       <div className="flex flex-col justify-between h-[45%] p-6">
         <div className="mb-3 flex items-center gap-2 text-base font-medium text-brand-gold">
