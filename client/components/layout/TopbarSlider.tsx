@@ -29,19 +29,15 @@ export const TopbarSlider = ({
   // Sample slides data - you can replace this with your actual content
   const slides: Slide[] = [
     {
-      text: "Valentine’s Day: One Night of Romance",
-      href: "/blog/valentines-day-specials",
-    },
-    {
       text: "20% OFF your entire check daily 5 PM - 5:30 PM",
       href: "/blog/early-dining",
     },
+    {
+      text: "Valentine’s Day: One Night of Romance",
+      href: "/blog/valentines-day-specials",
+    },
     { text: "New Menu Available - Try our seasonal dishes", href: "/menu" },
     { text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour" },
-    {
-      text: "Feb 1 Only: Chef Gaspard’s Wagyu Beef Wellington",
-      href: "/blog/beef-wellington",
-    },
     {
       text: "Uncover Bleu Provence’s Tapenade Recipe",
       href: "/blog/artisanal-black-olive-provencal-tapenade",
