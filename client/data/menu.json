@@ -34,7 +34,7 @@
           "glutenFree": true
         },
         {
-          "name": "Beetroot and Feta Tartare",
+          "name": "Beet and Feta Tartare",
           "nameFr": "Tartare de Betterave et Feta, Poire, Oignons Rouges, Basilic, Vinaigrette au Champagne et au Miel et Mousse de Pistache ",
           "description": "Pear, Red Onions, Basil, Champagne and Honey Vinaigrette, Pistachio and Feta Foam",
           "price": "$18.99",
@@ -225,7 +225,7 @@
       "items": [
         {
           "name": "Provençal Ratatouille",
-          "nameFr": "Lasagne à la Provençale avec Tomate, Aubergine, Gratiné Chèvre et Parmesan",
+          "nameFr": "Ratatouille à la Provençale avec Tomate, Aubergine, Gratiné Chèvre et Parmesan",
           "description": "Served with a Skewer of Grilled Artichokes and Baby Potatoes",
           "price": "$33.99",
           "glutenFree": true
