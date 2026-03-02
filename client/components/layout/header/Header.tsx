@@ -44,6 +44,9 @@ export const Header = ({
     if (isOnPage.blog && !isScrolled && !isOnPage.notfound) {
       return false;
     }
+    if (isOnPage.recipe && !isScrolled && !isOnPage.notfound) {
+      return false;
+    }
     if (!isOnPage.menu && !isScrolled && !isOnPage.notfound) {
       return true;
     }
@@ -136,7 +139,7 @@ export const Header = ({
             ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
             : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
         isTopbarSliderVisible && "mt-10",
-        (isOnPage.menu || isOnPage.blog || isOnPage.notfound) &&
+        (isOnPage.menu || isOnPage.blog || isOnPage.notfound || isOnPage.recipe) &&
           "bg-brand-header",
         isOnPage.giftcard &&
           !isScrolled &&

@@ -70,6 +70,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     newsletter: typeof window !== "undefined" && pathname === "/newsletter",
     farm: typeof window !== "undefined" && pathname === "/farm",
     blog: typeof window !== "undefined" && pathname === "/blog",
+    recipe: typeof window !== "undefined" && pathname === "/recipe",
     notfound:
       typeof window !== "undefined" && !knownPaths.includes(pathname as any),
   };
