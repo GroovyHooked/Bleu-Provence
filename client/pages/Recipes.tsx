@@ -21,13 +21,13 @@ interface Recipe extends CommonPost {
 
 export default function Recipes() {
     useDocumentHead({
-        title: "News & Events | Bleu Provence Naples",
-        description: "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
-        canonical: "/blog"
+        title: "Recipes | Bleu Provence Naples",
+        description: "Explore our exclusive Provençal recipes, culinary tips, and signature dishes from Bleu Provence.",
+        canonical: "/recipes"
     });
 
     useEffect(() => {
-      const scrollPos = sessionStorage.getItem('blogScrollPos');
+      const scrollPos = sessionStorage.getItem('recipesScrollPos');
       if (scrollPos !== null) {
         requestAnimationFrame(() => {
           window.scrollTo(0, Number(scrollPos));
@@ -37,10 +37,10 @@ export default function Recipes() {
 
     useEffect(() => {
       return () => {
-        if (!window.location.pathname.startsWith('/blog')) {
-          sessionStorage.setItem('blogScrollPos', '0');
+        if (!window.location.pathname.startsWith('/recipes')) {
+          sessionStorage.setItem('recipesScrollPos', '0');
         } else {
-          sessionStorage.setItem('blogScrollPos', window.scrollY.toString());
+          sessionStorage.setItem('recipesScrollPos', window.scrollY.toString());
         }
       };
     }, []);
@@ -71,14 +71,13 @@ export default function Recipes() {
           <div className="container mx-auto px-4">
             <Reveal className="mx-auto max-w-3xl text-center mb-16">
               <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
-                Stay Connected
+                Explore Our Kitchen
               </p>
               <h1 className="mt-4 font-display font-semibold text-4xl text-brand-navy md:text-5xl">
-                News & Events
+                Recipes
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
-                Discover our latest culinary creations, upcoming wine tastings,
-                and special events.
+                Discover our exclusive Provençal recipes, culinary tips, and signature dishes.
               </p>
             </Reveal>
                     
