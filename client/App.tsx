@@ -33,6 +33,8 @@ const Menu = lazy(() => import("./pages/Menu"));
 const Farm = lazy(() => import("./pages/Farm"));
 const Spaces = lazy(() => import("./pages/Spaces"));
 const Blog = lazy(() => import("./pages/Blog"));
+const Recipes = lazy(() => import("./pages/Recipes"));
+const RecipePost = lazy(() => import("./pages/RecipePost"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -116,6 +118,22 @@ function AppRoutes() {
           element={
             <Suspense fallback={<LoadingFallback />}>
               <BlogPost />
+            </Suspense>
+          }
+        />
+        <Route
+          path="recipe"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Recipes />
+            </Suspense>
+          }
+        />
+        <Route
+          path="recipe/:slug"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <RecipePost />
             </Suspense>
           }
         />
