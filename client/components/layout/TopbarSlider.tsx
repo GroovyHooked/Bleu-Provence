@@ -26,15 +26,10 @@ export const TopbarSlider = ({
   const [currentSlide, setCurrentSlide] = useState<number>(0);
   const { trackEvent } = useUmami();
 
-  // Sample slides data - you can replace this with your actual content
   const slides: Slide[] = [
     {
       text: "20% OFF your entire check daily 5 PM - 5:30 PM",
       href: "/blog/early-dining",
-    },
-    {
-      text: "Valentine’s Day: One Night of Romance",
-      href: "/blog/valentines-day-specials",
     },
     { text: "New Menu Available - Try our seasonal dishes", href: "/menu" },
     { text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour" },
