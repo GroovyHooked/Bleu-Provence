@@ -32,6 +32,10 @@ export const TopbarSlider = ({
       href: "/blog/early-dining",
     },
     { text: "New Menu Available - Try our seasonal dishes", href: "/menu" },
+    {
+      text: "Chef Gaspard's Dover Sole Meunière – Fridays",
+      href: "/blog/dover-sole",
+    },
     { text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour" },
     {
       text: "Uncover Bleu Provence’s Tapenade Recipe",
