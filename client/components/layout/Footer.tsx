@@ -176,7 +176,7 @@ export const Footer = () => {
                   const routeName = getRouteNameForPrefetch("/blog");
                   if (routeName) prefetchRoute(routeName);
                 }}
-                className="block w-24 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
+                className="block w-28 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 News & Events
               </Link>
