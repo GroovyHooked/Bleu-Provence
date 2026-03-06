@@ -97,9 +97,14 @@ export function useDocumentHead({ title, description, canonical, jsonLd }: Docum
     }
 
     return () => {
-      // Restoring previous metadata
+      // We only restore title during normal useEffect cleanup as document title doesn't break if unset
       document.title = previousTitle;
+    };
+  }, [title, description, canonical, jsonLd, metaData, canonicalData, jsonLdData]);
 
+  // Clean up elements only on unmount
+  useEffect(() => {
+    return () => {
       if (metaData.previousDescription) {
         metaData.descriptionMeta.element.setAttribute("content", metaData.previousDescription);
       } else if (metaData.descriptionMeta.created) {
@@ -124,5 +129,5 @@ export function useDocumentHead({ title, description, canonical, jsonLd }: Docum
         jsonLdData.element.textContent = '';
       }
     };
-  }, [title, description, canonical, jsonLd, metaData, canonicalData, jsonLdData]);
+  }, [metaData, canonicalData, jsonLdData]);
 }
