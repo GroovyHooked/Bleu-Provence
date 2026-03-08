@@ -9,6 +9,9 @@ class: "50% 45%"
 isArticle: true
 ---
 
+import { Link } from "react-router-dom";
+import { buttonPrimary } from "@/constants/buttonStyles";
+
 <p className="text-[18px] font-300 leading-relaxed">At <strong>Bleu Provence</strong>, our 65-acre farm in Corkscrew Swamp is the beating heart of our cuisine. Here, under the Florida sun and guided by natural rhythms, we grow sun-ripened tomatoes, vibrant peppers, tender zucchini, and eggplants—free from chemicals and pesticides. Lysielle’s ratatouille celebrates this bounty, transforming simple, seasonal gifts into a timeless Provençal classic.</p>
 <br />
 
@@ -93,3 +96,14 @@ isArticle: true
 
 <br />
 <p className="text-[18px] font-bold leading-relaxed">Bleu Provence – Naples, Florida</p>
+<br />
+
+<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+<a href="https://resy.com/cities/naples-fl/venues/bleu-provence" rel="noopener noreferrer" className={buttonPrimary}>
+    Book a Table Online
+</a>
+
+<Link to="/menu" className={buttonPrimary}>
+    Check Our Menu
+</Link>
+</div>
