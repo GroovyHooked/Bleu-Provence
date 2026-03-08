@@ -39,7 +39,7 @@ export function RecipeCard({
       )}
     >
       <Link
-        to={`/recipe/${recipe.slug}`}
+        to={`/recipes/${recipe.slug}`}
         onClick={() =>
           trackEvent("recipes_click_recipe", { recipe_title: recipe.title })
         }
@@ -74,7 +74,7 @@ export function RecipeCard({
           </div>
         </div>
         <Link
-          to={`/recipe/${recipe.slug}`}
+          to={`/recipes/${recipe.slug}`}
           onClick={() =>
             trackEvent("recipes_click_recipe", { recipe_title: recipe.title })
           }
@@ -87,7 +87,7 @@ export function RecipeCard({
           {recipe.excerpt}
         </p>
         <Link
-          to={`/recipe/${recipe.slug}`}
+          to={`/recipes/${recipe.slug}`}
           onClick={() =>
             trackEvent("recipes_click_recipe", { recipe_title: recipe.title })
           }

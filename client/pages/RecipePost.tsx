@@ -146,11 +146,11 @@ export default function RecipePost() {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="mb-8">
             <Link
-              to="/blog"
-              onClick={() => trackEvent('blog_click_back_to_list')}
+              to="/recipes"
+              onClick={() => trackEvent('recipes_click_back_to_list')}
               className="inline-flex items-center gap-2 text-base font-semibold text-brand-navy/60 hover:text-brand-gold transition-colors mb-8"
             >
-              <ArrowLeft className="h-4 w-4" /> Back to News & Events
+              <ArrowLeft className="h-4 w-4" /> Back to Recipes
             </Link>
 
             <div className="h-[240px] overflow-hidden rounded-2xl shadow-lg mb-10">

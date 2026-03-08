@@ -122,7 +122,7 @@ function AppRoutes() {
           }
         />
         <Route
-          path="recipe"
+          path="recipes"
           element={
             <Suspense fallback={<LoadingFallback />}>
               <Recipes />
@@ -130,7 +130,7 @@ function AppRoutes() {
           }
         />
         <Route
-          path="recipe/:slug"
+          path="recipes/:slug"
           element={
             <Suspense fallback={<LoadingFallback />}>
               <RecipePost />
