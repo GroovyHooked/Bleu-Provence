@@ -171,6 +171,16 @@ export const Footer = () => {
                 Spaces
               </Link>
               <Link
+                to="/recipes"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch("/recipes");
+                  if (routeName) prefetchRoute(routeName);
+                }}
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
+              >
+                Recipes
+              </Link>
+              <Link
                 to="/blog"
                 onMouseEnter={() => {
                   const routeName = getRouteNameForPrefetch("/blog");

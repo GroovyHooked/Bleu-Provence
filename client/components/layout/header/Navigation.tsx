@@ -23,6 +23,7 @@ const navItems: NavItem[] = [
   { label: "Gift Card", href: "/giftcard" },
   { label: "Farm", href: "/farm" },
   { label: "Spaces", href: "/spaces" },
+  { label: "Recipes", href: "/recipes" },
   { label: "News & Events", href: "/blog" },
   {
     label: "Newsletter",

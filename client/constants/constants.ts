@@ -5,6 +5,7 @@ export const knownPaths = [
   "/spaces",
   "/newsletter",
   "/farm",
+  "/recipes",
   "/blog",
 ] as const;
 
