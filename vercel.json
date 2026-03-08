@@ -56,11 +56,6 @@
       "permanent": true
     },
     {
-      "source": "/recipes",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/contact",
       "destination": "/",
       "permanent": true
