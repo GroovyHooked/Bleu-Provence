@@ -67,7 +67,7 @@ export default function RecipePost() {
   useDocumentHead({
     title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
     description: meta?.excerpt || "Loading...",
-    canonical: `/recipe/${slug}`,
+    canonical: `/recipes/${slug}`,
   });
 
   const breadcrumbSchema = useMemo(() => {
