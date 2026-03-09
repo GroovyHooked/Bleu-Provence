@@ -28,6 +28,12 @@ import { TopbarSliderContext } from "@/components/layout/PageLayout";
 // Not lazy loaded as it is the main page
 import Index from "./pages/Index";
 
+// We prevent the browser from natively restoring the scroll when
+// clicking on "Back" and "Forward," to let React handle it.
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
 const GiftCard = lazy(() => import("./pages/GiftCard"));
 const Menu = lazy(() => import("./pages/Menu"));
 const Farm = lazy(() => import("./pages/Farm"));
