@@ -4,8 +4,8 @@ import { buttonSecondary } from "@/constants/buttonStyles";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import fruits from "@/assets/images/home/fruits.png";
-import fruitsWebp from "@/assets/images/home/fruits.webp";
+import lime from "@/assets/images/home/lime.jpg";
+import limeWebp from "@/assets/images/home/lime.webp";
 import farmLogo from "@/assets/images/home/farm_logo_2L.png";
 import farmLogoWebp from "@/assets/images/home/farm_logo_2L.webp";
 import { useUmami } from "@/hooks/useUmami";
@@ -29,8 +29,8 @@ export default function Farm() {
           <Reveal className="relative order-2">
             <div className="absolute -inset-4 -left-6 -top-8 -right-6 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
             <ImageOptimized
-              src={fruitsWebp}
-              fallbackSrc={fruits}
+              src={limeWebp}
+              fallbackSrc={lime}
               alt="Fresh pate dish showcasing Bleu Provence's culinary artistry"
               title="Fresh organic fruits from Sanctuary Organic Farm"
               className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
