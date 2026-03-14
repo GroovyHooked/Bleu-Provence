@@ -90,6 +90,8 @@ export default {
           gold: "hsl(var(--brand-gold))",
           beige: "hsl(var(--brand-beige))",
           cream: "hsl(var(--brand-cream))",
+          button: "hsl(var(--brand-button))",
+          buttonHover: "hsl(var(--brand-button-hover))",
           header: "#5D83C6", //  "#6c8ebf", #5D83C6 #5776B3
           headerText: "#bccbf4",
         },

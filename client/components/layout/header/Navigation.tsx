@@ -275,8 +275,8 @@ export const Navigation = ({
                 "duration-700",
                 buttonBase,
                 isMobile
-                  ? "gap-2 bg-brand-gold text-brand-navy"
-                  : "gap-2 bg-brand-gold text-brand-navy hover:text-white w-full justify-center",
+                  ? "gap-2 bg-brand-button border border-brand-buttonHover hover:bg-brand-buttonHover text-brand-navy hover:text-white"
+                  : "gap-2 bg-brand-button border border-brand-buttonHover hover:bg-brand-buttonHover text-brand-navy hover:text-white w-full justify-center",
               )}
             >
               Book a Table

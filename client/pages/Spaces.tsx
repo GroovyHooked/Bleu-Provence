@@ -261,7 +261,7 @@ export default function Spaces() {
               onClick={() => trackEvent('spaces_click_book_table')}
               className={cn(
                 buttonPrimary,
-                "bg-brand-gold hover:bg-brand-gold/90 mb-2",
+                "mb-2",
               )}
             >
               Contact Events Team
