@@ -81,13 +81,13 @@ export const TopbarSlider = ({
   }, [slides.length, isPaused]);
 
   // Touch handlers for swipe navigation
-  const onTouchStart = (e: React.TouchEvent) => {
+  const onTouchStart = (e: TouchEvent) => {
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
     setIsPaused(true);
   };
 
-  const onTouchMove = (e: React.TouchEvent) => {
+  const onTouchMove = (e: TouchEvent) => {
     setTouchEnd(e.targetTouches[0].clientX);
   };
 
@@ -131,15 +131,15 @@ export const TopbarSlider = ({
   return (
     <div
       className={cn(
-        "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2 overflow-hidden",
+        "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2",
         isTopbarSliderVisible ? "fixed" : "hidden",
         !isScrolled && location.pathname === "/giftcard" && "bg-brand-header"
       )}
     >
-      <div className="relative h-8">
+      <div className="relative h-8 overflow-hidden">
         <div
           ref={sliderRef}
-          className="absolute top-0 left-0 w-full flex transition-transform duration-700 ease-in-out"
+          className="absolute -top-[1px] left-0 w-full flex transition-transform duration-700 ease-in-out"
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
           // Touch events with passive listeners for better scroll performance
           onTouchStart={onTouchStart}
@@ -153,7 +153,7 @@ export const TopbarSlider = ({
           {slides.map((slide, index) => (
             <div
               key={index}
-              className="flex-shrink-0 w-full text-center px-12"
+              className="flex-shrink-0 w-full text-center px-6"
               // Safari: prevent horizontal scroll bounce
               style={{ touchAction: "pan-y" }}
             >
@@ -197,21 +197,20 @@ export const TopbarSlider = ({
 
         {/* Left navigation button */}
         <button
-          className="absolute left-0 top-0 h-full w-10 flex items-center justify-center bg-brand-navy/80 hover:bg-brand-navy transition-colors cursor-pointer z-10"
-          onClick={() => {
-            prevSlide();
-            setIsPaused(true);
-            setTimeout(() => setIsPaused(false), 3000);
-            trackEvent("ui_topbar_click_prev");
-          }}
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="h-4 w-4 hover:text-brand-gold" />
+          className="absolute left-3 -top-[2px] h-full w-4 flex items-center justify-center transition-colors cursor-pointer z-10"
+           onClick={() => {
+          trackEvent("ui_topbar_click_close");
+          setIsTopbarSliderVisible(false);
+        }}
+        role="button"
+        aria-label="Close topbar"
+      >
+        <X className="h-5 w-5 md:hover:text-brand-gold" />
         </button>
 
         {/* Right navigation button */}
         <button
-          className="absolute right-10 top-0 h-full w-10 flex items-center justify-center bg-brand-navy/80 hover:bg-brand-navy transition-colors cursor-pointer z-10"
+          className="absolute right-3 -top-[2px] h-full w-4 flex items-center justify-center transition-colors cursor-pointer z-10"
           onClick={() => {
             nextSlide();
             setIsPaused(true);
@@ -220,16 +219,16 @@ export const TopbarSlider = ({
           }}
           aria-label="Next slide"
         >
-          <ChevronRight className="h-4 w-4 hover:text-brand-gold" />
+          <ChevronRight className="h-4 w-4 md:hover:text-brand-gold" />
         </button>
 
         {/* Slide indicators */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex gap-1.5">
+        <div className="absolute bottom-[3px] left-1/2 -translate-x-1/2 flex gap-1.5">
           {slides.map((_, index) => (
             <button
               key={index}
               className={cn(
-                "w-2 h-2 rounded-full transition-all cursor-pointer",
+                "w-1 h-[2px] rounded-full transition-all cursor-pointer",
                 index === currentSlide
                   ? "bg-brand-cream w-4"
                   : "bg-brand-navy/50 hover:bg-brand-navy/80"
@@ -247,8 +246,8 @@ export const TopbarSlider = ({
       </div>
 
       {/* Close button */}
-      <div
-        className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
+      {/* <div
+        className="absolute top-0 right-4 flex items-center h-[30px] w-[30px] px-2 cursor-pointer z-100"
         onClick={() => {
           trackEvent("ui_topbar_click_close");
           setIsTopbarSliderVisible(false);
@@ -257,7 +256,7 @@ export const TopbarSlider = ({
         aria-label="Close topbar"
       >
         <X className="h-5 w-5 hover:text-brand-gold" />
-      </div>
+      </div> */}
     </div>
   );
 };
