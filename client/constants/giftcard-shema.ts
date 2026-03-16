@@ -23,14 +23,6 @@ export const giftCardSchema = {
         latitude: 26.1325,
         longitude: -81.7951
       },
-      areaServed: {
-        "@type": "City",
-        name: "Naples",
-        containedInPlace: {
-          "@type": "State",
-          name: "Florida"
-        }
-      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Bleu Provence Gift Cards",
@@ -49,10 +41,6 @@ export const giftCardSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       category: "Restaurant Gift Card",
-      areaServed: {
-        "@type": "City",
-        name: "Naples"
-      },
       offers: [
         {
           "@type": "Offer",
