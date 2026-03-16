@@ -32,18 +32,12 @@ export const chefArticleSchema = {
     "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine"
   },
   articleBody: "It is eight in the morning. Naples is awakening, and in the kitchen of Bleu Provence...",
-  speaksTo: [
-    "French broth recipes",
-    "Provençal cuisine foundations",
-    "Chef Gaspard Toulouppe",
-    "Naples FL French restaurant"
-  ],
   about: {
     "@type": "Thing",
     name: "Culinary Broths",
     description: "Chicken, veal, fish/shellfish, and vegetable broths made daily from scratch."
   },
-  keywords: "broths, cuisine provençale, Chef Gaspard, Bleu Provence, Naples restaurant"
+  keywords: "French broth recipes, Provençal cuisine foundations, Chef Gaspard Toulouppe, Bleu Provence, Naples FL French restaurant"
 };
 
 export const sparklingWinesArticleSchema = {
@@ -86,19 +80,12 @@ export const sparklingWinesArticleSchema = {
     "@type": "WebPage",
     "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines"
   },
-  speaksTo: [
-    "sparkling wines",
-    "Champagne gastronomy",
-    "Clément Cariot wine expert",
-    "Bleu Provence wine pairings",
-    "Crémant Cava alternatives"
-  ],
   about: {
     "@type": "Thing",
     name: "Sparkling Wines",
     description: "Champagne, Traditional Method, Charmat, Blanc de Blancs, Blanc de Noirs from Bleu Provence's 3,000+ selection."
   },
-  keywords: "sparkling wines, Champagne, Crémant, Cava, Bleu Provence, Clément Cariot, Naples wine"
+  keywords: "sparkling wines, Champagne, Cava, Crémant, Bleu Provence wine pairings, Clément Cariot, Naples wine"
 };
 
 export const frenchTermsArticleSchema = {
@@ -158,18 +145,12 @@ export const frenchTermsArticleSchema = {
       description: "Hand-chopped Charolais beef with mustard and egg yolk."
     }
   ],
-  speaksTo: [
-    "French culinary terms",
-    "Bleu Provence menu glossary",
-    "haute cuisine techniques",
-    "Naples FL French restaurant"
-  ],
   about: {
     "@type": "Thing",
     name: "French Gastronomy Vocabulary",
     description: "À la plancha, Béarnaise, Beurre Blanc, Confit, Tartare in Provençal cuisine."
   },
-  keywords: "à la plancha, béarnaise, beurre blanc, confit, tartare, Bleu Provence menu, French terms"
+  keywords: "French culinary terms, Bleu Provence menu glossary, haute cuisine techniques, à la plancha, béarnaise, beurre blanc, confit, tartare, Bleu Provence menu, French terms, Naples FL French restaurant"
 };
 
 export const mediterraneanDietSchema = {
@@ -234,19 +215,12 @@ export const mediterraneanDietSchema = {
       description: "Basil, thyme, rosemary – Provençal signature."
     }
   ],
-  speaksTo: [
-    "Mediterranean diet",
-    "Provence cuisine health benefits",
-    "Bleu Provence menu philosophy",
-    "UNESCO intangible heritage",
-    "Naples FL wellness dining"
-  ],
   about: {
     "@type": "Thing",
     name: "Mediterranean Diet",
     description: "Olive oil, seafood, vegetables, UNESCO-recognized for longevity."
   },
-  keywords: "Mediterranean diet, Provence cuisine, olive oil, bouillabaisse, duck confit, Bleu Provence"
+  keywords: "Mediterranean diet, Provence cuisine, health benefits, olive oil, bouillabaisse, duck confit, Bleu Provence, Naples FL wellness dining, UNESCO intangible heritage"
 };
 
 export const winePairingSchema = {
@@ -321,17 +295,10 @@ export const winePairingSchema = {
       description: "Versatile for any dish."
     }
   ],
-  speaksTo: [
-    "food wine pairing rules",
-    "sommelier tips",
-    "Bleu Provence wine harmony",
-    "Champagne pairings",
-    "Naples FL wine dining"
-  ],
   about: {
     "@type": "Thing",
     name: "Food-Wine Pairing",
     description: "Acidity, intensity, flavors, textures at Bleu Provence's 3,000+ wine list."
   },
-  keywords: "food wine pairing, acidity balance, Champagne, Sancerre, Bordeaux, Bleu Provence sommelier"
+  keywords: "food wine pairing, sommelier tips, acidity balance, Champagne, Sancerre, Bordeaux, Bleu Provence sommelier, Naples FL wine dining"
 };
