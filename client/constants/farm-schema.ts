@@ -1,27 +1,31 @@
 export const farmSchema = {
   "@context": "https://schema.org",
-  "@type": "Farm",
+  "@type": "LocalBusiness",
+  "@id": "https://www.bleuprovencenaples.com/farm/#farm",
   name: "Sanctuary Organic Farm at Bleu Provence",
   description:
-    "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural and sustainablefarming methods in harmony with nature.",
+    "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural and sustainable farming methods in harmony with nature.",
+  url: "https://www.bleuprovencenaples.com/farm",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Corkscrew Swamp",
+    addressLocality: "Naples",
     addressRegion: "FL",
     addressCountry: "US",
   },
-  areaServed: "Naples, FL",
-  containedInPlace: {
+  areaServed: {
+    "@type": "City",
+    name: "Naples",
+  },
+  knowsAbout: ["Organic Farming", "Sustainable Agriculture"],
+  parentOrganization: {
     "@type": "Restaurant",
     name: "Bleu Provence",
     url: "https://www.bleuprovencenaples.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "1234 8th Street South",
-      addressLocality: "Naples, FL 34102",
-      addressCountry: "US",
-    },
-    telephone: "(239) 261-8239",
   },
-  url: "https://www.bleuprovencenaples.com/farm",
+  sameAs: [
+    "https://www.instagram.com/bleuprovencenaples",
+    "https://www.facebook.com/bleuprovencenaples",
+    "https://x.com/BleuProvenceUS",
+    "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all",
+  ],
 };
