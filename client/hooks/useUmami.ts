@@ -10,7 +10,7 @@ declare global {
 
 export const useUmami = () => {
   const trackEvent = useCallback((eventName: string, eventData?: Record<string, any>) => {
-    if (import.meta.env.DEV) {
+    if (import.meta.env.DEV || !window.location.href.includes("bleuprovencenaples.com")) {
       console.log('Umami Event:', eventName, eventData);
       return;
     }
