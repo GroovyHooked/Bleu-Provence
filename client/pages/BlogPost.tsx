@@ -8,6 +8,7 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
 import { useJsonLd } from "@/hooks/useJsonLd";
+import * as eventsSchema from "@/constants/events-schema";
 
 interface CommonPost {
   title: string;
@@ -35,6 +36,12 @@ interface Event extends CommonPost {
 
 type Post = Article | Event;
 
+const { doverSoleSchema } = eventsSchema;
+
+const storedSchemas = {
+  "dover-sole": doverSoleSchema,
+};
+
 export default function BlogPost() {
   const { trackEvent } = useUmami();
 
@@ -43,6 +50,7 @@ export default function BlogPost() {
   const [meta, setMeta] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [eventSchema, setEventSchema] = useState<any>(null);
 
   useEffect(() => {
     const loadContent = async () => {
@@ -51,8 +59,8 @@ export default function BlogPost() {
       setError(false);
 
       try {
-        const articles = import.meta.glob('/client/content/articles/*.mdx');
-        const events = import.meta.glob('/client/content/events/*.mdx');
+        const articles = import.meta.glob("/client/content/articles/*.mdx");
+        const events = import.meta.glob("/client/content/events/*.mdx");
 
         const articlePath = `/client/content/articles/${slug}.mdx`;
         const eventPath = `/client/content/events/${slug}.mdx`;
@@ -63,6 +71,11 @@ export default function BlogPost() {
         }
 
         if (loader) {
+          for (const eventSchema in storedSchemas) {
+            if (slug?.includes(eventSchema)) {
+              setEventSchema(storedSchemas[eventSchema]);
+            }
+          }
           const mod: any = await loader();
           setContent(() => mod.default);
           setMeta(mod.frontmatter);
@@ -80,42 +93,44 @@ export default function BlogPost() {
     loadContent();
   }, [slug]);
 
+  const schemas = useMemo(() => {
+    if (!meta || !slug) return null;
+
+    return [{
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: window.location.origin,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "News & Events",
+          item: `${window.location.origin}/blog`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: meta.title,
+          item: `${window.location.origin}/blog/${slug}`,
+        }
+      ],
+    },
+    (eventSchema ? eventSchema : {}),
+  ]
+  }, [meta, slug]);
+
   useDocumentHead({
     title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
     description: meta?.excerpt || "Loading...",
     canonical: `/blog/${slug}`,
+    jsonLd: schemas,
   });
 
-  const breadcrumbSchema = useMemo(() => {
-    if (!meta || !slug) return null;
-
-    return {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": window.location.origin
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "News & Events",
-          "item": `${window.location.origin}/blog`
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": meta.title,
-          "item": `${window.location.origin}/blog/${slug}`
-        }
-      ]
-    };
-  }, [meta, slug]);
-
-  useJsonLd(breadcrumbSchema);
 
   if (loading) {
     return (
@@ -124,19 +139,19 @@ export default function BlogPost() {
           <div className="container mx-auto px-4 max-w-4xl">
             {/* Skeleton for back link */}
             <div className="h-4 w-32 bg-brand-navy/10 rounded mb-8 animate-pulse" />
-            
+
             {/* Skeleton for image */}
             <div className="h-[240px] overflow-hidden rounded-2xl bg-brand-navy/10 mb-10 animate-pulse" />
-            
+
             {/* Skeleton for metadata */}
             <div className="flex gap-6 mb-6">
               <div className="h-4 w-24 bg-brand-navy/10 rounded animate-pulse" />
               <div className="h-4 w-20 bg-brand-navy/10 rounded animate-pulse" />
             </div>
-            
+
             {/* Skeleton for title */}
             <div className="h-12 md:h-14 w-3/4 bg-brand-navy/10 rounded mb-8 animate-pulse" />
-            
+
             {/* Skeleton for content */}
             <div className="space-y-4">
               <div className="h-4 w-full bg-brand-navy/10 rounded animate-pulse" />
@@ -163,7 +178,7 @@ export default function BlogPost() {
           <div className="mb-8">
             <Link
               to="/blog"
-              onClick={() => trackEvent('blog_click_back_to_list')}
+              onClick={() => trackEvent("blog_click_back_to_list")}
               className="inline-flex items-center gap-2 text-base font-semibold text-brand-navy/60 hover:text-brand-gold transition-colors mb-8"
             >
               <ArrowLeft className="h-4 w-4" /> Back to News & Events
@@ -178,9 +193,7 @@ export default function BlogPost() {
                 style={{
                   objectPosition: meta.class,
                 }}
-                className={cn(
-                  "h-full w-full object-cover object-bottom"
-                )}
+                className={cn("h-full w-full object-cover object-bottom")}
                 loading="eager"
                 decoding="async"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -205,12 +218,13 @@ export default function BlogPost() {
                   });
                 })()}
               </div>
-              
-                <div className="flex items-center gap-2">
-                  <User className="h-4 w-4 text-brand-gold" />
-                 {"date" in meta ? (meta as Article).author : (meta as Event).author}
-                </div>
-   
+
+              <div className="flex items-center gap-2">
+                <User className="h-4 w-4 text-brand-gold" />
+                {"date" in meta
+                  ? (meta as Article).author
+                  : (meta as Event).author}
+              </div>
             </div>
 
             <h1 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight">
@@ -218,20 +232,19 @@ export default function BlogPost() {
             </h1>
           </div>
 
-          <div 
+          <div
             className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none"
             onClick={(e) => {
-              console.log(e);
-              
+
               const target = e.target as HTMLElement;
-              const link = target.closest('a');
+              const link = target.closest("a");
               if (link) {
-                const isExternalLink = link.getAttribute('target') === '_blank';
-                const linkAttrStr = isExternalLink ? 'external' : 'internal';
-                
+                const isExternalLink = link.getAttribute("target") === "_blank";
+                const linkAttrStr = isExternalLink ? "external" : "internal";
+
                 trackEvent(`blog_click_${linkAttrStr}_link`, {
                   text: link.innerText,
-                  href: link.getAttribute('href') 
+                  href: link.getAttribute("href"),
                 });
               }
             }}
