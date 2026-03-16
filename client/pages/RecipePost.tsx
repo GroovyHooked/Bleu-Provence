@@ -7,7 +7,6 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
-import { useJsonLd } from "@/hooks/useJsonLd";
 
 interface CommonPost {
   title: string;
@@ -64,12 +63,6 @@ export default function RecipePost() {
     loadContent();
   }, [slug]);
 
-  useDocumentHead({
-    title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
-    description: meta?.excerpt || "Loading...",
-    canonical: `/recipes/${slug}`,
-  });
-
   const breadcrumbSchema = useMemo(() => {
     if (!meta || !slug) return null;
 
@@ -99,8 +92,13 @@ export default function RecipePost() {
     };
   }, [meta, slug]);
 
-  useJsonLd(breadcrumbSchema);
-
+  useDocumentHead({
+    title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
+    description: meta?.excerpt || "Loading...",
+    canonical: `/recipes/${slug}`,
+    jsonLd: breadcrumbSchema,
+  });
+  
   if (loading) {
     return (
       <PageLayout mainClassName="bg-brand-cream/70">
