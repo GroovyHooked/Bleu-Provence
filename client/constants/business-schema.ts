@@ -141,11 +141,3 @@ export const businessSchema =
       "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all",
     ]
   })
-
-
-export const PHILOSOPHY_VALUES = [
-  "Where Freshness Meets Excellence",
-  "Seasonal Provence recipes",
-  "Handcrafted sauces & desserts",
-  "Sustainable sourcing",
-] as const;
