@@ -7,8 +7,8 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
-import { useJsonLd } from "@/hooks/useJsonLd";
 import * as eventsSchema from "@/constants/events-schema";
+import * as articlesSchema from "@/constants/articles-schema";
 
 interface CommonPost {
   title: string;
@@ -36,10 +36,18 @@ interface Event extends CommonPost {
 
 type Post = Article | Event;
 
-const { doverSoleSchema } = eventsSchema;
+const { doverSoleSchema, happyHourSchema, earlyDiningSchema } = eventsSchema;
+const { chefArticleSchema, sparklingWinesArticleSchema, frenchTermsArticleSchema, mediterraneanDietSchema, winePairingSchema } = articlesSchema;
 
 const storedSchemas = {
   "dover-sole": doverSoleSchema,
+  "happy-hour": happyHourSchema,
+  "early-dining": earlyDiningSchema,
+  "the-three-pillars-of-our-cuisine": chefArticleSchema,
+  "unique-sparkling-wines": sparklingWinesArticleSchema,
+  "french-culinary-terms-bleu-provence": frenchTermsArticleSchema,
+  "the-secrets-of-the-mediterranean-diet": mediterraneanDietSchema,
+  "food-wine-pairing": winePairingSchema,
 };
 
 export default function BlogPost() {

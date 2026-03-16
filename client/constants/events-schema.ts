@@ -36,3 +36,83 @@ export const doverSoleSchema = {
     "@id": "https://www.bleuprovencenaples.com/blog/dover-sole"
   }
 };
+
+export const happyHourSchema = {
+  "@context": "https://schema.org",
+  "@type": "EventSeries",
+  name: "Exclusive Happy Hour at Bleu Provence",
+  description: "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
+  startDate: "2026-01-01T17:00",
+  endDate: "2026-12-31T18:00",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  performer: {
+    "@type": "Organization",
+    name: "Bleu Provence Bar Team"
+  },
+  location: {
+    "@type": "Restaurant",
+    name: "Bleu Provence",
+    url: "https://www.bleuprovencenaples.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1234 8th Street South",
+      addressLocality: "Naples",
+      addressRegion: "FL",
+      postalCode: "34102",
+      addressCountry: "US"
+    },
+    telephone: "(239) 261-8239"
+  },
+  offers: {
+    "@type": "Offer",
+    priceSpecification: [
+      { "@type": "UnitPriceSpecification", price: 10, name: "Featured Glasses of Wine" },
+      { "@type": "UnitPriceSpecification", price: 12, name: "Featured Cocktails & Small Bites" }
+    ],
+    availability: "https://schema.org/InStock",
+    url: "https://www.bleuprovencenaples.com/blog/happy-hour"
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.bleuprovencenaples.com/blog/happy-hour"
+  }
+};
+
+export const earlyDiningSchema = {
+  "@context": "https://schema.org",
+  "@type": "EventSeries",
+  name: "Early Dining Special at Bleu Provence",
+  description: "Daily from 5pm to 6pm: 20% off the entire menu, every day",
+  startDate: "2026-01-01T17:00",
+  endDate: "2026-12-31T18:00",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  performer: {
+    "@type": "Person",
+    name: "Chef Lysielle Cariot"
+  },
+  location: {
+    "@type": "Restaurant",
+    name: "Bleu Provence",
+    url: "https://www.bleuprovencenaples.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1234 8th Street South",
+      addressLocality: "Naples",
+      addressRegion: "FL",
+      postalCode: "34102",
+      addressCountry: "US"
+    },
+    telephone: "(239) 261-8239"
+  },
+  offers: {
+    "@type": "Offer",
+    availability: "https://schema.org/InStock",
+    url: "https://www.bleuprovencenaples.com/blog/early-dining"
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.bleuprovencenaples.com/blog/early-dining"
+  }
+};
