@@ -12,7 +12,6 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
-import farmData from "@/data/farm.json";
 import chefBasket from "@/assets/images/farm/chef-basket.jpg";
 import chefBasketWepb from "@/assets/images/farm/chef-basket.webp";
 import vegetables from "@/assets/images/farm/vegetables.jpg";
@@ -30,6 +29,7 @@ import cariotFamilyWebp1440 from "@/assets/images/farm/CariotFamily-1440.webp";
 import cariotFamily1920 from "@/assets/images/farm/CariotFamily-1920.jpg";
 import cariotFamilyWebp1920 from "@/assets/images/farm/CariotFamily-1920.webp";
 import { useUmami } from "@/hooks/useUmami";
+import { farmSchema } from "@/constants/farm-schema";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
@@ -37,12 +37,14 @@ type BackgroundStyle = React.CSSProperties;
 export default function Farm() {
   const deviceType = useWhichDevice();
   const { trackEvent } = useUmami();
+  const jsonLd = useMemo(() => farmSchema, []);
 
   useDocumentHead({
     title: "Our Farm | Bleu Provence | Sustainable Agriculture",
     description:
       "Discover our 10-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
     canonical: "/farm",
+    jsonLd,
   });
 
   const backgroundStyle = useMemo<BackgroundStyle>(
@@ -284,32 +286,6 @@ export default function Farm() {
         </section>
         <BackToTopButton />
       </PageLayout>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Farm",
-            name: "Bleu Provence Farm",
-            description:
-              "65-acre organic farm in Corkscrew Swamp providing fresh produce exclusively for Bleu Provence restaurant using sustainable farming methods.",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Corkscrew Swamp",
-              addressRegion: "FL",
-              addressCountry: "US",
-            },
-            url: "https://bleuprovencenaples.com/farm",
-            telephone: CONTACT_INFO.phoneFormatted,
-            parentOrganization: {
-              "@type": "Restaurant",
-              name: "Bleu Provence",
-              url: "https://bleuprovencenaples.com",
-            },
-          }),
-        }}
-      />
     </>
   );
 }

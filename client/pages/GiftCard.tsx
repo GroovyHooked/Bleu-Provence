@@ -1,3 +1,4 @@
+import { useMemo } from "preact/compat";
 import { Clock, Gift, MapPin, Sparkles } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
@@ -23,6 +24,7 @@ const iconMap = {
 
 export default function GiftCard() {
   const { trackEvent } = useUmami();
+  const jsonLd = useMemo(() => giftCardSchema, []);
 
   const isMobile = useIsMobile();
 
@@ -31,7 +33,7 @@ export default function GiftCard() {
     description:
       "Bleu Provence gift card capture the spirit of Provence with flexible digital and physical options for every celebration.",
     canonical: "/gift-card",
-    jsonLd: giftCardSchema,
+    jsonLd,
   });
 
   return (
