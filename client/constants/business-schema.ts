@@ -118,7 +118,6 @@ export const businessSchema =
       ]
     },
     award: "Wine Spectator Grand Award",
-    hasTakeout: true,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
