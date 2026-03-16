@@ -21,7 +21,8 @@ export default function Index(): JSX.Element {
       "Bleu Provence | French Restaurant Naples FL | Family-Owned Since 1999",
     description:
       "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, and 3,000+ wine selections.",
-    canonical: "/"
+    canonical: "/",
+    jsonLd: localBusinessSchema,
   });
 
   return (
@@ -37,12 +38,6 @@ export default function Index(): JSX.Element {
         </Suspense>
         <BackToTopButton />
       </PageLayout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema),
-        }}
-      />
     </>
   );
 }
