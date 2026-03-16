@@ -1,59 +1,107 @@
 export const giftCardSchema = {
   "@context": "https://schema.org",
-  "@type": "Offer",
-  "@id": "https://www.bleuprovencenaples.com/giftcard#offer",
-  name: "Bleu Provence Gift Card",
-  description: "Elegant digital or physical gift cards without expiration date for Provençal cuisine, 3,000+ wines, and family bistro experiences. Perfect for birthdays, anniversaries, holidays. Redeemable at Bleu Provence restaurant in Naples, FL.",
-  priceSpecification: {
-    "@type": "PriceSpecification",
-    eligibleAmount: {
-      "@type": "MonetaryAmount",
-      minValue: 5,
-      maxValue: 500,
-      currency: "USD"
-    },
-    priceCurrency: "USD"
-  },
-  availability: "https://schema.org/InStock",
-  url: "https://www.bleuprovencenaples.com/giftcard",
-  seller: {
-    "@type": "Restaurant",
-    name: "Bleu Provence",
-    url: "https://www.bleuprovencenaples.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "1234 8th Street South",
-      addressLocality: "Naples",
-      addressRegion: "FL",
-      postalCode: "34102",
-      addressCountry: "US"
-    },
-    telephone: "(239) 261-8239",
-    email: "bleuprovencenaples@hotmail.com"
-  },
-  areaServed: {
-    "@type": "Place",
-    name: "Naples, Florida"
-  },
-  purchaseEndpoint: {
-    "@type": "URL",
-    url: "https://order.toasttab.com/egiftcards/bleu-provence"
-  },
-  offers: [
+  "@graph": [
+
     {
-      "@type": "Offer",
-      name: "Digital Gift Card",
-      availability: "https://schema.org/OnlineOnly"
+      "@type": "Restaurant",
+      "@id": "https://www.bleuprovencenaples.com/#restaurant",
+      name: "Bleu Provence",
+      url: "https://www.bleuprovencenaples.com",
+      servesCuisine: ["French", "Provençal"],
+      telephone: "+1-239-261-8239",
+      priceRange: "$$$",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1234 8th Street South",
+        addressLocality: "Naples",
+        addressRegion: "FL",
+        postalCode: "34102",
+        addressCountry: "US"
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 26.1325,
+        longitude: -81.7951
+      },
+      areaServed: {
+        "@type": "City",
+        name: "Naples",
+        containedInPlace: {
+          "@type": "State",
+          name: "Florida"
+        }
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Bleu Provence Gift Cards",
+        itemListElement: {
+          "@id": "https://www.bleuprovencenaples.com/giftcard#product"
+        }
+      }
     },
+
     {
-      "@type": "Offer",
-      name: "Physical Gift Card",
-      availability: "https://schema.org/InStoreOnly"
+      "@type": "Product",
+      "@id": "https://www.bleuprovencenaples.com/giftcard#product",
+      name: "Bleu Provence Gift Card",
+      description: "Elegant digital or physical gift cards for an unforgettable dining experience at Bleu Provence, a refined French restaurant in Naples, Florida. Perfect for birthdays, anniversaries, and special occasions.",
+      brand: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      category: "Restaurant Gift Card",
+      areaServed: {
+        "@type": "City",
+        name: "Naples"
+      },
+      offers: [
+        {
+          "@type": "Offer",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#digital-offer",
+          name: "Digital Gift Card",
+          url: "https://order.toasttab.com/egiftcards/bleu-provence",
+          priceCurrency: "USD",
+          price: "5",
+          availability: "https://schema.org/InStock",
+          eligibleRegion: {
+            "@type": "Country",
+            name: "United States"
+          },
+          seller: {
+            "@id": "https://www.bleuprovencenaples.com/#restaurant"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#physical-offer",
+          name: "Physical Gift Card",
+          url: "https://www.bleuprovencenaples.com/giftcard",
+          priceCurrency: "USD",
+          price: "5",
+          availability: "https://schema.org/InStoreOnly",
+          seller: {
+            "@id": "https://www.bleuprovencenaples.com/#restaurant"
+          }
+        }
+      ]
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://www.bleuprovencenaples.com/giftcard#webpage",
+      url: "https://www.bleuprovencenaples.com/giftcard",
+      name: "Bleu Provence Gift Cards",
+      isPartOf: {
+        "@type": "WebSite",
+        name: "Bleu Provence",
+        url: "https://www.bleuprovencenaples.com"
+      },
+      about: {
+        "@id": "https://www.bleuprovencenaples.com/giftcard#product"
+      },
+      mainEntity: {
+        "@id": "https://www.bleuprovencenaples.com/giftcard#product"
+      }
     }
-  ],
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": "https://www.bleuprovencenaples.com/giftcard"
-  },
-  keywords: "Bleu Provence gift card, Naples restaurant gift, French dining voucher, holiday gift, gift card Naples no expiry"
-};
+
+  ]
+}
