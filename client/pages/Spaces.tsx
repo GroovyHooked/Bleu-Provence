@@ -34,6 +34,7 @@ import mainDiningRoomWebp1920 from "@/assets/images/spaces/main-dining-room-1920
 import wineCellarImage from "@/assets/images/spaces/wine-room.jpg";
 import wineCellarImageWebp from "@/assets/images/spaces/wine-room.webp";
 import { useUmami } from "@/hooks/useUmami";
+import { spacesSchema } from "@/constants/spaces-schema";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
@@ -41,11 +42,15 @@ export default function Spaces() {
   const deviceType = useWhichDevice();
   const { trackEvent } = useUmami();
 
+  const jsonLd = useMemo(() => spacesSchema, []);
+    
+
   useDocumentHead({
     title: "Bleu Provence | Private Events & Spaces",
     description:
       "Discover our elegant private spaces at Bleu Provence. Perfect for weddings, corporate events, and special celebrations.",
-    canonical: "/spaces"
+    canonical: "/spaces",
+    jsonLd,
   });
 
   const backgroundStyle =
