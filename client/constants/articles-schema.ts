@@ -1,6 +1,7 @@
 export const chefArticleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#article",
   headline: "The Three Pillars of Our Cuisine: Our Base Broths",
   description: "Chef Gaspard Toulouppe shares the art of crafting essential broths—chicken, veal, fish/shellfish, and vegetable—at Bleu Provence. A meditation on time, tradition, and the invisible foundations of Provençal cuisine.",
   author: {
@@ -43,6 +44,7 @@ export const chefArticleSchema = {
 export const sparklingWinesArticleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#article",
   headline: "Experience the Sensation of Unique Sparkling Wines",
   alternativeHeadline: "Clément Cariot on Champagne, Crémant, Cava & Beyond",
   description: "Team Bleu Provence spotlights a Naples Press article on sparkling wines, featuring insights from Clément Cariot on production methods, blind tastings, gastronomic pairings, and expert tips for authentic Champagne selection.",
@@ -91,6 +93,7 @@ export const sparklingWinesArticleSchema = {
 export const frenchTermsArticleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#article",
   headline: "Discover the Poetry of the Menu: French Terms at Bleu Provence",
   alternativeHeadline: "À la Plancha, Béarnaise, Beurre Blanc, Confit, Tartare Explained",
   description: "Bleu Provence Team decodes five essential French culinary terms from our menu: à la plancha, sauce Béarnaise, beurre blanc, confit, and tartare—unveiling techniques, origins, and signature dishes like dry-aged Black Angus and house-made duck confit.",
@@ -156,6 +159,7 @@ export const frenchTermsArticleSchema = {
 export const mediterraneanDietSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#article",
   headline: "The Secrets of the Mediterranean Diet",
   alternativeHeadline: "Six Pillars of Bleu Provence's Provence Cuisine",
   description: "Bleu Provence Team unveils the six pillars of the Mediterranean diet—olive oil, fruits/vegetables, fish/shellfish, occasional meats, whole grains/legumes, herbs—embodied in dishes like bouillabaisse, Wagyu Bourguignon, and duck confit. UNESCO-recognized principles for longevity and pleasure.",
@@ -226,6 +230,7 @@ export const mediterraneanDietSchema = {
 export const winePairingSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#article",
   headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
   alternativeHeadline: "Clément & Kevin Cariot's 6 Rules for Acidity, Intensity, Flavors",
   description: "Sommelier Clément Cariot shares Bleu Provence's food-wine pairing principles: acidity balance, power matching, flavor threads, texture harmony, sweet-savory care, and Champagne versatility. Examples from ceviche-Sancerre to lamb-Bordeaux.",

@@ -1,6 +1,7 @@
 export const FAQSchema = () => ({
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "https://www.bleuprovencenaples.com/#faq",
     mainEntity: [
       {
         "@type": "Question",

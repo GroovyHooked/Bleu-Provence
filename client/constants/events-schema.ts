@@ -1,6 +1,7 @@
 export const doverSoleSchema = {
   "@context": "https://schema.org",
   "@type": "EventSeries",
+  "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#event",
   name: "Chef Gaspard's Signature Dover Sole Meunière",
   description: "Served with potato purée and seasonal fish vegetables, finished with a lemon caper sauce that highlights the fish's delicate sweetness. Every Friday evening while fresh Dover sole is available.",
   startDate: "2026-01-01",
@@ -40,6 +41,7 @@ export const doverSoleSchema = {
 export const happyHourSchema = {
   "@context": "https://schema.org",
   "@type": "EventSeries",
+  "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#event",
   name: "Exclusive Happy Hour at Bleu Provence",
   description: "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
   startDate: "2026-01-01T17:00",
@@ -82,6 +84,7 @@ export const happyHourSchema = {
 export const earlyDiningSchema = {
   "@context": "https://schema.org",
   "@type": "EventSeries",
+  "@id": "https://www.bleuprovencenaples.com/blog/early-dining#event",
   name: "Early Dining Special at Bleu Provence",
   description: "Daily from 5pm to 6pm: 20% off the entire menu, every day",
   startDate: "2026-01-01T17:00",

@@ -11,15 +11,16 @@ export function generateMenuSchema(menuData: any) {
   return {
     "@context": "https://schema.org",
     "@type": "Menu",
-    "name": "Dinner Menu",
-    "hasMenuSection": menuData.sections.map((section: any) => ({
+    "@id": "https://www.bleuprovencenaples.com/menu#menu",
+    name: "Dinner Menu",
+    hasMenuSection: menuData.sections.map((section: any) => ({
       "@type": "MenuSection",
-      "name": section.title,
-      "hasMenuItem": (section.items || []).map((item: any) => {
+      name: section.title,
+      hasMenuItem: (section.items || []).map((item: any) => {
         const menuItem: any = {
           "@type": "MenuItem",
-          "name": item.name,
-          "description": item.description,
+          name: item.name,
+          description: item.description,
         };
 
         // Attempt to parse price
@@ -35,8 +36,8 @@ export function generateMenuSchema(menuData: any) {
         if (priceValue && !isNaN(parseFloat(priceValue))) {
           menuItem.offers = {
             "@type": "Offer",
-            "price": priceValue,
-            "priceCurrency": "USD"
+            price: priceValue,
+            priceCurrency: "USD"
           };
         }
 

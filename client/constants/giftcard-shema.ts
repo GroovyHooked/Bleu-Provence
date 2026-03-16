@@ -1,6 +1,7 @@
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@type": "Offer",
+  "@id": "https://www.bleuprovencenaples.com/giftcard#offer",
   name: "Bleu Provence Gift Card",
   description: "Elegant digital or physical gift cards without expiration date for Provençal cuisine, 3,000+ wines, and family bistro experiences. Perfect for birthdays, anniversaries, holidays. Redeemable at Bleu Provence restaurant in Naples, FL.",
   priceSpecification: {
