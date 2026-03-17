@@ -79,14 +79,14 @@ export default function RecipePost() {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "News & Events",
-          "item": `${window.location.origin}/blog`
+          "name": "Recipes",
+          "item": `${window.location.origin}/recipes`
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": meta.title,
-          "item": `${window.location.origin}/blog/${slug}`
+          "item": `${window.location.origin}/recipes/${slug}`
         }
       ]
     };
