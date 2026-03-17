@@ -7,6 +7,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
+import * as recipesSchema from "@/constants/recipes-schema";
 
 interface CommonPost {
   title: string;
@@ -23,6 +24,14 @@ interface Recipe extends CommonPost {
 }
 
 type Post = Recipe 
+
+const { tapenadeSchema, quicheSchema, ratatouilleSchema } = recipesSchema;
+
+const storedSchemas = {
+  "artisanal-black-olive-provencal-tapenade": tapenadeSchema,
+  "lysielle-classic-quiche-lorraine": quicheSchema,
+  "lysielle-provencal-ratatouille": ratatouilleSchema,
+};
 
 export default function RecipePost() {
   const { trackEvent } = useUmami();
@@ -63,10 +72,10 @@ export default function RecipePost() {
     loadContent();
   }, [slug]);
 
-  const breadcrumbSchema = useMemo(() => {
+  const schemas = useMemo(() => {
     if (!meta || !slug) return null;
 
-    return {
+    const breadcrumbSchema = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -90,13 +99,22 @@ export default function RecipePost() {
         }
       ]
     };
+
+    let recipeSchema = null;
+    for (const key in storedSchemas) {
+      if (slug.includes(key)) {
+        recipeSchema = storedSchemas[key as keyof typeof storedSchemas];
+      }
+    }
+
+    return recipeSchema ? [breadcrumbSchema, recipeSchema] : breadcrumbSchema;
   }, [meta, slug]);
 
   useDocumentHead({
     title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
     description: meta?.excerpt || "Loading...",
     canonical: `/recipes/${slug}`,
-    jsonLd: breadcrumbSchema,
+    jsonLd: schemas,
   });
   
   if (loading) {
