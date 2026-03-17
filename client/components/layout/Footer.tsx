@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useWhichBrowser } from "@/hooks/useBrowserContext";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { useUmami } from "@/hooks/useUmami";
-import { Mail, MapPin, Newspaper, Phone, Clock } from "lucide-react";
+import { Mail, MapPin, Newspaper, Phone, Clock, Star, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "preact/hooks";
 import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
@@ -55,7 +55,7 @@ export const Footer = () => {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-11">
           {/* Brand Section */}
           <div className="space-y-4 col-span-1 lg:col-span-3">
-            <div className="flex flex-col justify-between md:h-full">
+            <div className="flex flex-col justify-between h-full gap-8">
               <div className="space-y-4">
                 <p className="font-display text-2xl tracking-wide">
                   Bleu Provence
@@ -115,6 +115,25 @@ export const Footer = () => {
                     <Linkedin className="h-[25px] w-[25px]" />
                   </a>
                 </div>
+              </div>
+              <div className="rating-section flex flex-col items-start gap-3 bg-brand-navy/30 rounded-xl">
+                <div className="flex items-center gap-2 bg-brand-gold/20 px-4 py-2 rounded-full text-sm font-medium">
+                  <Star className="h-4 w-4 fill-brand-gold text-brand-gold" />
+                  <span className="text-brand-cream/90">4.6</span>
+                  <span className="text-brand-cream/70 text-xs ml-1">
+                    {" "}
+                    (698 reviews)
+                  </span>
+                </div>
+                <a
+                  href="https://g.page/bleuprovencenaples"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-header hover:text-brand-gold transition-colors flex items-center gap-1 group pl-2"
+                >
+                  View on Google
+                  <ExternalLink className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                </a>
               </div>
             </div>
           </div>
