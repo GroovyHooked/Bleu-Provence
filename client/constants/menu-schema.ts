@@ -1,15 +1,16 @@
+import { businessSchema } from "./business-schema";
+
 /**
  * Generates the Schema.org JSON-LD object for the Menu.
  * @param menuData The raw menu data from the JSON file.
- * @returns The JSON-LD object representing the Menu.
+ * @returns The JSON-LD object representing the Menu inside a Restaurant context.
  */
 export function generateMenuSchema(menuData: any) {
   if (!menuData || !menuData.sections) {
     return null;
   }
 
-  return {
-    "@context": "https://schema.org",
+  const menu = {
     "@type": "Menu",
     "@id": "https://www.bleuprovencenaples.com/menu#menu",
     name: "Dinner Menu",
@@ -44,5 +45,17 @@ export function generateMenuSchema(menuData: any) {
         return menuItem;
       })
     }))
-  }
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": businessSchema["@id"],
+    name: businessSchema.name,
+    image: businessSchema.image,
+    url: businessSchema.url,
+    telephone: businessSchema.telephone,
+    address: businessSchema.address,
+    hasMenu: menu
+  };
 }
