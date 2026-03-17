@@ -1,147 +1,145 @@
 export const blogSchema = {
   "@context": "https://schema.org",
-  "@type": "Blog",
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": "https://www.bleuprovencenaples.com/blog#blog",
-  },
+  "@type": "CollectionPage",
+  "@id": "https://www.bleuprovencenaples.com/blog#blog",
+  url: "https://www.bleuprovencenaples.com/blog",
   headline: "Blog & Events - Bleu Provence Naples",
-  description:
-    "Discover the latest news, exclusive events, and expert wine tips from Bleu Provence in Naples, FL.",
+  description: "Discover the latest news, exclusive events, and expert wine tips from Bleu Provence in Naples, FL.",
   publisher: {
     "@type": "Restaurant",
     name: "Bleu Provence",
-    image: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+    image: "https://www.bleuprovencenaples.com/images/schema/logo.webp"
   },
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      item: {
-        "@type": "Event",
-        name: "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season",
-        startDate: "2026-01-01T17:00",
-        endDate: "2026-04-15T22:00",
-        image:
-          "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
-        url: "https://www.bleuprovencenaples.com/blog/dover-sole",
-        location: {
-          "@type": "Place",
-          name: "Bleu Provence",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "1234 8th St S",
-            addressLocality: "Naples",
-            addressRegion: "FL",
-            postalCode: "34102",
-            addressCountry: "US",
-          },
-        },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        item: {
+          "@type": "Event",
+          name: "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season",
+          startDate: "2026-01-01T17:00",
+          endDate: "2026-04-15T22:00",
+          image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
+          url: "https://www.bleuprovencenaples.com/blog/dover-sole",
+          location: {
+            "@type": "Place",
+            name: "Bleu Provence",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "1234 8th St S",
+              addressLocality: "Naples",
+              addressRegion: "FL",
+              postalCode: "34102",
+              addressCountry: "US"
+            }
+          }
+        }
       },
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      item: {
-        "@type": "Event",
-        name: "Exclusive Happy Hour: Joie de Vivre at Bleu Provence",
-        startDate: "2025-11-01T17:00",
-        endDate: "2026-12-31T22:00",
-        image: "https://www.bleuprovencenaples.com/images/blog/happy-hour.jpg",
-        url: "https://www.bleuprovencenaples.com/blog/happy-hour",
-        location: {
-          "@type": "Place",
-          name: "Bleu Provence",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "1234 8th St S",
-            addressLocality: "Naples",
-            addressRegion: "FL",
-            postalCode: "34102",
-            addressCountry: "US",
-          },
-        },
+      {
+        "@type": "ListItem",
+        position: 2,
+        item: {
+          "@type": "Event",
+          name: "Exclusive Happy Hour: Joie de Vivre at Bleu Provence",
+          startDate: "2025-11-01T17:00",
+          endDate: "2026-12-31T22:00",
+          image: "https://www.bleuprovencenaples.com/images/blog/happy-hour.jpg",
+          url: "https://www.bleuprovencenaples.com/blog/happy-hour",
+          location: {
+            "@type": "Place",
+            name: "Bleu Provence",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "1234 8th St S",
+              addressLocality: "Naples",
+              addressRegion: "FL",
+              postalCode: "34102",
+              addressCountry: "US"
+            }
+          }
+        }
       },
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      item: {
-        "@type": "Event",
-        name: "Discover Early Dining at Bleu Provence",
-        startDate: "2025-11-01T17:00",
-        endDate: "2026-12-31T22:00",
-        image:
-          "https://www.bleuprovencenaples.com/images/blog/early-dining.jpg",
-        url: "https://www.bleuprovencenaples.com/blog/early-dining",
-        location: {
-          "@type": "Place",
-          name: "Bleu Provence",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "1234 8th St S",
-            addressLocality: "Naples",
-            addressRegion: "FL",
-            postalCode: "34102",
-            addressCountry: "US",
-          },
-        },
+      {
+        "@type": "ListItem",
+        position: 3,
+        item: {
+          "@type": "Event",
+          name: "Discover Early Dining at Bleu Provence",
+          startDate: "2025-11-01T17:00",
+          endDate: "2026-12-31T22:00",
+          image: "https://www.bleuprovencenaples.com/images/blog/early-dining.jpg",
+          url: "https://www.bleuprovencenaples.com/blog/early-dining",
+          location: {
+            "@type": "Place",
+            name: "Bleu Provence",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "1234 8th St S",
+              addressLocality: "Naples",
+              addressRegion: "FL",
+              postalCode: "34102",
+              addressCountry: "US"
+            }
+          }
+        }
       },
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      item: {
-        "@type": "BlogPosting",
-        headline: "The Three Pillars of Our Cuisine: Our Base Broths",
-        image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
-        datePublished: "2026-03-17",
-        url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine"
+      {
+        "@type": "ListItem",
+        position: 4,
+        item: {
+          "@type": "BlogPosting",
+          headline: "The Three Pillars of Our Cuisine: Our Base Broths",
+          image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
+          datePublished: "2026-03-17",
+          url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine"
+        }
+      },
+      {
+        "@type": "ListItem",
+        position: 5,
+        item: {
+          "@type": "BlogPosting",
+          headline: "Experience the Sensation of Unique Sparkling Wines",
+          image: "https://www.bleuprovencenaples.com/images/blog/champagne.webp",
+          datePublished: "2025-12-31",
+          url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines"
+        }
+      },
+      {
+        "@type": "ListItem",
+        position: 6,
+        item: {
+          "@type": "BlogPosting",
+          headline: "Discover the Poetry of the Menu : French Terms at Bleu Provence",
+          image: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.webp",
+          datePublished: "2025-11-29",
+          url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
+        }
+      },
+      {
+        "@type": "ListItem",
+        position: 7,
+        item: {
+          "@type": "BlogPosting",
+          headline: "The Secrets of the Mediterranean Diet",
+          image: "https://www.bleuprovencenaples.com/images/blog/the-secrets-of-the-mediterranean-diet.webp",
+          datePublished: "2025-11-28",
+          url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet"
+        }
+      },
+      {
+        "@type": "ListItem",
+        position: 8,
+        item: {
+          "@type": "BlogPosting",
+          headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
+          image: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",
+          datePublished: "2025-11-27",
+          url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing"
+        }
       }
-    },
-     {
-      "@type": "ListItem",
-      position: 5,
-      item: {
-        "@type": "BlogPosting",
-        headline: "Experience the Sensation of Unique Sparkling Wines",
-        image: "https://www.bleuprovencenaples.com/images/blog/champagne.webp",
-        datePublished: "2025-12-31",
-        url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines"
-      }
-    },
-    {
-      "@type": "ListItem",
-      position: 6,
-      item: {
-        "@type": "BlogPosting",
-        headline: "Discover the Poetry of the Menu : French Terms at Bleu Provence",
-        image: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.webp",
-        datePublished: "2025-11-29",
-        url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
-      }
-    },
-    {
-      "@type": "ListItem",
-      position: 7,
-      item: {
-        "@type": "BlogPosting",
-        headline: "The Secrets of the Mediterranean Diet",
-        image: "https://www.bleuprovencenaples.com/images/blog/the-secrets-of-the-mediterranean-diet.webp",
-        datePublished: "2025-11-28",
-        url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet"
-      }
-    },
-    {
-      "@type": "ListItem",
-      position: 8,
-      item: {
-        "@type": "BlogPosting",
-        headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
-        image: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",
-        datePublished: "2025-11-27",
-        url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing"
-      }
-    }
-  ]
+    ]
+  }
 };
