@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { RecipeCard } from "@/components/ui/RecipeCard";
-import { recipesSchema } from "@/constants/recipes-schema";
+import { recipesSchema } from "@/constants/recipe-schema";
 
 interface CommonPost {
     title: string;
