@@ -20,9 +20,9 @@ interface Recipe extends CommonPost {
     author: string;
 }
 
-const jsonLd = useMemo(() => recipesSchema, [])
 
 export default function Recipes() {
+    const jsonLd = useMemo(() => recipesSchema, [])
     useDocumentHead({
         title: "Recipes | Bleu Provence Naples",
         description: "Explore our exclusive Provençal recipes, culinary tips, and signature dishes from Bleu Provence.",

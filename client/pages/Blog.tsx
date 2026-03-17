@@ -5,6 +5,7 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { EventCard } from "@/components/ui/EventCard";
 import { ArticleCard } from "@/components/ui/ArticleCard";
+import { blogSchema } from "@/constants/blog-schema";
 
 interface CommonPost {
     title: string;
@@ -31,10 +32,12 @@ interface Event extends CommonPost {
 }
 
 export default function Blog() {
+  const jsonLd = useMemo(() => blogSchema, []);
     useDocumentHead({
         title: "News & Events | Bleu Provence Naples",
         description: "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
-        canonical: "/blog"
+        canonical: "/blog",
+        jsonLd,
     });
 
     useEffect(() => {
