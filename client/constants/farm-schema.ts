@@ -9,6 +9,7 @@ export const farmSchema = {
   telephone: "+12392618239",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Sanctuary Rd W",
     addressLocality: "Naples",
     addressRegion: "FL",
     addressCountry: "US"

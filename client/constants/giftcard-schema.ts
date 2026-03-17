@@ -47,6 +47,17 @@ export const giftCardSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       category: "Restaurant Gift Card",
+      sameAs: [
+        "https://www.instagram.com/bleuprovencenaples",
+        "https://www.facebook.com/bleuprovencenaples",
+        "https://x.com/BleuProvenceUS",
+        "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
+      ],
+      hasMap: "https://g.page/bleuprovencenaples",
+      areaServed: {
+        "@type": "City",
+        name: "Naples"
+      },
       offers: [
         {
           "@type": "Offer",
@@ -98,4 +109,4 @@ export const giftCardSchema = {
     }
 
   ]
-}
+};

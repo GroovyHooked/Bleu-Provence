@@ -2,11 +2,11 @@ export const recipesSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "@id": "https://www.bleuprovencenaples.com/recipes#itemList",
-  name: "Recettes de Bleu Provence Naples",
-  description: "Découvrez nos recettes exclusives inspirées de la Provence et de Naples.",
+  name: "Recipes from Bleu Provence Naples",
+  description: "Discover our exclusive recipes inspired by Provence and Naples.",
   url: "https://www.bleuprovencenaples.com/recipes",
   mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes",
-  numberOfItems: 3, 
+  numberOfItems: 3,
   itemListElement: [
     {
       "@type": "ListItem",
@@ -21,7 +21,7 @@ export const recipesSchema = {
           url: "https://www.bleuprovencenaples.com/images/blog/ratatouille.webp",
           width: 640,
           height: 336
-        },
+        }
       }
     },
     {
@@ -37,7 +37,7 @@ export const recipesSchema = {
           url: "https://www.bleuprovencenaples.com/images/blog/quiche.webp",
           width: 1440,
           height: 960
-        },
+        }
       }
     },
     {
@@ -53,8 +53,8 @@ export const recipesSchema = {
           url: "https://www.bleuprovencenaples.com/images/blog/artisanal-black-olive-provencal-tapenade.webp",
           width: 1000,
           height: 750
-        },
+        }
       }
     }
   ]
-}
+};
