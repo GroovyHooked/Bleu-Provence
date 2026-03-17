@@ -15,8 +15,8 @@ const WineSection = lazy(() => import("@/pages/home/Wine"));
 const Reservation = lazy(() => import("@/pages/home/Reservation"));
 
 export default function Index(): JSX.Element {
-  const localBusinessSchema = useMemo(() => businessSchema(), []);
-  const localFAQSchema = useMemo(() => FAQSchema(), []);
+  const localBusinessSchema = useMemo(() => businessSchema, []);
+  const localFAQSchema = useMemo(() => FAQSchema, []);
 
   const combinedSchema = useMemo(() => ({
     "@context": "https://schema.org",
