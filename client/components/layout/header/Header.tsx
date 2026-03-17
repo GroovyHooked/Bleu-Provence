@@ -213,7 +213,7 @@ export const Header = ({
             rel="noopener noreferrer"
             className={cn(
               buttonBase,
-              "text-xs px-[10px] xs-xs:text-sm md:text-base xs-xs:px-4 h-full gap-1 bg-brand-gold text-brand-navy shadow-lg shadow-brand-gold/30 hover:-translate-y-0.5 hover:text-white",
+              "text-xs px-[10px] xs-xs:text-sm md:text-base xs-xs:px-4 h-full gap-1 bg-brand-button hover:bg-brand-buttonHover border border-brand-buttonHover text-brand-navy shadow-lg shadow-brand-button/30 hover:-translate-y-0.5 hover:text-white",
             )}
           >
             Book a Table

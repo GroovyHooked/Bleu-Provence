@@ -51,6 +51,9 @@
     --brand-beige: 34 45% 85%;
     --brand-cream: 33 52% 95%;
 
+    --brand-button: 250, 30%, 85%;
+    --brand-button-hover: 246, 46%, 73%;
+
     --font-sans: "Lato", "Inter", "system-ui", "sans-serif";
     --font-display: "Playfair Display", "Georgia", "serif";
   }
