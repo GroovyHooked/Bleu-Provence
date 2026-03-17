@@ -13,7 +13,7 @@ import dataGiftCard from "@/data/giftcard.json";
 import giftcardImage from "@/assets/images/giftcard/gift-card.png";
 import giftcardImageWebp from "@/assets/images/giftcard/gift-card.webp";
 import { useUmami } from "@/hooks/useUmami";
-import { giftCardSchema } from "@/constants/giftcard-shema";
+import { giftCardSchema } from "@/constants/giftcard-schema";
 
 // Mappage des chaînes d'icônes aux composants
 const iconMap = {

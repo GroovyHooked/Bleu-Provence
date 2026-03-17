@@ -44,8 +44,14 @@ export const happyHourSchema = {
   "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#event",
   name: "Exclusive Happy Hour at Bleu Provence",
   description: "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
-  startDate: "2026-01-01T17:00",
-  endDate: "2026-12-31T18:00",
+  eventSchedule: {
+    "@type": "Schedule",
+    startDate: "2026-01-01",
+    endDate: "2026-12-31",
+    repeatFrequency: "P1D",
+    startTime: "17:00:00",
+    endTime: "18:00:00"
+  },
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
   performer: {
@@ -87,8 +93,14 @@ export const earlyDiningSchema = {
   "@id": "https://www.bleuprovencenaples.com/blog/early-dining#event",
   name: "Early Dining Special at Bleu Provence",
   description: "Daily from 5pm to 6pm: 20% off the entire menu, every day",
-  startDate: "2026-01-01T17:00",
-  endDate: "2026-12-31T18:00",
+  eventSchedule: {
+    "@type": "Schedule",
+    startDate: "2026-01-01",
+    endDate: "2026-12-31",
+    repeatFrequency: "P1D",
+    startTime: "17:00:00",
+    endTime: "18:00:00"
+  },
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
   performer: {

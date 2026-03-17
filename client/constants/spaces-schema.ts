@@ -67,17 +67,17 @@ export const spacesSchema = {
     },
 
     {
-      "@type": "Event",
+      "@type": "Service",
       "@id": "https://www.bleuprovencenaples.com/spaces/#events",
-      name: "Private Events at Bleu Provence",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: {
-        "@id": "https://www.bleuprovencenaples.com/spaces/#venue",
+      name: "Private Events Booking Service at Bleu Provence",
+      provider: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
-      eventStatus: "https://schema.org/EventScheduled",
+      areaServed: {
+        "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
+      },
       description:
         "Host weddings, corporate events, private dinners, galas, and celebrations in the elegant event spaces of Bleu Provence.",
-      typicalAgeRange: "All Ages",
     },
 
     {

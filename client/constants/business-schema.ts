@@ -1,5 +1,3 @@
-import { CONTACT_INFO } from "@/constants/contact";
-
 export const businessSchema =
   () => ({
     "@context": "https://schema.org",
@@ -46,7 +44,7 @@ export const businessSchema =
       "Wine cellar"
     ],
     url: "https://bleuprovencenaples.com",
-    telephone: CONTACT_INFO.phoneFormatted,
+    telephone: "+1-239-261-8239",
     priceRange: "$$$",
     paymentAccepted: "Cash, Credit Card",
     currenciesAccepted: "USD",
@@ -133,6 +131,40 @@ export const businessSchema =
       }
     ],
     keywords: "French restaurant Naples FL, French bistro,fine dining, wine cellar, Provençal cuisine",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: 4.6,
+      reviewCount: 698
+    },
+    review: [
+      {
+        "@type": "Review",
+        author: {
+          "@type": "Person",
+          name: "Susan Marchetti"
+        },
+        datePublished: "2026-03-11",
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: 5
+        },
+        reviewBody: "What a jewel of a restaurant with absolutely delicious food, charming atmosphere and great service. We sat on the porch and recommend it for quieter atmosphere to foster conversation. Valet parking was a plus."
+      },
+      {
+        "@type": "Review",
+        author: {
+          "@type": "Person",
+          name: "Rob R"
+        },
+        datePublished: "2026-03-10",
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: 5
+        },
+        reviewBody: "Excellent French Restaurant! We had the Mediterranean Sea Bass, filet mignon, and shrimp. Our waiter Dana was very personable and very attentive! The crème brûlée was great! Nice to walk around the city dock after dinner."
+      }
+    ],
+    hasMap: "https://g.page/bleuprovencenaples",
     sameAs: [
       "https://www.instagram.com/bleuprovencenaples",
       "https://www.facebook.com/bleuprovencenaples",

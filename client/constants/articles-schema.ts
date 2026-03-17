@@ -19,7 +19,9 @@ export const chefArticleSchema = {
     name: "Bleu Provence",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp"
+      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      width: 400,
+      height: 200
     }
   },
   image: {
@@ -59,7 +61,9 @@ export const sparklingWinesArticleSchema = {
     name: "Bleu Provence",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp"
+      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      width: 400,
+      height: 200
     }
   },
   image: {
@@ -108,7 +112,9 @@ export const frenchTermsArticleSchema = {
     name: "Bleu Provence",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp"
+      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      width: 400,
+      height: 200
     }
   },
   image: {
@@ -174,7 +180,9 @@ export const mediterraneanDietSchema = {
     name: "Bleu Provence",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp"
+      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      width: 400,
+      height: 200
     }
   },
   image: {
@@ -250,7 +258,9 @@ export const winePairingSchema = {
     name: "Bleu Provence",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp"
+      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      width: 400,
+      height: 200
     }
   },
   image: {
