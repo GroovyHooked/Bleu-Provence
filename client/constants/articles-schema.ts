@@ -40,7 +40,11 @@ export const chefArticleSchema = {
     name: "Culinary Broths",
     description: "Chicken, veal, fish/shellfish, and vegetable broths made daily from scratch."
   },
-  keywords: "French broth recipes, Provençal cuisine foundations, Chef Gaspard Toulouppe, Bleu Provence, Naples FL French restaurant"
+  keywords: [
+    "French broth recipes",
+    "Provençal cuisine foundations",
+    "Chef Gaspard Toulouppe, Bleu Provence",
+    "Naples FL French restaurant"]
 };
 
 export const sparklingWinesArticleSchema = {
@@ -91,7 +95,15 @@ export const sparklingWinesArticleSchema = {
     name: "Sparkling Wines",
     description: "Champagne, Traditional Method, Charmat, Blanc de Blancs, Blanc de Noirs from Bleu Provence's 3,000+ selection."
   },
-  keywords: "sparkling wines, Champagne, Cava, Crémant, Bleu Provence wine pairings, Clément Cariot, Naples wine"
+  keywords: [
+    "sparkling wines",
+    "Champagne",
+    "Cava",
+    "Crémant",
+    "Bleu Provence wine pairings",
+    "Clément Cariot",
+    "Naples wine"
+  ]
 };
 
 export const frenchTermsArticleSchema = {
@@ -159,7 +171,19 @@ export const frenchTermsArticleSchema = {
     name: "French Gastronomy Vocabulary",
     description: "À la plancha, Béarnaise, Beurre Blanc, Confit, Tartare in Provençal cuisine."
   },
-  keywords: "French culinary terms, Bleu Provence menu glossary, haute cuisine techniques, à la plancha, béarnaise, beurre blanc, confit, tartare, Bleu Provence menu, French terms, Naples FL French restaurant"
+  keywords: [
+    "French culinary terms",
+    "Bleu Provence menu glossary",
+    "haute cuisine techniques",
+    "à la plancha",
+    "béarnaise",
+    "beurre blanc",
+    "confit",
+    "tartare",
+    "Bleu Provence menu",
+    "French terms",
+    "Naples FL French restaurant"
+  ]
 };
 
 export const mediterraneanDietSchema = {
@@ -232,7 +256,17 @@ export const mediterraneanDietSchema = {
     name: "Mediterranean Diet",
     description: "Olive oil, seafood, vegetables, UNESCO-recognized for longevity."
   },
-  keywords: "Mediterranean diet, Provence cuisine, health benefits, olive oil, bouillabaisse, duck confit, Bleu Provence, Naples FL wellness dining, UNESCO intangible heritage"
+  keywords: [
+    "Mediterranean diet",
+    "Provence cuisine",
+    "health benefits",
+    "olive oil",
+    "bouillabaisse",
+    "duck confit",
+    "Bleu Provence",
+    "Naples FL wellness dining",
+    "UNESCO intangible heritage"
+  ]
 };
 
 export const winePairingSchema = {
@@ -315,5 +349,14 @@ export const winePairingSchema = {
     name: "Food-Wine Pairing",
     description: "Acidity, intensity, flavors, textures at Bleu Provence's 3,000+ wine list."
   },
-  keywords: "food wine pairing, sommelier tips, acidity balance, Champagne, Sancerre, Bordeaux, Bleu Provence sommelier, Naples FL wine dining"
+  keywords: [
+    "food wine pairing",
+    "sommelier tips",
+    "acidity balance",
+    "Champagne",
+    "Sancerre",
+    "Bordeaux",
+    "Bleu Provence sommelier",
+    "Naples FL wine dining"
+  ]
 };

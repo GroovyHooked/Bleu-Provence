@@ -25,7 +25,7 @@ export const doverSoleSchema = {
       postalCode: "34102",
       addressCountry: "US"
     },
-    telephone: "(239) 261-8239"
+    telephone: "+12392618239"
   },
   offers: {
     "@type": "Offer",
@@ -70,7 +70,7 @@ export const happyHourSchema = {
       postalCode: "34102",
       addressCountry: "US"
     },
-    telephone: "(239) 261-8239"
+    telephone: "+12392618239"
   },
   offers: {
     "@type": "Offer",
@@ -119,7 +119,7 @@ export const earlyDiningSchema = {
       postalCode: "34102",
       addressCountry: "US"
     },
-    telephone: "(239) 261-8239"
+    telephone: "+12392618239"
   },
   offers: {
     "@type": "Offer",

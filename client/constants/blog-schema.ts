@@ -28,7 +28,7 @@ export const blogSchema = {
             name: "Bleu Provence",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "1234 8th St S",
+              streetAddress: "1234 8th St South",
               addressLocality: "Naples",
               addressRegion: "FL",
               postalCode: "34102",
@@ -52,7 +52,7 @@ export const blogSchema = {
             name: "Bleu Provence",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "1234 8th St S",
+              streetAddress: "1234 8th St South",
               addressLocality: "Naples",
               addressRegion: "FL",
               postalCode: "34102",
@@ -76,7 +76,7 @@ export const blogSchema = {
             name: "Bleu Provence",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "1234 8th St S",
+              streetAddress: "1234 8th St South",
               addressLocality: "Naples",
               addressRegion: "FL",
               postalCode: "34102",

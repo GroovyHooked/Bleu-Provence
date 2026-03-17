@@ -8,7 +8,7 @@ export const giftCardSchema = {
       name: "Bleu Provence",
       url: "https://www.bleuprovencenaples.com",
       servesCuisine: ["French", "Provençal"],
-      telephone: "+1-239-261-8239",
+      telephone: "+12392618239",
       priceRange: "$$$",
       address: {
         "@type": "PostalAddress",

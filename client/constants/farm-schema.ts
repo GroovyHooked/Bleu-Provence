@@ -3,31 +3,30 @@ export const farmSchema = {
   "@type": "LocalBusiness",
   "@id": "https://www.bleuprovencenaples.com/farm/#farm",
   name: "Sanctuary Organic Farm at Bleu Provence",
-  description:
-    "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural and sustainable farming methods in harmony with nature.",
+  description: "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural and sustainable farming methods in harmony with nature.",
   url: "https://www.bleuprovencenaples.com/farm",
   image: ["https://www.bleuprovencenaples.com/images/schema/farm-hero.webp"],
-  telephone: "+1-239-261-8239",
+  telephone: "+12392618239",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Naples",
     addressRegion: "FL",
-    addressCountry: "US",
+    addressCountry: "US"
   },
   areaServed: {
     "@type": "City",
-    name: "Naples",
+    name: "Naples"
   },
   knowsAbout: ["Organic Farming", "Sustainable Agriculture"],
   parentOrganization: {
     "@type": "Restaurant",
     name: "Bleu Provence",
-    url: "https://www.bleuprovencenaples.com",
+    url: "https://www.bleuprovencenaples.com"
   },
   sameAs: [
     "https://www.instagram.com/bleuprovencenaples",
     "https://www.facebook.com/bleuprovencenaples",
     "https://x.com/BleuProvenceUS",
-    "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all",
-  ],
+    "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
+  ]
 };
