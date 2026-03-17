@@ -4,6 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { RecipeCard } from "@/components/ui/RecipeCard";
+import { recipesSchema } from "@/constants/recipes-schema";
 
 interface CommonPost {
     title: string;
@@ -19,11 +20,14 @@ interface Recipe extends CommonPost {
     author: string;
 }
 
+const jsonLd = useMemo(() => recipesSchema, [])
+
 export default function Recipes() {
     useDocumentHead({
         title: "Recipes | Bleu Provence Naples",
         description: "Explore our exclusive Provençal recipes, culinary tips, and signature dishes from Bleu Provence.",
-        canonical: "/recipes"
+        canonical: "/recipes",
+        jsonLd
     });
 
     useEffect(() => {
