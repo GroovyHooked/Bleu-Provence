@@ -79,10 +79,11 @@ export const blogSchema = {
           headline: "The Three Pillars of Our Cuisine: Our Base Broths",
           author: {
             "@type": "Person",
-            name: "Gaspard Toulouppe"
+            givenName: "Gaspard",
+            familyName: "Toulouppe",
           },
           image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
-          datePublished: "2026-03-17",
+          datePublished: "2026-03-08T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine"
         }
       },
@@ -97,7 +98,7 @@ export const blogSchema = {
             name: "Bleu Provence Team"
           },
           image: "https://www.bleuprovencenaples.com/images/blog/champagne.webp",
-          datePublished: "2025-12-31",
+          datePublished: "2025-12-31T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines"
         }
       },
@@ -112,7 +113,7 @@ export const blogSchema = {
             name: "Bleu Provence Team"
           },
           image: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.webp",
-          datePublished: "2025-11-29",
+          datePublished: "2025-11-29T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
         }
       },
@@ -127,7 +128,7 @@ export const blogSchema = {
             name: "Bleu Provence Team"
           },
           image: "https://www.bleuprovencenaples.com/images/blog/the-secrets-of-the-mediterranean-diet.webp",
-          datePublished: "2025-11-28",
+          datePublished: "2025-11-28T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet"
         }
       },
@@ -139,10 +140,11 @@ export const blogSchema = {
           headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
           author: {
             "@type": "Person",
-            name: "Clément Cariot"
+            givenName: "Clément",
+            familyName: "Cariot",
           },
           image: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",
-          datePublished: "2025-11-27",
+          datePublished: "2025-11-27T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing"
         }
       }
