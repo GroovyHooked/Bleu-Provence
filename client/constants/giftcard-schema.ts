@@ -1,28 +1,21 @@
+import { businessSchema } from "./business-schema";
+
+
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
 
     {
       "@type": "Restaurant",
-      "@id": "https://www.bleuprovencenaples.com/#restaurant",
-      name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com",
-      servesCuisine: ["French", "Provençal"],
-      telephone: "+12392618239",
-      priceRange: "$$$",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1234 8th Street South",
-        addressLocality: "Naples",
-        addressRegion: "FL",
-        postalCode: "34102",
-        addressCountry: "US"
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 26.1325,
-        longitude: -81.7951
-      },
+      "@id": businessSchema["@id"],
+      name: businessSchema.name,
+      image: businessSchema.image,
+      url: businessSchema.url,
+      servesCuisine: businessSchema.servesCuisine,
+      telephone: businessSchema.telephone,
+      priceRange: businessSchema.priceRange,
+      address: businessSchema.address,
+      geo: businessSchema.geo,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Bleu Provence Gift Cards",
@@ -44,20 +37,17 @@ export const giftCardSchema = {
         reviewCount: 698
       },
       brand: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Brand",
+        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        name: businessSchema.name,
+        logo: businessSchema.logo,
+        slogan: businessSchema.slogan,
+        
       },
       category: "Restaurant Gift Card",
-      sameAs: [
-        "https://www.instagram.com/bleuprovencenaples",
-        "https://www.facebook.com/bleuprovencenaples",
-        "https://x.com/BleuProvenceUS",
-        "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
-      ],
-      hasMap: "https://g.page/bleuprovencenaples",
-      areaServed: {
-        "@type": "City",
-        name: "Naples"
-      },
+      sameAs:businessSchema.sameAs,
+      hasMap: businessSchema.hasMap,
+      areaServed: businessSchema.areaServed,
       offers: [
         {
           "@type": "Offer",
@@ -72,7 +62,15 @@ export const giftCardSchema = {
             name: "United States"
           },
           seller: {
+            "@type": "Organization",
             "@id": "https://www.bleuprovencenaples.com/#restaurant"
+          },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "USD",
+            price: "5",
+            minPrice: "5",
+            maxPrice: "500"
           }
         },
         {
@@ -84,7 +82,15 @@ export const giftCardSchema = {
           price: "5",
           availability: "https://schema.org/InStoreOnly",
           seller: {
+            "@type": "Organization",
             "@id": "https://www.bleuprovencenaples.com/#restaurant"
+          },
+           priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "USD",
+            price: "5",
+            minPrice: "5",
+            maxPrice: "500"
           }
         }
       ]
@@ -97,8 +103,8 @@ export const giftCardSchema = {
       name: "Bleu Provence Gift Cards",
       isPartOf: {
         "@type": "WebSite",
-        name: "Bleu Provence",
-        url: "https://www.bleuprovencenaples.com"
+        name: businessSchema.name,
+        url: businessSchema.url
       },
       about: {
         "@id": "https://www.bleuprovencenaples.com/giftcard#product"

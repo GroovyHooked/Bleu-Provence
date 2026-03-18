@@ -28,6 +28,9 @@ export const usePrefetch = () => {
           case 'Blog':
             await import('../pages/Blog');
             break;
+          case 'Recipes':
+            await import('../pages/Recipes');
+            break;
           case 'Newsletter':
             await import('../pages/Newsletter');
             break;
@@ -41,11 +44,11 @@ export const usePrefetch = () => {
       }
     };
 
-    // Utiliser requestIdleCallback si disponible, sinon setTimeout
+    // Use `requestIdleCallback` if available; otherwise, use `setTimeout`
     if ('requestIdleCallback' in window) {
       window.requestIdleCallback(prefetchPage);
     } else {
-      setTimeout(prefetchPage, 100); // Petit délai pour éviter de bloquer l'interaction
+      setTimeout(prefetchPage, 100); // Small delay to avoid blocking interaction
     }
   }, []);
 

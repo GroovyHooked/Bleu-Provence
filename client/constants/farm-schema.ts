@@ -1,3 +1,5 @@
+import { businessSchema } from "./business-schema";
+
 export const farmSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -6,28 +8,24 @@ export const farmSchema = {
   description: "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural and sustainable farming methods in harmony with nature.",
   url: "https://www.bleuprovencenaples.com/farm",
   image: ["https://www.bleuprovencenaples.com/images/schema/farm-hero.webp"],
-  telephone: "+12392618239",
+  telephone: businessSchema.telephone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Sanctuary Rd W",
     addressLocality: "Naples",
+    postalCode: "34120",
     addressRegion: "FL",
     addressCountry: "US"
   },
-  areaServed: {
-    "@type": "City",
-    name: "Naples"
-  },
+  areaServed: businessSchema.areaServed,
   knowsAbout: ["Organic Farming", "Sustainable Agriculture"],
   parentOrganization: {
     "@type": "Restaurant",
-    name: "Bleu Provence",
-    url: "https://www.bleuprovencenaples.com"
-  },
-  sameAs: [
-    "https://www.instagram.com/bleuprovencenaples",
-    "https://www.facebook.com/bleuprovencenaples",
-    "https://x.com/BleuProvenceUS",
-    "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all"
-  ]
+    name: businessSchema.name,
+    url: businessSchema.url,
+    telephone: businessSchema.telephone,
+    priceRange: businessSchema.priceRange,
+    address: businessSchema.address,
+    servesCuisine: businessSchema.servesCuisine,
+    image: businessSchema.image,    
+  }
 };

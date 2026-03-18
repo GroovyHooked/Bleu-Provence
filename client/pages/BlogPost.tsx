@@ -58,7 +58,7 @@ export default function BlogPost() {
   const [meta, setMeta] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [eventSchema, setEventSchema] = useState<any>(null);
+  const [activeSchema, setActiveSchema] = useState<any>(null);
 
   useEffect(() => {
     const loadContent = async () => {
@@ -79,10 +79,10 @@ export default function BlogPost() {
         }
 
         if (loader) {
-          for (const eventSchema in storedSchemas) {
-            if (slug?.includes(eventSchema)) {
-              setEventSchema(storedSchemas[eventSchema]);
-            }
+          for (const schemaName in storedSchemas) {
+            if (slug?.includes(schemaName)) {
+              setActiveSchema(storedSchemas[schemaName]);
+            } 
           }
           const mod: any = await loader();
           setContent(() => mod.default);
@@ -106,30 +106,33 @@ export default function BlogPost() {
 
     return [{
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
+      "@graph": [
         {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: window.location.origin,
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: window.location.origin,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "News & Events",
+              item: `${window.location.origin}/blog`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: meta.title,
+              item: `${window.location.origin}/blog/${slug}`,
+            }
+          ]
         },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "News & Events",
-          item: `${window.location.origin}/blog`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: meta.title,
-          item: `${window.location.origin}/blog/${slug}`,
-        }
-      ],
-    },
-    (eventSchema ? eventSchema : {}),
-  ]
+        (activeSchema ? activeSchema : {})
+      ]
+    }]
   }, [meta, slug]);
 
   useDocumentHead({

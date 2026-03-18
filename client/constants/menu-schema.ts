@@ -56,6 +56,8 @@ export function generateMenuSchema(menuData: any) {
     url: businessSchema.url,
     telephone: businessSchema.telephone,
     address: businessSchema.address,
+    priceRange: businessSchema.priceRange,
+    servesCuisine: businessSchema.servesCuisine,
     hasMenu: menu
   };
 }

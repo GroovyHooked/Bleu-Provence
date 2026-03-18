@@ -36,12 +36,12 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = () => {
       onClick={scrollToTop}
       className={cn(
         isMenuOpen ? "hidden" : "fixed",
-        "bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-button hover:bg-brand-buttonHover border border-brand-buttonHover shadow-lg transition-all duration-300 md:hover:bg-brand-buttonHover",
+        "group bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-button hover:bg-brand-buttonHover hover:text-white border border-brand-buttonHover shadow-lg transition-all duration-300 md:hover:bg-brand-buttonHover",
         showBackToTop ? "opacity-100" : "pointer-events-none opacity-0",
       )}
       aria-label="Back to top"
     >
-      <ChevronUp className="h-6 w-6 text-brand-navy" />
+      <ChevronUp className="h-6 w-6 text-brand-navy group-hover:text-white transition-colors" />
     </button>
   );
 };
