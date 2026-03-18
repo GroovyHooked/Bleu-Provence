@@ -5,6 +5,7 @@ export const businessSchema = {
   name: "Bleu Provence",
   image: ["https://www.bleuprovencenaples.com/images/schema/hero.webp"],
   logo: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+  slogan: "Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
   description:
     "Bleu Provence is a family-owned French bistro in Naples Florida, serving Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
   address: {
