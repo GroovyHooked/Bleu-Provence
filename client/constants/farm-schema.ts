@@ -11,8 +11,8 @@ export const farmSchema = {
   telephone: businessSchema.telephone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Sanctuary Rd W",
     addressLocality: "Naples",
+    postalCode: "34120",
     addressRegion: "FL",
     addressCountry: "US"
   },
