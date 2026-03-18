@@ -8,12 +8,19 @@ export const doverSoleSchema = {
   description: "Served with potato purée and seasonal fish vegetables, finished with a lemon caper sauce that highlights the fish's delicate sweetness. Every Friday evening while fresh Dover sole is available.",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
+  startDate: "2026-01-01",
+  endDate: "2026-04-15",
   image: "https://www.bleuprovencenaples.com/images/blog/dover_sole.webp",
   organizer: {
-    "@id": businessSchema["@id"]
+    "@id": businessSchema["@id"],
+    url: businessSchema.url,
+    name: businessSchema.name,
   },
   location: {
-     "@id": businessSchema["@id"]
+     "@type": "Place",
+     name: businessSchema.name,
+     address: businessSchema.address,
+     url: businessSchema.url,
   },
   eventSchedule: {
     "@type": "Schedule",
@@ -27,8 +34,9 @@ export const doverSoleSchema = {
   offers: {
     "@type": "Offer",
     availability: "https://schema.org/InStock",
+    validFrom: "2026-01-01",
+    validThrough: "2026-04-15",
     url: "https://www.bleuprovencenaples.com/blog/dover-sole",
-    price: "Market price",
     priceCurrency: "USD",
   },
   mainEntityOfPage: {
