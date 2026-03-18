@@ -2,7 +2,7 @@ import { businessSchema } from "./business-schema";
 
 export const chefArticleSchema = {
   "@context": "https://schema.org",
-  "@type": ["BlogPosting", "Article"],
+  "@type": "Article",
   "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#article",
   headline: "The Three Pillars of Our Cuisine: Our Base Broths",
   description: "Chef Gaspard Toulouppe shares the art of crafting essential broths—chicken, veal, fish/shellfish, and vegetable—at Bleu Provence. A meditation on time, tradition, and the invisible foundations of Provençal cuisine.",
@@ -20,7 +20,7 @@ export const chefArticleSchema = {
   },
   wordCount: 787,
   isPartOf: {
-    "@type": ["BlogPosting", "Article"],
+    "@type": "CollectionPage",
     "@id": "https://www.bleuprovencenaples.com/blog#blog",
     name: "Bleu Provence Blog",
     url: "https://www.bleuprovencenaples.com/blog"
