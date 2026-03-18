@@ -79,6 +79,7 @@ export const blogSchema = {
           headline: "The Three Pillars of Our Cuisine: Our Base Broths",
           author: {
             "@type": "Person",
+            name: "Gaspard Toulouppe",
             givenName: "Gaspard",
             familyName: "Toulouppe",
           },
@@ -140,6 +141,7 @@ export const blogSchema = {
           headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
           author: {
             "@type": "Person",
+            name: "Clément Cariot",
             givenName: "Clément",
             familyName: "Cariot",
           },
