@@ -76,7 +76,6 @@ export default function RecipePost() {
     if (!meta || !slug) return null;
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -107,7 +106,12 @@ export default function RecipePost() {
       }
     }
 
-    return recipeSchema ? [breadcrumbSchema, recipeSchema] : breadcrumbSchema;
+    const graph = [breadcrumbSchema, recipeSchema];
+
+    return {
+      "@context": "https://schema.org",
+      "@graph": graph
+    };
   }, [meta, slug]);
 
   useDocumentHead({
