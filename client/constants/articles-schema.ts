@@ -24,12 +24,7 @@ export const chefArticleSchema = {
       url: businessSchema.image,
       width: 400,
       height: 200
-    },
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image,
+    }
   },
   wordCount: 787,
   isPartOf: {
