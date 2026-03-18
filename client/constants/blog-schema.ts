@@ -1,3 +1,5 @@
+import { businessSchema } from "./business-schema";
+
 export const blogSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -7,8 +9,13 @@ export const blogSchema = {
   description: "Discover the latest news, exclusive events, and expert wine tips from Bleu Provence in Naples, FL.",
   publisher: {
     "@type": "Restaurant",
-    name: "Bleu Provence",
-    image: "https://www.bleuprovencenaples.com/images/schema/logo.webp"
+    name: businessSchema.name,
+    image: businessSchema.image,
+    url: businessSchema.url,
+    telephone: businessSchema.telephone,
+    address: businessSchema.address,
+    priceRange: businessSchema.priceRange,
+    servesCuisine: businessSchema.servesCuisine,
   },
   mainEntity: {
     "@type": "ItemList",
@@ -25,15 +32,8 @@ export const blogSchema = {
           url: "https://www.bleuprovencenaples.com/blog/dover-sole",
           location: {
             "@type": "Place",
-            name: "Bleu Provence",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "1234 8th St South",
-              addressLocality: "Naples",
-              addressRegion: "FL",
-              postalCode: "34102",
-              addressCountry: "US"
-            }
+            name: businessSchema.name,
+            address: businessSchema.address
           }
         }
       },
@@ -49,15 +49,8 @@ export const blogSchema = {
           url: "https://www.bleuprovencenaples.com/blog/happy-hour",
           location: {
             "@type": "Place",
-            name: "Bleu Provence",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "1234 8th St South",
-              addressLocality: "Naples",
-              addressRegion: "FL",
-              postalCode: "34102",
-              addressCountry: "US"
-            }
+            name: businessSchema.name,
+            address: businessSchema.address
           }
         }
       },
@@ -73,15 +66,8 @@ export const blogSchema = {
           url: "https://www.bleuprovencenaples.com/blog/early-dining",
           location: {
             "@type": "Place",
-            name: "Bleu Provence",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "1234 8th St South",
-              addressLocality: "Naples",
-              addressRegion: "FL",
-              postalCode: "34102",
-              addressCountry: "US"
-            }
+            name: businessSchema.name,
+            address: businessSchema.address
           }
         }
       },
@@ -91,6 +77,10 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "The Three Pillars of Our Cuisine: Our Base Broths",
+          author: {
+            "@type": "Person",
+            name: "Gaspard Toulouppe"
+          },
           image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
           datePublished: "2026-03-17",
           url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine"
@@ -102,6 +92,10 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "Experience the Sensation of Unique Sparkling Wines",
+          author: {
+            "@type": "Organization",
+            name: "Bleu Provence Team"
+          },
           image: "https://www.bleuprovencenaples.com/images/blog/champagne.webp",
           datePublished: "2025-12-31",
           url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines"
@@ -113,6 +107,10 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "Discover the Poetry of the Menu : French Terms at Bleu Provence",
+          author: {
+            "@type": "Organization",
+            name: "Bleu Provence Team"
+          },
           image: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.webp",
           datePublished: "2025-11-29",
           url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
@@ -124,6 +122,10 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "The Secrets of the Mediterranean Diet",
+          author: {
+            "@type": "Organization",
+            name: "Bleu Provence Team"
+          },
           image: "https://www.bleuprovencenaples.com/images/blog/the-secrets-of-the-mediterranean-diet.webp",
           datePublished: "2025-11-28",
           url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet"
@@ -135,6 +137,10 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
+          author: {
+            "@type": "Person",
+            name: "Clément Cariot"
+          },
           image: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",
           datePublished: "2025-11-27",
           url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing"
