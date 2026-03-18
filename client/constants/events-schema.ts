@@ -26,8 +26,8 @@ export const doverSoleSchema = {
     "@type": "Schedule",
     repeatFrequency: "P1W",
     byDay: "https://schema.org/Friday",
-    startTime: "19:00",
-    endTime: "22:00",
+    startTime: "19:00:00",
+    endTime: "22:00:00",
     startDate: "2026-01-01",
     endDate: "2026-04-15"
   },
@@ -47,37 +47,42 @@ export const doverSoleSchema = {
 
 export const happyHourSchema = {
   "@context": "https://schema.org",
-  "@type": "EventSeries",
+  "@type": "Event",
   "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#event",
   name: "Exclusive Happy Hour at Bleu Provence",
   description: "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  startDate: "2026-01-01",
+  endDate: "2026-12-31",
+  image: "https://www.bleuprovencenaples.com/images/blog/happy_hour.webp",
+  organizer: {
+    "@id": businessSchema["@id"],
+    url: businessSchema.url,
+    name: businessSchema.name,
+  },
+  location: {
+     "@type": "Place",
+     name: businessSchema.name,
+     address: businessSchema.address,
+     url: businessSchema.url,
+  },
   eventSchedule: {
     "@type": "Schedule",
+    repeatFrequency: "P1D",
+    byDay: "https://schema.org/EveryDay",
     startDate: "2026-01-01",
     endDate: "2026-12-31",
-    repeatFrequency: "P1D",
     startTime: "17:00:00",
     endTime: "18:00:00"
   },
-  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-  eventStatus: "https://schema.org/EventScheduled",
-  performer: {
-    "@type": "Organization",
-    name: "Bleu Provence Bar Team",
-    affiliation: {
-      "@id": businessSchema["@id"]
-    }
-  },
-  location: {
-     "@id": businessSchema["@id"]
-  },
   offers: {
     "@type": "Offer",
+    availability: "https://schema.org/InStock",
     priceSpecification: [
       { "@type": "UnitPriceSpecification", price: 10, name: "Featured Glasses of Wine" },
       { "@type": "UnitPriceSpecification", price: 12, name: "Featured Cocktails & Small Bites" }
     ],
-    availability: "https://schema.org/InStock",
     url: "https://www.bleuprovencenaples.com/blog/happy-hour"
   },
   mainEntityOfPage: {
@@ -88,34 +93,43 @@ export const happyHourSchema = {
 
 export const earlyDiningSchema = {
   "@context": "https://schema.org",
-  "@type": "EventSeries",
+  "@type": "Event",
   "@id": "https://www.bleuprovencenaples.com/blog/early-dining#event",
   name: "Early Dining Special at Bleu Provence",
   description: "Daily from 5pm to 6pm: 20% off the entire menu, every day",
-  eventSchedule: {
-    "@type": "Schedule",
-    startDate: "2026-01-01",
-    endDate: "2026-12-31",
-    repeatFrequency: "P1D",
-    startTime: "17:00:00",
-    endTime: "18:00:00"
-  },
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
-  performer: {
-    "@type": "Person",
-    name: "Chef Gaspard Toulouppe",
-    affiliation: {
-      "@id": businessSchema["@id"]
-    }
+  startDate: "2026-01-01",
+  endDate: "2026-12-31",
+  image: "https://www.bleuprovencenaples.com/images/blog/early-dining.webp",
+   organizer: {
+    "@id": businessSchema["@id"],
+    url: businessSchema.url,
+    name: businessSchema.name,
   },
   location: {
-    "@id": businessSchema["@id"]
+     "@type": "Place",
+     name: businessSchema.name,
+     address: businessSchema.address,
+     url: businessSchema.url,
+  },
+  eventSchedule: {
+    "@type": "Schedule",
+    repeatFrequency: "P1D",
+    byDay: "https://schema.org/EveryDay",
+    startDate: "2026-01-01",
+    endDate: "2026-12-31",
+    startTime: "17:00:00",
+    endTime: "18:00:00"
   },
   offers: {
     "@type": "Offer",
     availability: "https://schema.org/InStock",
-    url: "https://www.bleuprovencenaples.com/blog/early-dining"
+    validFrom: "2026-01-01",
+    validThrough: "2026-12-31",
+    url: "https://www.bleuprovencenaples.com/blog/early-dining",
+    priceCurrency: "USD",
+    
   },
   mainEntityOfPage: {
     "@type": "WebPage",
