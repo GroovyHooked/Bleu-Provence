@@ -2,7 +2,7 @@ import { businessSchema } from "./business-schema";
 
 export const chefArticleSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": ["BlogPosting", "Article"],
   "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#article",
   headline: "The Three Pillars of Our Cuisine: Our Base Broths",
   description: "Chef Gaspard Toulouppe shares the art of crafting essential broths—chicken, veal, fish/shellfish, and vegetable—at Bleu Provence. A meditation on time, tradition, and the invisible foundations of Provençal cuisine.",
@@ -10,31 +10,20 @@ export const chefArticleSchema = {
     "@type": "Person",
     name: "Chef Gaspard Toulouppe",
     affiliation: {
-      "@type": "Organization",
-      name: businessSchema.name
+      "@id": businessSchema["@id"]
     }
   },
   datePublished: "2026-03-08T12:00:00-05:00",
   dateModified: "2026-03-08T12:00:00-05:00",
   publisher: {
-    "@type": "Organization",
-    name: businessSchema.name,
-    logo: {
-      "@type": "ImageObject",
-      url: businessSchema.image,
-      width: 400,
-      height: 200
-    },
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image,
+    "@id": businessSchema["@id"]
   },
   wordCount: 787,
   isPartOf: {
-    "@type": "Blog",
-    name: "Bleu Provence Blog"
+    "@type": ["BlogPosting", "Article"],
+    "@id": "https://www.bleuprovencenaples.com/blog#blog",
+    name: "Bleu Provence Blog",
+    url: "https://www.bleuprovencenaples.com/blog"
   },
   image: {
     "@type": "ImageObject",
@@ -61,31 +50,29 @@ export const chefArticleSchema = {
 
 export const sparklingWinesArticleSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": ["BlogPosting", "Article"],
   "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#article",
   headline: "Experience the Sensation of Unique Sparkling Wines",
   alternativeHeadline: "Clément Cariot on Champagne, Crémant, Cava & Beyond",
   description: "Team Bleu Provence spotlights a Naples Press article on sparkling wines, featuring insights from Clément Cariot on production methods, blind tastings, gastronomic pairings, and expert tips for authentic Champagne selection.",
   author: {
     "@type": "Organization",
-    name: "Bleu Provence Team"
+    name: "Bleu Provence Team",
+    affiliation: {
+      "@id": businessSchema["@id"]
+    }
   },
   datePublished: "2025-12-31T12:00:00-05:00",
   dateModified: "2025-12-31T12:00:00-05:00",
   publisher: {
-    "@type": "Organization",
-    name: businessSchema.name,
-    logo: {
-      "@type": "ImageObject",
-      url: businessSchema.image,
-      width: 400,
-      height: 200
-    },
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image,
+    "@id": businessSchema["@id"]
+  },
+  wordCount: 343,
+  isPartOf: {
+    "@type": "Blog",
+    "@id": "https://www.bleuprovencenaples.com/blog#blog",
+    name: "Bleu Provence Blog",
+    url: "https://www.bleuprovencenaples.com/blog"
   },
   image: {
     "@type": "ImageObject",
@@ -96,7 +83,7 @@ export const sparklingWinesArticleSchema = {
   citation: {
     "@type": "CreativeWork",
     name: "Naples Press Article on Sparkling Wines",
-    url: "https://www.naplespress.com/unique-sparkling-wines"
+    url: "https://www.naplespress.com/arts-living/food-flavor/experience-the-sensation-of-unique-sparkling-wines/article_b636deb0-4a56-4416-98c7-f4a383554106.html"
   },
   contributor: {
     "@type": "Person",
@@ -107,6 +94,8 @@ export const sparklingWinesArticleSchema = {
     "@type": "WebPage",
     "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines"
   },
+  inLanguage: "en-US",
+  articleSection: "Sparkling Wines",
   about: {
     "@type": "Thing",
     name: "Sparkling Wines",
@@ -125,31 +114,29 @@ export const sparklingWinesArticleSchema = {
 
 export const frenchTermsArticleSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": ["BlogPosting", "Article"],
   "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#article",
   headline: "Discover the Poetry of the Menu: French Terms at Bleu Provence",
   alternativeHeadline: "À la Plancha, Béarnaise, Beurre Blanc, Confit, Tartare Explained",
   description: "Bleu Provence Team decodes five essential French culinary terms from our menu: à la plancha, sauce Béarnaise, beurre blanc, confit, and tartare—unveiling techniques, origins, and signature dishes like dry-aged Black Angus and house-made duck confit.",
   author: {
     "@type": "Organization",
-    name: "Bleu Provence Team"
+    name: "Bleu Provence Team",
+    affiliation: {
+      "@id": businessSchema["@id"]
+    }
   },
   datePublished: "2025-11-29T12:00:00-05:00",
   dateModified: "2025-11-29T12:00:00-05:00",
   publisher: {
-    "@type": "Organization",
-    name: businessSchema.name,
-    logo: {
-      "@type": "ImageObject",
-      url: businessSchema.image,
-      width: 400,
-      height: 200
-    },
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image,
+    "@id": businessSchema["@id"]
+  },
+  wordCount: 548,
+  isPartOf: {
+    "@type": "Blog",
+    "@id": "https://www.bleuprovencenaples.com/blog#blog",
+    name: "Bleu Provence Blog",
+    url: "https://www.bleuprovencenaples.com/blog"
   },
   image: {
     "@type": "ImageObject",
@@ -161,6 +148,8 @@ export const frenchTermsArticleSchema = {
     "@type": "WebPage",
     "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
   },
+  inLanguage: "en-US",
+  articleSection: "French Culinary Terms",
   hasPart: [
     {
       "@type": "WebPageElement",
@@ -210,31 +199,29 @@ export const frenchTermsArticleSchema = {
 
 export const mediterraneanDietSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": ["BlogPosting", "Article"],
   "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#article",
   headline: "The Secrets of the Mediterranean Diet",
   alternativeHeadline: "Six Pillars of Bleu Provence's Provence Cuisine",
   description: "Bleu Provence Team unveils the six pillars of the Mediterranean diet—olive oil, fruits/vegetables, fish/shellfish, occasional meats, whole grains/legumes, herbs—embodied in dishes like bouillabaisse, Wagyu Bourguignon, and duck confit. UNESCO-recognized principles for longevity and pleasure.",
   author: {
     "@type": "Organization",
-    name: "Bleu Provence Team"
+    name: "Bleu Provence Team",
+    affiliation: {
+      "@id": businessSchema["@id"]
+    }
   },
   datePublished: "2025-11-28",
   dateModified: "2025-11-28",
   publisher: {
-    "@type": "Organization",
-    name: businessSchema.name,
-    logo: {
-      "@type": "ImageObject",
-      url: businessSchema.image,
-      width: 400,
-      height: 200
-    },
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image,
+    "@id": businessSchema["@id"]
+  },
+  wordCount: 541,
+  isPartOf: {
+    "@type": "Blog",
+    "@id": "https://www.bleuprovencenaples.com/blog#blog",
+    name: "Bleu Provence Blog",
+    url: "https://www.bleuprovencenaples.com/blog"
   },
   image: {
     "@type": "ImageObject",
@@ -298,36 +285,30 @@ export const mediterraneanDietSchema = {
 
 export const winePairingSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": ["BlogPosting", "Article"],
   "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#article",
   headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
   alternativeHeadline: "Clément & Kevin Cariot's 6 Rules for Acidity, Intensity, Flavors",
   description: "Sommelier Clément Cariot shares Bleu Provence's food-wine pairing principles: acidity balance, power matching, flavor threads, texture harmony, sweet-savory care, and Champagne versatility. Examples from ceviche-Sancerre to lamb-Bordeaux.",
   author: {
     "@type": "Person",
-    name: "Sommelier Clément Cariot",
+    name: "Clément Cariot",
     jobTitle: "Advanced Sommelier",
     affiliation: {
-      "@type": "Organization",
-      name: businessSchema.name
+      "@id": businessSchema["@id"]
     }
   },
-  datePublished: "2025-11-27",
-  dateModified: "2026-03-16",
+  datePublished: "2025-11-27T09:00:00-05:00",
+  dateModified: "2026-03-16T09:00:00-05:00",
   publisher: {
-    "@type": "Organization",
-    name: businessSchema.name,
-    logo: {
-      "@type": "ImageObject",
-      url: businessSchema.image,
-      width: 400,
-      height: 200
-    },
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image,
+    "@id": businessSchema["@id"]
+  },
+  wordCount: 336,
+  isPartOf: {
+    "@type": "Blog",
+    "@id": "https://www.bleuprovencenaples.com/blog#blog",
+    name: "Bleu Provence Blog",
+    url: "https://www.bleuprovencenaples.com/blog"
   },
   image: {
     "@type": "ImageObject",
@@ -339,6 +320,8 @@ export const winePairingSchema = {
     "@type": "WebPage",
     "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing"
   },
+  inLanguage: "en-US",
+  articleSection: "Food & Wine Pairing",
   contributor: {
     "@type": "Person",
     name: "Kevin Cariot",
