@@ -10,13 +10,8 @@ export const chefArticleSchema = {
     "@type": "Person",
     name: "Chef Gaspard Toulouppe",
     affiliation: {
-      "@type": "Restaurant",
-      name: businessSchema.name,
-      telephone: businessSchema.telephone,
-      address: businessSchema.address,
-      priceRange: businessSchema.priceRange,
-      servesCuisine: businessSchema.servesCuisine,
-      image: businessSchema.image,
+      "@type": "Organization",
+      name: businessSchema.name
     }
   },
   datePublished: "2026-03-08T12:00:00-05:00",
@@ -36,6 +31,11 @@ export const chefArticleSchema = {
     servesCuisine: businessSchema.servesCuisine,
     image: businessSchema.image,
   },
+  wordCount: 787,
+  isPartOf: {
+    "@type": "Blog",
+    name: "Bleu Provence Blog"
+  },
   image: {
     "@type": "ImageObject",
     url: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
@@ -46,12 +46,12 @@ export const chefArticleSchema = {
     "@type": "WebPage",
     "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine"
   },
-  articleBody: "It is eight in the morning. Naples is awakening, and in the kitchen of Bleu Provence...",
-  about: {
-    "@type": "Thing",
-    name: "Culinary Broths",
-    description: "Chicken, veal, fish/shellfish, and vegetable broths made daily from scratch."
-  },
+  inLanguage: "en-US",
+  articleSection: "Cooking Techniques",
+  about: [
+    { "@type": "Thing", name: "French Cuisine" },
+    { "@type": "Thing", name: "Broths" }
+  ],
   keywords: [
     "French broth recipes",
     "Provençal cuisine foundations",
@@ -308,13 +308,8 @@ export const winePairingSchema = {
     name: "Sommelier Clément Cariot",
     jobTitle: "Advanced Sommelier",
     affiliation: {
-      "@type": "Restaurant",
-      name: businessSchema.name,
-      telephone: businessSchema.telephone,
-      address: businessSchema.address,
-      priceRange: businessSchema.priceRange,
-      servesCuisine: businessSchema.servesCuisine,
-      image: businessSchema.image,
+      "@type": "Organization",
+      name: businessSchema.name
     }
   },
   datePublished: "2025-11-27",
