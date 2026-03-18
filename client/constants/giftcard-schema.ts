@@ -36,7 +36,9 @@ export const giftCardSchema = {
         reviewCount: 698
       },
       brand: {
+        "@type": "Brand",
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        name: businessSchema.name,
         aggregateRating: businessSchema.aggregateRating,
         logo: businessSchema.logo,
         review: businessSchema.review,
@@ -61,6 +63,7 @@ export const giftCardSchema = {
             name: "United States"
           },
           seller: {
+            "@type": "Organization",
             "@id": "https://www.bleuprovencenaples.com/#restaurant"
           },
           priceSpecification: {
