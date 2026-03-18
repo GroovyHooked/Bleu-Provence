@@ -106,30 +106,33 @@ export default function BlogPost() {
 
     return [{
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
+      "@graph": [
         {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: window.location.origin,
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: window.location.origin,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "News & Events",
+              item: `${window.location.origin}/blog`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: meta.title,
+              item: `${window.location.origin}/blog/${slug}`,
+            }
+          ]
         },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "News & Events",
-          item: `${window.location.origin}/blog`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: meta.title,
-          item: `${window.location.origin}/blog/${slug}`,
-        }
-      ],
-    },
-    (activeSchema ? activeSchema : {}),
-  ]
+        (activeSchema ? activeSchema : {})
+      ]
+    }]
   }, [meta, slug]);
 
   useDocumentHead({
