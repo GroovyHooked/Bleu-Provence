@@ -1,3 +1,5 @@
+import { businessSchema } from "./business-schema";
+
 export const chefArticleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -12,17 +14,22 @@ export const chefArticleSchema = {
       name: "Bleu Provence"
     }
   },
-  datePublished: "2026-03-08",
-  dateModified: "2026-03-08",
+  datePublished: "2026-03-08T12:00:00-05:00",
+  dateModified: "2026-03-08T12:00:00-05:00",
   publisher: {
     "@type": "Organization",
-    name: "Bleu Provence",
+    name: businessSchema.name,
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      url: businessSchema.image,
       width: 400,
       height: 200
-    }
+    },
+    telephone: businessSchema.telephone,
+    address: businessSchema.address,
+    priceRange: businessSchema.priceRange,
+    servesCuisine: businessSchema.servesCuisine,
+    image: businessSchema.image,
   },
   image: {
     "@type": "ImageObject",
@@ -58,17 +65,22 @@ export const sparklingWinesArticleSchema = {
     "@type": "Organization",
     name: "Bleu Provence Team"
   },
-  datePublished: "2025-12-31",
-  dateModified: "2025-12-31",
+  datePublished: "2025-12-31T12:00:00-05:00",
+  dateModified: "2025-12-31T12:00:00-05:00",
   publisher: {
     "@type": "Organization",
-    name: "Bleu Provence",
+    name: businessSchema.name,
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      url: businessSchema.image,
       width: 400,
       height: 200
-    }
+    },
+    telephone: businessSchema.telephone,
+    address: businessSchema.address,
+    priceRange: businessSchema.priceRange,
+    servesCuisine: businessSchema.servesCuisine,
+    image: businessSchema.image,
   },
   image: {
     "@type": "ImageObject",
@@ -117,17 +129,22 @@ export const frenchTermsArticleSchema = {
     "@type": "Organization",
     name: "Bleu Provence Team"
   },
-  datePublished: "2025-11-29",
-  dateModified: "2025-11-29",
+  datePublished: "2025-11-29T12:00:00-05:00",
+  dateModified: "2025-11-29T12:00:00-05:00",
   publisher: {
     "@type": "Organization",
-    name: "Bleu Provence",
+    name: businessSchema.name,
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      url: businessSchema.image,
       width: 400,
       height: 200
-    }
+    },
+    telephone: businessSchema.telephone,
+    address: businessSchema.address,
+    priceRange: businessSchema.priceRange,
+    servesCuisine: businessSchema.servesCuisine,
+    image: businessSchema.image,
   },
   image: {
     "@type": "ImageObject",
@@ -201,13 +218,18 @@ export const mediterraneanDietSchema = {
   dateModified: "2025-11-28",
   publisher: {
     "@type": "Organization",
-    name: "Bleu Provence",
+    name: businessSchema.name,
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      url: businessSchema.image,
       width: 400,
       height: 200
-    }
+    },
+    telephone: businessSchema.telephone,
+    address: businessSchema.address,
+    priceRange: businessSchema.priceRange,
+    servesCuisine: businessSchema.servesCuisine,
+    image: businessSchema.image,
   },
   image: {
     "@type": "ImageObject",
@@ -289,13 +311,18 @@ export const winePairingSchema = {
   dateModified: "2026-03-16",
   publisher: {
     "@type": "Organization",
-    name: "Bleu Provence",
+    name: businessSchema.name,
     logo: {
       "@type": "ImageObject",
-      url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+      url: businessSchema.image,
       width: 400,
       height: 200
-    }
+    },
+    telephone: businessSchema.telephone,
+    address: businessSchema.address,
+    priceRange: businessSchema.priceRange,
+    servesCuisine: businessSchema.servesCuisine,
+    image: businessSchema.image,
   },
   image: {
     "@type": "ImageObject",
