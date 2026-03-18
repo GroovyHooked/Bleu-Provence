@@ -11,7 +11,12 @@ export const chefArticleSchema = {
     name: "Chef Gaspard Toulouppe",
     affiliation: {
       "@type": "Restaurant",
-      name: "Bleu Provence"
+      name: businessSchema.name,
+      telephone: businessSchema.telephone,
+      address: businessSchema.address,
+      priceRange: businessSchema.priceRange,
+      servesCuisine: businessSchema.servesCuisine,
+      image: businessSchema.image,
     }
   },
   datePublished: "2026-03-08T12:00:00-05:00",
@@ -304,7 +309,12 @@ export const winePairingSchema = {
     jobTitle: "Advanced Sommelier",
     affiliation: {
       "@type": "Restaurant",
-      name: "Bleu Provence"
+      name: businessSchema.name,
+      telephone: businessSchema.telephone,
+      address: businessSchema.address,
+      priceRange: businessSchema.priceRange,
+      servesCuisine: businessSchema.servesCuisine,
+      image: businessSchema.image,
     }
   },
   datePublished: "2025-11-27",
