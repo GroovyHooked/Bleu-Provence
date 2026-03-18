@@ -101,7 +101,10 @@ export const spacesSchema = {
       "@type": "ContactPoint",
       "@id": "https://www.bleuprovencenaples.com/spaces/#contact",
       contactType: "Event Booking",
-      url: "https://www.bleuprovencenaples.com/spaces"
+      url: "https://www.bleuprovencenaples.com/spaces",
+      telephone: businessSchema.telephone,
+      email: "bleuprovencenaples@hotmail.com",
+      availableLanguage: ["English", "French"],
     }
   ]
 };

@@ -70,7 +70,6 @@ export const happyHourSchema = {
   eventSchedule: {
     "@type": "Schedule",
     repeatFrequency: "P1D",
-    byDay: "https://schema.org/EveryDay",
     startDate: "2026-01-01",
     endDate: "2026-12-31",
     startTime: "17:00:00",
@@ -116,7 +115,6 @@ export const earlyDiningSchema = {
   eventSchedule: {
     "@type": "Schedule",
     repeatFrequency: "P1D",
-    byDay: "https://schema.org/EveryDay",
     startDate: "2026-01-01",
     endDate: "2026-12-31",
     startTime: "17:00:00",

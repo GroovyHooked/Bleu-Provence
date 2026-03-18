@@ -5,6 +5,7 @@ export const businessSchema = {
   name: "Bleu Provence",
   url: "https://www.bleuprovencenaples.com",
   telephone: "+12392618239",
+  foundingDate: "1999-01-01",
   image:{
     "@type": "ImageObject",
     url: "https://www.bleuprovencenaples.com/images/schema/hero.webp",
@@ -82,13 +83,11 @@ export const businessSchema = {
       "@type": "Person",
       name: "Jacques Cariot",
       jobTitle: "Founder (retired)",
-      foundingDate: "1999-01-01"
     },
     {
       "@type": "Person",
       name: "Lysielle Cariot",
       jobTitle: "Chef and Founder (retired)",
-      foundingDate: "1999-01-01"
     },
   ],
   employee: [
@@ -172,6 +171,8 @@ export const businessSchema = {
     "https://www.facebook.com/bleuprovencenaples",
     "https://x.com/BleuProvenceUS",
     "https://www.linkedin.com/company/bleu-provence",
-    "https://g.page/bleuprovencenaples"
+    "https://g.page/bleuprovencenaples",
+    "https://www.tripadvisor.com/Restaurant_Review-g34467-d393152-Reviews-Bleu_Provence-Naples_Florida.html?m=69573",
+    "https://www.yelp.com/biz/bleu-provence-naples"
   ]
 };

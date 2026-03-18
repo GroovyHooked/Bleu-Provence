@@ -46,7 +46,6 @@ export const blogSchema = {
           eventStatus: "https://schema.org/EventScheduled",
           offers: {
             "@type": "Offer",
-            price: "Market Price",
             priceCurrency: "USD"
           },
           startDate: "2026-01-01T17:00",

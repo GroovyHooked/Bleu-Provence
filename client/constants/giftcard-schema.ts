@@ -40,9 +40,7 @@ export const giftCardSchema = {
         "@type": "Brand",
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
         name: businessSchema.name,
-        aggregateRating: businessSchema.aggregateRating,
         logo: businessSchema.logo,
-        review: businessSchema.review,
         slogan: businessSchema.slogan,
         
       },

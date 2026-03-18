@@ -211,8 +211,8 @@ export const mediterraneanDietSchema = {
       "@id": businessSchema["@id"]
     }
   },
-  datePublished: "2025-11-28",
-  dateModified: "2025-11-28",
+  datePublished: "2025-11-28T12:00:00-05:00",
+  dateModified: "2025-11-28T12:00:00-05:00",
   publisher: {
     "@id": businessSchema["@id"]
   },
@@ -233,6 +233,8 @@ export const mediterraneanDietSchema = {
     "@type": "WebPage",
     "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet"
   },
+  inLanguage: "en-US",
+  articleSection: "Mediterranean Diet",
   hasPart: [
     {
       "@type": "WebPageElement",
