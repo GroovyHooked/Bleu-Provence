@@ -1,3 +1,5 @@
+import { businessSchema } from "./business-schema";
+
 export const spacesSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -13,32 +15,37 @@ export const spacesSchema = {
 
       containedInPlace: {
         "@type": "Restaurant",
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
-        name: "Bleu Provence",
-        url: "https://www.bleuprovencenaples.com",
+        "@id": businessSchema["@id"],
+        name: businessSchema.name,
+        url: businessSchema.url,
+        telephone: businessSchema.telephone,
+        priceRange: businessSchema.priceRange,
+        address: businessSchema.address,
+        servesCuisine: businessSchema.servesCuisine,
+        image: businessSchema.image
       },
 
       amenityFeature: [
         {
           "@type": "LocationFeatureSpecification",
-          name: "Complimentary Valet Parking",
+          name: "Complimentary Valet Parking"
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "Private Event Service Staff",
+          name: "Private Event Service Staff"
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "Round Tables for 6 to 10 Guests",
+          name: "Round Tables for 6 to 10 Guests"
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "White Tablecloths",
+          name: "White Tablecloths"
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "Professional Tableware and Glassware",
-        },
+          name: "Professional Tableware and Glassware"
+        }
       ],
 
       containsPlace: [
@@ -47,23 +54,23 @@ export const spacesSchema = {
           "@id": "https://www.bleuprovencenaples.com/spaces/#main-dining-room",
           name: "Main Dining Room",
           description:
-            "Elegant dining room overlooking the outdoor garden and the restaurant kitchen. Ideal for private luncheons, receptions, and celebrations.",
+            "Elegant dining room overlooking the outdoor garden and the restaurant kitchen. Ideal for private luncheons, receptions, and celebrations."
         },
         {
           "@type": "Room",
           "@id": "https://www.bleuprovencenaples.com/spaces/#crayton-room",
           name: "Crayton Room",
           description:
-            "Open-air event space with views of Crayton Cove, perfect for private dinners, receptions, and special gatherings.",
+            "Open-air event space with views of Crayton Cove, perfect for private dinners, receptions, and special gatherings."
         },
         {
           "@type": "Room",
           "@id": "https://www.bleuprovencenaples.com/spaces/#wine-cellar",
           name: "Wine Cellar",
           description:
-            "Intimate wine cellar surrounded by an award-winning collection of more than 3,000 bottles, ideal for wine tastings and private dinners.",
-        },
-      ],
+            "Intimate wine cellar surrounded by an award-winning collection of more than 3,000 bottles, ideal for wine tastings and private dinners."
+        }
+      ]
     },
 
     {
@@ -77,7 +84,7 @@ export const spacesSchema = {
         "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
       },
       description:
-        "Host weddings, corporate events, private dinners, galas, and celebrations in the elegant event spaces of Bleu Provence.",
+        "Host weddings, corporate events, private dinners, galas, and celebrations in the elegant event spaces of Bleu Provence."
     },
 
     {
@@ -87,14 +94,14 @@ export const spacesSchema = {
       description:
         "Full buyout, partial buyout, or private room reservation for events at Bleu Provence.",
       availability: "https://schema.org/InStock",
-      priceCurrency: "USD",
+      priceCurrency: "USD"
     },
 
     {
       "@type": "ContactPoint",
       "@id": "https://www.bleuprovencenaples.com/spaces/#contact",
       contactType: "Event Booking",
-      url: "https://www.bleuprovencenaples.com/spaces",
-    },
-  ],
+      url: "https://www.bleuprovencenaples.com/spaces"
+    }
+  ]
 };
