@@ -2,29 +2,34 @@ import { businessSchema } from "./business-schema";
 
 export const doverSoleSchema = {
   "@context": "https://schema.org",
-  "@type": "EventSeries",
+  "@type": "Event",
   "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#event",
   name: "Chef Gaspard's Signature Dover Sole Meunière",
   description: "Served with potato purée and seasonal fish vegetables, finished with a lemon caper sauce that highlights the fish's delicate sweetness. Every Friday evening while fresh Dover sole is available.",
-  startDate: "2026-01-01",
-  endDate: "2026-04-15",
-  previousStartDate: "2025-01-01",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
-  performer: {
-    "@type": "Person",
-    name: "Chef Gaspard",
-    affiliation: {
-      "@id": businessSchema["@id"]
-    }
+  image: "https://www.bleuprovencenaples.com/images/blog/dover_sole.webp",
+  organizer: {
+    "@id": businessSchema["@id"]
   },
   location: {
      "@id": businessSchema["@id"]
   },
+  eventSchedule: {
+    "@type": "Schedule",
+    repeatFrequency: "P1W",
+    byDay: "https://schema.org/Friday",
+    startTime: "19:00",
+    endTime: "22:00",
+    startDate: "2026-01-01",
+    endDate: "2026-04-15"
+  },
   offers: {
     "@type": "Offer",
     availability: "https://schema.org/InStock",
-    url: "https://www.bleuprovencenaples.com/blog/dover-sole"
+    url: "https://www.bleuprovencenaples.com/blog/dover-sole",
+    price: "Market price",
+    priceCurrency: "USD",
   },
   mainEntityOfPage: {
     "@type": "WebPage",
