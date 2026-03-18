@@ -13,24 +13,13 @@ export const doverSoleSchema = {
   eventStatus: "https://schema.org/EventScheduled",
   performer: {
     "@type": "Person",
-    name: "Chef Gaspard"
+    name: "Chef Gaspard",
+    affiliation: {
+      "@id": businessSchema["@id"]
+    }
   },
   location: {
-    "@type": "Restaurant",
-    name: businessSchema.name,
-    url: businessSchema.url,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: businessSchema.address.streetAddress,
-      addressLocality: businessSchema.address.addressLocality,
-      addressRegion: businessSchema.address.addressRegion,
-      postalCode: businessSchema.address.postalCode,
-      addressCountry: businessSchema.address.addressCountry
-    },
-    telephone: businessSchema.telephone,
-    servesCuisine: businessSchema.servesCuisine,
-    priceRange: businessSchema.priceRange,
-    image: businessSchema.image,
+     "@id": businessSchema["@id"]
   },
   offers: {
     "@type": "Offer",
@@ -61,24 +50,13 @@ export const happyHourSchema = {
   eventStatus: "https://schema.org/EventScheduled",
   performer: {
     "@type": "Organization",
-    name: "Bleu Provence Bar Team"
+    name: "Bleu Provence Bar Team",
+    affiliation: {
+      "@id": businessSchema["@id"]
+    }
   },
   location: {
-    "@type": "Restaurant",
-    name: businessSchema.name,
-    url: businessSchema.url,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: businessSchema.address.streetAddress,
-      addressLocality: businessSchema.address.addressLocality,
-      addressRegion: businessSchema.address.addressRegion,
-      postalCode: businessSchema.address.postalCode,
-      addressCountry: businessSchema.address.addressCountry
-    },
-    telephone: businessSchema.telephone,
-    servesCuisine: businessSchema.servesCuisine,
-    priceRange: businessSchema.priceRange,
-    image: businessSchema.image,
+     "@id": businessSchema["@id"]
   },
   offers: {
     "@type": "Offer",
@@ -113,24 +91,13 @@ export const earlyDiningSchema = {
   eventStatus: "https://schema.org/EventScheduled",
   performer: {
     "@type": "Person",
-    name: "Chef Lysielle Cariot"
+    name: "Chef Gaspard Toulouppe",
+    affiliation: {
+      "@id": businessSchema["@id"]
+    }
   },
   location: {
-    "@type": "Restaurant",
-    name: businessSchema.name,
-    url: businessSchema.url,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: businessSchema.address.streetAddress,
-      addressLocality: businessSchema.address.addressLocality,
-      addressRegion: businessSchema.address.addressRegion,
-      postalCode: businessSchema.address.postalCode,
-      addressCountry: businessSchema.address.addressCountry
-    },
-    telephone: businessSchema.telephone,
-    servesCuisine: businessSchema.servesCuisine,
-    priceRange: businessSchema.priceRange,
-    image: businessSchema.image,
+    "@id": businessSchema["@id"]
   },
   offers: {
     "@type": "Offer",
