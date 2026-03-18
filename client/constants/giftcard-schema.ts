@@ -9,6 +9,7 @@ export const giftCardSchema = {
       "@type": "Restaurant",
       "@id": businessSchema["@id"],
       name: businessSchema.name,
+      image: businessSchema.image,
       url: businessSchema.url,
       servesCuisine: businessSchema.servesCuisine,
       telephone: businessSchema.telephone,
