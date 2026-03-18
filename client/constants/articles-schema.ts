@@ -50,7 +50,7 @@ export const chefArticleSchema = {
 
 export const sparklingWinesArticleSchema = {
   "@context": "https://schema.org",
-  "@type": ["BlogPosting", "Article"],
+  "@type": "Article",
   "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#article",
   headline: "Experience the Sensation of Unique Sparkling Wines",
   alternativeHeadline: "Clément Cariot on Champagne, Crémant, Cava & Beyond",
@@ -69,7 +69,7 @@ export const sparklingWinesArticleSchema = {
   },
   wordCount: 343,
   isPartOf: {
-    "@type": "Blog",
+    "@type": "CollectionPage",
     "@id": "https://www.bleuprovencenaples.com/blog#blog",
     name: "Bleu Provence Blog",
     url: "https://www.bleuprovencenaples.com/blog"
@@ -114,7 +114,7 @@ export const sparklingWinesArticleSchema = {
 
 export const frenchTermsArticleSchema = {
   "@context": "https://schema.org",
-  "@type": ["BlogPosting", "Article"],
+  "@type": "Article",
   "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#article",
   headline: "Discover the Poetry of the Menu: French Terms at Bleu Provence",
   alternativeHeadline: "À la Plancha, Béarnaise, Beurre Blanc, Confit, Tartare Explained",
@@ -133,7 +133,7 @@ export const frenchTermsArticleSchema = {
   },
   wordCount: 548,
   isPartOf: {
-    "@type": "Blog",
+    "@type": "CollectionPage",
     "@id": "https://www.bleuprovencenaples.com/blog#blog",
     name: "Bleu Provence Blog",
     url: "https://www.bleuprovencenaples.com/blog"
@@ -199,7 +199,7 @@ export const frenchTermsArticleSchema = {
 
 export const mediterraneanDietSchema = {
   "@context": "https://schema.org",
-  "@type": ["BlogPosting", "Article"],
+  "@type": "Article",
   "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#article",
   headline: "The Secrets of the Mediterranean Diet",
   alternativeHeadline: "Six Pillars of Bleu Provence's Provence Cuisine",
@@ -218,7 +218,7 @@ export const mediterraneanDietSchema = {
   },
   wordCount: 541,
   isPartOf: {
-    "@type": "Blog",
+    "@type": "CollectionPage",
     "@id": "https://www.bleuprovencenaples.com/blog#blog",
     name: "Bleu Provence Blog",
     url: "https://www.bleuprovencenaples.com/blog"
@@ -285,7 +285,7 @@ export const mediterraneanDietSchema = {
 
 export const winePairingSchema = {
   "@context": "https://schema.org",
-  "@type": ["BlogPosting", "Article"],
+  "@type": "Article",
   "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#article",
   headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
   alternativeHeadline: "Clément & Kevin Cariot's 6 Rules for Acidity, Intensity, Flavors",
@@ -305,7 +305,7 @@ export const winePairingSchema = {
   },
   wordCount: 336,
   isPartOf: {
-    "@type": "Blog",
+    "@type": "CollectionPage",
     "@id": "https://www.bleuprovencenaples.com/blog#blog",
     name: "Bleu Provence Blog",
     url: "https://www.bleuprovencenaples.com/blog"
