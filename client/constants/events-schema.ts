@@ -1,3 +1,5 @@
+import { businessSchema } from "./business-schema";
+
 export const doverSoleSchema = {
   "@context": "https://schema.org",
   "@type": "EventSeries",
@@ -15,17 +17,20 @@ export const doverSoleSchema = {
   },
   location: {
     "@type": "Restaurant",
-    name: "Bleu Provence",
-    url: "https://www.bleuprovencenaples.com",
+    name: businessSchema.name,
+    url: businessSchema.url,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "1234 8th Street South",
-      addressLocality: "Naples",
-      addressRegion: "FL",
-      postalCode: "34102",
-      addressCountry: "US"
+      streetAddress: businessSchema.address.streetAddress,
+      addressLocality: businessSchema.address.addressLocality,
+      addressRegion: businessSchema.address.addressRegion,
+      postalCode: businessSchema.address.postalCode,
+      addressCountry: businessSchema.address.addressCountry
     },
-    telephone: "+12392618239"
+    telephone: businessSchema.telephone,
+    servesCuisine: businessSchema.servesCuisine,
+    priceRange: businessSchema.priceRange,
+    image: businessSchema.image,
   },
   offers: {
     "@type": "Offer",
@@ -60,17 +65,20 @@ export const happyHourSchema = {
   },
   location: {
     "@type": "Restaurant",
-    name: "Bleu Provence",
-    url: "https://www.bleuprovencenaples.com",
+    name: businessSchema.name,
+    url: businessSchema.url,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "1234 8th Street South",
-      addressLocality: "Naples",
-      addressRegion: "FL",
-      postalCode: "34102",
-      addressCountry: "US"
+      streetAddress: businessSchema.address.streetAddress,
+      addressLocality: businessSchema.address.addressLocality,
+      addressRegion: businessSchema.address.addressRegion,
+      postalCode: businessSchema.address.postalCode,
+      addressCountry: businessSchema.address.addressCountry
     },
-    telephone: "+12392618239"
+    telephone: businessSchema.telephone,
+    servesCuisine: businessSchema.servesCuisine,
+    priceRange: businessSchema.priceRange,
+    image: businessSchema.image,
   },
   offers: {
     "@type": "Offer",
@@ -109,17 +117,20 @@ export const earlyDiningSchema = {
   },
   location: {
     "@type": "Restaurant",
-    name: "Bleu Provence",
-    url: "https://www.bleuprovencenaples.com",
+    name: businessSchema.name,
+    url: businessSchema.url,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "1234 8th Street South",
-      addressLocality: "Naples",
-      addressRegion: "FL",
-      postalCode: "34102",
-      addressCountry: "US"
+      streetAddress: businessSchema.address.streetAddress,
+      addressLocality: businessSchema.address.addressLocality,
+      addressRegion: businessSchema.address.addressRegion,
+      postalCode: businessSchema.address.postalCode,
+      addressCountry: businessSchema.address.addressCountry
     },
-    telephone: "+12392618239"
+    telephone: businessSchema.telephone,
+    servesCuisine: businessSchema.servesCuisine,
+    priceRange: businessSchema.priceRange,
+    image: businessSchema.image,
   },
   offers: {
     "@type": "Offer",
