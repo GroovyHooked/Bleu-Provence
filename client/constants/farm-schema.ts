@@ -26,6 +26,6 @@ export const farmSchema = {
     priceRange: businessSchema.priceRange,
     address: businessSchema.address,
     servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image,    
+    image: businessSchema.image
   }
 };

@@ -15,7 +15,7 @@ export const blogSchema = {
     telephone: businessSchema.telephone,
     address: businessSchema.address,
     priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
+    servesCuisine: businessSchema.servesCuisine
   },
   mainEntity: {
     "@type": "ItemList",
@@ -34,13 +34,13 @@ export const blogSchema = {
             telephone: businessSchema.telephone,
             address: businessSchema.address,
             priceRange: businessSchema.priceRange,
-            servesCuisine: businessSchema.servesCuisine,
+            servesCuisine: businessSchema.servesCuisine
           },
           performer: {
             "@type": "Person",
             name: "Gaspard Toulouppe",
             givenName: "Gaspard",
-            familyName: "Toulouppe",
+            familyName: "Toulouppe"
           },
           description: "Every Friday night during the winter season, enjoy Chef Gaspard’s signature Sole Meunière at Bleu Provence, an award-winning French restaurant in Naples, Florida. A whole Dover sole fillet, cooked to perfection, floured and pan-seared in clarified butter, finished with lemon, fresh parsley, and a lemon-caper sauce. Served with velvety mashed potatoes and seasonal vegetables. Perfect wine pairing with Chablis, Sancerre, or Meursault from our cellar of over 3,000 selections (Wine Spectator Grand Award). An authentic Provençal dining experience—limited availability. Reservations recommended at (239) 261-8239. Dover Sole Meunière—Price subject to market conditions.",
           eventStatus: "https://schema.org/EventScheduled",
@@ -73,7 +73,7 @@ export const blogSchema = {
             telephone: businessSchema.telephone,
             address: businessSchema.address,
             priceRange: businessSchema.priceRange,
-            servesCuisine: businessSchema.servesCuisine,
+            servesCuisine: businessSchema.servesCuisine
           },
            performer: {
             "@type": "Organization",
@@ -133,7 +133,7 @@ export const blogSchema = {
             telephone: businessSchema.telephone,
             address: businessSchema.address,
             priceRange: businessSchema.priceRange,
-            servesCuisine: businessSchema.servesCuisine,
+            servesCuisine: businessSchema.servesCuisine
           },
            performer: {
             "@type": "Organization",
@@ -179,7 +179,7 @@ export const blogSchema = {
             "@type": "Person",
             name: "Gaspard Toulouppe",
             givenName: "Gaspard",
-            familyName: "Toulouppe",
+            familyName: "Toulouppe"
           },
           image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
           datePublished: "2026-03-08T12:00:00-05:00",
@@ -241,7 +241,7 @@ export const blogSchema = {
             "@type": "Person",
             name: "Clément Cariot",
             givenName: "Clément",
-            familyName: "Cariot",
+            familyName: "Cariot"
           },
           image: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",
           datePublished: "2025-11-27T12:00:00-05:00",

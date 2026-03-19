@@ -104,7 +104,7 @@ export const spacesSchema = {
       url: "https://www.bleuprovencenaples.com/spaces",
       telephone: businessSchema.telephone,
       email: "bleuprovencenaples@hotmail.com",
-      availableLanguage: ["English", "French"],
+      availableLanguage: ["English", "French"]
     }
   ]
 };

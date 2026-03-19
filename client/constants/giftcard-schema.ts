@@ -4,7 +4,6 @@ import { businessSchema } from "./business-schema";
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
-
     {
       "@type": "Restaurant",
       "@id": businessSchema["@id"],
@@ -24,7 +23,6 @@ export const giftCardSchema = {
         }
       }
     },
-
     {
       "@type": "Product",
       "@id": "https://www.bleuprovencenaples.com/giftcard#product",
@@ -41,8 +39,7 @@ export const giftCardSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
         name: businessSchema.name,
         logo: businessSchema.logo,
-        slogan: businessSchema.slogan,
-        
+        slogan: businessSchema.slogan
       },
       category: "Restaurant Gift Card",
       sameAs:businessSchema.sameAs,
@@ -95,7 +92,6 @@ export const giftCardSchema = {
         }
       ]
     },
-
     {
       "@type": "WebPage",
       "@id": "https://www.bleuprovencenaples.com/giftcard#webpage",
@@ -113,6 +109,5 @@ export const giftCardSchema = {
         "@id": "https://www.bleuprovencenaples.com/giftcard#product"
       }
     }
-
   ]
 };

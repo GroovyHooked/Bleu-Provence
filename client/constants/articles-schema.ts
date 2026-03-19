@@ -88,7 +88,7 @@ export const sparklingWinesArticleSchema = {
   contributor: {
     "@type": "Person",
     name: "Clément Cariot",
-    jobTitle: "Co-Owner and Sommelier, Bleu Provence",
+    jobTitle: "Co-Owner and Sommelier, Bleu Provence"
   },
   mainEntityOfPage: {
     "@type": "WebPage",

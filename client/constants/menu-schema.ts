@@ -21,7 +21,7 @@ export function generateMenuSchema(menuData: any) {
         const menuItem: any = {
           "@type": "MenuItem",
           name: item.name,
-          description: item.description,
+          description: item.description
         };
 
         // Attempt to parse price

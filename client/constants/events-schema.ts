@@ -59,13 +59,13 @@ export const happyHourSchema = {
   organizer: {
     "@id": businessSchema["@id"],
     url: businessSchema.url,
-    name: businessSchema.name,
+    name: businessSchema.name
   },
   location: {
      "@type": "Place",
      name: businessSchema.name,
      address: businessSchema.address,
-     url: businessSchema.url,
+     url: businessSchema.url
   },
   eventSchedule: {
     "@type": "Schedule",
