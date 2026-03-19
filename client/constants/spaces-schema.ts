@@ -12,7 +12,12 @@ export const spacesSchema = {
         "Elegant private event spaces at Bleu Provence featuring three distinct venues for weddings, corporate events, receptions, and private celebrations.",
 
       maximumAttendeeCapacity: 200,
-
+      image: {
+        "@type": "ImageObject",
+        url: "https://www.bleuprovencenaples.com/images/schema/spaces.jpg",
+        width: 1200,
+        height: 675
+      },
       containedInPlace: {
         "@type": "Restaurant",
         "@id": businessSchema["@id"],
@@ -54,21 +59,39 @@ export const spacesSchema = {
           "@id": "https://www.bleuprovencenaples.com/spaces/#main-dining-room",
           name: "Main Dining Room",
           description:
-            "Elegant dining room overlooking the outdoor garden and the restaurant kitchen. Ideal for private luncheons, receptions, and celebrations."
+            "Elegant dining room overlooking the outdoor garden and the restaurant kitchen. Ideal for private luncheons, receptions, and celebrations.",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/schema/main-dining-room.webp",
+            width: 1024,
+            height: 626
+          }
         },
         {
           "@type": "Room",
           "@id": "https://www.bleuprovencenaples.com/spaces/#crayton-room",
           name: "Crayton Room",
           description:
-            "Open-air event space with views of Crayton Cove, perfect for private dinners, receptions, and special gatherings."
+            "Open-air event space with views of Crayton Cove, perfect for private dinners, receptions, and special gatherings.",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/schema/Crayton-Room.webp",
+            width: 640,
+            height: 480
+          }
         },
         {
           "@type": "Room",
           "@id": "https://www.bleuprovencenaples.com/spaces/#wine-cellar",
           name: "Wine Cellar",
           description:
-            "Intimate wine cellar surrounded by an award-winning collection of more than 3,000 bottles, ideal for wine tastings and private dinners."
+            "Intimate wine cellar surrounded by an award-winning collection of more than 3,000 bottles, ideal for wine tastings and private dinners.",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/schema/wine-room.webp",
+            width: 1024,
+            height: 499
+          }
         }
       ]
     },
