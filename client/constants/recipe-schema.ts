@@ -27,6 +27,7 @@ export const recipesSchema = {
         recipeCategory: ratatouilleSchema.recipeCategory,
         recipeYield: ratatouilleSchema.recipeYield,
         cookTime: ratatouilleSchema.cookTime,
+        keywords: ratatouilleSchema.keywords,
         image: {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/blog/ratatouille.webp",
@@ -53,6 +54,8 @@ export const recipesSchema = {
         prepTime: quicheSchema.prepTime,
         cookTime: quicheSchema.cookTime,
         totalTime: quicheSchema.totalTime,
+        keywords: quicheSchema.keywords,
+        offers: quicheSchema.offers,
         image: {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/blog/quiche.webp",
@@ -75,6 +78,9 @@ export const recipesSchema = {
         recipeIngredient: tapenadeSchema.recipeIngredient,
         recipeInstructions: tapenadeSchema.recipeInstructions,
         recipeYield: tapenadeSchema.recipeYield, 
+        recipeCategory: tapenadeSchema.recipeCategory,
+        keywords: tapenadeSchema.keywords,
+        offers: tapenadeSchema.offers,
         image: {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/blog/artisanal-black-olive-provencal-tapenade.webp",

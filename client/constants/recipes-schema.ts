@@ -11,10 +11,12 @@ export const tapenadeSchema = {
     height: 750
   },
   author: businessSchema.founder[1],
+  keywords: "Provençal tapenade recipe, black olive tapenade, artisanal Niçoise olive tapenade, traditional French tapenade mortar, capers anchovies garlic tapenade, lemon basil olive spread, authentic Provençal apéritif, Bleu Provence tapenade Naples, olive tapenade with rosé pastis, homemade black olive paste, food processor tapenade variation, tapenade gougères deviled eggs, tapenade avocado toast pizza, Mediterranean olive dip recipe",
   datePublished: "2025-11-29",
   description: "The Authentic Tapenade Recipe from Bleu Provence. A centuries-old family recipe, straight from our Naples, Florida restaurant.",
   recipeYield: "4-6 servings",
   recipeCuisine: "French",
+  recipeCategory: "Appetizer",
   recipeIngredient: [
     "2 cups pitted salted black olives (preferably Niçoise or Moroccan oil-cured)",
     "3 generous tablespoons capers, rinsed",
@@ -50,7 +52,21 @@ export const tapenadeSchema = {
       name: "Adjust with olive oil",
       text: "Adjust with a thread of your finest Provençal olive oil if needed."
     }
-  ]
+  ],
+  offers: {
+    "@type": "Offer",
+    url: "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade",
+    itemOffered: {
+      "@type": "Product",
+      name: "Olive Tapenade - Bleu Provence",
+      image: "https://www.bleuprovencefinewines.com/cdn/shop/files/olive-tapenade.jpg",
+      description: "Artisanal black olive tapenade from Bleu Provence, available from our fine wines & gourmet shop online.",
+      brand: {
+        "@type": "Brand",
+        name: "Bleu Provence Fine Wines"
+      }
+    }
+  }
 };
 
 export const quicheSchema = {
@@ -64,6 +80,7 @@ export const quicheSchema = {
     height: 960
   },
   author: businessSchema.founder[1],
+  keywords: "Quiche Lorraine recipe, classic French Quiche Lorraine, Lysielle Quiche Lorraine Bleu Provence, homemade pâte brisée quiche, bacon cream eggs quiche, Comte cheese quiche filling, traditional Lorraine quiche, buttery shortcrust quiche crust, savory custard quiche, French home cooking quiche, quiche with heavy cream bacon, prebake quiche crust recipe, quiche Lorraine serves 4, Champagne pairing quiche Lorraine, Bleu Provence Naples quiche",
   datePublished: "2026-02-10",
   description: "A timeless French delight, rich with family heritage. Lysielle’s classic Quiche Lorraine made with artisanal Comté and thick-cut bacon.",
   prepTime: "PT45M",
@@ -109,6 +126,36 @@ export const quicheSchema = {
       name: "Assemble and bake",
       text: "Spread bacon and Comté on the crust. Pour the egg mixture. Bake for 45–50 minutes until golden."
     }
+  ],
+  offers: [
+    {
+      "@type": "Offer",
+      url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-single-serving",
+      itemOffered: {
+        "@type": "Product",
+        name: "Quiche Lorraine - Single Serving",
+        description: "Individual serving of Bleu Provence's artisanal Quiche Lorraine.",
+        image: "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg",
+        brand: {
+          "@type": "Brand",
+          name: "Bleu Provence Fine Wines"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole",
+      itemOffered: {
+        "@type": "Product",
+        name: "Quiche Lorraine - Whole",
+        description: "Whole Quiche Lorraine, perfect for 8-10 people, from Bleu Provence.",
+        image: "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg",
+        brand: {
+          "@type": "Brand",
+          name: "Bleu Provence Fine Wines"
+        }
+      }
+    }
   ]
 };
 
@@ -123,6 +170,7 @@ export const ratatouilleSchema = {
     height: 336
   },
   author: businessSchema.founder[1],
+  keywords: "Provençal ratatouille recipe, traditional French ratatouille, Lysielle ratatouille Bleu Provence, eggplant zucchini tomatoes peppers, ripe tomatoes farm fresh, olive oil thyme bay leaf garlic, slow cooked ratatouille vegetables separately, authentic Provençal technique, summer vegetable stew, Florida farm ratatouille Corkscrew Swamp, Bleu Provence Naples recipe, Mediterranean Provençal cuisine, easy homemade ratatouille serves 4, chilled ratatouille appetizer side dish, ratatouille with herbes de Provence",
   datePublished: "2026-03-08",
   description: "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
   cookTime: "PT40M",
