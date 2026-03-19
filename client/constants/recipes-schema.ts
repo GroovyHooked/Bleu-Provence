@@ -64,6 +64,13 @@ export const tapenadeSchema = {
       brand: {
         "@type": "Brand",
         name: "Bleu Provence Fine Wines"
+      },
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "USD",
+        price: "12.99",
+        availability: "https://schema.org/InStock",
+        url: "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade"
       }
     }
   }
@@ -139,6 +146,13 @@ export const quicheSchema = {
         brand: {
           "@type": "Brand",
           name: "Bleu Provence Fine Wines"
+        },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: "19.99",
+          availability: "https://schema.org/InStock",
+          url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-single-serving"
         }
       }
     },
@@ -153,6 +167,13 @@ export const quicheSchema = {
         brand: {
           "@type": "Brand",
           name: "Bleu Provence Fine Wines"
+        },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: "50.00",
+          availability: "https://schema.org/InStock",
+          url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole"
         }
       }
     }
