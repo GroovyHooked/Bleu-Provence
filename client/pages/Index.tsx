@@ -4,6 +4,7 @@ import { FAQSchema } from "@/constants/faq-schema";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import { removeContextFromSchema } from "@/lib/utils";
 
 import Hero from "@/pages/home/Hero";
 
@@ -21,8 +22,8 @@ export default function Index(): JSX.Element {
   const combinedSchema = useMemo(() => ({
     "@context": "https://schema.org",
     "@graph": [
-      localBusinessSchema,
-      localFAQSchema
+      removeContextFromSchema(localBusinessSchema),
+      removeContextFromSchema(localFAQSchema)
     ]
   }), [localBusinessSchema, localFAQSchema]);
 
