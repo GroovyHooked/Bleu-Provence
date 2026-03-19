@@ -10,7 +10,7 @@ export const businessSchema = {
     "@type": "ImageObject",
     url: "https://www.bleuprovencenaples.com/images/schema/hero.webp",
     width: 1024,
-    height: 683,
+    height: 683
   },
   logo: {
     "@type": "ImageObject",
@@ -82,13 +82,13 @@ export const businessSchema = {
     {
       "@type": "Person",
       name: "Jacques Cariot",
-      jobTitle: "Founder (retired)",
+      jobTitle: "Founder (retired)"
     },
     {
       "@type": "Person",
       name: "Lysielle Cariot",
-      jobTitle: "Chef and Founder (retired)",
-    },
+      jobTitle: "Chef and Founder (retired)"
+    }
   ],
   employee: [
     {
@@ -128,7 +128,7 @@ export const businessSchema = {
       "@type": "PropertyValue",
       name: "cuisineStyle",
       value: "Farm-to-table"
-    },
+    }
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
