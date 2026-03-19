@@ -7,7 +7,12 @@ export const farmSchema = {
   name: "Sanctuary Organic Farm at Bleu Provence",
   description: "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural and sustainable farming methods in harmony with nature.",
   url: "https://www.bleuprovencenaples.com/farm",
-  image: ["https://www.bleuprovencenaples.com/images/schema/farm-hero.webp"],
+  image: {
+    "@type": "ImageObject",
+    url: "https://www.bleuprovencenaples.com/images/schema/farm-hero.webp",
+    width: 1024,
+    height: 683
+  },
   telephone: businessSchema.telephone,
   address: {
     "@type": "PostalAddress",

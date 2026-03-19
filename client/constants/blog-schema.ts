@@ -36,12 +36,7 @@ export const blogSchema = {
             priceRange: businessSchema.priceRange,
             servesCuisine: businessSchema.servesCuisine
           },
-          performer: {
-            "@type": "Person",
-            name: "Gaspard Toulouppe",
-            givenName: "Gaspard",
-            familyName: "Toulouppe"
-          },
+          performer: businessSchema.employee[2],
           description: "Every Friday night during the winter season, enjoy Chef Gaspard’s signature Sole Meunière at Bleu Provence, an award-winning French restaurant in Naples, Florida. A whole Dover sole fillet, cooked to perfection, floured and pan-seared in clarified butter, finished with lemon, fresh parsley, and a lemon-caper sauce. Served with velvety mashed potatoes and seasonal vegetables. Perfect wine pairing with Chablis, Sancerre, or Meursault from our cellar of over 3,000 selections (Wine Spectator Grand Award). An authentic Provençal dining experience—limited availability. Reservations recommended at (239) 261-8239. Dover Sole Meunière—Price subject to market conditions.",
           eventStatus: "https://schema.org/EventScheduled",
           offers: {
@@ -50,7 +45,12 @@ export const blogSchema = {
           },
           startDate: "2026-01-01T17:00",
           endDate: "2026-04-15T22:00",
-          image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
+            width: 640,
+            height: 441
+          },
           url: "https://www.bleuprovencenaples.com/blog/dover-sole",
           location: {
             "@type": "Place",
@@ -110,7 +110,12 @@ export const blogSchema = {
           eventStatus: "https://schema.org/EventScheduled",
           startDate: "2025-11-01T17:00",
           endDate: "2026-12-31T22:00",
-          image: "https://www.bleuprovencenaples.com/images/blog/happy-hour.jpg",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/happy-hour.jpg",
+            width: 800,
+            height: 533
+          },
           url: "https://www.bleuprovencenaples.com/blog/happy-hour",
           location: {
             "@type": "Place",
@@ -160,7 +165,12 @@ export const blogSchema = {
           },
           startDate: "2025-11-01T17:00",
           endDate: "2026-12-31T22:00",
-          image: "https://www.bleuprovencenaples.com/images/blog/early-dining.jpg",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/early-dining.jpg",
+            width: 648,
+            height: 356
+          },
           url: "https://www.bleuprovencenaples.com/blog/early-dining",
           location: {
             "@type": "Place",
@@ -175,13 +185,13 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "The Three Pillars of Our Cuisine: Our Base Broths",
-          author: {
-            "@type": "Person",
-            name: "Gaspard Toulouppe",
-            givenName: "Gaspard",
-            familyName: "Toulouppe"
+          author: businessSchema.employee[2],
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
+            width: 640,
+            height: 441
           },
-          image: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
           datePublished: "2026-03-08T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine"
         }
@@ -196,7 +206,12 @@ export const blogSchema = {
             "@type": "Organization",
             name: "Bleu Provence Team"
           },
-          image: "https://www.bleuprovencenaples.com/images/blog/champagne.webp",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/champagne.webp",
+            width: 640,
+            height: 431
+          },
           datePublished: "2025-12-31T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines"
         }
@@ -211,7 +226,12 @@ export const blogSchema = {
             "@type": "Organization",
             name: "Bleu Provence Team"
           },
-          image: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.webp",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.webp",
+            width: 1200,
+            height: 806
+          },
           datePublished: "2025-11-29T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
         }
@@ -226,7 +246,12 @@ export const blogSchema = {
             "@type": "Organization",
             name: "Bleu Provence Team"
           },
-          image: "https://www.bleuprovencenaples.com/images/blog/the-secrets-of-the-mediterranean-diet.webp",
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/the-secrets-of-the-mediterranean-diet.webp",
+            width: 640,
+            height: 416
+          },
           datePublished: "2025-11-28T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet"
         }
@@ -237,13 +262,13 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
-          author: {
-            "@type": "Person",
-            name: "Clément Cariot",
-            givenName: "Clément",
-            familyName: "Cariot"
+          author: businessSchema.employee[0],
+          image: {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",
+            width: 799,
+            height: 476
           },
-          image: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",
           datePublished: "2025-11-27T12:00:00-05:00",
           url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing"
         }

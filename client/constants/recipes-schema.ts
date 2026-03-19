@@ -1,14 +1,16 @@
+import { businessSchema } from "./business-schema";
+
 export const tapenadeSchema = {
   "@context": "https://schema.org",
   "@type": "Recipe",
   name: "Artisanal Black Olive Provençal Tapenade",
-  image: [
-    "https://www.bleuprovencenaples.com/images/blog/artisanal-black-olive-provencal-tapenade.webp"
-  ],
-  author: {
-    "@type": "Organization",
-    name: "Bleu Provence"
+  image: {
+    "@type": "ImageObject",
+    url: "https://www.bleuprovencenaples.com/images/blog/artisanal-black-olive-provencal-tapenade.webp",
+    width: 1000,
+    height: 750
   },
+  author: businessSchema.founder[1],
   datePublished: "2025-11-29",
   description: "The Authentic Tapenade Recipe from Bleu Provence. A centuries-old family recipe, straight from our Naples, Florida restaurant.",
   recipeYield: "4-6 servings",
@@ -55,13 +57,13 @@ export const quicheSchema = {
   "@context": "https://schema.org",
   "@type": "Recipe",
   name: "Lysielle’s Classic Quiche Lorraine",
-  image: [
-    "https://www.bleuprovencenaples.com/images/blog/quiche.webp"
-  ],
-  author: {
-    "@type": "Person",
-    name: "Chef Lysielle Cariot"
+  image: {
+    "@type": "ImageObject",
+    url: "https://www.bleuprovencenaples.com/images/blog/quiche.webp",
+    width: 1440,
+    height: 960
   },
+  author: businessSchema.founder[1],
   datePublished: "2026-02-10",
   description: "A timeless French delight, rich with family heritage. Lysielle’s classic Quiche Lorraine made with artisanal Comté and thick-cut bacon.",
   prepTime: "PT45M",
@@ -114,13 +116,13 @@ export const ratatouilleSchema = {
   "@context": "https://schema.org",
   "@type": "Recipe",
   name: "Lysielle’s Provençal Ratatouille",
-  image: [
-    "https://www.bleuprovencenaples.com/images/blog/ratatouille.webp"
-  ],
-  author: {
-    "@type": "Person",
-    name: "Chef Lysielle Cariot"
+  image: {
+    "@type": "ImageObject",
+    url: "https://www.bleuprovencenaples.com/images/blog/ratatouille.webp",
+    width: 640,
+    height: 336
   },
+  author: businessSchema.founder[1],
   datePublished: "2026-03-08",
   description: "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
   cookTime: "PT40M",

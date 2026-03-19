@@ -82,11 +82,15 @@ export const businessSchema = {
     {
       "@type": "Person",
       name: "Jacques Cariot",
+      givenName: "Jacques",
+      familyName: "Cariot",
       jobTitle: "Founder (retired)"
     },
     {
       "@type": "Person",
       name: "Lysielle Cariot",
+      givenName: "Lysielle",
+      familyName: "Cariot",
       jobTitle: "Chef and Founder (retired)"
     }
   ],
@@ -94,16 +98,22 @@ export const businessSchema = {
     {
       "@type": "Person",
       name: "Clément Cariot",
+      givenName: "Clément",
+      familyName: "Cariot",
       jobTitle: "Owner and Sommelier"
     },
     {
       "@type": "Person",
       name: "Kévin Cariot",
+      givenName: "Kévin",
+      familyName: "Cariot",
       jobTitle: "Owner"
     },
     {
       "@type": "Person",
       name: "Gaspard Toulouppe",
+      givenName: "Gaspard",
+      familyName: "Toulouppe",
       jobTitle: "Chef"
     }
   ],
