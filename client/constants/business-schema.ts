@@ -1,4 +1,4 @@
-export const homeSchema = {
+ export const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
 
@@ -17,22 +17,20 @@ export const homeSchema = {
     },
 
     // ───────────────────────────────────────────────
-    // 2. Organization + Restaurant (double type)
+    // 2. Organization 
     // ───────────────────────────────────────────────
-    {
-      "@type": ["Restaurant", "Organization"],
+   {
+      "@type": "Organization",
       "@id": "https://www.bleuprovencenaples.com/#organization",
+
       name: "Bleu Provence",
       url: "https://www.bleuprovencenaples.com",
-      description:
-        "Family-owned French bistro in Naples, FL, serving refined Provençal cuisine since 1999. Award-winning wine cellar with over 3,000 references. Ingredients sourced from Sanctuary Organic Farm.",
-      slogan:
-        "Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
+      description: "Family-owned French bistro in Naples, FL, serving refined Provençal cuisine since 1999. Award-winning wine cellar with over 3,000 references. Ingredients sourced from Sanctuary Organic Farm.",
+      slogan: "Provence cuisine, farm-to-table dishes, and more than 3,000 terroir wines.",
       foundingDate: "1999-01-01",
       telephone: "+12392618239",
       email: "bleuprovencenaples@hotmail.com",
 
-      // ── Visual identity ──
       logo: {
         "@type": "ImageObject",
         "@id": "https://www.bleuprovencenaples.com/#logo",
@@ -41,6 +39,7 @@ export const homeSchema = {
         height: 321,
         caption: "Bleu Provence logo"
       },
+
       image: {
         "@type": "ImageObject",
         "@id": "https://www.bleuprovencenaples.com/#hero-image",
@@ -50,7 +49,6 @@ export const homeSchema = {
         caption: "Provencal fish soup"
       },
 
-      // ── Location ──
       address: {
         "@type": "PostalAddress",
         streetAddress: "1234 8th Street South",
@@ -59,19 +57,130 @@ export const homeSchema = {
         postalCode: "34102",
         addressCountry: "US"
       },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 26.1325,
-        longitude: -81.7951
-      },
-      hasMap: "https://g.page/bleuprovencenaples",
+
       areaServed: {
         "@type": "City",
         name: "Naples",
         "@id": "https://en.wikipedia.org/wiki/Naples,_Florida"
       },
 
-      // ── Opening hours ──
+      founder: [
+        {
+          "@type": "Person",
+          "@id": "https://www.bleuprovencenaples.com/#jacques-cariot",
+          name: "Jacques Cariot",
+          givenName: "Jacques",
+          familyName: "Cariot",
+          jobTitle: "Co-Founder"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
+          name: "Lysielle Cariot",
+          givenName: "Lysielle",
+          familyName: "Cariot",
+          jobTitle: "Co-Founder"
+        }
+      ],
+
+      "employee": [
+        {
+          "@type": "Person",
+          "@id": "https://www.bleuprovencenaples.com/#clement-cariot",
+          name: "Clément Cariot",
+          givenName: "Clément",
+          familyName: "Cariot",
+          jobTitle: "Owner & Sommelier"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.bleuprovencenaples.com/#kevin-cariot",
+          name: "Kévin Cariot",
+          givenName: "Kévin",
+          familyName: "Cariot",
+          jobTitle: "Owner & General Manager"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.bleuprovencenaples.com/#gaspard-toulouppe",
+          name: "Gaspard Toulouppe",
+          givenName: "Gaspard",
+          familyName: "Toulouppe",
+          jobTitle: "Head Chef"
+        }
+      ],
+
+      department: {
+        "@type": "Store",
+        "@id": "https://www.bleuprovencefinewines.com/#winestore",
+        name: "Bleu Provence Fine Wines",
+        url: "https://www.bleuprovencefinewines.com",
+        telephone: "+12392618239",
+        image: {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/wine-room.jpg",
+          width: 1200,
+          height: 586
+        },
+        description: "Adjacent retail wine shop offering 3,000+ curated artisanal and organic wines from the Bleu Provence cellar.",
+        parentOrganization: {
+          "@id": "https://www.bleuprovencenaples.com/#organization"
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "1234 8th Street South",
+          addressLocality: "Naples",
+          addressRegion: "FL",
+          postalCode: "34102",
+          addressCountry: "US"
+        }
+      },
+
+      sameAs: [
+        "https://www.instagram.com/bleuprovencenaples",
+        "https://www.facebook.com/bleuprovencenaples",
+        "https://x.com/BleuProvenceUS",
+        "https://www.linkedin.com/company/bleu-provence",
+        "https://g.page/bleuprovencenaples",
+        "https://www.tripadvisor.com/Restaurant_Review-g34467-d393152-Reviews-Bleu_Provence-Naples_Florida.html",
+        "https://www.yelp.com/biz/bleu-provence-naples"
+      ]
+    },
+
+    // ───────────────────────────────────────────────
+    // 3. Restaurant
+    // ───────────────────────────────────────────────
+
+    {
+      "@type": ["Restaurant", "LocalBusiness"],
+      "@id": "https://www.bleuprovencenaples.com/#restaurant",
+
+      name: "Bleu Provence",
+      url: "https://www.bleuprovencenaples.com",
+
+      image: {
+        "@id": "https://www.bleuprovencenaples.com/#hero-image"
+      },
+
+      telephone: "+12392618239",
+
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1234 8th Street South",
+        addressLocality: "Naples",
+        addressRegion: "FL",
+        postalCode: "34102",
+        addressCountry: "US"
+      },
+
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 26.1325,
+        longitude: -81.7951
+      },
+
+      hasMap: "https://g.page/bleuprovencenaples",
+
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -96,13 +205,13 @@ export const homeSchema = {
         }
       ],
 
-      // ── Restaurant specific ──
       servesCuisine: [
         "French",
         "Provençal",
         "Mediterranean",
         "French Bistro"
       ],
+
       menu: "https://www.bleuprovencenaples.com/menu",
       acceptsReservations: true,
       priceRange: "$$$",
@@ -110,7 +219,6 @@ export const homeSchema = {
       paymentAccepted: "Cash, Credit Card",
       smokingAllowed: false,
 
-      // ── Features / amenities ──
       amenityFeature: [
         {
           "@type": "LocationFeatureSpecification",
@@ -146,16 +254,14 @@ export const homeSchema = {
           "@type": "LocationFeatureSpecification",
           name: "Vegetarian options",
           value: true
-        },
+        }
       ],
 
-      // ── Reservation ──
       potentialAction: {
         "@type": "ReserveAction",
         target: {
           "@type": "EntryPoint",
-          urlTemplate:
-            "https://resy.com/cities/naples-fl/venues/bleu-provence",
+          urlTemplate: "https://resy.com/cities/naples-fl/venues/bleu-provence",
           actionPlatform: [
             "https://schema.org/DesktopWebPlatform",
             "https://schema.org/MobileWebPlatform"
@@ -167,7 +273,6 @@ export const homeSchema = {
         }
       },
 
-      // ── Catalog ──
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Bleu Provence Services",
@@ -199,100 +304,18 @@ export const homeSchema = {
         ]
       },
 
-      // ── Awards ──
       award: [
         "Wine Spectator Grand Award (2015–2025)",
         "Wine Spectator Best of Award of Excellence (2005–2014)"
       ],
 
-      // ── People ──
-      founder: [
-        {
-          "@type": "Person",
-          "@id": "https://www.bleuprovencenaples.com/#jacques-cariot",
-          name: "Jacques Cariot",
-          givenName: "Jacques",
-          familyName: "Cariot",
-          jobTitle: "Co-Founder"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
-          name: "Lysielle Cariot",
-          givenName: "Lysielle",
-          familyName: "Cariot",
-          jobTitle: "Co-Founder"
-        }
-      ],
-      employee: [
-        {
-          "@type": "Person",
-          "@id": "https://www.bleuprovencenaples.com/#clement-cariot",
-          name: "Clément Cariot",
-          givenName: "Clément",
-          familyName: "Cariot",
-          jobTitle: "Owner & Sommelier"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://www.bleuprovencenaples.com/#kevin-cariot",
-          name: "Kévin Cariot",
-          givenName: "Kévin",
-          familyName: "Cariot",
-          jobTitle: "Owner & General Manager"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://www.bleuprovencenaples.com/#gaspard-toulouppe",
-          name: "Gaspard Toulouppe",
-          givenName: "Gaspard",
-          familyName: "Toulouppe",
-          jobTitle: "Head Chef"
-        }
-      ],
-
-      // ── Related entities ──
-      department: {
-        "@type": "Store",
-        "@id": "https://www.bleuprovencefinewines.com/#winestore",
-        name: "Bleu Provence Fine Wines",
-        url: "https://www.bleuprovencefinewines.com",
-        telephone: "+12392618239",
-        image: {
-          "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/schema/wine-room.jpg",
-          width: 1200,
-          height: 586
-        },
-        description:
-          "Adjacent retail wine shop offering 3,000+ curated artisanal and organic wines from the Bleu Provence cellar.",
-        parentOrganization: {
-          "@id": "https://www.bleuprovencenaples.com/#organization"
-        },
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "1234 8th Street South",
-          addressLocality: "Naples",
-          addressRegion: "FL",
-          postalCode: "34102",
-          addressCountry: "US"
-        }
-      },
-
-      // ── External links ──
-      sameAs: [
-        "https://www.instagram.com/bleuprovencenaples",
-        "https://www.facebook.com/bleuprovencenaples",
-        "https://x.com/BleuProvenceUS",
-        "https://www.linkedin.com/company/bleu-provence",
-        "https://g.page/bleuprovencenaples",
-        "https://www.tripadvisor.com/Restaurant_Review-g34467-d393152-Reviews-Bleu_Provence-Naples_Florida.html",
-        "https://www.yelp.com/biz/bleu-provence-naples"
-      ]
+      parentOrganization: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      }
     },
 
     // ───────────────────────────────────────────────
-    // 3. BreadcrumbList
+    // 4. BreadcrumbList
     // ───────────────────────────────────────────────
     {
       "@type": "BreadcrumbList",
@@ -307,4 +330,4 @@ export const homeSchema = {
       ]
     }
   ]
-};
+}
