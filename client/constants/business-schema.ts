@@ -37,8 +37,8 @@ export const businessSchema = {
   priceRange: "$$$",
   currenciesAccepted: "USD",
   paymentAccepted: "Cash, Credit Card",
-  smokingAllowed: false,
-  acceptsReservations: "https://resy.com/cities/naples-fl/venues/bleu-provence",
+  smokingAllowed: "false",
+  acceptsReservations: "true",
   potentialAction: {
     "@type": "ReserveAction",
     target: {
@@ -48,6 +48,10 @@ export const businessSchema = {
         "https://schema.org/DesktopWebPlatform",
         "https://schema.org/MobileWebPlatform"
       ]
+    },
+    result: {
+      "@type": "Reservation",
+      name: "Table reservation at Bleu Provence"
     }
   },
   menu: "https://www.bleuprovencenaples.com/menu",
@@ -81,6 +85,7 @@ export const businessSchema = {
   founder: [
     {
       "@type": "Person",
+      "@id": "https://www.bleuprovencenaples.com/#jacques-cariot",
       name: "Jacques Cariot",
       givenName: "Jacques",
       familyName: "Cariot",
@@ -88,6 +93,7 @@ export const businessSchema = {
     },
     {
       "@type": "Person",
+      "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
       name: "Lysielle Cariot",
       givenName: "Lysielle",
       familyName: "Cariot",
@@ -97,24 +103,36 @@ export const businessSchema = {
   employee: [
     {
       "@type": "Person",
+      "@id": "https://www.bleuprovencenaples.com/#clement-cariot",
       name: "Clément Cariot",
       givenName: "Clément",
       familyName: "Cariot",
-      jobTitle: "Owner and Sommelier"
+      jobTitle: "Owner and Sommelier",
+      worksFor: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      }
     },
     {
       "@type": "Person",
+      "@id": "https://www.bleuprovencenaples.com/#kevin-cariot",
       name: "Kévin Cariot",
       givenName: "Kévin",
       familyName: "Cariot",
-      jobTitle: "Owner"
+      jobTitle: "Owner",
+      worksFor: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      }
     },
     {
       "@type": "Person",
+      "@id": "https://www.bleuprovencenaples.com/#gaspard-toulouppe",
       name: "Gaspard Toulouppe",
       givenName: "Gaspard",
       familyName: "Toulouppe",
-      jobTitle: "Chef"
+      jobTitle: "Chef",
+      worksFor: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      }
     }
   ],
   knowsAbout: [
@@ -174,7 +192,26 @@ export const businessSchema = {
       }
     ]
   },
-  award: "Wine Spectator Grand Award",
+  award: [
+    "Wine Spectator Grand Award (2015-2025)",
+    "Wine Spectator Best of Award of Excellence (2005-2014)"
+  ],
+  department: {
+    "@type": "LiquorStore",
+    "@id": "https://www.bleuprovencefinewines.com/#winestore",
+    name: "Bleu Provence Fine Wines",
+    url: "https://www.bleuprovencefinewines.com",
+    description:
+      "Adjacent retail wine shop offering 3,000+ wines from the Bleu Provence cellar.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1234 8th Street South",
+      addressLocality: "Naples",
+      addressRegion: "FL",
+      postalCode: "34102",
+      addressCountry: "US"
+    }
+  },
   keywords: "French restaurant Naples FL, French bistro, fine dining, wine cellar, Provençal cuisine",
   sameAs: [
     "https://www.instagram.com/bleuprovencenaples",
