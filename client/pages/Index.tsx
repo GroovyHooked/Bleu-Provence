@@ -1,10 +1,8 @@
 import { useMemo, lazy, Suspense, type JSX } from "preact/compat";
 import { businessSchema } from "@/constants/business-schema";
-import { FAQSchema } from "@/constants/faq-schema";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import { removeContextFromSchema } from "@/lib/utils";
 
 import Hero from "@/pages/home/Hero";
 
@@ -17,15 +15,6 @@ const Reservation = lazy(() => import("@/pages/home/Reservation"));
 
 export default function Index(): JSX.Element {
   const localBusinessSchema = useMemo(() => businessSchema, []);
-  const localFAQSchema = useMemo(() => FAQSchema, []);
-
-  const combinedSchema = useMemo(() => ({
-    "@context": "https://schema.org",
-    "@graph": [
-      removeContextFromSchema(localBusinessSchema),
-      removeContextFromSchema(localFAQSchema)
-    ]
-  }), [localBusinessSchema, localFAQSchema]);
 
   useDocumentHead({
     title:
@@ -33,7 +22,7 @@ export default function Index(): JSX.Element {
     description:
       "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, and 3,000+ wine selections.",
     canonical: "/",
-    jsonLd: combinedSchema,
+    jsonLd: localBusinessSchema,
   });
 
   return (
