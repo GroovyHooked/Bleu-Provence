@@ -32,7 +32,7 @@ export default function GiftCard() {
     title: "Bleu Provence | Gift Card",
     description:
       "Bleu Provence gift card capture the spirit of Provence with flexible digital and physical options for every celebration.",
-    canonical: "/gift-card",
+    canonical: "/giftcard",
     jsonLd,
   });
 
