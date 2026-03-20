@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 import { tapenadeSchema, quicheSchema, ratatouilleSchema } from "./recipes-schema";
 
 export const recipesSchema = {
@@ -20,7 +20,7 @@ export const recipesSchema = {
         name: "Lysielle's Provençal Ratatouille",
         url: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
         description: ratatouilleSchema.description,
-        author: businessSchema.founder[1],
+        author: homeSchema[1].founder[1],
         recipeCuisine: ratatouilleSchema.recipeCuisine,
         recipeIngredient: ratatouilleSchema.recipeIngredient,
         recipeInstructions: ratatouilleSchema.recipeInstructions,
@@ -45,7 +45,7 @@ export const recipesSchema = {
         name: "Lysielle's Classic Quiche Lorraine",
         url: "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine",
         description: quicheSchema.description,
-        author: businessSchema.founder[1],
+        author: homeSchema[1].founder[1],
         recipeCuisine: quicheSchema.recipeCuisine,
         recipeIngredient: quicheSchema.recipeIngredient,
         recipeInstructions: quicheSchema.recipeInstructions,
@@ -73,7 +73,7 @@ export const recipesSchema = {
         name: "Artisanal Black Olive Provençal Tapenade",
         url: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
         description: tapenadeSchema.description,
-        author: businessSchema.founder[1],
+        author: homeSchema[1].founder[1],
         recipeCuisine: tapenadeSchema.recipeCuisine,
         recipeIngredient: tapenadeSchema.recipeIngredient,
         recipeInstructions: tapenadeSchema.recipeInstructions,

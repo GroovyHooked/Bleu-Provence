@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 export const blogSchema = {
   "@context": "https://schema.org",
@@ -9,13 +9,13 @@ export const blogSchema = {
   description: "Discover the latest news, exclusive events, and expert wine tips from Bleu Provence in Naples, FL.",
   publisher: {
     "@type": "Restaurant",
-    name: businessSchema.name,
-    image: businessSchema.image,
-    url: businessSchema.url,
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine
+    name: homeSchema[1].name,
+    image: homeSchema[1].image,
+    url: homeSchema[1].url,
+    telephone: homeSchema[1].telephone,
+    address: homeSchema[1].address,
+    priceRange: homeSchema[1].priceRange,
+    servesCuisine: homeSchema[1].servesCuisine
   },
   mainEntity: {
     "@type": "ItemList",
@@ -28,15 +28,15 @@ export const blogSchema = {
           name: "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season",
           organizer: {
             "@type": "Restaurant",
-            name: businessSchema.name,
-            image: businessSchema.image,
-            url: businessSchema.url,
-            telephone: businessSchema.telephone,
-            address: businessSchema.address,
-            priceRange: businessSchema.priceRange,
-            servesCuisine: businessSchema.servesCuisine
+            name: homeSchema[1].name,
+            image: homeSchema[1].image,
+            url: homeSchema[1].url,
+            telephone: homeSchema[1].telephone,
+            address: homeSchema[1].address,
+            priceRange: homeSchema[1].priceRange,
+            servesCuisine: homeSchema[1].servesCuisine
           },
-          performer: businessSchema.employee[2],
+          performer: homeSchema[1].employee[2],
           description: "Every Friday night during the winter season, enjoy Chef Gaspard’s signature Sole Meunière at Bleu Provence, an award-winning French restaurant in Naples, Florida. A whole Dover sole fillet, cooked to perfection, floured and pan-seared in clarified butter, finished with lemon, fresh parsley, and a lemon-caper sauce. Served with velvety mashed potatoes and seasonal vegetables. Perfect wine pairing with Chablis, Sancerre, or Meursault from our cellar of over 3,000 selections (Wine Spectator Grand Award). An authentic Provençal dining experience—limited availability. Reservations recommended at (239) 261-8239. Dover Sole Meunière—Price subject to market conditions.",
           eventStatus: "https://schema.org/EventScheduled",
           offers: {
@@ -54,8 +54,8 @@ export const blogSchema = {
           url: "https://www.bleuprovencenaples.com/blog/dover-sole",
           location: {
             "@type": "Place",
-            name: businessSchema.name,
-            address: businessSchema.address
+            name: homeSchema[1].name,
+            address: homeSchema[1].address
           }
         }
       },
@@ -67,13 +67,13 @@ export const blogSchema = {
           name: "Exclusive Happy Hour: Joie de Vivre at Bleu Provence",
            organizer: {
             "@type": "Restaurant",
-            name: businessSchema.name,
-            image: businessSchema.image,
-            url: businessSchema.url,
-            telephone: businessSchema.telephone,
-            address: businessSchema.address,
-            priceRange: businessSchema.priceRange,
-            servesCuisine: businessSchema.servesCuisine
+            name: homeSchema[1].name,
+            image: homeSchema[1].image,
+            url: homeSchema[1].url,
+            telephone: homeSchema[1].telephone,
+            address: homeSchema[1].address,
+            priceRange: homeSchema[1].priceRange,
+            servesCuisine: homeSchema[1].servesCuisine
           },
            performer: {
             "@type": "Organization",
@@ -119,8 +119,8 @@ export const blogSchema = {
           url: "https://www.bleuprovencenaples.com/blog/happy-hour",
           location: {
             "@type": "Place",
-            name: businessSchema.name,
-            address: businessSchema.address
+            name: homeSchema[1].name,
+            address: homeSchema[1].address
           }
         }
       },
@@ -132,13 +132,13 @@ export const blogSchema = {
           name: "Discover Early Dining at Bleu Provence",
           organizer: {
             "@type": "Restaurant",
-            name: businessSchema.name,
-            image: businessSchema.image,
-            url: businessSchema.url,
-            telephone: businessSchema.telephone,
-            address: businessSchema.address,
-            priceRange: businessSchema.priceRange,
-            servesCuisine: businessSchema.servesCuisine
+            name: homeSchema[1].name,
+            image: homeSchema[1].image,
+            url: homeSchema[1].url,
+            telephone: homeSchema[1].telephone,
+            address: homeSchema[1].address,
+            priceRange: homeSchema[1].priceRange,
+            servesCuisine: homeSchema[1].servesCuisine
           },
            performer: {
             "@type": "Organization",
@@ -174,8 +174,8 @@ export const blogSchema = {
           url: "https://www.bleuprovencenaples.com/blog/early-dining",
           location: {
             "@type": "Place",
-            name: businessSchema.name,
-            address: businessSchema.address
+            name: homeSchema[1].name,
+            address: homeSchema[1].address
           }
         }
       },
@@ -185,7 +185,7 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "The Three Pillars of Our Cuisine: Our Base Broths",
-          author: businessSchema.employee[2],
+          author: homeSchema[1].employee[2],
           image: {
             "@type": "ImageObject",
             url: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
@@ -262,7 +262,7 @@ export const blogSchema = {
         item: {
           "@type": "BlogPosting",
           headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
-          author: businessSchema.employee[0],
+          author: homeSchema[1].employee[0],
           image: {
             "@type": "ImageObject",
             url: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.webp",

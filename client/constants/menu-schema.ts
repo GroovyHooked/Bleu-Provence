@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 /**
  * Generates the Schema.org JSON-LD object for the Menu.
@@ -50,14 +50,14 @@ export function generateMenuSchema(menuData: any) {
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "@id": businessSchema["@id"],
-    name: businessSchema.name,
-    image: businessSchema.image,
-    url: businessSchema.url,
-    telephone: businessSchema.telephone,
-    address: businessSchema.address,
-    priceRange: businessSchema.priceRange,
-    servesCuisine: businessSchema.servesCuisine,
+    "@id": homeSchema[1]["@id"],
+    name: homeSchema[1].name,
+    image: homeSchema[1].image,
+    url: homeSchema[1].url,
+    telephone: homeSchema[1].telephone,
+    address: homeSchema[1].address,
+    priceRange: homeSchema[1].priceRange,
+    servesCuisine: homeSchema[1].servesCuisine,
     hasMenu: menu
   };
 }

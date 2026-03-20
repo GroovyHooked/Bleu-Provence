@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 export const chefArticleSchema = {
   "@context": "https://schema.org",
@@ -10,13 +10,13 @@ export const chefArticleSchema = {
     "@type": "Person",
     name: "Chef Gaspard Toulouppe",
     affiliation: {
-      "@id": businessSchema["@id"]
+      "@id": homeSchema[1]["@id"]
     }
   },
   datePublished: "2026-03-08T12:00:00-05:00",
   dateModified: "2026-03-08T12:00:00-05:00",
   publisher: {
-    "@id": businessSchema["@id"]
+    "@id": homeSchema[1]["@id"]
   },
   wordCount: 787,
   isPartOf: {
@@ -59,13 +59,13 @@ export const sparklingWinesArticleSchema = {
     "@type": "Organization",
     name: "Bleu Provence Team",
     affiliation: {
-      "@id": businessSchema["@id"]
+      "@id": homeSchema[1]["@id"]
     }
   },
   datePublished: "2025-12-31T12:00:00-05:00",
   dateModified: "2025-12-31T12:00:00-05:00",
   publisher: {
-    "@id": businessSchema["@id"]
+    "@id": homeSchema[1]["@id"]
   },
   wordCount: 343,
   isPartOf: {
@@ -123,13 +123,13 @@ export const frenchTermsArticleSchema = {
     "@type": "Organization",
     name: "Bleu Provence Team",
     affiliation: {
-      "@id": businessSchema["@id"]
+      "@id": homeSchema[1]["@id"]
     }
   },
   datePublished: "2025-11-29T12:00:00-05:00",
   dateModified: "2025-11-29T12:00:00-05:00",
   publisher: {
-    "@id": businessSchema["@id"]
+    "@id": homeSchema[1]["@id"]
   },
   wordCount: 548,
   isPartOf: {
@@ -208,13 +208,13 @@ export const mediterraneanDietSchema = {
     "@type": "Organization",
     name: "Bleu Provence Team",
     affiliation: {
-      "@id": businessSchema["@id"]
+      "@id": homeSchema[1]["@id"]
     }
   },
   datePublished: "2025-11-28T12:00:00-05:00",
   dateModified: "2025-11-28T12:00:00-05:00",
   publisher: {
-    "@id": businessSchema["@id"]
+    "@id": homeSchema[1]["@id"]
   },
   wordCount: 541,
   isPartOf: {
@@ -297,13 +297,13 @@ export const winePairingSchema = {
     name: "Clément Cariot",
     jobTitle: "Advanced Sommelier",
     affiliation: {
-      "@id": businessSchema["@id"]
+      "@id": homeSchema[1]["@id"]
     }
   },
   datePublished: "2025-11-27T09:00:00-05:00",
   dateModified: "2026-03-16T09:00:00-05:00",
   publisher: {
-    "@id": businessSchema["@id"]
+    "@id": homeSchema[1]["@id"]
   },
   wordCount: 336,
   isPartOf: {

@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 export const farmSchema = {
   "@context": "https://schema.org",
@@ -13,7 +13,7 @@ export const farmSchema = {
     width: 1024,
     height: 683
   },
-  telephone: businessSchema.telephone,
+  telephone: homeSchema[1].telephone,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Naples",
@@ -21,16 +21,16 @@ export const farmSchema = {
     addressRegion: "FL",
     addressCountry: "US"
   },
-  areaServed: businessSchema.areaServed,
+  areaServed: homeSchema[1].areaServed,
   knowsAbout: ["Organic Farming", "Sustainable Agriculture"],
   parentOrganization: {
     "@type": "Restaurant",
-    name: businessSchema.name,
-    url: businessSchema.url,
-    telephone: businessSchema.telephone,
-    priceRange: businessSchema.priceRange,
-    address: businessSchema.address,
-    servesCuisine: businessSchema.servesCuisine,
-    image: businessSchema.image
+    name: homeSchema[1].name,
+    url: homeSchema[1].url,
+    telephone: homeSchema[1].telephone,
+    priceRange: homeSchema[1].priceRange,
+    address: homeSchema[1].address,
+    servesCuisine: homeSchema[1].servesCuisine,
+    image: homeSchema[1].image
   }
 };

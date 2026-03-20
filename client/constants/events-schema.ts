@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 export const doverSoleSchema = {
   "@context": "https://schema.org",
@@ -12,15 +12,15 @@ export const doverSoleSchema = {
   endDate: "2026-04-15",
   image: "https://www.bleuprovencenaples.com/images/blog/dover_sole.webp",
   organizer: {
-    "@id": businessSchema["@id"],
-    url: businessSchema.url,
-    name: businessSchema.name,
+    "@id": homeSchema[1]["@id"],
+    url: homeSchema[1].url,
+    name: homeSchema[1].name,
   },
   location: {
      "@type": "Place",
-     name: businessSchema.name,
-     address: businessSchema.address,
-     url: businessSchema.url,
+     name: homeSchema[1].name,
+     address: homeSchema[1].address,
+     url: homeSchema[1].url,
   },
   eventSchedule: {
     "@type": "Schedule",
@@ -57,15 +57,15 @@ export const happyHourSchema = {
   endDate: "2026-12-31",
   image: "https://www.bleuprovencenaples.com/images/blog/happy_hour.webp",
   organizer: {
-    "@id": businessSchema["@id"],
-    url: businessSchema.url,
-    name: businessSchema.name
+    "@id": homeSchema[1]["@id"],
+    url: homeSchema[1].url,
+    name: homeSchema[1].name
   },
   location: {
      "@type": "Place",
-     name: businessSchema.name,
-     address: businessSchema.address,
-     url: businessSchema.url
+     name: homeSchema[1].name,
+     address: homeSchema[1].address,
+     url: homeSchema[1].url
   },
   eventSchedule: {
     "@type": "Schedule",
@@ -102,15 +102,15 @@ export const earlyDiningSchema = {
   endDate: "2026-12-31",
   image: "https://www.bleuprovencenaples.com/images/blog/early-dining.webp",
    organizer: {
-    "@id": businessSchema["@id"],
-    url: businessSchema.url,
-    name: businessSchema.name,
+    "@id": homeSchema[1]["@id"],
+    url: homeSchema[1].url,
+    name: homeSchema[1].name,
   },
   location: {
      "@type": "Place",
-     name: businessSchema.name,
-     address: businessSchema.address,
-     url: businessSchema.url,
+     name: homeSchema[1].name,
+     address: homeSchema[1].address,
+     url: homeSchema[1].url,
   },
   eventSchedule: {
     "@type": "Schedule",

@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 export const spacesSchema = {
   "@context": "https://schema.org",
@@ -20,14 +20,14 @@ export const spacesSchema = {
       },
       containedInPlace: {
         "@type": "Restaurant",
-        "@id": businessSchema["@id"],
-        name: businessSchema.name,
-        url: businessSchema.url,
-        telephone: businessSchema.telephone,
-        priceRange: businessSchema.priceRange,
-        address: businessSchema.address,
-        servesCuisine: businessSchema.servesCuisine,
-        image: businessSchema.image
+        "@id": homeSchema[1]["@id"],
+        name: homeSchema[1].name,
+        url: homeSchema[1].url,
+        telephone: homeSchema[1].telephone,
+        priceRange: homeSchema[1].priceRange,
+        address: homeSchema[1].address,
+        servesCuisine: homeSchema[1].servesCuisine,
+        image: homeSchema[1].image
       },
 
       amenityFeature: [
@@ -125,7 +125,7 @@ export const spacesSchema = {
       "@id": "https://www.bleuprovencenaples.com/spaces/#contact",
       contactType: "Event Booking",
       url: "https://www.bleuprovencenaples.com/spaces",
-      telephone: businessSchema.telephone,
+      telephone: homeSchema[1].telephone,
       email: "bleuprovencenaples@hotmail.com",
       availableLanguage: ["English", "French"]
     }

@@ -1,19 +1,19 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Restaurant",
-      "@id": businessSchema["@id"],
-      name: businessSchema.name,
-      image: businessSchema.image,
-      url: businessSchema.url,
-      servesCuisine: businessSchema.servesCuisine,
-      telephone: businessSchema.telephone,
-      priceRange: businessSchema.priceRange,
-      address: businessSchema.address,
-      geo: businessSchema.geo,
+      "@id": homeSchema[1]["@id"],
+      name: homeSchema[1].name,
+      image: homeSchema[1].image,
+      url: homeSchema[1].url,
+      servesCuisine: homeSchema[1].servesCuisine,
+      telephone: homeSchema[1].telephone,
+      priceRange: homeSchema[1].priceRange,
+      address: homeSchema[1].address,
+      geo: homeSchema[1].geo,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Bleu Provence Gift Cards",
@@ -36,8 +36,8 @@ export const giftCardSchema = {
       description: "Elegant digital or physical gift cards for an unforgettable dining experience at Bleu Provence, a refined French restaurant in Naples, Florida. Perfect for birthdays, anniversaries, and special occasions.",
       brand: {
         "@type": "Brand",
-        name: businessSchema.name,
-        logo: businessSchema.logo
+        name: homeSchema[1].name,
+        logo: homeSchema[1].logo
       },
       category: "Restaurant Gift Card",
        offers: {
@@ -88,8 +88,8 @@ export const giftCardSchema = {
       name: "Bleu Provence Gift Cards",
       isPartOf: {
         "@type": "WebSite",
-        name: businessSchema.name,
-        url: businessSchema.url
+        name: homeSchema[1].name,
+        url: homeSchema[1].url
       },
       about: {
         "@id": "https://www.bleuprovencenaples.com/giftcard#product"

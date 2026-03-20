@@ -1,4 +1,4 @@
-import { businessSchema } from "./business-schema";
+import { homeSchema } from "./business-schema";
 
 export const tapenadeSchema = {
   "@context": "https://schema.org",
@@ -10,7 +10,7 @@ export const tapenadeSchema = {
     width: 1000,
     height: 750
   },
-  author: businessSchema.founder[1],
+  author: homeSchema[1].founder[1],
   keywords: "Provençal tapenade recipe, black olive tapenade, artisanal Niçoise olive tapenade, traditional French tapenade mortar, capers anchovies garlic tapenade, lemon basil olive spread, authentic Provençal apéritif, Bleu Provence tapenade Naples, olive tapenade with rosé pastis, homemade black olive paste, food processor tapenade variation, tapenade gougères deviled eggs, tapenade avocado toast pizza, Mediterranean olive dip recipe",
   datePublished: "2025-11-29",
   description: "The Authentic Tapenade Recipe from Bleu Provence. A centuries-old family recipe, straight from our Naples, Florida restaurant.",
@@ -86,7 +86,7 @@ export const quicheSchema = {
     width: 1440,
     height: 960
   },
-  author: businessSchema.founder[1],
+  author: homeSchema[1].founder[1],
   keywords: "Quiche Lorraine recipe, classic French Quiche Lorraine, Lysielle Quiche Lorraine Bleu Provence, homemade pâte brisée quiche, bacon cream eggs quiche, Comte cheese quiche filling, traditional Lorraine quiche, buttery shortcrust quiche crust, savory custard quiche, French home cooking quiche, quiche with heavy cream bacon, prebake quiche crust recipe, quiche Lorraine serves 4, Champagne pairing quiche Lorraine, Bleu Provence Naples quiche",
   datePublished: "2026-02-10",
   description: "A timeless French delight, rich with family heritage. Lysielle’s classic Quiche Lorraine made with artisanal Comté and thick-cut bacon.",
@@ -190,7 +190,7 @@ export const ratatouilleSchema = {
     width: 640,
     height: 336
   },
-  author: businessSchema.founder[1],
+  author: homeSchema[1].founder[1],
   keywords: "Provençal ratatouille recipe, traditional French ratatouille, Lysielle ratatouille Bleu Provence, eggplant zucchini tomatoes peppers, ripe tomatoes farm fresh, olive oil thyme bay leaf garlic, slow cooked ratatouille vegetables separately, authentic Provençal technique, summer vegetable stew, Florida farm ratatouille Corkscrew Swamp, Bleu Provence Naples recipe, Mediterranean Provençal cuisine, easy homemade ratatouille serves 4, chilled ratatouille appetizer side dish, ratatouille with herbes de Provence",
   datePublished: "2026-03-08",
   description: "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
