@@ -185,7 +185,15 @@ export const homeSchema = {
             itemOffered: {
               "@type": "Product",
               name: "Gift Card",
-              url: "https://www.bleuprovencenaples.com/giftcard"
+              url: "https://www.bleuprovencenaples.com/giftcard",
+              offers: {
+                "@type": "AggregateOffer",
+                url: "https://www.bleuprovencenaples.com/giftcard",
+                priceCurrency: "USD",
+                lowPrice: "5",
+                highPrice: "500",
+                availability: "https://schema.org/InStock"
+              }
             }
           }
         ]
