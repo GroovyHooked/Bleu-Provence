@@ -88,9 +88,9 @@ export const spacesSchema = {
             "Intimate wine cellar surrounded by an award-winning collection of more than 3,000 bottles, ideal for wine tastings and private dinners.",
           image: {
             "@type": "ImageObject",
-            url: "https://www.bleuprovencenaples.com/images/schema/wine-room.webp",
-            width: 1024,
-            height: 499
+            url: "https://www.bleuprovencenaples.com/images/schema/wine-room.jpg",
+            width: 1200,
+            height: 586
           }
         }
       ]
