@@ -1,63 +1,100 @@
-import { homeSchema } from "./business-schema";
-
 /**
- * Generates the Schema.org JSON-LD object for the Menu.
- * @param menuData The raw menu data from the JSON file.
- * @returns The JSON-LD object representing the Menu inside a Restaurant context.
+ * Generates the Schema.org JSON-LD @graph for the Menu page.
  */
 export function generateMenuSchema(menuData: any) {
   if (!menuData || !menuData.sections) {
     return null;
   }
 
-  const menu = {
-    "@type": "Menu",
-    "@id": "https://www.bleuprovencenaples.com/menu#menu",
-    name: "Dinner Menu",
-    hasMenuSection: menuData.sections.map((section: any) => ({
-      "@type": "MenuSection",
-      name: section.title,
-      hasMenuItem: (section.items || []).map((item: any) => {
-        const menuItem: any = {
-          "@type": "MenuItem",
-          name: item.name,
-          description: item.description
-        };
-
-        // Attempt to parse price
-        let priceValue: string | null = null;
-        if (typeof item.price === 'string') {
-          // Remove non-numeric characters except dot, but keep in mind some prices are just text
-          // If it starts with $, it's likely a price.
-          if (item.price.trim().startsWith('$')) {
-            priceValue = item.price.replace(/[^0-9.]/g, '');
-          }
-        }
-
-        if (priceValue && !isNaN(parseFloat(priceValue))) {
-          menuItem.offers = {
-            "@type": "Offer",
-            price: priceValue,
-            priceCurrency: "USD"
-          };
-        }
-
-        return menuItem;
-      })
-    }))
-  };
-
   return {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "@id": homeSchema[1]["@id"],
-    name: homeSchema[1].name,
-    image: homeSchema[1].image,
-    url: homeSchema[1].url,
-    telephone: homeSchema[1].telephone,
-    address: homeSchema[1].address,
-    priceRange: homeSchema[1].priceRange,
-    servesCuisine: homeSchema[1].servesCuisine,
-    hasMenu: menu
+    "@graph": [
+
+      // ───────────────────────────────────────────
+      // 1. Menu (main section of the page)
+      // ───────────────────────────────────────────
+      {
+        "@type": "Menu",
+        "@id": "https://www.bleuprovencenaples.com/menu#menu",
+        name: "Dinner Menu",
+        description:
+          "Bleu Provence dinner menu featuring refined Provençal cuisine, farm-to-table dishes, and seasonal specialties.",
+        inLanguage: "en-US",
+        mainEntityOfPage: "https://www.bleuprovencenaples.com/menu",
+
+        // ── Link to the restaurant by reference ──
+        isPartOf: {
+          "@id": "https://www.bleuprovencenaples.com/#organization"
+        },
+
+        // ── Sections ──
+        hasMenuSection: menuData.sections.map((section: any) => ({
+          "@type": "MenuSection",
+          name: section.title,
+          hasMenuItem: (section.items || []).map((item: any) => {
+            const menuItem: any = {
+              "@type": "MenuItem",
+              name: item.name,
+              description: item.description
+            };
+
+            // Parse price safely
+            if (
+              typeof item.price === "string" &&
+              item.price.trim().startsWith("$")
+            ) {
+              const parsed = parseFloat(
+                item.price.replace(/[^0-9.]/g, "")
+              );
+              if (!isNaN(parsed)) {
+                menuItem.offers = {
+                  "@type": "Offer",
+                  price: parsed,
+                  priceCurrency: "USD",
+                  availability: "https://schema.org/InStock"
+                };
+              }
+            }
+
+            return menuItem;
+          })
+        }))
+      },
+
+      // ───────────────────────────────────────────
+      // 2. Restaurant (light reference only)
+      // ───────────────────────────────────────────
+      {
+        "@type": "Restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#organization",
+        name: "Bleu Provence",
+        url: "https://www.bleuprovencenaples.com",
+        hasMenu: {
+          "@id": "https://www.bleuprovencenaples.com/menu#menu"
+        }
+      },
+
+      // ───────────────────────────────────────────
+      // 3. BreadcrumbList
+      // ───────────────────────────────────────────
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.bleuprovencenaples.com/menu#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.bleuprovencenaples.com"
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Menu",
+            item: "https://www.bleuprovencenaples.com/menu"
+          }
+        ]
+      }
+    ]
   };
 }
