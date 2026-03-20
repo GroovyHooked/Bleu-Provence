@@ -1,4 +1,4 @@
- export const homeSchema = {
+export const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
 

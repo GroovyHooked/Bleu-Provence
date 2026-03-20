@@ -1,3 +1,4 @@
+import { homeSchema } from "./business-schema";
 /**
  * Generates the Schema.org JSON-LD @graph for the Menu page.
  */
@@ -66,12 +67,17 @@ export function generateMenuSchema(menuData: any) {
       // ───────────────────────────────────────────
       {
         "@type": "Restaurant",
-        "@id": "https://www.bleuprovencenaples.com/#organization",
+        "@id": "https://www.bleuprovencenaples.com/#restaurant",
         name: "Bleu Provence",
         url: "https://www.bleuprovencenaples.com",
         hasMenu: {
           "@id": "https://www.bleuprovencenaples.com/menu#menu"
-        }
+        },
+        telephone: homeSchema["@graph"][1].telephone,
+        priceRange: homeSchema["@graph"][2].priceRange,
+        address: homeSchema["@graph"][1].address,
+        servesCuisine: homeSchema["@graph"][2].servesCuisine,
+        image: homeSchema["@graph"][1].image,
       },
 
       // ───────────────────────────────────────────
