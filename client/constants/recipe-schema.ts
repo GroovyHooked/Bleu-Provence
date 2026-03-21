@@ -1,93 +1,90 @@
-import { homeSchema } from "./business-schema";
-import { tapenadeSchema, quicheSchema, ratatouilleSchema } from "./recipes-schema";
-
 export const recipesSchema = {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  "@id": "https://www.bleuprovencenaples.com/recipes#itemList",
-  name: "Recipes from Bleu Provence Naples",
-  description: "Discover our exclusive recipes inspired by Provence and Naples.",
-  url: "https://www.bleuprovencenaples.com/recipes",
-  mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes",
-  numberOfItems: 3,
-  itemListElement: [
+  "@graph": [
+
+    // ───────────────────────────────────────────
+    // 1. CollectionPage
+    // ───────────────────────────────────────────
     {
-      "@type": "ListItem",
-      position: 1,
-      item: {
-        "@type": "Recipe",
-        "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
-        name: "Lysielle's Provençal Ratatouille",
-        url: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
-        description: ratatouilleSchema.description,
-        author: homeSchema[1].founder[1],
-        recipeCuisine: ratatouilleSchema.recipeCuisine,
-        recipeIngredient: ratatouilleSchema.recipeIngredient,
-        recipeInstructions: ratatouilleSchema.recipeInstructions,
-        recipeCategory: ratatouilleSchema.recipeCategory,
-        recipeYield: ratatouilleSchema.recipeYield,
-        cookTime: ratatouilleSchema.cookTime,
-        keywords: ratatouilleSchema.keywords,
-        image: {
-          "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/blog/ratatouille.webp",
-          width: 640,
-          height: 336
-        }
+      "@type": "CollectionPage",
+      "@id": "https://www.bleuprovencenaples.com/recipes/#page",
+      name: "Recipes from Bleu Provence",
+      description:
+        "Discover exclusive Provençal recipes from Bleu Provence — authentic French classics shaped by savoir-faire, seasonal harvests, and a family legacy since 1999.",
+      url: "https://www.bleuprovencenaples.com/recipes",
+      inLanguage: "en-US",
+      isPartOf: {
+        "@id": "https://www.bleuprovencenaples.com/#website"
+      },
+      about: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      mainEntity: {
+        "@id": "https://www.bleuprovencenaples.com/recipes/#list"
       }
     },
+
+    // ───────────────────────────────────────────
+    // 2. ItemList
+    // ───────────────────────────────────────────
     {
-      "@type": "ListItem",
-      position: 2,
-      item: {
-        "@type": "Recipe",
-        "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine",
-        name: "Lysielle's Classic Quiche Lorraine",
-        url: "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine",
-        description: quicheSchema.description,
-        author: homeSchema[1].founder[1],
-        recipeCuisine: quicheSchema.recipeCuisine,
-        recipeIngredient: quicheSchema.recipeIngredient,
-        recipeInstructions: quicheSchema.recipeInstructions,
-        recipeCategory: quicheSchema.recipeCategory,
-        recipeYield: quicheSchema.recipeYield,
-        prepTime: quicheSchema.prepTime,
-        cookTime: quicheSchema.cookTime,
-        totalTime: quicheSchema.totalTime,
-        keywords: quicheSchema.keywords,
-        offers: quicheSchema.offers,
-        image: {
-          "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/blog/quiche.webp",
-          width: 1440,
-          height: 960
+      "@type": "ItemList",
+      "@id": "https://www.bleuprovencenaples.com/recipes/#list",
+      name: "Bleu Provence Recipes",
+      itemListOrder: "https://schema.org/ItemListUnordered",
+      numberOfItems: 3,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Lysielle's Provençal Ratatouille",
+          url: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille"
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Lysielle's Classic Quiche Lorraine",
+          url: "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine"
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Artisanal Black Olive Provençal Tapenade",
+          url: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade"
         }
-      }
+      ]
     },
+
+    // ───────────────────────────────────────────
+    // 3. Restaurant
+    // ───────────────────────────────────────────
     {
-      "@type": "ListItem",
-      position: 3,
-      item: {
-        "@type": "Recipe",
-        "@id": "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
-        name: "Artisanal Black Olive Provençal Tapenade",
-        url: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
-        description: tapenadeSchema.description,
-        author: homeSchema[1].founder[1],
-        recipeCuisine: tapenadeSchema.recipeCuisine,
-        recipeIngredient: tapenadeSchema.recipeIngredient,
-        recipeInstructions: tapenadeSchema.recipeInstructions,
-        recipeYield: tapenadeSchema.recipeYield, 
-        recipeCategory: tapenadeSchema.recipeCategory,
-        keywords: tapenadeSchema.keywords,
-        offers: tapenadeSchema.offers,
-        image: {
-          "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/blog/artisanal-black-olive-provencal-tapenade.webp",
-          width: 1000,
-          height: 750
+      "@type": "Restaurant",
+      "@id": "https://www.bleuprovencenaples.com/#organization",
+      name: "Bleu Provence",
+      url: "https://www.bleuprovencenaples.com"
+    },
+
+    // ───────────────────────────────────────────
+    // 4. BreadcrumbList
+    // ───────────────────────────────────────────
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bleuprovencenaples.com/recipes/#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.bleuprovencenaples.com"
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Recipes",
+          item: "https://www.bleuprovencenaples.com/recipes"
         }
-      }
+      ]
     }
   ]
 };
