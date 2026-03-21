@@ -456,30 +456,24 @@ export const ratatouilleSchema = {
       // ── Instructions ──
       recipeInstructions: [
         {
-          "@type": "HowTo",
-          name: "Lysielle’s Provençal Ratatouille",
-          itemListElement: [
-            {
-              "@type": "HowToStep",
-              name: "Prepare the vegetables",
-              text: "Blanch, peel, and chop the tomatoes. Finely chop the onion, and dice the zucchini, peppers, and eggplant into 1 cm cubes."
-            },
-            {
-              "@type": "HowToStep",
-              name: "Cook onions and tomatoes",
-              text: "Sauté the onion in olive oil until golden, then add the tomatoes and cook a few minutes. Transfer to a cocotte."
-            },
-            {
-              "@type": "HowToStep",
-              name: "Cook remaining vegetables",
-              text: "Separately sauté the peppers, then the zucchini, and then the eggplant. Add each to the cocotte."
-            },
-            {
-              "@type": "HowToStep",
-              name: "Simmer together",
-              text: "Season with salt, pepper, thyme, bay leaf, and crushed garlic. Simmer gently over low heat for 30 to 40 minutes."
-            }
-          ]
+          "@type": "HowToStep",
+          name: "Prepare the vegetables",
+          text: "Blanch, peel, and chop the tomatoes. Finely chop the onion, and dice the zucchini, peppers, and eggplant into 1 cm cubes."
+        },
+        {
+          "@type": "HowToStep",
+          name: "Cook onions and tomatoes",
+          text: "Sauté the onion in olive oil until golden, then add the tomatoes and cook a few minutes. Transfer to a cocotte."
+        },
+        {
+          "@type": "HowToStep",
+          name: "Cook remaining vegetables",
+          text: "Separately sauté the peppers, then the zucchini, and then the eggplant. Add each to the cocotte."
+        },
+        {
+          "@type": "HowToStep",
+          name: "Simmer together",
+          text: "Season with salt, pepper, thyme, bay leaf, and crushed garlic. Simmer gently over low heat for 30 to 40 minutes."
         }
       ],
       
