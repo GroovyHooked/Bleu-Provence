@@ -3,8 +3,7 @@ import { homeSchema } from "./business-schema";
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
-
-     // ══════════════════════════════════════════════
+    // ══════════════════════════════════════════════
     //  1. RESTAURANT (light reference via @id)
     // ══════════════════════════════════════════════
 
@@ -17,7 +16,7 @@ export const giftCardSchema = {
       priceRange: homeSchema["@graph"][2].priceRange,
       address: homeSchema["@graph"][2].address,
       servesCuisine: homeSchema["@graph"][2].servesCuisine,
-      image: homeSchema["@graph"][1].image,
+      image: homeSchema["@graph"][1].image
     },
 
     // ══════════════════════════════════════════════
@@ -29,7 +28,8 @@ export const giftCardSchema = {
       "@id": "https://www.bleuprovencenaples.com/giftcard#product",
       name: "Bleu Provence Gift Card",
       url: "https://www.bleuprovencenaples.com/giftcard",
-      description: "Elegant digital or physical gift cards for an unforgettable dining experience at Bleu Provence, a refined French restaurant in Naples, Florida. Perfect for birthdays, anniversaries, and special occasions.",
+      description:
+        "Elegant digital or physical gift cards for an unforgettable dining experience at Bleu Provence, a refined French restaurant in Naples, Florida. Perfect for birthdays, anniversaries, and special occasions.",
       image: {
         "@type": "ImageObject",
         url: "https://www.bleuprovencenaples.com/images/schema/gift-card.webp",
@@ -68,7 +68,8 @@ export const giftCardSchema = {
             "@type": "Offer",
             "@id": "https://www.bleuprovencenaples.com/giftcard#digital-offer",
             name: "Digital Gift Card",
-            description: "Delivered instantly via email. Redeemable at Bleu Provence. No expiration date.",
+            description:
+              "Delivered instantly via email. Redeemable at Bleu Provence. No expiration date.",
             url: "https://order.toasttab.com/egiftcards/bleu-provence",
             priceCurrency: "USD",
             priceSpecification: {
@@ -86,7 +87,8 @@ export const giftCardSchema = {
               "@type": "BuyAction",
               target: {
                 "@type": "EntryPoint",
-                urlTemplate: "https://order.toasttab.com/egiftcards/bleu-provence",
+                urlTemplate:
+                  "https://order.toasttab.com/egiftcards/bleu-provence",
                 actionPlatform: [
                   "https://schema.org/DesktopWebPlatform",
                   "https://schema.org/MobileWebPlatform"
@@ -98,7 +100,8 @@ export const giftCardSchema = {
             "@type": "Offer",
             "@id": "https://www.bleuprovencenaples.com/giftcard#physical-offer",
             name: "Physical Gift Card",
-            description: "Available for purchase at Bleu Provence restaurant. No expiration date.",
+            description:
+              "Available for purchase at Bleu Provence restaurant. No expiration date.",
             url: "https://www.bleuprovencenaples.com/giftcard",
             priceCurrency: "USD",
             priceSpecification: {
@@ -152,7 +155,8 @@ export const giftCardSchema = {
       "@id": "https://www.bleuprovencenaples.com/giftcard#webpage",
       url: "https://www.bleuprovencenaples.com/giftcard",
       name: "Gift Cards — Bleu Provence | French Restaurant Naples FL",
-      description: "Purchase a digital or physical gift card for Bleu Provence, Naples' premier French restaurant. Amounts from $5 to $500. No expiration date.",
+      description:
+        "Purchase a digital or physical gift card for Bleu Provence, Naples' premier French restaurant. Amounts from $5 to $500. No expiration date.",
       inLanguage: "en-US",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/#website"

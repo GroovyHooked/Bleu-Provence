@@ -5,7 +5,7 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { EventCard } from "@/components/ui/EventCard";
 import { ArticleCard } from "@/components/ui/ArticleCard";
-import { blogSchema } from "@/constants/blog-schema";
+import { blogSchema } from "@/schemas/blog-schema";
 
 interface CommonPost {
     title: string;

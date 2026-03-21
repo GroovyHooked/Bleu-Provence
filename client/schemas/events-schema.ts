@@ -3,13 +3,22 @@ import { breadcrumbSchema, webpageSchema } from "./articles-schema";
 export const doverSoleSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    breadcrumbSchema("dover-sole", "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season"),
-    webpageSchema("blog", "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season", "Every Friday evening, Chef Gaspard presents his signature Dover Sole Meunière — served with potato purée, seasonal vegetables and a lemon caper sauce.", "dover-sole"),
+    breadcrumbSchema(
+      "dover-sole",
+      "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season"
+    ),
+    webpageSchema(
+      "blog",
+      "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season",
+      "Every Friday evening, Chef Gaspard presents his signature Dover Sole Meunière — served with potato purée, seasonal vegetables and a lemon caper sauce.",
+      "dover-sole"
+    ),
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image",
       url: "https://www.bleuprovencenaples.com/images/blog/dover_sole.webp",
-      contentUrl: "https://www.bleuprovencenaples.com/images/blog/dover_sole.webp",
+      contentUrl:
+        "https://www.bleuprovencenaples.com/images/blog/dover_sole.webp",
       width: 640,
       height: 427
     },
@@ -24,10 +33,10 @@ export const doverSoleSchema = {
       startDate: "2026-01-01",
       endDate: "2026-04-15",
       image: {
-        "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image",
+        "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image"
       },
       organizer: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       location: {
         "@type": "Place",
@@ -49,7 +58,7 @@ export const doverSoleSchema = {
         endTime: "22:00:00",
         startDate: "2026-01-01",
         endDate: "2026-04-15",
-        scheduleTimezone: "America/New_York",
+        scheduleTimezone: "America/New_York"
       },
       offers: {
         "@type": "Offer",
@@ -59,25 +68,34 @@ export const doverSoleSchema = {
         url: "https://www.bleuprovencenaples.com/blog/dover-sole",
         priceCurrency: "USD",
         description:
-          "No cover charge — Dover Sole dish available for purchase at market price during Friday dinner service.",
+          "No cover charge — Dover Sole dish available for purchase at market price during Friday dinner service."
       },
       isAccessibleForFree: true,
       inLanguage: "en",
-      typicalAgeRange: "18+",
-    }
-  ]
+      typicalAgeRange: "18+"
+    },
+  ],
 };
 
 export const happyHourSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    breadcrumbSchema("happy-hour", "Exclusive Happy Hour: Joie de Vivre at Bleu Provence"),
-    webpageSchema("blog", "Exclusive Happy Hour: Joie de Vivre at Bleu Provence", "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.", "happy-hour"),
+    breadcrumbSchema(
+      "happy-hour",
+      "Exclusive Happy Hour: Joie de Vivre at Bleu Provence"
+    ),
+    webpageSchema(
+      "blog",
+      "Exclusive Happy Hour: Joie de Vivre at Bleu Provence",
+      "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
+      "happy-hour"
+    ),
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image",
       url: "https://www.bleuprovencenaples.com/images/blog/happy-hour.webp",
-      contentUrl: "https://www.bleuprovencenaples.com/images/blog/happy-hour.webp",
+      contentUrl:
+        "https://www.bleuprovencenaples.com/images/blog/happy-hour.webp",
       width: 800,
       height: 533
     },
@@ -92,10 +110,10 @@ export const happyHourSchema = {
       startDate: "2026-01-01",
       endDate: "2026-12-31",
       image: {
-        "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image",
+        "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image"
       },
       organizer: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       location: {
         "@type": "Place",
@@ -125,7 +143,7 @@ export const happyHourSchema = {
         endTime: "18:00:00",
         startDate: "2026-01-01",
         endDate: "2026-12-31",
-        scheduleTimezone: "America/New_York",
+        scheduleTimezone: "America/New_York"
       },
       offers: [
         {
@@ -136,7 +154,7 @@ export const happyHourSchema = {
           availability: "https://schema.org/InStock",
           validFrom: "2026-01-01",
           validThrough: "2026-12-31",
-          url: "https://www.bleuprovencenaples.com/blog/happy-hour",
+          url: "https://www.bleuprovencenaples.com/blog/happy-hour"
         },
         {
           "@type": "Offer",
@@ -146,26 +164,32 @@ export const happyHourSchema = {
           availability: "https://schema.org/InStock",
           validFrom: "2026-01-01",
           validThrough: "2026-12-31",
-          url: "https://www.bleuprovencenaples.com/blog/happy-hour",
+          url: "https://www.bleuprovencenaples.com/blog/happy-hour"
         },
       ],
       isAccessibleForFree: true,
       inLanguage: "en",
-      typicalAgeRange: "21+",
-    }
-]
+      typicalAgeRange: "21+"
+    },
+  ],
 };
 
 export const earlyDiningSchema = {
   "@context": "https://schema.org",
   "@graph": [
     breadcrumbSchema("early-dining", "Discover Early Dining at Bleu Provence"),
-    webpageSchema("blog", "Discover Early Dining at Bleu Provence", "Join us daily from 5 to 6 pm and enjoy 20% off the entire menu at Bleu Provence, Naples' French fine dining destination.", "early-dining"),
+    webpageSchema(
+      "blog",
+      "Discover Early Dining at Bleu Provence",
+      "Join us daily from 5 to 6 pm and enjoy 20% off the entire menu at Bleu Provence, Naples' French fine dining destination.",
+      "early-dining"
+    ),
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image",
       url: "https://www.bleuprovencenaples.com/images/blog/early-dining.webp",
-      contentUrl: "https://www.bleuprovencenaples.com/images/blog/early-dining.webp",
+      contentUrl:
+        "https://www.bleuprovencenaples.com/images/blog/early-dining.webp",
       width: 648,
       height: 356
     },
@@ -180,10 +204,10 @@ export const earlyDiningSchema = {
       startDate: "2026-01-01",
       endDate: "2026-12-31",
       image: {
-        "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image",
+        "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image"
       },
       organizer: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       location: {
         "@type": "Place",
@@ -207,13 +231,13 @@ export const earlyDiningSchema = {
           "https://schema.org/Thursday",
           "https://schema.org/Friday",
           "https://schema.org/Saturday",
-          "https://schema.org/Sunday",
+          "https://schema.org/Sunday"
         ],
         startTime: "17:00:00",
         endTime: "18:00:00",
         startDate: "2026-01-01",
         endDate: "2026-12-31",
-        scheduleTimezone: "America/New_York",
+        scheduleTimezone: "America/New_York"
       },
       offers: {
         "@type": "Offer",
@@ -235,7 +259,7 @@ export const earlyDiningSchema = {
       },
       isAccessibleForFree: true,
       inLanguage: "en",
-      typicalAgeRange: "18+",
+      typicalAgeRange: "18+"
     }
   ]
 };

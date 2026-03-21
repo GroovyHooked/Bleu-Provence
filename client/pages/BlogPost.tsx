@@ -7,8 +7,8 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
-import * as eventsSchema from "@/constants/events-schema";
-import * as articlesSchema from "@/constants/articles-schema";
+import * as eventsSchema from "@/schemas/events-schema";
+import * as articlesSchema from "@/schemas/articles-schema";
 
 interface CommonPost {
   title: string;
@@ -37,7 +37,13 @@ interface Event extends CommonPost {
 type Post = Article | Event;
 
 const { doverSoleSchema, happyHourSchema, earlyDiningSchema } = eventsSchema;
-const { chefArticleSchema, sparklingWinesArticleSchema, frenchTermsArticleSchema, mediterraneanDietSchema, winePairingSchema } = articlesSchema;
+const {
+  chefArticleSchema,
+  sparklingWinesArticleSchema,
+  frenchTermsArticleSchema,
+  mediterraneanDietSchema,
+  winePairingSchema,
+} = articlesSchema;
 
 const storedSchemas = {
   "dover-sole": doverSoleSchema,
@@ -111,7 +117,6 @@ export default function BlogPost() {
     canonical: `/blog/${slug}`,
     jsonLd: schema,
   });
-
 
   if (loading) {
     return (
@@ -216,7 +221,6 @@ export default function BlogPost() {
           <div
             className="prose prose-lg prose-headings:font-display prose-headings:text-brand-navy prose-p:text-brand-navy/80 prose-a:text-brand-gold hover:prose-a:text-brand-navy max-w-none"
             onClick={(e) => {
-
               const target = e.target as HTMLElement;
               const link = target.closest("a");
               if (link) {

@@ -1,4 +1,3 @@
-import { homeSchema } from "./business-schema";
 /**
  * Generates the Schema.org JSON-LD @graph for the Menu page.
  */

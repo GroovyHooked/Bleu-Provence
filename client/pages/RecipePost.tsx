@@ -7,7 +7,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
-import * as recipesSchema from "@/constants/recipes-schema";
+import * as recipesSchema from "@/schemas/recipes-schema";
 
 interface CommonPost {
   title: string;

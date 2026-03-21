@@ -34,7 +34,7 @@ import mainDiningRoomWebp1920 from "@/assets/images/spaces/main-dining-room-1920
 import wineCellarImage from "@/assets/images/spaces/wine-room.jpg";
 import wineCellarImageWebp from "@/assets/images/spaces/wine-room.webp";
 import { useUmami } from "@/hooks/useUmami";
-import { spacesSchema } from "@/constants/spaces-schema";
+import { spacesSchema } from "@/schemas/spaces-schema";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
