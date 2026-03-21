@@ -457,6 +457,7 @@ export const ratatouilleSchema = {
       recipeInstructions: [
         {
           "@type": "HowTo",
+          name: "Lysielle’s Provençal Ratatouille",
           itemListElement: [
             {
               "@type": "HowToStep",
