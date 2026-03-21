@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "preact/hooks";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
-import { cn, removeContextFromSchema } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -72,53 +72,21 @@ export default function RecipePost() {
     loadContent();
   }, [slug]);
 
-  const schemas = useMemo(() => {
-    if (!meta || !slug) return null;
-
-    const breadcrumbSchema = {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": window.location.origin
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Recipes",
-          "item": `${window.location.origin}/recipes`
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": meta.title,
-          "item": `${window.location.origin}/recipes/${slug}`
-        }
-      ]
-    };
-
+  const schema = useMemo(() => {
     let recipeSchema = null;
     for (const key in storedSchemas) {
       if (slug.includes(key)) {
         recipeSchema = storedSchemas[key as keyof typeof storedSchemas];
       }
     }
-
-    const graph = [breadcrumbSchema, recipeSchema ? removeContextFromSchema(recipeSchema) : null].filter(Boolean);
-
-    return {
-      "@context": "https://schema.org",
-      "@graph": graph
-    };
-  }, [meta, slug]);
+    return recipeSchema
+  }, [slug]);
 
   useDocumentHead({
     title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
     description: meta?.excerpt || "Loading...",
     canonical: `/recipes/${slug}`,
-    jsonLd: schemas,
+    jsonLd: schema,
   });
   
   if (loading) {
