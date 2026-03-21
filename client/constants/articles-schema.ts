@@ -1,4 +1,4 @@
-const breadcrumbSchema = (slug: string, title: string) => {
+export const breadcrumbSchema = (slug: string, title: string) => {
   return {
     "@type": "BreadcrumbList",
       "@id": `https://www.bleuprovencenaples.com/blog/${slug}#breadcrumb`,
@@ -25,11 +25,11 @@ const breadcrumbSchema = (slug: string, title: string) => {
   }
 }
 
-const websiteSchema = (name: string, description: string, slug: string) => {
+export const webpageSchema = (path: string, name: string, description: string, slug: string) => {
   return {
     "@type": "WebPage",
-    "@id": `https://www.bleuprovencenaples.com/blog/${slug}#webpage`,
-    url: `https://www.bleuprovencenaples.com/blog/${slug}`,
+    "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#webpage`,
+    url: `https://www.bleuprovencenaples.com/${path}/${slug}`,
     name,
     description,
     inLanguage: "en-US",
@@ -38,13 +38,13 @@ const websiteSchema = (name: string, description: string, slug: string) => {
       "@id": "https://www.bleuprovencenaples.com/#website"
     },
     breadcrumb: {
-      "@id": `https://www.bleuprovencenaples.com/blog/${slug}#breadcrumb`
+      "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#breadcrumb`
     },
     primaryImageOfPage: {
-      "@id": `https://www.bleuprovencenaples.com/blog/${slug}#primaryimage`
+      "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#primaryimage`
     },
     mainEntity: {
-      "@id": `https://www.bleuprovencenaples.com/blog/${slug}#article`
+      "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#article`
     }
   }
 }
@@ -57,7 +57,7 @@ export const chefArticleSchema = {
     breadcrumbSchema("the-three-pillars-of-our-cuisine", "The Three Pillars of Our Cuisine"),
 
     // ── WebPage ─────────────────────────────────────────────
-    websiteSchema("The Three Pillars of Our Cuisine: Our Base Broths – Bleu Provence", "Chef Gaspard Toulouppe shares the art of crafting essential broths — chicken, veal, fish/shellfish, and vegetable — the invisible foundations of Provençal cuisine at Bleu Provence.", "the-three-pillars-of-our-cuisine"),
+    webpageSchema("blog", "The Three Pillars of Our Cuisine: Our Base Broths – Bleu Provence", "Chef Gaspard Toulouppe shares the art of crafting essential broths — chicken, veal, fish/shellfish, and vegetable — the invisible foundations of Provençal cuisine at Bleu Provence.", "the-three-pillars-of-our-cuisine"),
 
     // ── ImageObject ─────────────────────────────────────────
     {
@@ -140,7 +140,7 @@ export const sparklingWinesArticleSchema = {
     breadcrumbSchema("unique-sparkling-wines", "Unique Sparkling Wines"),
     
     // ── WebPage ─────────────────────────────────────────────
-    websiteSchema("Unique Sparkling Wines", "Team Bleu Provence spotlights a Naples Press article on sparkling wines, featuring insights from Clément Cariot on production methods, blind tastings, gastronomic pairings, and expert tips for authentic Champagne selection.", "unique-sparkling-wines"),
+    webpageSchema("blog", "Unique Sparkling Wines", "Team Bleu Provence spotlights a Naples Press article on sparkling wines, featuring insights from Clément Cariot on production methods, blind tastings, gastronomic pairings, and expert tips for authentic Champagne selection.", "unique-sparkling-wines"),
     
     // ── ImageObject ─────────────────────────────────────────
     {
@@ -241,7 +241,7 @@ export const frenchTermsArticleSchema = {
     breadcrumbSchema("french-culinary-terms-bleu-provence", "French Culinary Terms"),
     
     // ── WebPage ─────────────────────────────────────────────
-    websiteSchema("Discover the Poetry of the Menu: French Terms at Bleu Provence", "Bleu Provence decodes five essential French culinary terms — à la plancha, Béarnaise, beurre blanc, confit, and tartare — unveiling techniques, origins, and signature dishes.", "french-culinary-terms-bleu-provence"),
+    webpageSchema("blog", "Discover the Poetry of the Menu: French Terms at Bleu Provence", "Bleu Provence decodes five essential French culinary terms — à la plancha, Béarnaise, beurre blanc, confit, and tartare — unveiling techniques, origins, and signature dishes.", "french-culinary-terms-bleu-provence"),
     
     // ── ImageObject ─────────────────────────────────────────
     {
@@ -346,7 +346,7 @@ export const mediterraneanDietSchema = {
     breadcrumbSchema("the-secrets-of-the-mediterranean-diet", "The Secrets of the Mediterranean Diet"),
     
     // ── WebPage ─────────────────────────────────────────────
-    websiteSchema("The Secrets of the Mediterranean Diet", "Bleu Provence unveils the six pillars of the Mediterranean diet — olive oil, fruits & vegetables, fish & shellfish, meats, whole grains, and herbs — embodied in signature Provençal dishes.", "the-secrets-of-the-mediterranean-diet"),
+    webpageSchema("blog", "The Secrets of the Mediterranean Diet", "Bleu Provence unveils the six pillars of the Mediterranean diet — olive oil, fruits & vegetables, fish & shellfish, meats, whole grains, and herbs — embodied in signature Provençal dishes.", "the-secrets-of-the-mediterranean-diet"),
     
     // ── ImageObject ─────────────────────────────────────────
     {
@@ -464,7 +464,7 @@ export const winePairingSchema = {
     breadcrumbSchema("food-wine-pairing", "Food & Wine Pairing"),
     
     // ── WebPage ─────────────────────────────────────────────
-    websiteSchema("Food & Wine Pairing", "Sommelier Clément Cariot shares Bleu Provence's six food-wine pairing principles — acidity balance, power matching, flavor threads, texture harmony, sweet-savory care, and Champagne versatility.", "food-wine-pairing"),
+    webpageSchema("blog", "Food & Wine Pairing", "Sommelier Clément Cariot shares Bleu Provence's six food-wine pairing principles — acidity balance, power matching, flavor threads, texture harmony, sweet-savory care, and Champagne versatility.", "food-wine-pairing"),
     
     // ── ImageObject ─────────────────────────────────────────
     {
