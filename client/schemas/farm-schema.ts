@@ -63,29 +63,11 @@ export const farmSchema = {
           "@type": "PropertyValue",
           name: "Public Access",
           value: "Private — not open to the public"
-        }
-      ],
-
-      produces: [
-        {
-          "@type": "Thing",
-          "name": "Organic Vegetables",
-          "description": "Seasonal organic vegetables grown exclusively for Bleu Provence restaurant"
         },
         {
-          "@type": "Thing",
-          "name": "Fresh Fruits",
-          "description": "Seasonal organic fruits from Corkscrew Swamp"
-        },
-        {
-          "@type": "Thing",
-          "name": "Fresh Herbs",
-          "description": "Aromatic herbs — basil, thyme, rosemary, tarragon, and Provençal herbs"
-        },
-        {
-          "@type": "Thing",
-          "name": "Farm-Fresh Eggs",
-          "description": "Free-range organic eggs from the farm's own hens"
+          "@type": "PropertyValue",
+          "name": "Produce",
+          "value": "Organic Vegetables, Fresh Fruits, Fresh Herbs (basil, thyme, rosemary), and Free-range Farm-Fresh Eggs grown exclusively for Bleu Provence restaurant"
         }
       ],
 
