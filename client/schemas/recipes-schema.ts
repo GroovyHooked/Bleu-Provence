@@ -245,13 +245,7 @@ export const quicheSchema = {
       // ── Classification ──
       recipeCategory: "Main Course",
       recipeCuisine: "French",
-      keywords: [
-        "Quiche Lorraine",
-        "French quiche recipe",
-        "Comté cheese quiche",
-        "pâte brisée",
-        "Provençal home cooking"
-      ],
+      keywords: "Quiche Lorraine, French quiche recipe, Comté cheese quiche, pâte brisée, Provençal home cooking",
 
       // ── Ingredients ──
       recipeIngredient: [

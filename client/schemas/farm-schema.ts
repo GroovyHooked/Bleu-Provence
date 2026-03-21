@@ -81,13 +81,7 @@ export const farmSchema = {
       },
 
       // ── Keywords ──
-      keywords: [
-        "organic farm",
-        "farm-to-table",
-        "sustainable agriculture",
-        "Corkscrew Swamp",
-        "Naples Florida"
-      ]
+      keywords: "organic farm, farm-to-table, sustainable agriculture, Corkscrew Swamp, Naples Florida"
     },
 
     // ══════════════════════════════════════════════

@@ -322,19 +322,8 @@ export const frenchTermsArticleSchema = {
         name: "French Gastronomy Vocabulary",
         description: "À la plancha, Béarnaise, Beurre Blanc, Confit, Tartare in Provençal cuisine."
       },
-      keywords: [
-        "French culinary terms",
-        "Bleu Provence menu glossary",
-        "haute cuisine techniques",
-        "à la plancha",
-        "béarnaise",
-        "beurre blanc",
-        "confit",
-        "tartare",
-        "Bleu Provence menu",
-        "French terms",
-        "Naples FL French restaurant"
-      ]
+      keywords: 
+        "French culinary terms,Bleu Provence menu glossary, haute cuisine techniques, à la plancha, béarnaise, beurre blanc, confit, tartare, Bleu Provence menu, French terms, Naples FL French restaurant"
     }
   ]
 };
