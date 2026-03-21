@@ -1,61 +1,64 @@
-import { homeSchema } from "./business-schema";
-
 export const spacesSchema = {
   "@context": "https://schema.org",
   "@graph": [
+
+    // ───────────────────────────────────────────
+    // 1. EventVenue
+    // ───────────────────────────────────────────
     {
       "@type": "EventVenue",
       "@id": "https://www.bleuprovencenaples.com/spaces/#venue",
       name: "Bleu Provence Private Event Spaces",
       url: "https://www.bleuprovencenaples.com/spaces",
+      mainEntityOfPage: "https://www.bleuprovencenaples.com/spaces",
       description:
-        "Elegant private event spaces at Bleu Provence featuring three distinct venues for weddings, corporate events, receptions, and private celebrations.",
-
-      maximumAttendeeCapacity: 200,
+        "Three elegant private event spaces at Bleu Provence for weddings, corporate events, receptions, and private celebrations in Naples, FL.",
       image: {
         "@type": "ImageObject",
         url: "https://www.bleuprovencenaples.com/images/schema/spaces.jpg",
         width: 1200,
-        height: 675
-      },
-      containedInPlace: {
-        "@type": "Restaurant",
-        "@id": homeSchema[1]["@id"],
-        name: homeSchema[1].name,
-        url: homeSchema[1].url,
-        telephone: homeSchema[1].telephone,
-        priceRange: homeSchema[1].priceRange,
-        address: homeSchema[1].address,
-        servesCuisine: homeSchema[1].servesCuisine,
-        image: homeSchema[1].image
+        height: 675,
+        caption: "Bleu Provence private event spaces"
       },
 
+      // ── Reference to the restaurant ──
+      containedInPlace: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+
+      // ── Common equipment ──
       amenityFeature: [
         {
           "@type": "LocationFeatureSpecification",
-          name: "Complimentary Valet Parking"
+          name: "Complimentary Valet Parking",
+          value: true
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "Private Event Service Staff"
+          name: "Private Event Service Staff",
+          value: true
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "Round Tables for 6 to 10 Guests"
+          name: "Round Tables for 6 to 10 Guests",
+          value: true
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "White Tablecloths"
+          name: "White Tablecloths",
+          value: true
         },
         {
           "@type": "LocationFeatureSpecification",
-          name: "Professional Tableware and Glassware"
+          name: "Professional Tableware and Glassware",
+          value: true
         }
       ],
 
+      // ── The 3 rooms ──
       containsPlace: [
         {
-          "@type": "Room",
+          "@type": "MeetingRoom",
           "@id": "https://www.bleuprovencenaples.com/spaces/#main-dining-room",
           name: "Main Dining Room",
           description:
@@ -64,11 +67,18 @@ export const spacesSchema = {
             "@type": "ImageObject",
             url: "https://www.bleuprovencenaples.com/images/schema/main-dining-room.webp",
             width: 1024,
-            height: 626
+            height: 626,
+            caption: "Main Dining Room at Bleu Provence"
+          },
+          containedInPlace: {
+            "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
+          },
+          offers: {
+            "@id": "https://www.bleuprovencenaples.com/spaces/#booking-offer"
           }
         },
         {
-          "@type": "Room",
+          "@type": "MeetingRoom",
           "@id": "https://www.bleuprovencenaples.com/spaces/#crayton-room",
           name: "Crayton Room",
           description:
@@ -77,11 +87,18 @@ export const spacesSchema = {
             "@type": "ImageObject",
             url: "https://www.bleuprovencenaples.com/images/schema/Crayton-Room.webp",
             width: 640,
-            height: 480
+            height: 480,
+            caption: "Crayton Room at Bleu Provence"
+          },
+          containedInPlace: {
+            "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
+          },
+          offers: {
+            "@id": "https://www.bleuprovencenaples.com/spaces/#booking-offer"
           }
         },
         {
-          "@type": "Room",
+          "@type": "MeetingRoom",
           "@id": "https://www.bleuprovencenaples.com/spaces/#wine-cellar",
           name: "Wine Cellar",
           description:
@@ -90,44 +107,105 @@ export const spacesSchema = {
             "@type": "ImageObject",
             url: "https://www.bleuprovencenaples.com/images/schema/wine-room.jpg",
             width: 1200,
-            height: 586
+            height: 586,
+            caption: "Wine Cellar at Bleu Provence"
+          },
+          containedInPlace: {
+            "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
+          },
+          offers: {
+            "@id": "https://www.bleuprovencenaples.com/spaces/#booking-offer"
           }
         }
       ]
     },
 
+    // ───────────────────────────────────────────
+    // 2. Booking service
+    // ───────────────────────────────────────────
     {
       "@type": "Service",
-      "@id": "https://www.bleuprovencenaples.com/spaces/#events",
-      name: "Private Events Booking Service at Bleu Provence",
-      provider: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
-      },
-      areaServed: {
-        "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
-      },
+      "@id": "https://www.bleuprovencenaples.com/spaces/#event-service",
+      name: "Private Event Booking at Bleu Provence",
       description:
-        "Host weddings, corporate events, private dinners, galas, and celebrations in the elegant event spaces of Bleu Provence."
+        "Host weddings, corporate events, private dinners, galas, and celebrations in the elegant event spaces of Bleu Provence.",
+      provider: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      serviceType: "Private Event Hosting",
+      areaServed: {
+        "@type": "City",
+        name: "Naples",
+        "@id": "https://en.wikipedia.org/wiki/Naples,_Florida"
+      },
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: "https://www.bleuprovencenaples.com/spaces",
+        servicePhone: {
+          "@type": "ContactPoint",
+          telephone: "+12392618239",
+          email: "bleuprovencenaples@hotmail.com",
+          contactType: "Event Booking",
+          availableLanguage: ["English", "French"]
+        }
+      },
+      offers: {
+        "@id": "https://www.bleuprovencenaples.com/spaces/#booking-offer"
+      }
     },
 
+    // ───────────────────────────────────────────
+    // 3. Offer
+    // ───────────────────────────────────────────
     {
       "@type": "Offer",
-      "@id": "https://www.bleuprovencenaples.com/spaces/#offer",
-      name: "Private Event Booking",
+      "@id": "https://www.bleuprovencenaples.com/spaces/#booking-offer",
+      name: "Private Event Space Reservation",
       description:
         "Full buyout, partial buyout, or private room reservation for events at Bleu Provence.",
       availability: "https://schema.org/InStock",
-      priceCurrency: "USD"
+      priceCurrency: "USD",
+      itemOffered: {
+        "@id": "https://www.bleuprovencenaples.com/spaces/#event-service"
+      },
+      offeredBy: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      }
     },
 
+    // ───────────────────────────────────────────
+    // 4. Restaurant
+    // ───────────────────────────────────────────
     {
-      "@type": "ContactPoint",
-      "@id": "https://www.bleuprovencenaples.com/spaces/#contact",
-      contactType: "Event Booking",
-      url: "https://www.bleuprovencenaples.com/spaces",
-      telephone: homeSchema[1].telephone,
-      email: "bleuprovencenaples@hotmail.com",
-      availableLanguage: ["English", "French"]
+      "@type": "Restaurant",
+      "@id": "https://www.bleuprovencenaples.com/#organization",
+      name: "Bleu Provence",
+      url: "https://www.bleuprovencenaples.com",
+      containsPlace: {
+        "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
+      }
+    },
+
+    // ───────────────────────────────────────────
+    // 5. BreadcrumbList
+    // ───────────────────────────────────────────
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bleuprovencenaples.com/spaces/#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.bleuprovencenaples.com"
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Private Event Spaces",
+          item: "https://www.bleuprovencenaples.com/spaces"
+        }
+      ]
     }
   ]
 };
