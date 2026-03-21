@@ -1,5 +1,3 @@
-import { homeSchema } from "./business-schema";
-
 export const farmSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -68,57 +66,32 @@ export const farmSchema = {
         }
       ],
 
-      // ── What the farm produces ──
-      makesOffer: [
+      produces: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Product",
-            name: "Organic Vegetables",
-            description: "Seasonal organic vegetables grown for Bleu Provence"
-          },
-          eligibleCustomerType: "Restaurant",
-          offeredBy: {
-            "@id": "https://www.bleuprovencenaples.com/farm#farm"
-          }
+          "@type": "Thing",
+          "name": "Organic Vegetables",
+          "description": "Seasonal organic vegetables grown exclusively for Bleu Provence restaurant"
         },
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Product",
-            name: "Fresh Fruits",
-            description: "Seasonal organic fruits from Corkscrew Swamp"
-          },
-          eligibleCustomerType: "Restaurant",
-          offeredBy: {
-            "@id": "https://www.bleuprovencenaples.com/farm#farm"
-          }
+          "@type": "Thing",
+          "name": "Fresh Fruits",
+          "description": "Seasonal organic fruits from Corkscrew Swamp"
         },
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Product",
-            name: "Fresh Herbs",
-            description: "Aromatic herbs — basil, thyme, rosemary, tarragon, and Provençal herbs"
-          },
-          eligibleCustomerType: "Restaurant",
-          offeredBy: {
-            "@id": "https://www.bleuprovencenaples.com/farm#farm"
-          }
+          "@type": "Thing",
+          "name": "Fresh Herbs",
+          "description": "Aromatic herbs — basil, thyme, rosemary, tarragon, and Provençal herbs"
         },
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Product",
-            name: "Farm-Fresh Eggs",
-            description: "Free-range organic eggs from the farm's own hens"
-          },
-          eligibleCustomerType: "Restaurant",
-          offeredBy: {
-            "@id": "https://www.bleuprovencenaples.com/farm#farm"
-          }
+          "@type": "Thing",
+          "name": "Farm-Fresh Eggs",
+          "description": "Free-range organic eggs from the farm's own hens"
         }
       ],
+
+      parentOrganization: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
 
       // ── Relationship with the restaurant ──
       isPartOf: {
@@ -143,12 +116,7 @@ export const farmSchema = {
       "@id": "https://www.bleuprovencenaples.com/#restaurant",
       name: "Bleu Provence",
       url: "https://www.bleuprovencenaples.com",
-      telephone: homeSchema["@graph"][2].telephone,
-      priceRange: homeSchema["@graph"][2].priceRange,
-      address: homeSchema["@graph"][2].address,
-      servesCuisine: homeSchema["@graph"][2].servesCuisine,
-      image: homeSchema["@graph"][1].image,
-      
+
       // ── Link back: the restaurant sources from the farm ──
       supplier: {
         "@id": "https://www.bleuprovencenaples.com/farm#farm"
