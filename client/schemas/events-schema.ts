@@ -71,7 +71,7 @@ export const doverSoleSchema = {
           "No cover charge — Dover Sole dish available for purchase at market price during Friday dinner service."
       },
       isAccessibleForFree: true,
-      inLanguage: "en",
+      inLanguage: "en-US",
       typicalAgeRange: "18+"
     },
   ],
@@ -168,7 +168,7 @@ export const happyHourSchema = {
         },
       ],
       isAccessibleForFree: true,
-      inLanguage: "en",
+      inLanguage: "en-US",
       typicalAgeRange: "21+"
     },
   ],
@@ -258,7 +258,7 @@ export const earlyDiningSchema = {
         }
       },
       isAccessibleForFree: true,
-      inLanguage: "en",
+      inLanguage: "en-US",
       typicalAgeRange: "18+"
     }
   ]

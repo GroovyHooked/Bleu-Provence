@@ -87,15 +87,19 @@ export const chefArticleSchema = {
       author: {
         "@type": "Person",
         "@id": "https://www.bleuprovencenaples.com/#chef-gaspard",
-        name: "Chef Gaspard Toulouppe",
+        name: "Gaspard Toulouppe",
         jobTitle: "Executive Chef",
         worksFor: {
           "@id": "https://www.bleuprovencenaples.com/#restaurant"
-        }
+        },
+        sameAs: [
+          "https://www.facebook.com/gaspard.toulouppe/",
+          "https://www.instagram.com/chef_gaspard_13/"
+        ]
       },
 
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
       image: {
@@ -109,7 +113,7 @@ export const chefArticleSchema = {
       isPartOf: {
         "@type": "CollectionPage",
         "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "Blog & Events – Bleu Provence",
+        name: "Blog & Events",
         url: "https://www.bleuprovencenaples.com/blog"
       },
 
@@ -166,12 +170,10 @@ export const sparklingWinesArticleSchema = {
       articleSection: "Wine & Sommelier Insights",
 
       author: {
-        "@type": "Organization",
-        "@id": "https://www.bleuprovencenaples.com/#bleu-provence-team",
-        name: "Bleu Provence Team",
-        parentOrganization: {
-          "@id": "https://www.bleuprovencenaples.com/#restaurant"
-        }
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      publisher: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
       contributor: {
@@ -181,11 +183,13 @@ export const sparklingWinesArticleSchema = {
         jobTitle: "Co-Owner & Sommelier",
         worksFor: {
           "@id": "https://www.bleuprovencenaples.com/#restaurant"
-        }
-      },
-
-      publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.instagram.com/clemcc/",
+          "https://www.facebook.com/clement.cariot",
+          "https://www.linkedin.com/in/clement-cariot-14869a2/",
+          "https://delectable.com/@clementcariot"
+        ]
       },
 
       image: {
@@ -199,7 +203,7 @@ export const sparklingWinesArticleSchema = {
       isPartOf: {
         "@type": "CollectionPage",
         "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "Blog & Events – Bleu Provence",
+        name: "Blog & Events",
         url: "https://www.bleuprovencenaples.com/blog"
       },
 
@@ -259,83 +263,79 @@ export const frenchTermsArticleSchema = {
       headline: "Discover the Poetry of the Menu: French Terms at Bleu Provence",
       alternativeHeadline: "À la Plancha, Béarnaise, Beurre Blanc, Confit, Tartare Explained",
       description: "Bleu Provence Team decodes five essential French culinary terms from our menu: à la plancha, sauce Béarnaise, beurre blanc, confit, and tartare—unveiling techniques, origins, and signature dishes like dry-aged Black Angus and house-made duck confit.",
-  author: {
-    "@type": "Organization",
-    name: "Bleu Provence Team",
-    affiliation: {
-      "@id": "https://www.bleuprovencenaples.com/#organization"
+      author: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      publisher: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      datePublished: "2025-11-29",
+      dateModified: "2025-11-29",
+      wordCount: 548,
+      isPartOf: {
+        "@type": "CollectionPage",
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
+        name: "Blog & Events",
+        url: "https://www.bleuprovencenaples.com/blog"
+      },
+      image: {
+        "@type": "ImageObject",
+        url: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.jpg",
+        width: 1200,
+        height: 806
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
+      },
+      inLanguage: "en-US",
+      articleSection: "French Culinary Terms",
+      hasPart: [
+        {
+          "@type": "WebPageElement",
+          name: "À la Plancha",
+          description: "Steel plate searing for prawns, octopus, vegetables."
+        },
+        {
+          "@type": "WebPageElement",
+          name: "Sauce Béarnaise",
+          description: "Emulsified mother sauce for dry-aged Black Angus or veal."
+        },
+        {
+          "@type": "WebPageElement",
+          name: "Beurre Blanc",
+          description: "Loire Valley emulsion for Dover sole, turbot, langoustines."
+        },
+        {
+          "@type": "WebPageElement",
+          name: "Confit",
+          description: "Slow-cooked duck with cèpes and red wine reduction."
+        },
+        {
+          "@type": "WebPageElement",
+          name: "Tartare",
+          description: "Hand-chopped Charolais beef with mustard and egg yolk."
+        }
+      ],
+      about: {
+        "@type": "Thing",
+        name: "French Gastronomy Vocabulary",
+        description: "À la plancha, Béarnaise, Beurre Blanc, Confit, Tartare in Provençal cuisine."
+      },
+      keywords: [
+        "French culinary terms",
+        "Bleu Provence menu glossary",
+        "haute cuisine techniques",
+        "à la plancha",
+        "béarnaise",
+        "beurre blanc",
+        "confit",
+        "tartare",
+        "Bleu Provence menu",
+        "French terms",
+        "Naples FL French restaurant"
+      ]
     }
-  },
-  datePublished: "2025-11-29T12:00:00-05:00",
-  dateModified: "2025-11-29T12:00:00-05:00",
-  publisher: {
-    "@id": "https://www.bleuprovencenaples.com/#organization"
-  },
-  wordCount: 548,
-  isPartOf: {
-    "@type": "CollectionPage",
-    "@id": "https://www.bleuprovencenaples.com/blog#blog",
-    name: "Bleu Provence Blog",
-    url: "https://www.bleuprovencenaples.com/blog"
-  },
-  image: {
-    "@type": "ImageObject",
-    url: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.jpg",
-    width: 1200,
-    height: 806
-  },
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
-  },
-  inLanguage: "en-US",
-  articleSection: "French Culinary Terms",
-  hasPart: [
-    {
-      "@type": "WebPageElement",
-      name: "À la Plancha",
-      description: "Steel plate searing for prawns, octopus, vegetables."
-    },
-    {
-      "@type": "WebPageElement",
-      name: "Sauce Béarnaise",
-      description: "Emulsified mother sauce for dry-aged Black Angus or veal."
-    },
-    {
-      "@type": "WebPageElement",
-      name: "Beurre Blanc",
-      description: "Loire Valley emulsion for Dover sole, turbot, langoustines."
-    },
-    {
-      "@type": "WebPageElement",
-      name: "Confit",
-      description: "Slow-cooked duck with cèpes and red wine reduction."
-    },
-    {
-      "@type": "WebPageElement",
-      name: "Tartare",
-      description: "Hand-chopped Charolais beef with mustard and egg yolk."
-    }
-  ],
-  about: {
-    "@type": "Thing",
-    name: "French Gastronomy Vocabulary",
-    description: "À la plancha, Béarnaise, Beurre Blanc, Confit, Tartare in Provençal cuisine."
-  },
-  keywords: [
-    "French culinary terms",
-    "Bleu Provence menu glossary",
-    "haute cuisine techniques",
-    "à la plancha",
-    "béarnaise",
-    "beurre blanc",
-    "confit",
-    "tartare",
-    "Bleu Provence menu",
-    "French terms",
-    "Naples FL French restaurant"
-  ]
-}
   ]
 };
 
@@ -373,16 +373,10 @@ export const mediterraneanDietSchema = {
       articleSection: "Nutrition & Wellness",
 
       author: {
-        "@type": "Organization",
-        "@id": "https://www.bleuprovencenaples.com/#bleu-provence-team",
-        name: "Bleu Provence Team",
-        parentOrganization: {
-          "@id": "https://www.bleuprovencenaples.com/#restaurant"
-        }
+        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
-
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
       image: {
@@ -497,7 +491,13 @@ export const winePairingSchema = {
         jobTitle: "Co-Owner & Advanced Sommelier",
         worksFor: {
           "@id": "https://www.bleuprovencenaples.com/#restaurant"
-        }
+        },
+        sameAs: [
+          "https://www.instagram.com/clemcc/",
+          "https://www.facebook.com/clement.cariot",
+          "https://www.linkedin.com/in/clement-cariot-14869a2/",
+          "https://delectable.com/@clementcariot"
+        ]
       },
 
       contributor: {
@@ -507,11 +507,15 @@ export const winePairingSchema = {
         jobTitle: "Co-Owner & General Manager",
         worksFor: {
           "@id": "https://www.bleuprovencenaples.com/#restaurant"
-        }
+        },
+        sameAs: [
+          "https://www.facebook.com/fr3nchk",
+          "https://www.instagram.com/fr3nchk/",
+        ]
       },
 
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
       image: {
