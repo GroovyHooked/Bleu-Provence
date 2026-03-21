@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "preact/hooks";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
-import { cn, removeContextFromSchema } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
@@ -58,7 +58,6 @@ export default function BlogPost() {
   const [meta, setMeta] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [activeSchema, setActiveSchema] = useState<any>(null);
 
   useEffect(() => {
     const loadContent = async () => {
@@ -79,11 +78,6 @@ export default function BlogPost() {
         }
 
         if (loader) {
-          for (const schemaName in storedSchemas) {
-            if (slug?.includes(schemaName)) {
-              setActiveSchema(storedSchemas[schemaName]);
-            } 
-          }
           const mod: any = await loader();
           setContent(() => mod.default);
           setMeta(mod.frontmatter);
@@ -101,45 +95,21 @@ export default function BlogPost() {
     loadContent();
   }, [slug]);
 
-  const schemas = useMemo(() => {
-    if (!meta || !slug) return null;
+  const schema = useMemo(() => {
+    if (!slug) return null;
 
-    return [{
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: window.location.origin,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "News & Events",
-              item: `${window.location.origin}/blog`,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: meta.title,
-              item: `${window.location.origin}/blog/${slug}`,
-            }
-          ]
-        },
-        (activeSchema ? removeContextFromSchema(activeSchema) : {})
-      ]
-    }]
-  }, [meta, slug]);
+    for (const schemaName in storedSchemas) {
+      if (slug?.includes(schemaName)) {
+        return storedSchemas[schemaName];
+      }
+    }
+  }, [slug]);
 
   useDocumentHead({
     title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
     description: meta?.excerpt || "Loading...",
     canonical: `/blog/${slug}`,
-    jsonLd: schemas,
+    jsonLd: schema,
   });
 
 

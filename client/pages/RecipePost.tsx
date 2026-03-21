@@ -73,13 +73,13 @@ export default function RecipePost() {
   }, [slug]);
 
   const schema = useMemo(() => {
-    let recipeSchema = null;
-    for (const key in storedSchemas) {
-      if (slug.includes(key)) {
-        recipeSchema = storedSchemas[key as keyof typeof storedSchemas];
+    if (!slug) return null;
+
+    for (const schemaName in storedSchemas) {
+      if (slug?.includes(schemaName)) {
+        return storedSchemas[schemaName];
       }
     }
-    return recipeSchema
   }, [slug]);
 
   useDocumentHead({
