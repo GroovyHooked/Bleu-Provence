@@ -150,7 +150,20 @@ export const tapenadeSchema = {
             }
           ]
         }
-      ]
+      ],
+      nutrition: {
+        "@type": "NutritionInformation",
+        servingSize: "2 tablespoons (1.06 oz)",
+        calories: "47 calories",
+        fatContent: "0.16 oz",
+        saturatedFatContent: "0.02 oz",
+        transFatContent: "0 oz",
+        carbohydrateContent: "0.05 oz",
+        fiberContent: "0.03 oz",
+        sugarContent: "0.003 oz",
+        proteinContent: "0.03 oz",
+        sodiumContent: "324 mg"
+      }
     },
 
     // ───────────────────────────────────────────
