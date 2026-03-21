@@ -10,7 +10,7 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import menuData from "@/data/menu.json";
 import "@/menu-styles.css";
 import { useUmami } from "@/hooks/useUmami";
-import { generateMenuSchema } from "@/constants/menu-schema";
+import { generateMenuSchema } from "@/schemas/menu-schema";
 
 // Memoized navigation component to prevent unnecessary re-renders
 const MenuNavigation = memo(() => {

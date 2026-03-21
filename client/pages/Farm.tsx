@@ -29,7 +29,7 @@ import cariotFamilyWebp1440 from "@/assets/images/farm/CariotFamily-1440.webp";
 import cariotFamily1920 from "@/assets/images/farm/CariotFamily-1920.jpg";
 import cariotFamilyWebp1920 from "@/assets/images/farm/CariotFamily-1920.webp";
 import { useUmami } from "@/hooks/useUmami";
-import { farmSchema } from "@/constants/farm-schema";
+import { farmSchema } from "@/schemas/farm-schema";
 
 // Type for the background style returned by background()
 type BackgroundStyle = React.CSSProperties;
