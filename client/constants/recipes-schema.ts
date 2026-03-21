@@ -430,6 +430,7 @@ export const ratatouilleSchema = {
       prepTime: "PT15M",
       cookTime: "PT40M",
       totalTime: "PT55M",
+      recipeYield: "4-6 servings",
 
       // ── Classification ──
       recipeCategory: "Side Dish",
