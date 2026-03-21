@@ -90,7 +90,16 @@ export const blogSchema = {
                 name: "Chef Gaspard"
               },
               location: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@type": "Place",
+                name: "Bleu Provence",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "...",
+                  addressLocality: "Naples",
+                  addressRegion: "FL",
+                  postalCode: "...",
+                  addressCountry: "US"
+                }
               },
               offers: {
                 "@type": "Offer",
@@ -147,7 +156,16 @@ export const blogSchema = {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
               },
               location: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@type": "Place",
+                name: "Bleu Provence",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "...",
+                  addressLocality: "Naples",
+                  addressRegion: "FL",
+                  postalCode: "...",
+                  addressCountry: "US"
+                }
               },
               offers: [
                 {
@@ -227,7 +245,16 @@ export const blogSchema = {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
               },
               location: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@type": "Place",
+                name: "Bleu Provence",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "...",
+                  addressLocality: "Naples",
+                  addressRegion: "FL",
+                  postalCode: "...",
+                  addressCountry: "US"
+                }
               },
               offers: {
                 "@type": "Offer",

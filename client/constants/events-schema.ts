@@ -30,7 +30,16 @@ export const doverSoleSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
       location: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Place",
+        name: "Bleu Provence",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "...",
+          addressLocality: "Naples",
+          addressRegion: "FL",
+          postalCode: "...",
+          addressCountry: "US"
+        }
       },
       eventSchedule: {
         "@type": "Schedule",
@@ -89,7 +98,16 @@ export const happyHourSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
       location: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Place",
+        name: "Bleu Provence",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "...",
+          addressLocality: "Naples",
+          addressRegion: "FL",
+          postalCode: "...",
+          addressCountry: "US"
+        }
       },
       eventSchedule: {
         "@type": "Schedule",
@@ -168,7 +186,16 @@ export const earlyDiningSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
       location: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Place",
+        name: "Bleu Provence",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "...",
+          addressLocality: "Naples",
+          addressRegion: "FL",
+          postalCode: "...",
+          addressCountry: "US"
+        }
       },
       eventSchedule: {
         "@type": "Schedule",
