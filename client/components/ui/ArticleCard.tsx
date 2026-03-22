@@ -57,7 +57,7 @@ export function ArticleCard({
           />
         </Link>
         <div className="flex flex-1 flex-col p-6">
-          <div className="mb-3 flex items-center gap-4 text-sm text-brand-navy/60">
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-brand-navy/60">
             <div className="flex items-center gap-1">
               <Clock className="h-3 w-3" />
               {new Date(article.date).toLocaleDateString("en-US", {
