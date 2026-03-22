@@ -30,12 +30,29 @@ export const giftCardSchema = {
       url: "https://www.bleuprovencenaples.com/giftcard",
       description:
         "Elegant digital or physical gift cards for an unforgettable dining experience at Bleu Provence, a refined French restaurant in Naples, Florida. Perfect for birthdays, anniversaries, and special occasions.",
-      image: {
-        "@type": "ImageObject",
-        url: "https://www.bleuprovencenaples.com/images/schema/gift-card.webp",
-        width: 356,
-        height: 307
-      },
+      image: [
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
+          width: 1900,
+          height: 1069,
+          caption: "Gift Card at Bleu Provence"
+        },
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
+          width: 1900,
+          height: 1425,
+          caption: "Gift Card at Bleu Provence"
+        },
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
+          width: 1200,
+          height: 1200,
+          caption: "Gift Card at Bleu Provence"
+        }
+      ],
       brand: {
         "@type": "Brand",
         name: "Bleu Provence",

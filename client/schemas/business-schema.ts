@@ -136,21 +136,21 @@ export const homeSchema = {
             url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
             width: 1600,
             height: 900,
-            caption: "Bleu Provence Fine Wines"
+            caption: "Wine Cellar at Bleu Provence"
           }, 
           {
             "@type": "ImageObject",
             url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
             width: 1600,
             height: 1200,
-            caption: "Bleu Provence Fine Wines"
+            caption: "Wine Cellar at Bleu Provence"
           }, 
           {
             "@type": "ImageObject",
             url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
             width: 1200,
             height: 1200,
-            caption: "Bleu Provence Fine Wines"
+            caption: "Wine Cellar at Bleu Provence"
           }
         ],
         description: "Adjacent retail wine shop offering 3,000+ curated artisanal and organic wines from the Bleu Provence cellar.",
