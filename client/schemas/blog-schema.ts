@@ -94,10 +94,10 @@ export const blogSchema = {
                 name: "Bleu Provence",
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: "...",
+                  streetAddress: "1234 8th Street South",
                   addressLocality: "Naples",
                   addressRegion: "FL",
-                  postalCode: "...",
+                  postalCode: "34102",
                   addressCountry: "US"
                 }
               },
@@ -160,10 +160,10 @@ export const blogSchema = {
                 name: "Bleu Provence",
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: "...",
+                  streetAddress: "1234 8th Street South",
                   addressLocality: "Naples",
                   addressRegion: "FL",
-                  postalCode: "...",
+                  postalCode: "34102",
                   addressCountry: "US"
                 }
               },
@@ -249,10 +249,10 @@ export const blogSchema = {
                 name: "Bleu Provence",
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: "...",
+                  streetAddress: "1234 8th Street South",
                   addressLocality: "Naples",
                   addressRegion: "FL",
-                  postalCode: "...",
+                  postalCode: "34102",
                   addressCountry: "US"
                 }
               },
