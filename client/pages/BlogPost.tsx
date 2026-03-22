@@ -36,7 +36,7 @@ interface Event extends CommonPost {
 
 type Post = Article | Event;
 
-const { doverSoleSchema, happyHourSchema, earlyDiningSchema } = eventsSchema;
+const { doverSoleSchema, happyHourSchema, earlyDiningSchema, beefWellingtonEventSchema } = eventsSchema;
 const {
   chefArticleSchema,
   sparklingWinesArticleSchema,
@@ -49,6 +49,7 @@ const storedSchemas = {
   "dover-sole": doverSoleSchema,
   "happy-hour": happyHourSchema,
   "early-dining": earlyDiningSchema,
+  "beef-wellington": beefWellingtonEventSchema,
   "the-three-pillars-of-our-cuisine": chefArticleSchema,
   "unique-sparkling-wines": sparklingWinesArticleSchema,
   "french-culinary-terms-bleu-provence": frenchTermsArticleSchema,
