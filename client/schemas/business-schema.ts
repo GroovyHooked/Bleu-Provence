@@ -40,14 +40,28 @@ export const homeSchema = {
         caption: "Bleu Provence logo"
       },
 
-      image: {
+      image: [{
         "@type": "ImageObject",
         "@id": "https://www.bleuprovencenaples.com/#hero-image",
-        url: "https://www.bleuprovencenaples.com/images/schema/hero.webp",
-        width: 1024,
-        height: 683,
+        url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9.webp",
+        width: 1920,
+        height: 1080,
         caption: "Provencal fish soup"
-      },
+      }, {
+        "@type": "ImageObject",
+        "@id": "https://www.bleuprovencenaples.com/#hero-image",
+        url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3.webp",
+        width: 1706,
+        height: 1280,
+        caption: "Provencal fish soup"
+      }, {
+        "@type": "ImageObject",
+        "@id": "https://www.bleuprovencenaples.com/#hero-image",
+        url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1.webp",
+        width: 1280,
+        height: 1280,
+        caption: "Provencal fish soup"
+      }],
 
       address: {
         "@type": "PostalAddress",
@@ -116,12 +130,29 @@ export const homeSchema = {
         name: "Bleu Provence Fine Wines",
         url: "https://www.bleuprovencefinewines.com",
         telephone: "+12392618239",
-        image: {
-          "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/schema/wine-room.jpg",
-          width: 1200,
-          height: 586
-        },
+        image:[ 
+          {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
+            width: 1600,
+            height: 900,
+            caption: "Bleu Provence Fine Wines"
+          }, 
+          {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
+            width: 1600,
+            height: 1200,
+            caption: "Bleu Provence Fine Wines"
+          }, 
+          {
+            "@type": "ImageObject",
+            url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
+            width: 1200,
+            height: 1200,
+            caption: "Bleu Provence Fine Wines"
+          }
+        ],
         description: "Adjacent retail wine shop offering 3,000+ curated artisanal and organic wines from the Bleu Provence cellar.",
         parentOrganization: {
           "@id": "https://www.bleuprovencenaples.com/#organization"
