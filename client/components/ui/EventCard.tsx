@@ -43,7 +43,7 @@ export function EventCard({
   return (
     <Reveal
       className={cn(
-        "group relative overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-xl",
+        "group flex flex-col overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-xl",
         className,
       )}
     >
@@ -70,7 +70,7 @@ export function EventCard({
           Event
         </div>
       </div>
-      <div className="flex flex-col justify-between h-[45%] p-6">
+      <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex items-center gap-2 text-base font-medium text-brand-gold">
           <Calendar className="h-4 w-4" />
           <span>
@@ -90,7 +90,7 @@ export function EventCard({
         <Link
           to={`/blog/${event.slug}`}
           onClick={() => trackEvent('event_click_card', { event_name: event.title })}
-          className="inline-flex items-center gap-2 text-base font-semibold text-brand-navy transition-colors hover:text-brand-gold"
+          className="mt-auto inline-flex items-center gap-2 text-base font-semibold text-brand-navy transition-colors hover:text-brand-gold"
         >
           View Details <ArrowRight className="h-4 w-4" />
         </Link>
