@@ -36,7 +36,7 @@ interface Event extends CommonPost {
 
 type Post = Article | Event;
 
-const { doverSoleSchema, happyHourSchema, earlyDiningSchema } = eventsSchema;
+const { doverSoleSchema, happyHourSchema, earlyDiningSchema, beefWellingtonEventSchema } = eventsSchema;
 const {
   chefArticleSchema,
   sparklingWinesArticleSchema,
@@ -49,6 +49,7 @@ const storedSchemas = {
   "dover-sole": doverSoleSchema,
   "happy-hour": happyHourSchema,
   "early-dining": earlyDiningSchema,
+  "beef-wellington": beefWellingtonEventSchema,
   "the-three-pillars-of-our-cuisine": chefArticleSchema,
   "unique-sparkling-wines": sparklingWinesArticleSchema,
   "french-culinary-terms-bleu-provence": frenchTermsArticleSchema,
@@ -213,7 +214,7 @@ export default function BlogPost() {
               </div>
             </div>
 
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight">
+            <h1 className="font-display text-4xl md:text-4xl font-bold text-brand-navy mb-8 leading-tight">
               {meta.title}
             </h1>
           </div>
@@ -230,6 +231,7 @@ export default function BlogPost() {
                 trackEvent(`blog_click_${linkAttrStr}_link`, {
                   text: link.innerText,
                   href: link.getAttribute("href"),
+                  articleOrEvent: slug,
                 });
               }
             }}

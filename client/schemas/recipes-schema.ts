@@ -8,11 +8,21 @@ const authorSchema = {
   }
 };
 
-const restaurantSchema = {
+export const restaurantSchema = {
   "@type": "Restaurant",
-  "@id": "https://www.bleuprovencenaples.com/#organization",
+  "@id": "https://www.bleuprovencenaples.com/#restaurant",
   name: "Bleu Provence",
-  url: "https://www.bleuprovencenaples.com"
+  url: "https://www.bleuprovencenaples.com",
+  telephone: "+12392618230",
+  servesCuisine: "French",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1234 8th St South",
+    addressLocality: "Naples",
+    addressRegion: "FL",
+    postalCode: "34102",
+    addressCountry: "US"
+  }
 };
 
 const breadcrumbSchema = (slug: string, title: string) => {
@@ -22,21 +32,21 @@ const breadcrumbSchema = (slug: string, title: string) => {
     "itemListElement": [
       {
         "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.bleuprovencenaples.com"
+        position: 1,
+        name: "Home",
+        item: "https://www.bleuprovencenaples.com"
       },
       {
         "@type": "ListItem",
-        "position": 2,
-        "name": "Recipes",
-        "item": `https://www.bleuprovencenaples.com/recipes`
+        position: 2,
+        name: "Recipes",
+        item: `https://www.bleuprovencenaples.com/recipes`
       },
       {
         "@type": "ListItem",
-        "position": 3,
-        "name": title,
-        "item": `https://www.bleuprovencenaples.com/recipes/${slug}`
+        position: 3,
+        name: title,
+        item: `https://www.bleuprovencenaples.com/recipes/${slug}`
       }
     ]
   }

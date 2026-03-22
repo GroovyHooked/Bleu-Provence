@@ -1,4 +1,5 @@
 import { breadcrumbSchema, webpageSchema } from "./articles-schema";
+import { restaurantSchema } from "./recipes-schema";
 
 export const doverSoleSchema = {
   "@context": "https://schema.org",
@@ -11,8 +12,10 @@ export const doverSoleSchema = {
       "blog",
       "Chef Gaspard’s Signature Dover Sole Meunière – Fridays This Season",
       "Every Friday evening, Chef Gaspard presents his signature Dover Sole Meunière — served with potato purée, seasonal vegetables and a lemon caper sauce.",
-      "dover-sole"
+      "dover-sole",
+      "event"
     ),
+    restaurantSchema,
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image",
@@ -30,6 +33,7 @@ export const doverSoleSchema = {
         "Served with potato purée and seasonal fish vegetables, finished with a lemon caper sauce that highlights the fish's delicate sweetness. Every Friday evening while fresh Dover sole is available.",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
+      url: "https://www.bleuprovencenaples.com/blog/dover-sole",
       startDate: "2026-01-01",
       endDate: "2026-04-15",
       image: {
@@ -39,16 +43,7 @@ export const doverSoleSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       location: {
-        "@type": "Place",
-        name: "Bleu Provence",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "...",
-          addressLocality: "Naples",
-          addressRegion: "FL",
-          postalCode: "...",
-          addressCountry: "US"
-        }
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       eventSchedule: {
         "@type": "Schedule",
@@ -70,7 +65,6 @@ export const doverSoleSchema = {
         description:
           "No cover charge — Dover Sole dish available for purchase at market price during Friday dinner service."
       },
-      isAccessibleForFree: true,
       inLanguage: "en-US",
       typicalAgeRange: "18+"
     },
@@ -88,8 +82,10 @@ export const happyHourSchema = {
       "blog",
       "Exclusive Happy Hour: Joie de Vivre at Bleu Provence",
       "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
-      "happy-hour"
+      "happy-hour",
+      "event"
     ),
+    restaurantSchema,
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image",
@@ -107,6 +103,7 @@ export const happyHourSchema = {
         "Daily ritual at the bar from 5 pm to 6 pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
+      url: "https://www.bleuprovencenaples.com/blog/happy-hour",
       startDate: "2026-01-01",
       endDate: "2026-12-31",
       image: {
@@ -116,16 +113,7 @@ export const happyHourSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       location: {
-        "@type": "Place",
-        name: "Bleu Provence",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "...",
-          addressLocality: "Naples",
-          addressRegion: "FL",
-          postalCode: "...",
-          addressCountry: "US"
-        }
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       eventSchedule: {
         "@type": "Schedule",
@@ -167,7 +155,6 @@ export const happyHourSchema = {
           url: "https://www.bleuprovencenaples.com/blog/happy-hour"
         },
       ],
-      isAccessibleForFree: true,
       inLanguage: "en-US",
       typicalAgeRange: "21+"
     },
@@ -182,8 +169,10 @@ export const earlyDiningSchema = {
       "blog",
       "Discover Early Dining at Bleu Provence",
       "Join us daily from 5 to 6 pm and enjoy 20% off the entire menu at Bleu Provence, Naples' French fine dining destination.",
-      "early-dining"
+      "early-dining",
+      "event"
     ),
+    restaurantSchema,
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image",
@@ -201,6 +190,7 @@ export const earlyDiningSchema = {
         "Every day from 5 pm to 6 pm, enjoy 20% off the entire menu. A refined French dining experience at a gentler pace, before the evening rush.",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
+      url: "https://www.bleuprovencenaples.com/blog/early-dining",
       startDate: "2026-01-01",
       endDate: "2026-12-31",
       image: {
@@ -210,16 +200,7 @@ export const earlyDiningSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       location: {
-        "@type": "Place",
-        name: "Bleu Provence",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "...",
-          addressLocality: "Naples",
-          addressRegion: "FL",
-          postalCode: "...",
-          addressCountry: "US"
-        }
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       eventSchedule: {
         "@type": "Schedule",
@@ -257,9 +238,100 @@ export const earlyDiningSchema = {
           }
         }
       },
-      isAccessibleForFree: true,
       inLanguage: "en-US",
       typicalAgeRange: "18+"
     }
   ]
 };
+
+
+export const beefWellingtonEventSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    // ── BreadcrumbList ──────────────────────────────────────
+    breadcrumbSchema("beef-wellington", "Chef Gaspard's Wagyu Beef Wellington Returns | March 29, 2026"),
+
+    // ── WebPage ─────────────────────────────────────────────
+    webpageSchema(
+      "blog", 
+      "Chef Gaspard's Wagyu Beef Wellington Returns | March 29, 2026", 
+      "Experience the culinary artistry of Beef Wellington, a timeless French classic, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.", 
+      "beef-wellington",
+      "event"
+    ),
+    restaurantSchema,
+    // ── ImageObject 1 ─────────────────────────────────────────
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
+      width: 1200,
+      height: 1200,
+      caption: "Beef Wellington at Bleu Provence"
+    },
+    // ── ImageObject 2 ─────────────────────────────────────────
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
+      width: 1599,
+      height: 1199,
+      caption: "Beef Wellington at Bleu Provence"
+    },
+    // ── ImageObject 3 ─────────────────────────────────────────
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image3",
+      url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
+      width: 1599,
+      height: 899,
+      caption: "Beef Wellington at Bleu Provence"
+    },
+
+    // ── Event ───────────────────────────────────────────────
+    {
+      "@type": "FoodEvent",
+      "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#event",
+      name: "Chef Gaspard's Wagyu Beef Wellington Returns",
+      description:
+        "Experience the culinary artistry of Beef Wellington, a timeless French classic, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      url: "https://www.bleuprovencenaples.com/blog/beef-wellington",
+      image: [
+        {
+          "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#primaryimage"
+        },
+        {
+          "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image2"
+        },
+        {
+          "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image3"
+        }
+      ],
+      startDate: "2026-03-29T17:00:00-04:00",
+      endDate: "2026-03-29T22:00:00-04:00",
+      organizer: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      location: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      offers: {
+        "@type": "Offer",
+        availability: "https://schema.org/InStock",
+        validFrom: "2026-03-22",
+        validThrough: "2026-03-29",
+        url: "https://www.resy.com/cities/naples-fl/venues/bleu-provence",
+        price: 71.99,
+        priceCurrency: "USD",
+      },
+      inLanguage: "en-US",
+      typicalAgeRange: "18+"
+    }
+  ]
+}
+  

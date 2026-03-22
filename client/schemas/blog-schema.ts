@@ -94,10 +94,10 @@ export const blogSchema = {
                 name: "Bleu Provence",
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: "...",
+                  streetAddress: "1234 8th Street South",
                   addressLocality: "Naples",
                   addressRegion: "FL",
-                  postalCode: "...",
+                  postalCode: "34102",
                   addressCountry: "US"
                 }
               },
@@ -160,10 +160,10 @@ export const blogSchema = {
                 name: "Bleu Provence",
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: "...",
+                  streetAddress: "1234 8th Street South",
                   addressLocality: "Naples",
                   addressRegion: "FL",
-                  postalCode: "...",
+                  postalCode: "34102",
                   addressCountry: "US"
                 }
               },
@@ -249,10 +249,10 @@ export const blogSchema = {
                 name: "Bleu Provence",
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: "...",
+                  streetAddress: "1234 8th Street South",
                   addressLocality: "Naples",
                   addressRegion: "FL",
-                  postalCode: "...",
+                  postalCode: "34102",
                   addressCountry: "US"
                 }
               },
@@ -277,10 +277,85 @@ export const blogSchema = {
             }
           },
 
-          // ─── 4 · Blog — Base Broths ───────────────────────
+          // ─── 4 · Beef Wellington (Event) ───────────────────────
           {
             "@type": "ListItem",
             position: 4,
+            url: "https://www.bleuprovencenaples.com/blog/beef-wellington",
+            item: {
+              "@type": "FoodEvent",
+              "@id":
+                "https://www.bleuprovencenaples.com/blog/beef-wellington#event",
+              name: "Chef Gaspard's Wagyu Beef Wellington Returns",
+              description:
+                "Experience the culinary artistry of Beef Wellington, a timeless French classic, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
+              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+              eventStatus: "https://schema.org/EventScheduled",
+              url: "https://www.bleuprovencenaples.com/blog/beef-wellington",
+              image: [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#primaryimage",
+                  url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
+                  width: 1200,
+                  height: 1200,
+                  caption: "Beef Wellington at Bleu Provence"
+                },
+                // ── ImageObject 2 ─────────────────────────────────────────
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image2",
+                  url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
+                  width: 1599,
+                  height: 1199,
+                  caption: "Beef Wellington at Bleu Provence"
+                },
+                // ── ImageObject 3 ─────────────────────────────────────────
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image3",
+                  url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
+                  width: 1599,
+                  height: 899,
+                  caption: "Beef Wellington at Bleu Provence"
+                },
+              ],
+              startDate: "2026-03-29T17:00:00-04:00",
+              endDate: "2026-03-29T22:00:00-04:00",
+              organizer: {
+                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+              },
+              location: {
+                "@type": "Place",
+                name: "Bleu Provence",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "1234 8th Street South",
+                  addressLocality: "Naples",
+                  addressRegion: "FL",
+                  postalCode: "34102",
+                  addressCountry: "US"
+                }
+              },
+              offers: {
+                "@type": "Offer",
+                availability: "https://schema.org/InStock",
+                validFrom: "2026-03-22",
+                validThrough: "2026-03-29",
+                url: "https://www.resy.com/cities/naples-fl/venues/bleu-provence",
+                price: 71.99,
+                priceCurrency: "USD",
+              }
+            }
+          },
+
+          // ─── 5 · Blog — Base Broths ───────────────────────
+          {
+            "@type": "ListItem",
+            position: 5,
             url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine",
             item: {
               "@type": "BlogPosting",
@@ -306,10 +381,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 5 · Blog — Sparkling Wines ───────────────────
+          // ─── 6 · Blog — Sparkling Wines ───────────────────
           {
             "@type": "ListItem",
-            position: 5,
+            position: 6,
             url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines",
             item: {
               "@type": "BlogPosting",
@@ -335,10 +410,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 6 · Blog — French Culinary Terms ─────────────
+          // ─── 7 · Blog — French Culinary Terms ─────────────
           {
             "@type": "ListItem",
-            position: 6,
+            position: 7,
             url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence",
             item: {
               "@type": "BlogPosting",
@@ -364,10 +439,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 7 · Blog — Mediterranean Diet ────────────────
+          // ─── 8 · Blog — Mediterranean Diet ────────────────
           {
             "@type": "ListItem",
-            position: 7,
+            position: 8,
             url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet",
             item: {
               "@type": "BlogPosting",
@@ -392,10 +467,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 8 · Blog — Food & Wine Pairing ──────────────
+          // ─── 9 · Blog — Food & Wine Pairing ──────────────
           {
             "@type": "ListItem",
-            position: 8,
+            position: 9,
             url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing",
             item: {
               "@type": "BlogPosting",
