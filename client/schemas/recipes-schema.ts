@@ -187,7 +187,17 @@ export const tapenadeSchema = {
       url: "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade",
       image: "https://www.bleuprovencefinewines.com/cdn/shop/files/olive-tapenade.jpg",
       brand: {
-        "@id": "https://www.bleuprovencefinewines.com/#winestore"
+        "@id": "https://www.bleuprovencefinewines.com/#winestore",
+        "@type": "Organization",
+        name: "Bleu Provence Fine Wines",
+        url: "https://www.bleuprovencefinewines.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+          width: "565",
+          height: "291",
+          caption: "Bleu Provence Fine Wines Logo"
+        }
       },
       isRelatedTo: {
         "@id": "https://www.bleuprovencefinewines.com/recipes/artisanal-black-olive-provencal-tapenade/#recipe"
@@ -200,7 +210,9 @@ export const tapenadeSchema = {
         availability: "https://schema.org/InStock",
       },
       seller: {
-        "@id": "https://www.bleuprovencefinewines.com/#winestore"
+        "@id": "https://www.bleuprovencefinewines.com/#winestore",
+        "@type": "Organization",
+        name: "Bleu Provence Fine Wines"
       }
     },
     authorSchema,
@@ -346,7 +358,17 @@ export const quicheSchema = {
       image:
         "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg",
       brand: {
-        "@id": "https://www.bleuprovencefinewines.com/#winestore"
+        "@id": "https://www.bleuprovencefinewines.com/#winestore",
+        "@type": "Organization",
+        name: "Bleu Provence Fine Wines",
+        url: "https://www.bleuprovencefinewines.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+          width: "565",
+          height: "291",
+          caption: "Bleu Provence Fine Wines Logo"
+        }
       },
       isRelatedTo: {
         "@id":
@@ -359,7 +381,9 @@ export const quicheSchema = {
         price: 19.99,
         availability: "https://schema.org/InStock",
         seller: {
-          "@id": "https://www.bleuprovencefinewines.com/#winestore"
+          "@id": "https://www.bleuprovencefinewines.com/#winestore",
+          "@type": "Organization",
+          name: "Bleu Provence Fine Wines"
         }
       }
     },
@@ -374,7 +398,17 @@ export const quicheSchema = {
       image:
         "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg",
       brand: {
-        "@id": "https://www.bleuprovencefinewines.com/#winestore"
+        "@id": "https://www.bleuprovencefinewines.com/#winestore",
+        "@type": "Organization",
+        name: "Bleu Provence Fine Wines",
+        url: "https://www.bleuprovencefinewines.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+          width: "565",
+          height: "291",
+          caption: "Bleu Provence Fine Wines Logo"
+        }
       },
       isRelatedTo: {
         "@id":
@@ -387,7 +421,9 @@ export const quicheSchema = {
         price: 50.00,
         availability: "https://schema.org/InStock",
         seller: {
-          "@id": "https://www.bleuprovencefinewines.com/#winestore"
+          "@id": "https://www.bleuprovencefinewines.com/#winestore",
+          "@type": "Organization",
+          name: "Bleu Provence Fine Wines"
         }
       },
 
