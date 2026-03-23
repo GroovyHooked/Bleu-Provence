@@ -13,7 +13,7 @@ export const restaurantSchema = {
   "@id": "https://www.bleuprovencenaples.com/#restaurant",
   name: "Bleu Provence",
   url: "https://www.bleuprovencenaples.com",
-  telephone: "+12392618230",
+  telephone: "+12392618239",
   servesCuisine: "French",
   address: {
     "@type": "PostalAddress",
@@ -28,7 +28,7 @@ export const restaurantSchema = {
 const breadcrumbSchema = (slug: string, title: string) => {
   return {
     "@type": "BreadcrumbList",
-    "@id": `https://www.bleuprovencenaples.com/recipes/${slug}`,
+    "@id": `https://www.bleuprovencenaples.com/recipes/${slug}#breadcrumb`,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -163,15 +163,15 @@ export const tapenadeSchema = {
       ],
       nutrition: {
         "@type": "NutritionInformation",
-        servingSize: "2 tablespoons (1.06 oz)",
+        servingSize: "2 tablespoons (30.05 grams)",
         calories: "47 calories",
-        fatContent: "0.16 oz",
-        saturatedFatContent: "0.02 oz",
-        transFatContent: "0 oz",
-        carbohydrateContent: "0.05 oz",
-        fiberContent: "0.03 oz",
-        sugarContent: "0.003 oz",
-        proteinContent: "0.03 oz",
+        fatContent: "4.5 grams",
+        saturatedFatContent: "0.57 grams",
+        transFatContent: "0 grams",
+        carbohydrateContent: "1.42 grams",
+        fiberContent: "0.85 grams",
+        sugarContent: "0.09 grams",
+        proteinContent: "0.85 grams",
         sodiumContent: "324 mg"
       }
     },
@@ -224,7 +224,6 @@ export const tapenadeSchema = {
 export const quicheSchema = {
   "@context": "https://schema.org",
   "@graph": [
-
     // ───────────────────────────────────────────
     // 1. Recipe
     // ───────────────────────────────────────────
@@ -246,16 +245,16 @@ export const quicheSchema = {
           url: "https://www.bleuprovencenaples.com/images/blog/quiche.webp",
           width: 1440,
           height: 960,
-          caption: "Lysielle's Classic Quiche Lorraine"
-        }
+          caption: "Lysielle's Classic Quiche Lorraine",
+        },
       ],
 
       // ── Author by reference @id ──
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot"
+        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#organization",
       },
 
       // ── Temps & portions ──
@@ -267,7 +266,8 @@ export const quicheSchema = {
       // ── Classification ──
       recipeCategory: "Main Course",
       recipeCuisine: "French",
-      keywords: "Quiche Lorraine, French quiche recipe, Comté cheese quiche, pâte brisée, Provençal home cooking",
+      keywords:
+        "Quiche Lorraine, French quiche recipe, Comté cheese quiche, pâte brisée, Provençal home cooking",
 
       // ── Ingredients ──
       recipeIngredient: [
@@ -279,7 +279,7 @@ export const quicheSchema = {
         "6 large eggs",
         "2 cups heavy cream",
         "¼ lb Comté or other Alpine cheese, freshly grated",
-        "Salt and pepper to taste"
+        "Salt and pepper to taste",
       ],
 
       // ── Instructions ──
@@ -291,19 +291,19 @@ export const quicheSchema = {
             {
               "@type": "HowToStep",
               name: "Make the dough",
-              text: "Combine flour and salt. Crumble butter into flour. Add egg and mix until combined. Shape into a ball, wrap in plastic, and refrigerate for 30 minutes."
+              text: "Combine flour and salt. Crumble butter into flour. Add egg and mix until combined. Shape into a ball, wrap in plastic, and refrigerate for 30 minutes.",
             },
             {
               "@type": "HowToStep",
               name: "Roll and line the dish",
-              text: "Roll dough to ⅛ inch thick on a floured surface. Line a buttered tart dish and refrigerate for 30 minutes. Preheat oven to 350°F (180°C)."
+              text: "Roll dough to ⅛ inch thick on a floured surface. Line a buttered tart dish and refrigerate for 30 minutes. Preheat oven to 350°F (180°C).",
             },
             {
               "@type": "HowToStep",
               name: "Prebake the crust",
-              text: "Blind-bake the crust for 20 minutes using pie weights or dried beans, then cool for 10 minutes."
-            }
-          ]
+              text: "Blind-bake the crust for 20 minutes using pie weights or dried beans, then cool for 10 minutes.",
+            },
+          ],
         },
         {
           "@type": "HowToSection",
@@ -312,36 +312,36 @@ export const quicheSchema = {
             {
               "@type": "HowToStep",
               name: "Cook the bacon",
-              text: "Cook the bacon cubes over medium heat until golden brown, then drain on paper towels."
+              text: "Cook the bacon cubes over medium heat until golden brown, then drain on paper towels.",
             },
             {
               "@type": "HowToStep",
               name: "Make the custard",
-              text: "Whisk 6 eggs and heavy cream together until smooth. Season with salt and pepper."
+              text: "Whisk 6 eggs and heavy cream together until smooth. Season with salt and pepper.",
             },
             {
               "@type": "HowToStep",
               name: "Assemble and bake",
-              text: "Spread bacon and grated Comté evenly on the prebaked crust. Pour the egg-cream mixture over. Bake at 350°F (180°C) for 45–50 minutes until golden and set."
-            }
-          ]
-        }
+              text: "Spread bacon and grated Comté evenly on the prebaked crust. Pour the egg-cream mixture over. Bake at 350°F (180°C) for 45–50 minutes until golden and set.",
+            },
+          ],
+        },
       ],
 
       // ── Nutrition Facts
       nutrition: {
         "@type": "NutritionInformation",
-        servingSize: "1 slice (5.5 oz)",
+        servingSize: "1 slice (155.93 grams)",
         calories: "647 calories",
-        fatContent: "1.95 oz",
-        saturatedFatContent: "1.09 oz",
-        transFatContent: "0 oz",
-        carbohydrateContent: "0.68 oz",
-        fiberContent: "0.02 oz",
-        sugarContent: "0.07 oz",
-        proteinContent: "0.66 oz",
-        sodiumContent: "564 mg"
-      }
+        fatContent: "55.28 grams",
+        saturatedFatContent: "30.90 grams",
+        transFatContent: "0 grams",
+        carbohydrateContent: "19.28 grams",
+        fiberContent: "0.57 grams",
+        sugarContent: "1.98 grams",
+        proteinContent: "18.71 grams",
+        sodiumContent: "564 mg",
+      },
     },
 
     // ───────────────────────────────────────────
@@ -367,12 +367,12 @@ export const quicheSchema = {
           url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
           width: "565",
           height: "291",
-          caption: "Bleu Provence Fine Wines Logo"
-        }
+          caption: "Bleu Provence Fine Wines Logo",
+        },
       },
       isRelatedTo: {
         "@id":
-          "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe"
+          "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe",
       },
       offers: {
         "@type": "Offer",
@@ -383,9 +383,9 @@ export const quicheSchema = {
         seller: {
           "@id": "https://www.bleuprovencefinewines.com/#winestore",
           "@type": "Organization",
-          name: "Bleu Provence Fine Wines"
-        }
-      }
+          name: "Bleu Provence Fine Wines",
+        },
+      },
     },
     {
       "@type": "Product",
@@ -407,60 +407,65 @@ export const quicheSchema = {
           url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
           width: "565",
           height: "291",
-          caption: "Bleu Provence Fine Wines Logo"
-        }
+          caption: "Bleu Provence Fine Wines Logo",
+        },
       },
       isRelatedTo: {
         "@id":
-          "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe"
+          "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe",
       },
       offers: {
         "@type": "Offer",
         url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole",
         priceCurrency: "USD",
-        price: 50.00,
+        price: 50.0,
         availability: "https://schema.org/InStock",
         seller: {
           "@id": "https://www.bleuprovencefinewines.com/#winestore",
           "@type": "Organization",
-          name: "Bleu Provence Fine Wines"
-        }
+          name: "Bleu Provence Fine Wines",
+        },
       },
 
       // ── Nutrition Facts
       nutrition: {
         "@type": "NutritionInformation",
-        servingSize: "2 tablespoons (1.06 oz)",
+        servingSize: "2 tablespoons (30.05 grams)",
         calories: "47 calories",
-        fatContent: "0.16 oz",
-        saturatedFatContent: "0.02 oz",
-        transFatContent: "0 oz",
-        carbohydrateContent: "0.05 oz",
-        fiberContent: "0.03 oz",
-        sugarContent: "0.003 oz",
-        proteinContent: "0.03 oz",
-        sodiumContent: "324 mg"
-      }
+        fatContent: "4.54 grams",
+        saturatedFatContent: "0.57 grams",
+        transFatContent: "0 grams",
+        carbohydrateContent: "1.42 grams",
+        fiberContent: "0.85 grams",
+        sugarContent: "0.09 grams",
+        proteinContent: "0.85 grams",
+        sodiumContent: "324 mg",
+      },
     },
     authorSchema,
     restaurantSchema,
-    breadcrumbSchema("lysielle-classic-quiche-lorraine", "Lysielle’s Classic Quiche Lorraine")
-  ]
+    breadcrumbSchema(
+      "lysielle-classic-quiche-lorraine",
+      "Lysielle’s Classic Quiche Lorraine",
+    ),
+  ],
 };
 
 export const ratatouilleSchema = {
   "@context": "https://schema.org",
   "@graph": [
-
     // ───────────────────────────────────────────
     // 1. Recipe
     // ───────────────────────────────────────────
     {
       "@type": "Recipe",
-      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille/#recipe",
-      mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
+      "@id":
+        "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille/#recipe",
+      mainEntityOfPage:
+        "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
       name: "Lysielle’s Provençal Ratatouille",
-      description: "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
+      description:
+        "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
       datePublished: "2026-03-08",
       inLanguage: "en-US",
 
@@ -468,15 +473,15 @@ export const ratatouilleSchema = {
         "@type": "ImageObject",
         url: "https://www.bleuprovencenaples.com/images/blog/ratatouille.webp",
         width: 640,
-        height: 336
+        height: 336,
       },
 
       // ── Author by reference @id ──
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot"
+        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
 
       // ── Temps & portions ──
@@ -488,7 +493,8 @@ export const ratatouilleSchema = {
       // ── Classification ──
       recipeCategory: "Side Dish",
       recipeCuisine: "French",
-      keywords: "Provençal ratatouille recipe, traditional French ratatouille, Lysielle ratatouille Bleu Provence, eggplant zucchini tomatoes peppers, ripe tomatoes farm fresh, olive oil thyme bay leaf garlic, slow cooked ratatouille vegetables separately, authentic Provençal technique, summer vegetable stew, Florida farm ratatouille Corkscrew Swamp, Bleu Provence Naples recipe, Mediterranean Provençal cuisine, easy homemade ratatouille serves 4, chilled ratatouille appetizer side dish, ratatouille with herbes de Provence",
+      keywords:
+        "Provençal ratatouille recipe, traditional French ratatouille, Lysielle ratatouille Bleu Provence, eggplant zucchini tomatoes peppers, ripe tomatoes farm fresh, olive oil thyme bay leaf garlic, slow cooked ratatouille vegetables separately, authentic Provençal technique, summer vegetable stew, Florida farm ratatouille Corkscrew Swamp, Bleu Provence Naples recipe, Mediterranean Provençal cuisine, easy homemade ratatouille serves 4, chilled ratatouille appetizer side dish, ratatouille with herbes de Provence",
 
       // ── Ingredients ──
       recipeIngredient: [
@@ -503,7 +509,7 @@ export const ratatouilleSchema = {
         "2 sprigs of fresh thyme",
         "1 bay leaf",
         "Sea salt and freshly ground black pepper",
-        "Olive oil (as needed)"
+        "Olive oil (as needed)",
       ],
 
       // ── Instructions ──
@@ -511,43 +517,46 @@ export const ratatouilleSchema = {
         {
           "@type": "HowToStep",
           name: "Prepare the vegetables",
-          text: "Blanch, peel, and chop the tomatoes. Finely chop the onion, and dice the zucchini, peppers, and eggplant into 1 cm cubes."
+          text: "Blanch, peel, and chop the tomatoes. Finely chop the onion, and dice the zucchini, peppers, and eggplant into 1 cm cubes.",
         },
         {
           "@type": "HowToStep",
           name: "Cook onions and tomatoes",
-          text: "Sauté the onion in olive oil until golden, then add the tomatoes and cook a few minutes. Transfer to a cocotte."
+          text: "Sauté the onion in olive oil until golden, then add the tomatoes and cook a few minutes. Transfer to a cocotte.",
         },
         {
           "@type": "HowToStep",
           name: "Cook remaining vegetables",
-          text: "Separately sauté the peppers, then the zucchini, and then the eggplant. Add each to the cocotte."
+          text: "Separately sauté the peppers, then the zucchini, and then the eggplant. Add each to the cocotte.",
         },
         {
           "@type": "HowToStep",
           name: "Simmer together",
-          text: "Season with salt, pepper, thyme, bay leaf, and crushed garlic. Simmer gently over low heat for 30 to 40 minutes."
-        }
+          text: "Season with salt, pepper, thyme, bay leaf, and crushed garlic. Simmer gently over low heat for 30 to 40 minutes.",
+        },
       ],
-      
+
       // ── Nutrition Facts
       nutrition: {
         "@type": "NutritionInformation",
-        servingSize: "1 serving (13.6 oz)",
+        servingSize: "1 serving (385 grams)",
         calories: "197 calories",
-        fatContent: "0.39 oz",
-        saturatedFatContent: "0.06 oz",
-        transFatContent: "0 oz",
-        carbohydrateContent: "0.83 oz",
-        fiberContent: "0.27 oz",
-        sugarContent: "0.51 oz",
-        proteinContent: "0.17 oz",
+        fatContent: "11.06 grams",
+        saturatedFatContent: "1.70 grams",
+        transFatContent: "0 grams",
+        carbohydrateContent: "23.53 grams",
+        fiberContent: "7.65 grams",
+        sugarContent: "14.46 grams",
+        proteinContent: "4.82 grams",
         sodiumContent: "23 mg",
-        cholesterolContent: "0 mg"
-      }
+        cholesterolContent: "0 mg",
+      },
     },
     authorSchema,
     restaurantSchema,
-    breadcrumbSchema("lysielle-provencal-ratatouille", "Lysielle’s Provençal Ratatouille")
-  ]
+    breadcrumbSchema(
+      "lysielle-provencal-ratatouille",
+      "Lysielle’s Provençal Ratatouille",
+    ),
+  ],
 };

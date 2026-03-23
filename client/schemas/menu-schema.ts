@@ -24,7 +24,7 @@ export function generateMenuSchema(menuData: any) {
 
         // ── Link to the restaurant by reference ──
         isPartOf: {
-          "@id": "https://www.bleuprovencenaples.com/#organization"
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
         },
 
         // ── Sections ──

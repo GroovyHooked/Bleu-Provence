@@ -1,10 +1,8 @@
-import { homeSchema } from "./business-schema";
-
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
     // ══════════════════════════════════════════════
-    //  1. RESTAURANT (light reference via @id)
+    //  1. RESTAURANT
     // ══════════════════════════════════════════════
 
     {
@@ -12,11 +10,45 @@ export const giftCardSchema = {
       "@id": "https://www.bleuprovencenaples.com/#restaurant",
       name: "Bleu Provence",
       url: "https://www.bleuprovencenaples.com",
-      telephone: homeSchema["@graph"][2].telephone,
-      priceRange: homeSchema["@graph"][2].priceRange,
-      address: homeSchema["@graph"][2].address,
-      servesCuisine: homeSchema["@graph"][2].servesCuisine,
-      image: homeSchema["@graph"][1].image
+      telephone: "+12392618239",
+      priceRange: "$$$",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1234 8th Street South",
+        addressLocality: "Naples",
+        addressRegion: "FL",
+        postalCode: "34102",
+        addressCountry: "US"
+      },
+      servesCuisine: [
+        "French",
+        "Provençal",
+        "Mediterranean",
+        "French Bistro"
+      ],
+      image:[ 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
+          width: 1600,
+          height: 900,
+          caption: "Wine Cellar at Bleu Provence"
+        }, 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
+          width: 1600,
+          height: 1200,
+          caption: "Wine Cellar at Bleu Provence"
+        }, 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
+          width: 1200,
+          height: 1200,
+          caption: "Wine Cellar at Bleu Provence"
+        }
+      ]  
     },
 
     // ══════════════════════════════════════════════
