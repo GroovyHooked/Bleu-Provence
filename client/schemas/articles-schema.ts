@@ -85,8 +85,9 @@ export const chefArticleSchema = {
         "Chef Gaspard Toulouppe shares the art of crafting essential broths — chicken, veal, fish/shellfish, and vegetable — a meditation on time, tradition, and the invisible foundations of Provençal cuisine.",
       url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine",
       inLanguage: "en-US",
-      datePublished: "2026-03-08",
-      dateModified: "2026-03-08",
+      datePublished: "2026-03-08T00:00:00-05:00",
+      dateModified: "2026-03-08T00:00:00-05:00",
+      timezone: "America/New_York",
       wordCount: 787,
       articleSection: "Cooking Techniques",
 
