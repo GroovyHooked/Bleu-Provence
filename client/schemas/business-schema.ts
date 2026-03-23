@@ -155,7 +155,7 @@ export const homeSchema = {
     // ───────────────────────────────────────────────
 
     {
-      "@type": ["Restaurant"],
+      "@type": "Restaurant",
       "@id": "https://www.bleuprovencenaples.com/#restaurant",
 
       name: "Bleu Provence",
@@ -384,6 +384,14 @@ export const homeSchema = {
         postalCode: "34102",
         addressCountry: "US"
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 26.132531228988928,
+        longitude: -81.7952474573374
+      },
+
+      hasMap: "https://g.page/bleuprovencefinewines",
+
       potentialAction: {
         "@type": "OrderAction",
         target: {

@@ -24,7 +24,7 @@ export const spacesSchema = {
 
       // ── Reference to the restaurant ──
       containedInPlace: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
 
       // ── Common equipment ──
@@ -223,6 +223,30 @@ export const spacesSchema = {
           item: "https://www.bleuprovencenaples.com/spaces"
         }
       ]
+    },
+
+    // ───────────────────────────────────────────
+    // 6. Webpage
+    // ───────────────────────────────────────────
+    {
+      "@type": "WebPage",
+      "@id": "https://www.bleuprovencenaples.com/spaces#webpage",
+      url: "https://www.bleuprovencenaples.com/spaces",
+      name: "Private Event Spaces at Bleu Provence | Naples, FL",
+      description: "Discover Bleu Provence's elegant private event spaces in Naples, FL — perfect for weddings, corporate events, receptions, and special celebrations.",
+      inLanguage: "en-US",
+      isPartOf: {
+        "@id": "https://www.bleuprovencenaples.com/#website"
+      },
+      about: {
+        "@id": "https://www.bleuprovencenaples.com/spaces#venue"
+      },
+      mainEntity: {
+        "@id": "https://www.bleuprovencenaples.com/spaces#venue"
+      },
+      breadcrumb: {
+        "@id": "https://www.bleuprovencenaples.com/spaces#breadcrumb"
+      }
     }
   ]
 };

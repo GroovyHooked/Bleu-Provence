@@ -38,7 +38,7 @@ export const blogSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog#breadcrumb"
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
       // ── ItemList (les vignettes) ──────────────────────────
@@ -46,7 +46,7 @@ export const blogSchema = {
         "@type": "ItemList",
         "@id": "https://www.bleuprovencenaples.com/blog#item-list",
         name: "News, Events & Articles from Bleu Provence",
-        numberOfItems: 8,
+        numberOfItems: 9,
         itemListOrder: "https://schema.org/ItemListUnordered",
         itemListElement: [
           // ─── 1 · Dover Sole (Event) ───────────────────────
@@ -390,7 +390,7 @@ export const blogSchema = {
                 name: "Chef Gaspard"
               },
               publisher: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#organization"
               },
               image: {
                 "@type": "ImageObject",
@@ -420,7 +420,7 @@ export const blogSchema = {
                 url: "https://www.bleuprovencenaples.com"
               },
               publisher: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#organization"
               },
               image: {
                 "@type": "ImageObject",
@@ -450,7 +450,7 @@ export const blogSchema = {
                 url: "https://www.bleuprovencenaples.com"
               },
               publisher: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#organization"
               },
               image: {
                 "@type": "ImageObject",
@@ -479,7 +479,7 @@ export const blogSchema = {
                 url: "https://www.bleuprovencenaples.com"
               },
               publisher: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#organization"
               },
               image: {
                 "@type": "ImageObject",
@@ -508,7 +508,7 @@ export const blogSchema = {
                 name: "Clément Cariot"
               },
               publisher: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#organization"
               },
               image: {
                 "@type": "ImageObject",

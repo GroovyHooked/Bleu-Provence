@@ -17,7 +17,7 @@ export const restaurantSchema = {
   servesCuisine: "French",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "1234 8th St South",
+    streetAddress: "1234 8th Street South",
     addressLocality: "Naples",
     addressRegion: "FL",
     postalCode: "34102",
@@ -217,7 +217,7 @@ export const tapenadeSchema = {
     },
     authorSchema,
     restaurantSchema,
-    breadcrumbSchema("recipes/artisanal-black-olive-provencal-tapenade", "Artisanal Black Olive Provençal Tapenade")
+    breadcrumbSchema("artisanal-black-olive-provencal-tapenade", "Artisanal Black Olive Provençal Tapenade")
   ]
 };
 
@@ -426,21 +426,6 @@ export const quicheSchema = {
           name: "Bleu Provence Fine Wines",
         },
       },
-
-      // ── Nutrition Facts
-      nutrition: {
-        "@type": "NutritionInformation",
-        servingSize: "2 tablespoons (30.05 grams)",
-        calories: "47 calories",
-        fatContent: "4.54 grams",
-        saturatedFatContent: "0.57 grams",
-        transFatContent: "0 grams",
-        carbohydrateContent: "1.42 grams",
-        fiberContent: "0.85 grams",
-        sugarContent: "0.09 grams",
-        proteinContent: "0.85 grams",
-        sodiumContent: "324 mg",
-      },
     },
     authorSchema,
     restaurantSchema,
@@ -481,7 +466,7 @@ export const ratatouilleSchema = {
         "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#organization",
       },
 
       // ── Temps & portions ──

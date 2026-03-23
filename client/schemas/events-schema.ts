@@ -51,7 +51,7 @@ export const doverSoleSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#organization",
       },
       datePublished: "2026-03-08",
       inLanguage: "en-US",
@@ -167,7 +167,7 @@ export const happyHourSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#organization",
       },
       datePublished: "2025-11-01",
       inLanguage: "en-US",
@@ -300,7 +300,7 @@ export const earlyDiningSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#organization",
       },
       datePublished: "2026-01-01",
       inLanguage: "en-US",
@@ -454,7 +454,7 @@ export const beefWellingtonEventSchema = {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
       datePublished: "2026-03-22",
       inLanguage: "en-US",

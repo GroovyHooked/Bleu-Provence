@@ -60,7 +60,7 @@ export const recipesSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Restaurant",
-      "@id": "https://www.bleuprovencenaples.com/#organization",
+      "@id": "https://www.bleuprovencenaples.com/#restaurant",
       name: "Bleu Provence",
       url: "https://www.bleuprovencenaples.com"
     },

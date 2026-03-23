@@ -94,6 +94,29 @@ export function generateMenuSchema(menuData: any) {
             item: "https://www.bleuprovencenaples.com/menu"
           }
         ]
+      },
+      // ───────────────────────────────────────────
+      // 3. Webpage
+      // ───────────────────────────────────────────
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bleuprovencenaples.com/menu#webpage",
+        name: "Bleu Provence Menu",
+        url: "https://www.bleuprovencenaples.com/menu",
+        description: "Bleu Provence dinner menu featuring refined Provençal cuisine, farm-to-table dishes, and seasonal specialties.",
+        inLanguage: "en-US",
+        isPartOf: {
+          "@id": "https://www.bleuprovencenaples.com/#website"
+        },
+        about: {
+          "@id": "https://www.bleuprovencenaples.com/menu#menu"
+        },
+        mainEntity: {
+          "@id": "https://www.bleuprovencenaples.com/menu#menu"
+        },
+        breadcrumb: {
+          "@id": "https://www.bleuprovencenaples.com/menu#breadcrumb"
+        }
       }
     ]
   };

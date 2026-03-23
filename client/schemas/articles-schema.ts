@@ -93,7 +93,7 @@ export const chefArticleSchema = {
 
       author: {
         "@type": "Person",
-        "@id": "https://www.bleuprovencenaples.com/#chef-gaspard",
+        "@id": "https://www.bleuprovencenaples.com/#gaspard-toulouppe",
         name: "Gaspard Toulouppe",
         jobTitle: "Executive Chef",
         worksFor: {
@@ -504,7 +504,7 @@ export const winePairingSchema = {
       url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing",
       inLanguage: "en-US",
       datePublished: "2025-11-27T00:00:00-05:00",
-      dateModified: "2026-11-27T00:00:00-05:00",
+      dateModified: "2025-11-27T00:00:00-05:00",
       wordCount: 336,
       articleSection: "Wine & Sommelier Insights",
 
