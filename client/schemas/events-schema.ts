@@ -34,8 +34,8 @@ export const doverSoleSchema = {
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       url: "https://www.bleuprovencenaples.com/blog/dover-sole",
-      startDate: "2026-01-01",
-      endDate: "2026-04-15",
+      startDate: "2026-01-01T17:00:00-05:00",
+      endDate: "2026-04-15T22:00:00-04:00",
       image: {
         "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image"
       },
@@ -49,10 +49,10 @@ export const doverSoleSchema = {
         "@type": "Schedule",
         repeatFrequency: "P1W",
         byDay: "https://schema.org/Friday",
-        startTime: "17:00:00",
-        endTime: "22:00:00",
         startDate: "2026-01-01",
+        startTime: "17:00:00",
         endDate: "2026-04-15",
+        endTime: "22:00:00",
         scheduleTimezone: "America/New_York"
       },
       offers: {
@@ -104,8 +104,8 @@ export const happyHourSchema = {
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       url: "https://www.bleuprovencenaples.com/blog/happy-hour",
-      startDate: "2026-01-01",
-      endDate: "2026-12-31",
+      startDate: "2026-01-01T17:00:00-05:00",
+      endDate: "2026-12-31T18:00:00-05:00",
       image: {
         "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image"
       },
@@ -191,8 +191,8 @@ export const earlyDiningSchema = {
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       url: "https://www.bleuprovencenaples.com/blog/early-dining",
-      startDate: "2026-01-01",
-      endDate: "2026-12-31",
+      startDate: "2026-01-01T17:00:00-05:00",
+      endDate: "2026-12-31T18:00:00-05:00",
       image: {
         "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image"
       },
@@ -312,8 +312,8 @@ export const beefWellingtonEventSchema = {
           "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image3"
         }
       ],
-      startDate: "2026-03-29T17:00:00-04:00",
-      endDate: "2026-03-29T22:00:00-04:00",
+      startDate: "2026-03-29T17:00:00-05:00",
+      endDate: "2026-03-29T22:00:00-05:00",
       organizer: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },

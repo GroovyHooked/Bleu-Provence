@@ -323,8 +323,8 @@ export const blogSchema = {
                   caption: "Beef Wellington at Bleu Provence"
                 },
               ],
-              startDate: "2026-03-29T17:00:00-04:00",
-              endDate: "2026-03-29T22:00:00-04:00",
+              startDate: "2026-03-29T17:00:00-05:00",
+              endDate: "2026-03-29T22:00:00-05:00",
               organizer: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
               },
@@ -364,7 +364,7 @@ export const blogSchema = {
               headline:
                 "The Three Pillars of Our Cuisine: Our Base Broths",
               url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine",
-              datePublished: "2026-03-08T12:00:00",
+              datePublished: "2026-03-08T12:00:00-05:00",
               author: {
                 "@type": "Person",
                 name: "Chef Gaspard"
@@ -393,7 +393,7 @@ export const blogSchema = {
               headline:
                 "Experience the Sensation of Unique Sparkling Wines",
               url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines",
-              datePublished: "2025-12-31T12:00:00",
+              datePublished: "2025-12-31T12:00:00-05:00",
               author: {
                 "@type": "Organization",
                 name: "Bleu Provence Team"
@@ -422,7 +422,7 @@ export const blogSchema = {
               headline:
                 "Discover the Poetry of the Menu: French Terms at Bleu Provence",
               url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence",
-              datePublished: "2025-11-29T12:00:00",
+              datePublished: "2025-11-29T12:00:00-05:00",
               author: {
                 "@type": "Organization",
                 name: "Bleu Provence Team"
@@ -450,7 +450,7 @@ export const blogSchema = {
                 "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#article",
               headline: "The Secrets of the Mediterranean Diet",
               url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet",
-              datePublished: "2025-11-28T12:00:00",
+              datePublished: "2025-11-28T12:00:00-05:00",
               author: {
                 "@type": "Organization",
                 name: "Bleu Provence Team"
@@ -479,7 +479,7 @@ export const blogSchema = {
               headline:
                 "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
               url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing",
-              datePublished: "2025-11-27T12:00:00",
+              datePublished: "2025-11-27T12:00:00-05:00",
               author: {
                 "@type": "Person",
                 name: "Clément Cariot"
