@@ -88,7 +88,6 @@ export const chefArticleSchema = {
       inLanguage: "en-US",
       datePublished: "2026-03-08T00:00:00-05:00",
       dateModified: "2026-03-08T00:00:00-05:00",
-      timezone: "America/New_York",
       wordCount: 787,
       articleSection: "Cooking Techniques",
 

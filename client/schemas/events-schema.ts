@@ -312,8 +312,8 @@ export const beefWellingtonEventSchema = {
           "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image3"
         }
       ],
-      startDate: "2026-03-29T17:00:00-05:00",
-      endDate: "2026-03-29T22:00:00-05:00",
+      startDate: "2026-03-29T17:00:00-04:00",
+      endDate: "2026-03-29T22:00:00-04:00",
       organizer: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
