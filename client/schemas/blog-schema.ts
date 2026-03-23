@@ -68,8 +68,8 @@ export const blogSchema = {
                 width: 640,
                 height: 441
               },
-              startDate: "2026-01-01T17:00:00",
-              endDate: "2026-04-15T22:00:00",
+              startDate: "2026-01-01T17:00:00-05:00",
+              endDate: "2026-04-15T22:00:00-05:00",
               eventSchedule: {
                 "@type": "Schedule",
                 byDay: "https://schema.org/Friday",
@@ -83,7 +83,9 @@ export const blogSchema = {
               eventAttendanceMode:
                 "https://schema.org/OfflineEventAttendanceMode",
               organizer: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#restaurant",
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
               },
               performer: {
                 "@type": "Person",
@@ -130,8 +132,8 @@ export const blogSchema = {
                 width: 800,
                 height: 533
               },
-              startDate: "2025-11-01T17:00:00",
-              endDate: "2026-12-31T18:00:00",
+              startDate: "2025-11-01T17:00:00-04:00",
+              endDate: "2026-12-31T18:00:00-05:00",
               eventSchedule: {
                 "@type": "Schedule",
                 byDay: [
@@ -153,7 +155,9 @@ export const blogSchema = {
               eventAttendanceMode:
                 "https://schema.org/OfflineEventAttendanceMode",
               organizer: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#restaurant",
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",
@@ -171,6 +175,9 @@ export const blogSchema = {
                 {
                   "@type": "Offer",
                   name: "Glass of Wine",
+                  url: "https://www.bleuprovencenaples.com/blog/happy-hour",
+                  validFrom: "2025-11-01T17:00:00-04:00",
+                  validThrough: "2026-12-31T18:00:00-05:00",
                   price: "10.00",
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock"
@@ -178,6 +185,9 @@ export const blogSchema = {
                 {
                   "@type": "Offer",
                   name: "Signature Cocktails",
+                  url: "https://www.bleuprovencenaples.com/blog/happy-hour",
+                  validFrom: "2025-11-01T17:00:00-04:00",
+                  validThrough: "2026-12-31T18:00:00-05:00",
                   price: "12.00",
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock"
@@ -185,6 +195,9 @@ export const blogSchema = {
                 {
                   "@type": "Offer",
                   name: "Parmesan Pomme Frites",
+                  url: "https://www.bleuprovencenaples.com/blog/happy-hour",
+                  validFrom: "2025-11-01T17:00:00-04:00",
+                  validThrough: "2026-12-31T18:00:00-05:00",
                   price: "8.00",
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock"
@@ -192,6 +205,9 @@ export const blogSchema = {
                 {
                   "@type": "Offer",
                   name: "Escargots",
+                  url: "https://www.bleuprovencenaples.com/blog/happy-hour",
+                  validFrom: "2025-11-01T17:00:00-04:00",
+                  validThrough: "2026-12-31T18:00:00-05:00",
                   price: "13.00",
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock"
@@ -219,8 +235,8 @@ export const blogSchema = {
                 width: 648,
                 height: 356
               },
-              startDate: "2025-11-01T17:00:00",
-              endDate: "2026-12-31T17:30:00",
+              startDate: "2025-11-01T17:00:00-04:00",
+              endDate: "2026-12-31T17:30:00-05:00",
               eventSchedule: {
                 "@type": "Schedule",
                 byDay: [
@@ -242,7 +258,9 @@ export const blogSchema = {
               eventAttendanceMode:
                 "https://schema.org/OfflineEventAttendanceMode",
               organizer: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#restaurant",
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",
@@ -326,7 +344,9 @@ export const blogSchema = {
               startDate: "2026-03-29T17:00:00-05:00",
               endDate: "2026-03-29T22:00:00-05:00",
               organizer: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@id": "https://www.bleuprovencenaples.com/#restaurant",
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",
@@ -396,7 +416,8 @@ export const blogSchema = {
               datePublished: "2025-12-31T12:00:00-05:00",
               author: {
                 "@type": "Organization",
-                name: "Bleu Provence Team"
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
               },
               publisher: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -425,7 +446,8 @@ export const blogSchema = {
               datePublished: "2025-11-29T12:00:00-05:00",
               author: {
                 "@type": "Organization",
-                name: "Bleu Provence Team"
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
               },
               publisher: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -453,7 +475,8 @@ export const blogSchema = {
               datePublished: "2025-11-28T12:00:00-05:00",
               author: {
                 "@type": "Organization",
-                name: "Bleu Provence Team"
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
               },
               publisher: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
