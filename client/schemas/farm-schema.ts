@@ -91,12 +91,7 @@ export const farmSchema = {
       "@type": "Restaurant",
       "@id": "https://www.bleuprovencenaples.com/#restaurant",
       name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com",
-
-      // ── Link back: the restaurant sources from the farm ──
-      supplier: {
-        "@id": "https://www.bleuprovencenaples.com/farm#farm"
-      }
+      url: "https://www.bleuprovencenaples.com"
     },
 
     // ══════════════════════════════════════════════
