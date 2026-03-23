@@ -129,6 +129,13 @@ export const homeSchema = {
         "@id": "https://www.bleuprovencefinewines.com/#winestore",
         name: "Bleu Provence Fine Wines",
         url: "https://www.bleuprovencefinewines.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+          width: "565",
+          height: "291",
+          caption: "Bleu Provence Fine Wines Logo"
+        },
         telephone: "+12392618239",
         image:[ 
           {
@@ -164,7 +171,12 @@ export const homeSchema = {
           addressRegion: "FL",
           postalCode: "34102",
           addressCountry: "US"
-        }
+        },
+        sameAs: [
+          "https://www.facebook.com/bleuprovencenaples",
+          "https://www.instagram.com/bleuprovencefinewines/",
+          "https://x.com/bleuprovenceus"
+        ]
       },
 
       sameAs: [
