@@ -187,7 +187,7 @@ export const homeSchema = {
         longitude: -81.7951
       },
 
-      hasMap: "https://g.page/bleuprovencenaples",
+      hasMap: "https://maps.google.com/?cid=12036804541527489034",
 
       openingHoursSpecification: [
         {
@@ -390,7 +390,7 @@ export const homeSchema = {
         longitude: -81.7952474573374
       },
 
-      hasMap: "https://g.page/bleuprovencefinewines",
+      hasMap: "https://www.google.com/maps?cid=17333793078568203422",
 
       potentialAction: {
         "@type": "OrderAction",
