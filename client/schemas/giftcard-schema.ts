@@ -29,6 +29,7 @@ export const giftCardSchema = {
       image:[ 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9#wine-room-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
           width: 1600,
           height: 900,
@@ -36,6 +37,7 @@ export const giftCardSchema = {
         }, 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3#wine-room-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
           width: 1600,
           height: 1200,
@@ -43,6 +45,7 @@ export const giftCardSchema = {
         }, 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1#wine-room-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
           width: 1200,
           height: 1200,
@@ -65,6 +68,7 @@ export const giftCardSchema = {
       image: [
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9#gift-card-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
           width: 1900,
           height: 1069,
@@ -72,6 +76,7 @@ export const giftCardSchema = {
         },
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3#gift-card-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
           width: 1900,
           height: 1425,
@@ -79,6 +84,7 @@ export const giftCardSchema = {
         },
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1#gift-card-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
           width: 1200,
           height: 1200,

@@ -107,6 +107,7 @@ export const spacesSchema = {
           image: [ 
             {
               "@type": "ImageObject",
+              "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9#wine-room-16x9",
               url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
               width: 1600,
               height: 900,
@@ -114,6 +115,7 @@ export const spacesSchema = {
             }, 
             {
               "@type": "ImageObject",
+              "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3#wine-room-4x3",
               url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
               width: 1600,
               height: 1200,
@@ -121,6 +123,7 @@ export const spacesSchema = {
             }, 
             {
               "@type": "ImageObject",
+              "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1#wine-room-1x1",
               url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
               width: 1200,
               height: 1200,

@@ -35,6 +35,7 @@ export const homeSchema = {
         "@type": "ImageObject",
         "@id": "https://www.bleuprovencenaples.com/#logo",
         url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
         width: 748,
         height: 321,
         caption: "Bleu Provence logo"
@@ -42,22 +43,25 @@ export const homeSchema = {
 
       image: [{
         "@type": "ImageObject",
-        "@id": "https://www.bleuprovencenaples.com/#hero-image-16x9",
+        "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9",
         url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9.webp",
         width: 1920,
         height: 1080,
         caption: "Provencal fish soup"
       }, {
         "@type": "ImageObject",
-        "@id": "https://www.bleuprovencenaples.com/#hero-image-4x3",
+        "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3",
         url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3.webp",
         width: 1706,
         height: 1280,
         caption: "Provencal fish soup"
       }, {
         "@type": "ImageObject",
-        "@id": "https://www.bleuprovencenaples.com/#hero-image-1x1",
+        "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1",
         url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1.webp",
         width: 1280,
         height: 1280,
         caption: "Provencal fish soup"
@@ -74,8 +78,8 @@ export const homeSchema = {
 
       areaServed: {
         "@type": "City",
-        name: "Naples",
-        "@id": "https://en.wikipedia.org/wiki/Naples,_Florida"
+        "@id": "https://en.wikipedia.org/wiki/Naples,_Florida",
+        name: "Naples"
       },
 
       founder: [
@@ -165,9 +169,9 @@ export const homeSchema = {
         "@id": "https://www.bleuprovencenaples.com/#logo"
       },
       image: [
-        { "@id": "https://www.bleuprovencenaples.com/#hero-image-16x9" },
-        { "@id": "https://www.bleuprovencenaples.com/#hero-image-4x3" },
-        { "@id": "https://www.bleuprovencenaples.com/#hero-image-1x1" }
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1" }
       ],
 
       telephone: "+12392618239",
@@ -344,6 +348,7 @@ export const homeSchema = {
       logo: {
         "@type": "ImageObject",
         url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
         width: 565,
         height: 291,
         caption: "Bleu Provence Fine Wines Logo"
@@ -352,21 +357,27 @@ export const homeSchema = {
       image:[ 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9#wine-room-image-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
           width: 1600,
           height: 900,
           caption: "Wine Cellar at Bleu Provence"
         }, 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3#wine-room-image-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
           width: 1600,
           height: 1200,
           caption: "Wine Cellar at Bleu Provence"
         }, 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1#wine-room-image-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
           width: 1200,
           height: 1200,
           caption: "Wine Cellar at Bleu Provence"
