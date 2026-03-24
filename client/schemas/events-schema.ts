@@ -156,8 +156,8 @@ export const happyHourSchema = {
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/images/schema/happy-hour#primaryImage",
-      url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cokatils-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cokatils-16x9.jpg",
+      url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-16x9.jpg",
       width: 1898,
       height: 1067,
       caption: "Cocktails at Bleu Provence"
@@ -165,8 +165,8 @@ export const happyHourSchema = {
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/images/schema/happy-hour#image-1",
-      url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cokatils-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cokatils-4x3.jpg",
+      url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-4x3.jpg",
       width: 1686,
       height: 1264,
       caption: "Cocktails at Bleu Provence"
@@ -174,8 +174,8 @@ export const happyHourSchema = {
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/images/schema/happy-hour#image-2",
-      url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cokatils-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cokatils-1x1.jpg",
+      url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-1x1.jpg",
       width: 1200,
       height: 1200,
       caption: "Cocktails at Bleu Provence"

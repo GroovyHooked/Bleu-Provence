@@ -31,6 +31,7 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9#wine-room-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
           width: 1600,
           height: 900,
           caption: "Wine Cellar at Bleu Provence"
@@ -39,6 +40,7 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3#wine-room-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
           width: 1600,
           height: 1200,
           caption: "Wine Cellar at Bleu Provence"
@@ -47,6 +49,7 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1#wine-room-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
           width: 1200,
           height: 1200,
           caption: "Wine Cellar at Bleu Provence"
@@ -70,6 +73,7 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9#gift-card-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
           width: 1900,
           height: 1069,
           caption: "Gift Card at Bleu Provence"
@@ -78,6 +82,7 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3#gift-card-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
           width: 1900,
           height: 1425,
           caption: "Gift Card at Bleu Provence"
@@ -86,6 +91,7 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1#gift-card-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
           width: 1200,
           height: 1200,
           caption: "Gift Card at Bleu Provence"
@@ -98,8 +104,10 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/#logo",
           url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
           width: 748,
-          height: 321
+          height: 321,
+          caption: "Logo of Bleu Provence"
         }
       },
       category: "Restaurant Gift Card",
