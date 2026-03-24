@@ -4,7 +4,7 @@ const authorSchema = {
   name: "Lysielle Cariot",
   jobTitle: "Co-Founder",
   worksFor: {
-    "@id": "https://www.bleuprovencenaples.com/#organization"
+    "@id": "https://www.bleuprovencenaples.com/#restaurant"
   }
 };
 
@@ -68,12 +68,32 @@ export const tapenadeSchema = {
       datePublished: "2025-11-29",
       inLanguage: "en-US",
 
-      image: {
-        "@type": "ImageObject",
-        url: "https://www.bleuprovencenaples.com/images/blog/artisanal-black-olive-provencal-tapenade.webp",
-        width: 1000,
-        height: 750
-      },
+      image: [
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-16x9.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-16x9.jpg",
+          width: 1722,
+          height: 969,
+          caption: "Artisanal Black Olive Provençal Tapenade"
+        }, 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-4x3.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-4x3.jpg",
+          width: 1722,
+          height: 1292,
+          caption: "Artisanal Black Olive Provençal Tapenade"
+        }, 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-1x1.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-1x1.jpg",
+          width: 1292,
+          height: 1292,
+          caption: "Artisanal Black Olive Provençal Tapenade"
+        }
+      ],
 
       // ── Author by reference @id ──
       author: {
@@ -242,9 +262,26 @@ export const quicheSchema = {
       image: [
         {
           "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/blog/quiche.webp",
-          width: 1440,
-          height: 960,
+          url: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-16x9.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-16x9.jpg",
+          width: 1900,
+          height: 1069,
+          caption: "Lysielle's Classic Quiche Lorraine",
+        },
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-4x3.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-4x3.jpg",
+          width: 1689,
+          height: 1267,
+          caption: "Lysielle's Classic Quiche Lorraine",
+        },
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-1x1.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-1x1.jpg",
+          width: 1267,
+          height: 1267,
           caption: "Lysielle's Classic Quiche Lorraine",
         },
       ],
@@ -454,12 +491,32 @@ export const ratatouilleSchema = {
       datePublished: "2026-03-08",
       inLanguage: "en-US",
 
-      image: {
-        "@type": "ImageObject",
-        url: "https://www.bleuprovencenaples.com/images/blog/ratatouille.webp",
-        width: 640,
-        height: 336,
-      },
+      image:[ 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-16x9.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-16x9.jpg",
+          width: 1774,
+          height: 998,
+          caption: "Lysielle’s Provençal Ratatouille"
+        }, 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-4x3.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-4x3.jpg",
+          width: 1331,
+          height: 998,
+          caption: "Lysielle’s Provençal Ratatouille"
+        }, 
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-1x1.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-1x1.jpg",
+          width: 998,
+          height: 998,
+          caption: "Lysielle’s Provençal Ratatouille"
+        }
+      ],
 
       // ── Author by reference @id ──
       author: {
