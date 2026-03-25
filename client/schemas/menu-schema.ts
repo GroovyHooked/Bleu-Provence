@@ -1,17 +1,33 @@
+import { restaurantSchema } from "./schema-constants";
+
 /**
  * Generates the Schema.org JSON-LD @graph for the Menu page.
  */
 export function generateMenuSchema(menuData: any) {
-  if (!menuData || !menuData.sections) {
-    return null;
-  }
+  if (!menuData?.sections) return null;
 
   return {
     "@context": "https://schema.org",
     "@graph": [
+      // ───────────────────────────────────────────
+      // 1. WebSite
+      // ───────────────────────────────────────────
+      {
+        "@type": "WebSite",
+        "@id": "https://www.bleuprovencenaples.com/#website",
+        name: "Bleu Provence",
+        url: "https://www.bleuprovencenaples.com",
+        publisher: { "@id": "https://www.bleuprovencenaples.com/#organization" },
+        inLanguage: "en-US"
+      },
 
       // ───────────────────────────────────────────
-      // 1. Menu (main section of the page)
+      // 2. Restaurant
+      // ───────────────────────────────────────────
+      restaurantSchema,
+
+      // ───────────────────────────────────────────
+      // 3. Menu
       // ───────────────────────────────────────────
       {
         "@type": "Menu",
@@ -20,32 +36,30 @@ export function generateMenuSchema(menuData: any) {
         description:
           "Bleu Provence dinner menu featuring refined Provençal cuisine, farm-to-table dishes, and seasonal specialties.",
         inLanguage: "en-US",
-        mainEntityOfPage: "https://www.bleuprovencenaples.com/menu",
-
-        // ── Link to the restaurant by reference ──
-        isPartOf: {
-          "@id": "https://www.bleuprovencenaples.com/#organization"
+        mainEntityOfPage: {
+          "@id": "https://www.bleuprovencenaples.com/menu#webpage" 
         },
+        hasMenuSection: menuData.sections.map((section) => {
+          const menuSection: any = {
+            "@type": "MenuSection",
+            "@id": `https://www.bleuprovencenaples.com/menu#section-${section.id}`,
+            name: section.title,
+          };
+          if (section.subtitle) menuSection.description = section.subtitle;
 
-        // ── Sections ──
-        hasMenuSection: menuData.sections.map((section: any) => ({
-          "@type": "MenuSection",
-          name: section.title,
-          hasMenuItem: (section.items || []).map((item: any) => {
+          menuSection.hasMenuItem = (section.items || []).map((item: any) => {
             const menuItem: any = {
               "@type": "MenuItem",
               name: item.name,
-              description: item.description
             };
 
-            // Parse price safely
-            if (
-              typeof item.price === "string" &&
-              item.price.trim().startsWith("$")
-            ) {
-              const parsed = parseFloat(
-                item.price.replace(/[^0-9.]/g, "")
-              );
+            if (item.description) menuItem.description = item.description;
+            if (item.nameFr) menuItem.alternateName = item.nameFr;
+            if (item.glutenFree) menuItem.suitableForDiet = "https://schema.org/GlutenFreeDiet";
+
+            // Single price (string)
+            if (typeof item.price === "string" && item.price.trim().startsWith("$")) {
+              const parsed = parseFloat(item.price.replace(/[^0-9.]/g, ""));
               if (!isNaN(parsed)) {
                 menuItem.offers = {
                   "@type": "Offer",
@@ -56,22 +70,30 @@ export function generateMenuSchema(menuData: any) {
               }
             }
 
-            return menuItem;
-          })
-        }))
-      },
+            // Multiple prices (array)
+            if (Array.isArray(item.price)) {
+              menuItem.offers = item.price
+                .map((p: string) => {
+                  // Extract the price after the $ symbol
+                  const priceMatch = p.match(/\$([\d.]+)/);
+                  const parsed = priceMatch ? parseFloat(priceMatch[1]) : NaN;
+                  // Extract the name by removing the "$XX.XX" part
+                  const name = p.replace(/\$[\d.]+/, "").trim();
+                  return !isNaN(parsed) ? {
+                    "@type": "Offer",
+                    name: name,
+                    price: parsed,
+                    priceCurrency: "USD",
+                    availability: "https://schema.org/InStock"
+                  } : null;
+                })
+                .filter(Boolean);
+            }
 
-      // ───────────────────────────────────────────
-      // 2. Restaurant (light reference only)
-      // ───────────────────────────────────────────
-      {
-        "@type": "Restaurant",
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
-        name: "Bleu Provence",
-        url: "https://www.bleuprovencenaples.com",
-        hasMenu: {
-          "@id": "https://www.bleuprovencenaples.com/menu#menu"
-        }
+            return menuItem;
+          });
+          return menuSection;
+        })
       },
 
       // ───────────────────────────────────────────
@@ -94,6 +116,29 @@ export function generateMenuSchema(menuData: any) {
             item: "https://www.bleuprovencenaples.com/menu"
           }
         ]
+      },
+      // ───────────────────────────────────────────
+      // 4. Webpage
+      // ───────────────────────────────────────────
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bleuprovencenaples.com/menu#webpage",
+        name: "Bleu Provence Menu",
+        url: "https://www.bleuprovencenaples.com/menu",
+        description: "Bleu Provence dinner menu featuring refined Provençal cuisine, farm-to-table dishes, and seasonal specialties.",
+        inLanguage: "en-US",
+        isPartOf: {
+          "@id": "https://www.bleuprovencenaples.com/#website"
+        },
+        about: {
+          "@id": "https://www.bleuprovencenaples.com/menu#menu"
+        },
+        mainEntity: {
+          "@id": "https://www.bleuprovencenaples.com/menu#menu"
+        },
+        breadcrumb: {
+          "@id": "https://www.bleuprovencenaples.com/menu#breadcrumb"
+        }
       }
     ]
   };

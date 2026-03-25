@@ -13,7 +13,7 @@ export const homeSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
-      inLanguage: "en-US",
+      inLanguage: "en-US"
     },
 
     // ───────────────────────────────────────────────
@@ -35,6 +35,7 @@ export const homeSchema = {
         "@type": "ImageObject",
         "@id": "https://www.bleuprovencenaples.com/#logo",
         url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
         width: 748,
         height: 321,
         caption: "Bleu Provence logo"
@@ -42,22 +43,25 @@ export const homeSchema = {
 
       image: [{
         "@type": "ImageObject",
-        "@id": "https://www.bleuprovencenaples.com/#hero-image-16x9",
+        "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9",
         url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9.webp",
         width: 1920,
         height: 1080,
         caption: "Provencal fish soup"
       }, {
         "@type": "ImageObject",
-        "@id": "https://www.bleuprovencenaples.com/#hero-image-4x3",
+        "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3",
         url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3.webp",
         width: 1706,
         height: 1280,
         caption: "Provencal fish soup"
       }, {
         "@type": "ImageObject",
-        "@id": "https://www.bleuprovencenaples.com/#hero-image-1x1",
+        "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1",
         url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1.webp",
         width: 1280,
         height: 1280,
         caption: "Provencal fish soup"
@@ -72,10 +76,16 @@ export const homeSchema = {
         addressCountry: "US"
       },
 
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 26.1325,
+        longitude: -81.7951
+      },
+
       areaServed: {
         "@type": "City",
-        name: "Naples",
-        "@id": "https://en.wikipedia.org/wiki/Naples,_Florida"
+        "@id": "https://en.wikipedia.org/wiki/Naples,_Florida",
+        name: "Naples"
       },
 
       founder: [
@@ -155,7 +165,7 @@ export const homeSchema = {
     // ───────────────────────────────────────────────
 
     {
-      "@type": ["Restaurant"],
+      "@type": "Restaurant",
       "@id": "https://www.bleuprovencenaples.com/#restaurant",
 
       name: "Bleu Provence",
@@ -165,9 +175,9 @@ export const homeSchema = {
         "@id": "https://www.bleuprovencenaples.com/#logo"
       },
       image: [
-        { "@id": "https://www.bleuprovencenaples.com/#hero-image-16x9" },
-        { "@id": "https://www.bleuprovencenaples.com/#hero-image-4x3" },
-        { "@id": "https://www.bleuprovencenaples.com/#hero-image-1x1" }
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1" }
       ],
 
       telephone: "+12392618239",
@@ -187,7 +197,7 @@ export const homeSchema = {
         longitude: -81.7951
       },
 
-      hasMap: "https://g.page/bleuprovencenaples",
+      hasMap: "https://maps.google.com/?cid=12036804541527489034",
 
       openingHoursSpecification: [
         {
@@ -220,7 +230,11 @@ export const homeSchema = {
         "French Bistro"
       ],
 
-      menu: "https://www.bleuprovencenaples.com/menu",
+      hasMenu: {
+        "@id": "https://www.bleuprovencenaples.com/menu#menu",
+        url: "https://www.bleuprovencenaples.com/menu"
+      },
+      
       acceptsReservations: true,
       priceRange: "$$$",
       currenciesAccepted: "USD",
@@ -344,6 +358,7 @@ export const homeSchema = {
       logo: {
         "@type": "ImageObject",
         url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
         width: 565,
         height: 291,
         caption: "Bleu Provence Fine Wines Logo"
@@ -352,21 +367,27 @@ export const homeSchema = {
       image:[ 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9#wine-room-image-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
           width: 1600,
           height: 900,
           caption: "Wine Cellar at Bleu Provence"
         }, 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3#wine-room-image-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
           width: 1600,
           height: 1200,
           caption: "Wine Cellar at Bleu Provence"
         }, 
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1#wine-room-image-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
           width: 1200,
           height: 1200,
           caption: "Wine Cellar at Bleu Provence"
@@ -384,6 +405,14 @@ export const homeSchema = {
         postalCode: "34102",
         addressCountry: "US"
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 26.132531228988928,
+        longitude: -81.7952474573374
+      },
+
+      hasMap: "https://www.google.com/maps?cid=17333793078568203422",
+
       potentialAction: {
         "@type": "OrderAction",
         target: {
@@ -447,6 +476,30 @@ export const homeSchema = {
           item: "https://www.bleuprovencenaples.com"
         }
       ]
+    },
+
+    // ───────────────────────────────────────────────
+    // 6. WebPage
+    // ───────────────────────────────────────────────
+    {
+      "@type": "WebPage",
+      "@id": "https://www.bleuprovencenaples.com/#webpage",
+      url: "https://www.bleuprovencenaples.com",
+      name: "Bleu Provence - Fine Dining Restaurant in Naples, FL",
+      description: "Bleu Provence offers authentic French cuisine, an award-winning wine cellar, and private event spaces in the heart of Naples, Florida.",
+      inLanguage: "en-US",
+      isPartOf: {
+        "@id": "https://www.bleuprovencenaples.com/#website"
+      },
+      breadcrumb: {
+        "@id": "https://www.bleuprovencenaples.com/#breadcrumb"
+      },
+      about: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      mainEntity: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      }
     }
   ]
 }

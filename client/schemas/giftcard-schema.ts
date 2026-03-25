@@ -1,23 +1,13 @@
-import { homeSchema } from "./business-schema";
+import { restaurantSchema } from "./schema-constants";
 
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
     // ══════════════════════════════════════════════
-    //  1. RESTAURANT (light reference via @id)
+    //  1. RESTAURANT
     // ══════════════════════════════════════════════
 
-    {
-      "@type": "Restaurant",
-      "@id": "https://www.bleuprovencenaples.com/#restaurant",
-      name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com",
-      telephone: homeSchema["@graph"][2].telephone,
-      priceRange: homeSchema["@graph"][2].priceRange,
-      address: homeSchema["@graph"][2].address,
-      servesCuisine: homeSchema["@graph"][2].servesCuisine,
-      image: homeSchema["@graph"][1].image
-    },
+    restaurantSchema,
 
     // ══════════════════════════════════════════════
     //  2. PRODUCT (Gift Card)
@@ -33,21 +23,27 @@ export const giftCardSchema = {
       image: [
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9#gift-card-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
           width: 1900,
           height: 1069,
           caption: "Gift Card at Bleu Provence"
         },
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3#gift-card-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
           width: 1900,
           height: 1425,
           caption: "Gift Card at Bleu Provence"
         },
         {
           "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1#gift-card-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
           width: 1200,
           height: 1200,
           caption: "Gift Card at Bleu Provence"
@@ -60,8 +56,10 @@ export const giftCardSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/#logo",
           url: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/logo.webp",
           width: 748,
-          height: 321
+          height: 321,
+          caption: "Logo of Bleu Provence"
         }
       },
       category: "Restaurant Gift Card",
@@ -141,7 +139,7 @@ export const giftCardSchema = {
       isFamilyFriendly: true,
       audience: {
         "@type": "PeopleAudience",
-        suggestedMinAge: 21,
+        suggestedMinAge: 18,
         audienceType: "Wine and fine dining enthusiasts"
       },
       additionalProperty: [

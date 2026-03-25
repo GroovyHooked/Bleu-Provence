@@ -1,3 +1,5 @@
+import { restaurantSchema } from "./schema-constants";
+
 export const farmSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -16,24 +18,27 @@ export const farmSchema = {
       image: [
         {
           "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1.jpg",
-          width: 1200,
-          height: 1200,
-          name: "The Cariot Family at the farm"
-        },
-        {
-          "@type": "ImageObject",
-          url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3.jpg",
-          width: 1200,
-          height: 900,
-          name: "The Cariot Family at the farm"
-        },
-        {
-          "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9#famille_cariot_16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9.jpg",
           width: 1200,
           height: 675,
-          name: "The Cariot Family at the farm"
+          caption: "The Cariot Family at the farm"
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3#famille_cariot_4x3",
+          url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3.jpg",
+          width: 1200,
+          height: 900,
+          caption: "The Cariot Family at the farm"
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1#famille_cariot_1x1",
+          url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1.jpg",
+          width: 1200,
+          height: 1200,
+          caption: "The Cariot Family at the farm"
         }
       ],
 
@@ -87,17 +92,7 @@ export const farmSchema = {
     // ══════════════════════════════════════════════
     //  2. RESTAURANT
     // ══════════════════════════════════════════════
-    {
-      "@type": "Restaurant",
-      "@id": "https://www.bleuprovencenaples.com/#restaurant",
-      name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com",
-
-      // ── Link back: the restaurant sources from the farm ──
-      supplier: {
-        "@id": "https://www.bleuprovencenaples.com/farm#farm"
-      }
-    },
+    restaurantSchema,
 
     // ══════════════════════════════════════════════
     //  3. WEBPAGE

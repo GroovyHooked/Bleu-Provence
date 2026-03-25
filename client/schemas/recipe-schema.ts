@@ -1,3 +1,5 @@
+import { restaurantSchema } from "./schema-constants";
+
 export const recipesSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -58,12 +60,7 @@ export const recipesSchema = {
     // ───────────────────────────────────────────
     // 3. Restaurant
     // ───────────────────────────────────────────
-    {
-      "@type": "Restaurant",
-      "@id": "https://www.bleuprovencenaples.com/#organization",
-      name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com"
-    },
+    restaurantSchema,
 
     // ───────────────────────────────────────────
     // 4. BreadcrumbList

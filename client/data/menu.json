@@ -238,23 +238,23 @@
       "items": [
         {
           "name": "Truffle Fries",
-          "description": "",
+          "description": "Crispy fries topped with shaved black truffle and sea salt.",
           "price": "$10"
         },
         {
           "name": "Parmesan Pomme Frites",
-          "description": "",
+          "description": "Hand-cut fries tossed with grated Parmesan Reggiano.",
           "price": "$8"
         },
         {
           "name": "Asparagus (Steamed or Grilled)",
-          "description": "",
+          "description": "Fresh spears, steamed or grilled with olive oil. Gluten-free.",
           "price": "$8",
           "glutenFree": true
         },
         {
           "name": "Sautéed Mushrooms",
-          "description": "",
+          "description": "Wild mushrooms sautéed in butter, garlic, and herbs. Gluten-free.",
           "price": "$8",
           "glutenFree": true
         }

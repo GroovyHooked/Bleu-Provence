@@ -1,3 +1,5 @@
+import { restaurantSchema } from "./schema-constants";
+
 export const breadcrumbSchema = (slug: string, title: string) => {
   return {
     "@type": "BreadcrumbList",
@@ -41,7 +43,7 @@ export const webpageSchema = (path: string, name: string, description: string, s
       "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#breadcrumb`
     },
     primaryImageOfPage: {
-      "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#primaryimage`
+      "@id": `https://www.bleuprovencenaples.com/images/schema/${slug}#primaryimage`
     },
     mainEntity: {
       "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#${mainEntityHashtag}`
@@ -56,6 +58,9 @@ export const chefArticleSchema = {
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("the-three-pillars-of-our-cuisine", "The Three Pillars of Our Cuisine"),
 
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
+
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
       "blog", 
@@ -68,17 +73,35 @@ export const chefArticleSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#primaryimage",
-      url: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/blog/chef_fish_portrait.jpg",
-      width: 640,
-      height: 441,
-      caption: "Chef Gaspard Toulouppe preparing a fish-based broth at Bleu Provence"
+      "@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
+      width: 1600,
+      height: 900,
+      caption: "Chef Gaspard Toulouppe holding a fish"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image1",
+      url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
+      width: 1600,
+      height: 1200,
+      caption: "Chef Gaspard Toulouppe holding a fish"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
+      width: 1600,
+      height: 1600,
+      caption: "Chef Gaspard Toulouppe holding a fish"
     },
 
-    // ── Article ─────────────────────────────────────────────
+    // ── BlogPosting ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#article",
       headline: "The Three Pillars of Our Cuisine: Our Base Broths",
       description:
@@ -93,7 +116,7 @@ export const chefArticleSchema = {
 
       author: {
         "@type": "Person",
-        "@id": "https://www.bleuprovencenaples.com/#chef-gaspard",
+        "@id": "https://www.bleuprovencenaples.com/#gaspard-toulouppe",
         name: "Gaspard Toulouppe",
         jobTitle: "Executive Chef",
         worksFor: {
@@ -109,9 +132,11 @@ export const chefArticleSchema = {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
-      image: {
-        "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#primaryimage"
-      },
+      image:[ 
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#primaryimage"},
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image1"},
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image2"}
+      ],
 
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#webpage"
@@ -149,7 +174,10 @@ export const sparklingWinesArticleSchema = {
   "@graph": [
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("unique-sparkling-wines", "Unique Sparkling Wines"),
-    
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
+
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
       "blog", 
@@ -162,15 +190,35 @@ export const sparklingWinesArticleSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#primaryimage",
-      url: "https://www.bleuprovencenaples.com/images/blog/champagne.jpg",
-      width: 640,
-      height: 431
+      "@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
+      width: 1900,
+      height: 1068,
+      caption: "Champagne glass tray"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image1",
+      url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
+      width: 1280,
+      height: 1280,
+      caption: "Champagne glass tray"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
+      width: 1706,
+      height: 1280,
+      caption: "Champagne glass tray"
     },
       
-    // ── Article ─────────────────────────────────────────────
+    // ── BlogPosting ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#article",
       headline: "Experience the Sensation of Unique Sparkling Wines",
       description:
@@ -206,9 +254,11 @@ export const sparklingWinesArticleSchema = {
         ]
       },
 
-      image: {
-        "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#primaryimage"
-      },
+      image:[ 
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#primaryimage"},
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image1"},
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image2"}
+      ],
 
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#webpage"
@@ -257,6 +307,9 @@ export const frenchTermsArticleSchema = {
   "@graph": [
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("french-culinary-terms-bleu-provence", "French Culinary Terms"),
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
     
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -270,15 +323,35 @@ export const frenchTermsArticleSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#primaryimage",
-      url: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.jpg",
-      width: 1200,
-      height: 806
+      "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
+      width: 1700,
+      height: 953,
+      caption: "Béarnaise sauce in a white bowl"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image1",
+      url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
+      width: 1700,
+      height: 1275,
+      caption: "Béarnaise sauce in a white bowl"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
+      width: 1700,
+      height: 1700,
+      caption: "Béarnaise sauce in a white bowl"
     },
       
-    // ── Article ─────────────────────────────────────────────
+    // ── BlogPosting ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#article",
       headline: "Discover the Poetry of the Menu: French Terms at Bleu Provence",
       alternativeHeadline: "À la Plancha, Béarnaise, Beurre Blanc, Confit, Tartare Explained",
@@ -299,15 +372,13 @@ export const frenchTermsArticleSchema = {
         name: "Blog & Events",
         url: "https://www.bleuprovencenaples.com/blog"
       },
-      image: {
-        "@type": "ImageObject",
-        url: "https://www.bleuprovencenaples.com/images/blog/french-culinary-terms-bleu-provence.jpg",
-        width: 1200,
-        height: 806
-      },
+      image: [
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image2" }
+      ],
       mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence"
+        "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#webpage"
       },
       inLanguage: "en-US",
       articleSection: "French Culinary Terms",
@@ -355,6 +426,9 @@ export const mediterraneanDietSchema = {
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("the-secrets-of-the-mediterranean-diet", "The Secrets of the Mediterranean Diet"),
     
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
+
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
       "blog", 
@@ -367,15 +441,35 @@ export const mediterraneanDietSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#primaryimage",
-      url: "https://www.bleuprovencenaples.com/images/blog/the-secrets-of-the-mediterranean-diet.jpg",
-      width: 640,
-      height: 416
+      "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
+      width: 1918,
+      height: 1078,
+      caption: "Mediterranean vegetables on a table"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image1",
+      url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
+      width: 1659,
+      height: 1244,
+      caption: "Mediterranean vegetables on a table"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
+      width: 1244,
+      height: 1244,
+      caption: "Mediterranean vegetables on a table"
     },
       
-    // ── Article ─────────────────────────────────────────────
+    // ── BlogPosting ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#article",
       headline: "The Secrets of the Mediterranean Diet",
       alternativeHeadline: "Six Pillars of Bleu Provence's Provençal Cuisine",
@@ -396,9 +490,11 @@ export const mediterraneanDietSchema = {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
-      image: {
-        "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#primaryimage"
-      },
+      image: [
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image2" }
+      ],
 
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#webpage"
@@ -473,6 +569,9 @@ export const winePairingSchema = {
   "@graph": [
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("food-wine-pairing", "Food & Wine Pairing"),
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
     
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -486,15 +585,35 @@ export const winePairingSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#primaryimage",
-      url: "https://www.bleuprovencenaples.com/images/blog/food-wine-pairing.jpg",
-      width: 799,
-      height: 476
+      "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
+      width: 1899,
+      height: 1068,
+      caption: "Food and wine pairing"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image1",
+      url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
+      width: 1543,
+      height: 1158,
+      caption: "Food and wine pairing"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
+      width: 995,
+      height: 995,
+      caption: "Food and wine pairing"
     },
       
-    // ── Article ─────────────────────────────────────────────
+    // ── BlogPosting ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#article",
       headline: "Food & Wine Pairing: The Art of Perfect Harmony at Bleu Provence",
       alternativeHeadline: "Clément & Kevin Cariot's 6 Rules for Acidity, Intensity & Flavors",
@@ -504,7 +623,7 @@ export const winePairingSchema = {
       url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing",
       inLanguage: "en-US",
       datePublished: "2025-11-27T00:00:00-05:00",
-      dateModified: "2026-11-27T00:00:00-05:00",
+      dateModified: "2025-11-27T00:00:00-05:00",
       wordCount: 336,
       articleSection: "Wine & Sommelier Insights",
 
@@ -542,9 +661,11 @@ export const winePairingSchema = {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
-      image: {
-        "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#primaryimage"
-      },
+      image: [
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image2" }
+      ],
 
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#webpage"
