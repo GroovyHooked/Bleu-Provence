@@ -13,7 +13,7 @@ export const homeSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
-      inLanguage: "en-US",
+      inLanguage: "en-US"
     },
 
     // ───────────────────────────────────────────────
@@ -230,7 +230,11 @@ export const homeSchema = {
         "French Bistro"
       ],
 
-      menu: "https://www.bleuprovencenaples.com/menu",
+      hasMenu: {
+        "@id": "https://www.bleuprovencenaples.com/menu#menu",
+        url: "https://www.bleuprovencenaples.com/menu"
+      },
+      
       acceptsReservations: true,
       priceRange: "$$$",
       currenciesAccepted: "USD",

@@ -75,9 +75,9 @@ const MenuItem = memo(({ item, index, sectionId }: MenuItemProps) => {
               {item.nameFr}
             </p>
           )}
-          <p className="text-base text-brand-navy/80 mt-2 max-w-2xl">
+          {sectionId !== "sides" && <p className="text-base text-brand-navy/80 mt-2 max-w-2xl">
             {item.description}
-          </p>
+          </p>}
           {item.descriptionFr && (
             <p className="text-base text-brand-navy/70 italic mt-1 max-w-2xl">
               {item.descriptionFr}
