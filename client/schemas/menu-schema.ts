@@ -1,3 +1,5 @@
+import { restaurantSchema } from "./schema-constants";
+
 /**
  * Generates the Schema.org JSON-LD @graph for the Menu page.
  */
@@ -22,43 +24,7 @@ export function generateMenuSchema(menuData: any) {
       // ───────────────────────────────────────────
       // 2. Restaurant
       // ───────────────────────────────────────────
-      {
-        "@type": "Restaurant",
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
-        name: "Bleu Provence",
-        url: "https://www.bleuprovencenaples.com",
-        servesCuisine: [
-          "French",
-          "Provençal",
-          "Mediterranean",
-          "French Bistro"
-        ],
-        priceRange: "$$$",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "1234 8th Street South",
-          addressLocality: "Naples",
-          addressRegion: "FL",
-          postalCode: "34102",
-          addressCountry: "US"
-        },
-        telephone: "+12392618239",
-        hasMenu: { "@id": "https://www.bleuprovencenaples.com/menu#menu" },
-        image: [
-          { 
-            "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9",
-            url: "https://www.bleuprovencenaples.com"
-          },
-          { 
-            "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3",
-            url: "https://www.bleuprovencenaples.com"
-          },
-          { 
-            "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1",
-            url: "https://www.bleuprovencenaples.com"
-          }
-        ]
-      },
+      restaurantSchema,
 
       // ───────────────────────────────────────────
       // 3. Menu

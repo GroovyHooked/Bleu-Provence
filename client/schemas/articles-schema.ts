@@ -1,3 +1,5 @@
+import { restaurantSchema } from "./schema-constants";
+
 export const breadcrumbSchema = (slug: string, title: string) => {
   return {
     "@type": "BreadcrumbList",
@@ -55,6 +57,9 @@ export const chefArticleSchema = {
   "@graph": [
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("the-three-pillars-of-our-cuisine", "The Three Pillars of Our Cuisine"),
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
 
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -169,7 +174,10 @@ export const sparklingWinesArticleSchema = {
   "@graph": [
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("unique-sparkling-wines", "Unique Sparkling Wines"),
-    
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
+
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
       "blog", 
@@ -299,6 +307,9 @@ export const frenchTermsArticleSchema = {
   "@graph": [
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("french-culinary-terms-bleu-provence", "French Culinary Terms"),
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
     
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -415,6 +426,9 @@ export const mediterraneanDietSchema = {
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("the-secrets-of-the-mediterranean-diet", "The Secrets of the Mediterranean Diet"),
     
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
+
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
       "blog", 
@@ -555,6 +569,9 @@ export const winePairingSchema = {
   "@graph": [
     // ── BreadcrumbList ──────────────────────────────────────
     breadcrumbSchema("food-wine-pairing", "Food & Wine Pairing"),
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
     
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(

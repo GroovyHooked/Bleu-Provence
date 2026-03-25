@@ -1,3 +1,5 @@
+import { restaurantSchema } from "./schema-constants";
+
 export const farmSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -90,42 +92,7 @@ export const farmSchema = {
     // ══════════════════════════════════════════════
     //  2. RESTAURANT
     // ══════════════════════════════════════════════
-    {
-      "@type": "Restaurant",
-      "@id": "https://www.bleuprovencenaples.com/#restaurant",
-      name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com",
-      servesCuisine: [
-        "French",
-        "Provençal",
-        "Mediterranean",
-        "French Bistro"
-      ],
-      priceRange: "$$$",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1234 8th Street South",
-        addressLocality: "Naples",
-        addressRegion: "FL",
-        postalCode: "34102",
-        addressCountry: "US"
-      },
-      telephone: "+12392618239",
-      image: [
-        { 
-          "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9",
-          url: "https://www.bleuprovencenaples.com"
-        },
-        { 
-          "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3",
-          url: "https://www.bleuprovencenaples.com"
-        },
-        { 
-          "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1",
-          url: "https://www.bleuprovencenaples.com"
-        }
-      ]
-    },
+    restaurantSchema,
 
     // ══════════════════════════════════════════════
     //  3. WEBPAGE

@@ -1,3 +1,5 @@
+import { restaurantSchema } from "./schema-constants";
+
 export const blogSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -20,6 +22,9 @@ export const blogSchema = {
         }
       ]
     },
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
 
     // ── CollectionPage ──────────────────────────────────────
     {

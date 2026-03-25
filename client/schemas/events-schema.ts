@@ -1,5 +1,5 @@
 import { breadcrumbSchema, webpageSchema } from "./articles-schema";
-import { restaurantSchema } from "./recipes-schema";
+import { restaurantSchema } from "./schema-constants";
 
 export const doverSoleSchema = {
   "@context": "https://schema.org",
