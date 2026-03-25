@@ -243,7 +243,7 @@ export const spacesSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Restaurant",
-      "@id": "https://www.bleuprovencenaples.com/#organization",
+      "@id": "https://www.bleuprovencenaples.com/#restaurant",
       name: "Bleu Provence",
       url: "https://www.bleuprovencenaples.com",
       containsPlace: {
@@ -256,7 +256,7 @@ export const spacesSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.bleuprovencenaples.com/spaces/#breadcrumb",
+      "@id": "https://www.bleuprovencenaples.com/spaces#breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",

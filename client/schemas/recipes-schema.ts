@@ -226,7 +226,7 @@ export const tapenadeSchema = {
         "@type": "Offer",
         url: "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade",
         priceCurrency: "USD",
-        price: "12.99",
+        price: 12.99,
         availability: "https://schema.org/InStock",
       },
       seller: {

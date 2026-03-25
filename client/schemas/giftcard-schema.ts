@@ -187,7 +187,7 @@ export const giftCardSchema = {
       isFamilyFriendly: true,
       audience: {
         "@type": "PeopleAudience",
-        suggestedMinAge: 21,
+        suggestedMinAge: 18,
         audienceType: "Wine and fine dining enthusiasts"
       },
       additionalProperty: [

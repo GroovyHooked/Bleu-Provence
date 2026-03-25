@@ -20,7 +20,7 @@ export const farmSchema = {
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9.jpg",
           width: 1200,
           height: 675,
-          name: "The Cariot Family at the farm"
+          caption: "The Cariot Family at the farm"
         },
         {
           "@type": "ImageObject",
@@ -28,7 +28,7 @@ export const farmSchema = {
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3.jpg",
           width: 1200,
           height: 900,
-          name: "The Cariot Family at the farm"
+          caption: "The Cariot Family at the farm"
         },
         {
           "@type": "ImageObject",
@@ -36,7 +36,7 @@ export const farmSchema = {
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1.jpg",
           width: 1200,
           height: 1200,
-          name: "The Cariot Family at the farm"
+          caption: "The Cariot Family at the farm"
         }
       ],
 

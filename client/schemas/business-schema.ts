@@ -76,6 +76,12 @@ export const homeSchema = {
         addressCountry: "US"
       },
 
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 26.1325,
+        longitude: -81.7951
+      },
+
       areaServed: {
         "@type": "City",
         "@id": "https://en.wikipedia.org/wiki/Naples,_Florida",
@@ -466,6 +472,30 @@ export const homeSchema = {
           item: "https://www.bleuprovencenaples.com"
         }
       ]
+    },
+
+    // ───────────────────────────────────────────────
+    // 6. WebPage
+    // ───────────────────────────────────────────────
+    {
+      "@type": "WebPage",
+      "@id": "https://www.bleuprovencenaples.com/#webpage",
+      url: "https://www.bleuprovencenaples.com",
+      name: "Bleu Provence - Fine Dining Restaurant in Naples, FL",
+      description: "Bleu Provence offers authentic French cuisine, an award-winning wine cellar, and private event spaces in the heart of Naples, Florida.",
+      inLanguage: "en-US",
+      isPartOf: {
+        "@id": "https://www.bleuprovencenaples.com/#website"
+      },
+      breadcrumb: {
+        "@id": "https://www.bleuprovencenaples.com/#breadcrumb"
+      },
+      about: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      mainEntity: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      }
     }
   ]
 }
