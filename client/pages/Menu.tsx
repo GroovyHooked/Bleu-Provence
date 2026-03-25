@@ -53,7 +53,7 @@ export default function Menu() {
   const { isTopbarSliderVisible } = useTopbarSlider();
 
   const menuSchema = useMemo(() => generateMenuSchema(menuData), []);
-  console.log(menuSchema);
+
   useDocumentHead({
     title:
       "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
