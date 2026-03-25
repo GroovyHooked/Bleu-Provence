@@ -43,7 +43,21 @@ export function generateMenuSchema(menuData: any) {
           addressCountry: "US"
         },
         telephone: "+12392618239",
-        hasMenu: { "@id": "https://www.bleuprovencenaples.com/menu#menu" }
+        hasMenu: { "@id": "https://www.bleuprovencenaples.com/menu#menu" },
+        image: [
+          { 
+            "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9",
+            url: "https://www.bleuprovencenaples.com"
+          },
+          { 
+            "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3",
+            url: "https://www.bleuprovencenaples.com"
+          },
+          { 
+            "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1",
+            url: "https://www.bleuprovencenaples.com"
+          }
+        ]
       },
 
       // ───────────────────────────────────────────

@@ -75,8 +75,8 @@ export const doverSoleSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization",
       },
-      datePublished: "2026-03-08",
-      dateModified: "2026-03-08",
+      datePublished: "2026-03-08T12:00:00-05:00",
+      dateModified: "2026-03-08T12:00:00-05:00",
       inLanguage: "en-US",
       wordCount: 311,
 
@@ -213,8 +213,8 @@ export const happyHourSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization",
       },
-      datePublished: "2025-11-01",
-      dateModified: "2025-11-01",
+      datePublished: "2025-11-01T12:00:00-05:00",
+      dateModified: "2025-11-01T12:00:00-05:00",
       inLanguage: "en-US",
       wordCount: 396,
 
@@ -371,8 +371,8 @@ export const earlyDiningSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization",
       },
-      datePublished: "2026-01-01",
-      dateModified: "2026-01-01",
+      datePublished: "2026-01-01T12:00:00-05:00",
+      dateModified: "2026-01-01T12:00:00-05:00",
       inLanguage: "en-US",
       wordCount: 339,
 
@@ -530,8 +530,8 @@ export const beefWellingtonEventSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
-      datePublished: "2026-03-22",
-      dateModified: "2026-03-22",
+      datePublished: "2026-03-22T12:00:00-05:00",
+      dateModified: "2026-03-22T12:00:00-05:00",
       inLanguage: "en-US",
       wordCount: 668,
       

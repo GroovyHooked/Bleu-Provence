@@ -26,35 +26,20 @@ export const giftCardSchema = {
         "Mediterranean",
         "French Bistro"
       ],
-      image:[ 
-        {
-          "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9#wine-room-16x9",
-          url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
-          width: 1600,
-          height: 900,
-          caption: "Wine Cellar at Bleu Provence"
-        }, 
-        {
-          "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3#wine-room-4x3",
-          url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
-          width: 1600,
-          height: 1200,
-          caption: "Wine Cellar at Bleu Provence"
-        }, 
-        {
-          "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1#wine-room-1x1",
-          url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
-          width: 1200,
-          height: 1200,
-          caption: "Wine Cellar at Bleu Provence"
+      image: [
+        { 
+          "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9",
+          url: "https://www.bleuprovencenaples.com"
+        },
+        { 
+          "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3",
+          url: "https://www.bleuprovencenaples.com"
+        },
+        { 
+          "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1",
+          url: "https://www.bleuprovencenaples.com"
         }
-      ]  
+      ]
     },
 
     // ══════════════════════════════════════════════

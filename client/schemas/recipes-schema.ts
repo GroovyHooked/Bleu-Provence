@@ -14,7 +14,13 @@ export const restaurantSchema = {
   name: "Bleu Provence",
   url: "https://www.bleuprovencenaples.com",
   telephone: "+12392618239",
-  servesCuisine: "French",
+  servesCuisine: [
+    "French",
+    "Provençal",
+    "Mediterranean",
+    "French Bistro"
+  ],
+  priceRange: "$$$",
   address: {
     "@type": "PostalAddress",
     streetAddress: "1234 8th Street South",
@@ -22,7 +28,21 @@ export const restaurantSchema = {
     addressRegion: "FL",
     postalCode: "34102",
     addressCountry: "US"
-  }
+  },
+  image: [
+    { 
+      "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9#hero-image-16x9",
+      url: "https://www.bleuprovencenaples.com"
+    },
+    { 
+      "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3#hero-image-4x3",
+      url: "https://www.bleuprovencenaples.com"
+    },
+    { 
+      "@id": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1#hero-image-1x1",
+      url: "https://www.bleuprovencenaples.com"
+    }
+  ]
 };
 
 const breadcrumbSchema = (slug: string, title: string) => {
