@@ -450,45 +450,45 @@ export const blogSchema = {
             }
           },
 
-          // ─── 5 · Easter Specials (Event) ───────────────────────
+          // ─── 5 · Easter Menu (Event) ───────────────────────
           {
             "@type": "ListItem",
             position: 5,
-            url: "https://www.bleuprovencenaples.com/blog/easter-specials",
+            url: "https://www.bleuprovencenaples.com/blog/easter-menu",
             item: {
               "@type": "FoodEvent",
               "@id":
-                "https://www.bleuprovencenaples.com/blog/easter-specials#event",
-              name: "Chef Gaspard's Easter Specials | April 5, 2026",
+                "https://www.bleuprovencenaples.com/blog/easter-menu#event",
+              name: "Chef Gaspard's Easter Menu | April 5, 2026",
               description:
-                "Experience the culinary artistry of Easter specials, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
+                "Experience the culinary artistry of Easter menu, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
               eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
               eventStatus: "https://schema.org/EventScheduled",
-              url: "https://www.bleuprovencenaples.com/blog/easter-specials",
+              url: "https://www.bleuprovencenaples.com/blog/easter-menu",
               image: [
                 {
                   "@type": "ImageObject",
-                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#primaryimage",
-                  url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-16x9.jpg",
+                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-menu#primaryimage",
+                  url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-16x9.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-16x9.jpg",
                   width: 1918,
                   height: 1079,
                   caption: "Easter eggs"
                 },
                 {
                   "@type": "ImageObject",
-                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image1",
-                  url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-4x3.jpg",
+                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-menu#image1",
+                  url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-4x3.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-4x3.jpg",
                   width: 1560,
                   height: 1170,
                   caption: "Easter eggs"
                 },
                 {
                   "@type": "ImageObject",
-                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image2",
-                  url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-1x1.jpg",
+                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-menu#image2",
+                  url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-1x1.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-1x1.jpg",
                   width: 1170,
                   height: 1170,
                   caption: "Easter eggs"
