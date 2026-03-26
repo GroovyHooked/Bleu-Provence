@@ -27,25 +27,29 @@ export const TopbarSlider = ({
   const { trackEvent } = useUmami();
 
   const slides: Slide[] = [
-    {
-      text: "20% OFF your entire check daily 5 PM - 5:30 PM",
-      href: "/blog/early-dining",
-    },
-    { text: "New Menu Available - Try our seasonal dishes", href: "/menu" },
-    {
-      text: "Chef Gaspard's Dover Sole Meunière – Fridays",
-      href: "/blog/dover-sole",
-    },
-    { text: "Happy Hour: 5 PM - 6 PM daily", href: "/blog/happy-hour" },
-    {
-      text: "Uncover Bleu Provence’s Tapenade Recipe",
-      href: "/blog/artisanal-black-olive-provencal-tapenade",
-    },
-    {
-      text: "Clément Cariot's Sparkling Wine Secrets",
-      href: "/blog/unique-sparkling-wines",
-    },
-  ];
+  {
+    text: "20% OFF your entire check daily 5 PM - 5:30 PM",
+    href: "/blog/early-dining"
+  },
+  {
+    text: "Chef Gaspard's Beef Wellington",
+    href: "/blog/beef-wellington"
+  },
+  {
+    text: "Easter Menu – A Celebration at the Table",
+    href: "/blog/easter-menu"
+  },
+  {
+    text: "Chef Gaspard's Dover Sole Meunière – Fridays",
+    href: "/blog/dover-sole"
+  },
+  { text: "Happy Hour: 5 PM - 6 PM daily", 
+    href: "/blog/happy-hour" 
+  },
+  { text: "Clément Cariot's Sparkling Wine Secrets", 
+    href: "/blog/unique-sparkling-wines"
+  }
+];
 
   useEffect(() => {
     const interval = setInterval(() => {
