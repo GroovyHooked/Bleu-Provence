@@ -46,9 +46,9 @@ export const doverSoleSchema = {
       height: 1264,
       caption: "Chef Gaspard’s Signature Dover Sole Meunière"
     },
-    // ── Article ─────────────────────────────────────────────
+    // ── Blog Post ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#article",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#webpage",
@@ -138,7 +138,6 @@ export const doverSoleSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#article",
       },
       inLanguage: "en-US",
-      typicalAgeRange: "18+"
     },
   ],
 };
@@ -185,9 +184,9 @@ export const happyHourSchema = {
       height: 1200,
       caption: "Cocktails at Bleu Provence"
     },
-    // ── Article ─────────────────────────────────────────────
+    // ── Blog Post ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#article",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#webpage",
@@ -296,7 +295,7 @@ export const happyHourSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#article",
       },
       inLanguage: "en-US",
-      typicalAgeRange: "21+"
+      typicalAgeRange: "21-"
     },
   ],
 };
@@ -343,9 +342,9 @@ export const earlyDiningSchema = {
       height: 1052,
       caption: "Dishes on a table"
     },
-    // ── Article ─────────────────────────────────────────────
+    // ── Blog Post ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/early-dining#article",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/early-dining#webpage"
@@ -448,7 +447,6 @@ export const earlyDiningSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog/early-dining#article"
       },
       inLanguage: "en-US",
-      typicalAgeRange: "18+"
     }
   ]
 };
@@ -500,9 +498,9 @@ export const beefWellingtonEventSchema = {
       caption: "Beef Wellington at Bleu Provence"
     },
 
-    // ── Article ─────────────────────────────────────────────
+    // ── Blog Post ─────────────────────────────────────────────
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#article",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#webpage"
@@ -530,8 +528,8 @@ export const beefWellingtonEventSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
-      datePublished: "2026-03-22T12:00:00-05:00",
-      dateModified: "2026-03-22T12:00:00-05:00",
+      datePublished: "2026-03-22T12:00:00-04:00",
+      dateModified: "2026-03-22T12:00:00-04:00",
       inLanguage: "en-US",
       wordCount: 668,
       
@@ -561,8 +559,8 @@ export const beefWellingtonEventSchema = {
         { "@id": "https://www.bleuprovencenaples.com/images/schema/beef-wellington#image1" },
         { "@id": "https://www.bleuprovencenaples.com/images/schema/beef-wellington#image2" }
       ],
-      startDate: "2026-03-29T17:00:00-04:00",
-      endDate: "2026-03-29T22:00:00-04:00",
+      startDate: "2026-03-29T17:00:00-05:00",
+      endDate: "2026-03-29T22:00:00-05:00",
       organizer: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
@@ -582,8 +580,135 @@ export const beefWellingtonEventSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#article",
       },
       inLanguage: "en-US",
-      typicalAgeRange: "18+"
     }
   ]
 }
   
+export const easterSpecialsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    // ── BreadcrumbList ──────────────────────────────────────
+    breadcrumbSchema("easter-specials", "Chef Gaspard's Easter Specials | April 5, 2026"),
+
+    // ── Restaurant ──────────────────────────────────────
+    restaurantSchema,
+
+    // ── WebPage ─────────────────────────────────────────────
+    webpageSchema(
+      "blog", 
+      "Chef Gaspard's Easter Specials | April 5, 2026", 
+      "Experience the culinary artistry of Easter specials, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.", 
+      "easter-specials",
+      "event"
+    ),
+
+    // ── ImageObject ─────────────────────────────────────────
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-16x9.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-16x9.jpg",
+      width: 1918,
+      height: 1079,
+      caption: "Chef Gaspard's Easter Specials"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image1",
+      url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-4x3.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-4x3.jpg",
+      width: 1560,
+      height: 1170,
+      caption: "Chef Gaspard's Easter Specials"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-1x1.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-1x1.jpg",
+      width: 1170,
+      height: 1170,
+      caption: "Chef Gaspard's Easter Specials"
+    },
+
+    // ── Blog Post ───────────────────────────────────────────────
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.bleuprovencenaples.com/blog/easter-specials#article",
+      isPartOf: {
+        "@id": "https://www.bleuprovencenaples.com/blog/easter-specials#webpage"
+      },
+      mainEntityOfPage: {
+        "@id": "https://www.bleuprovencenaples.com/blog/easter-specials#webpage"
+      },
+      headline: "Chef Gaspard's Easter Specials | April 5, 2026",
+      description: "Experience the culinary artistry of Easter specials, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
+      articleBody: "Certain holidays invite more than celebration \u2014 they invite reflection, renewal, and the quiet joy of gathering. On Sunday, April 5, 2026, Bleu Provence honors Easter with a limited three-course prix fixe menu at $90, thoughtfully composed to reflect the elegance and spirit of a Proven\u00e7al spring.\n\nEaster in the Proven\u00e7al Tradition\n\nEaster, or P\u00e2ques, marks the awakening of the land \u2014 where tender lambs graze, green peas reach their first sweetness, and eggs symbolize life renewed. In Provence, these elements are not merely seasonal; they are cultural touchstones, expressed through a cuisine that is both simple and deeply meaningful.\n\nAt Bleu Provence, Chef Gaspard interprets this heritage with restraint and precision \u2014 crafting a menu that evokes spring not through excess, but through balance, clarity, and quiet refinement.\n\nChef Gaspard's Easter Composition\n\nThe Architecture of Renewal\n\nEach course has been carefully conceived to echo the symbols of Easter \u2014 light, growth, and renewal \u2014 expressed through seasonal ingredients and refined technique.\n\nAppetizers: Eggs en Cocotte with Smoked Salmon, delicately finished with chives and Osetra caviar \u2014 a refined expression of Easter\u2019s most enduring symbol; Chilled French Pea Soup * with smoked duck breast julienne and pea-mint salsa \u2014 capturing the brightness of early spring harvests.\n\nEntr\u00e9es: Braised Lamb Shank * in apricot and honey jus, served with rosemary polenta \u2014 a tender homage to Proven\u00e7al tradition; Ora King Salmon Oscar * crowned with crab, b\u00e9arnaise, and grilled asparagus \u2014 an elegant dialogue between sea and season.\n\nDesserts: Chocolate and Strawberry Tart, a delicate balance of richness and freshness; Walnuts Carrot Cake with cream cheese frosting \u2014 a comforting classic, elevated.\n\n* Gluten-free options.\n\nA Thoughtfully Composed Experience\n\nThis $90 prix fixe menu unfolds as a seamless and elegant progression: One appetizer, one entr\u00e9e, and one dessert \u2014 each prepared with precision and seasonality; Gluten-free options clearly marked (*) for a considered and inclusive experience; A limited offering, ensuring each plate receives the full attention it deserves.\n\nHere, Easter is not simply observed \u2014 it is quietly experienced, through taste, texture, and memory.\n\nApril 5, 2026 \u2014 A Moment to Be Reserved\n\nOffered for one evening only, this Easter menu reflects the philosophy of Bleu Provence: intimacy, precision, and authenticity. Seating remains intentionally limited, preserving the calm, refined atmosphere that defines the experience.\n\nDate: Sunday, April 5, 2026. Service hours: Dinner \u00b7 5:00 PM \u2013 10:00 PM. Price: $90 per person (prix fixe). Availability: Strictly limited \u2014 advance reservation strongly advised. Location: 1234 8th Street South, Naples, FL 34102.\n\nIdeal for family gatherings, quiet reflections, or the simple pleasure of sharing a table in the spirit of spring.\n\nA final note from Chef Gaspard: \"Easter at Bleu Provence is a return to essentials \u2014 fresh beginnings on the plate, savored in good company. I look forward to welcoming you on April 5.",
+      image: [
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#primaryimage"},
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image1"},
+        {"@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image2"},
+      ],
+      about: {
+        "@id": "https://www.bleuprovencenaples.com/blog/easter-specials#event"
+      },
+      author: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      publisher: {
+        "@id": "https://www.bleuprovencenaples.com/#organization"
+      },
+      datePublished: "2026-03-26T12:00:00-05:00",
+      dateModified: "2026-03-26T12:00:00-05:00",
+      inLanguage: "en-US",
+      wordCount: 491,
+      
+      articleSection: "Events",
+      keywords: [
+        "Easter Specials",
+        "French fine dining",
+        "Naples FL",
+        "Bleu Provence",
+        "special dinner event"
+      ]
+    },
+
+    // ── Event ───────────────────────────────────────────────
+    {
+      "@type": "FoodEvent",
+      "@id": "https://www.bleuprovencenaples.com/blog/easter-specials#event",
+      name: "Chef Gaspard's Easter Specials",
+      description:
+        "Experience the culinary artistry of Easter specials, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      url: "https://www.bleuprovencenaples.com/blog/easter-specials",
+      image: [
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image2" }
+      ],
+      startDate: "2026-04-05T14:00:00-05:00",
+      endDate: "2026-04-05T21:00:00-05:00",
+      organizer: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      location: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      offers: {
+        "@type": "Offer",
+        availability: "https://schema.org/InStock",
+        validFrom: "2026-03-26",
+        validThrough: "2026-04-05",
+        url: "https://www.resy.com/cities/naples-fl/venues/bleu-provence",
+        price: 90,
+        priceCurrency: "USD",
+      },
+      subjectOf: {
+        "@id": "https://www.bleuprovencenaples.com/blog/easter-specials#article",
+      },
+      inLanguage: "en-US",
+    }
+  ]
+}

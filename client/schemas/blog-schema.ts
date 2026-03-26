@@ -51,7 +51,7 @@ export const blogSchema = {
         "@type": "ItemList",
         "@id": "https://www.bleuprovencenaples.com/blog#item-list",
         name: "News, Events & Articles from Bleu Provence",
-        numberOfItems: 9,
+        numberOfItems: 10,
         itemListOrder: "https://schema.org/ItemListUnordered",
         itemListElement: [
           // ─── 1 · Dover Sole (Event) ───────────────────────
@@ -450,10 +450,85 @@ export const blogSchema = {
             }
           },
 
-          // ─── 5 · Blog — Base Broths ───────────────────────
+          // ─── 5 · Easter Specials (Event) ───────────────────────
           {
             "@type": "ListItem",
             position: 5,
+            url: "https://www.bleuprovencenaples.com/blog/easter-specials",
+            item: {
+              "@type": "FoodEvent",
+              "@id":
+                "https://www.bleuprovencenaples.com/blog/easter-specials#event",
+              name: "Chef Gaspard's Easter Specials | April 5, 2026",
+              description:
+                "Experience the culinary artistry of Easter specials, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
+              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+              eventStatus: "https://schema.org/EventScheduled",
+              url: "https://www.bleuprovencenaples.com/blog/easter-specials",
+              image: [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#primaryimage",
+                  url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-16x9.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-16x9.jpg",
+                  width: 1918,
+                  height: 1079,
+                  caption: "Easter eggs"
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image1",
+                  url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-4x3.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-4x3.jpg",
+                  width: 1560,
+                  height: 1170,
+                  caption: "Easter eggs"
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image2",
+                  url: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-1x1.jpg",
+                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-specials/easter-specials-1x1.jpg",
+                  width: 1170,
+                  height: 1170,
+                  caption: "Easter eggs"
+                }
+              ],
+              startDate: "2026-04-05T14:00:00-04:00",
+              endDate: "2026-04-05T21:00:00-04:00",
+              organizer: {
+                "@id": "https://www.bleuprovencenaples.com/#restaurant",
+                name: "Bleu Provence",
+                url: "https://www.bleuprovencenaples.com"
+              },
+              location: {
+                "@type": "Place",
+                name: "Bleu Provence",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "1234 8th Street South",
+                  addressLocality: "Naples",
+                  addressRegion: "FL",
+                  postalCode: "34102",
+                  addressCountry: "US"
+                }
+              },
+              offers: {
+                "@type": "Offer",
+                availability: "https://schema.org/InStock",
+                validFrom: "2026-03-26",
+                validThrough: "2026-04-05",
+                url: "https://www.resy.com/cities/naples-fl/venues/bleu-provence",
+                price: 90,
+                priceCurrency: "USD",
+              }
+            }
+          },
+
+          // ─── 6 · Blog — Base Broths ───────────────────────
+          {
+            "@type": "ListItem",
+            position: 6,
             url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine",
             item: {
               "@type": "BlogPosting",
@@ -502,10 +577,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 6 · Blog — Sparkling Wines ───────────────────
+          // ─── 7 · Blog — Sparkling Wines ───────────────────
           {
             "@type": "ListItem",
-            position: 6,
+            position: 7,
             url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines",
             item: {
               "@type": "BlogPosting",
@@ -555,10 +630,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 7 · Blog — French Culinary Terms ─────────────
+          // ─── 8 · Blog — French Culinary Terms ─────────────
           {
             "@type": "ListItem",
-            position: 7,
+            position: 8,
             url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence",
             item: {
               "@type": "BlogPosting",
@@ -608,10 +683,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 8 · Blog — Mediterranean Diet ────────────────
+          // ─── 9 · Blog — Mediterranean Diet ────────────────
           {
             "@type": "ListItem",
-            position: 8,
+            position: 9,
             url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet",
             item: {
               "@type": "BlogPosting",
@@ -660,10 +735,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 9 · Blog — Food & Wine Pairing ──────────────
+          // ─── 10 · Blog — Food & Wine Pairing ──────────────
           {
             "@type": "ListItem",
-            position: 9,
+            position: 10,
             url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing",
             item: {
               "@type": "BlogPosting",
