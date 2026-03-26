@@ -146,8 +146,8 @@ Bleu-Provence/
 
 ## 🌐 Live Demos
 
-- **Main Website**: [bleuprovencenaples.com](https://bleuprovencenaples.com)
-- **Wine Shop**: [bleuprovencefinewines.com](https://bleuprovencefinewines.com)
+- **Main Website**: [www.bleuprovencenaples.com](https://www.bleuprovencenaples.com)
+- **Wine Shop**: [www.bleuprovencefinewines.com](https://www.bleuprovencefinewines.com)
 
 ## 👨‍💻 Development Workflow
 
@@ -181,7 +181,7 @@ This is the official website for Bleu Provence. Contributions are welcome for bu
 ## 👤 Author
 
 **Thomas** — Digital Marketing & Web Developer  
-[GitHub](https://github.com/GroovyHooked) | [Website](https://bleuprovencenaples.com)
+[GitHub](https://github.com/GroovyHooked) | [Website](https://www.bleuprovencenaples.com)
 
 ---
 
@@ -190,8 +190,8 @@ This is the official website for Bleu Provence. Contributions are welcome for bu
 ### **Bleu Provence Restaurant**
 
 - 📍 Naples, Florida
-- 🌐 [bleuprovencenaples.com](https://bleuprovencenaples.com)
-- 🍷 [bleuprovencefinewines.com](https://bleuprovencefinewines.com)
+- 🌐 [www.bleuprovencenaples.com](https://www.bleuprovencenaples.com)
+- 🍷 [www.bleuprovencefinewines.com](https://www.bleuprovencefinewines.com)
 
 ---
 

@@ -295,7 +295,7 @@ export const happyHourSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#article",
       },
       inLanguage: "en-US",
-      typicalAgeRange: "21-"
+      typicalAgeRange: "21+"
     },
   ],
 };
@@ -528,8 +528,8 @@ export const beefWellingtonEventSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
-      datePublished: "2026-03-22T12:00:00-04:00",
-      dateModified: "2026-03-22T12:00:00-04:00",
+      datePublished: "2026-03-22T12:00:00-05:00",
+      dateModified: "2026-03-22T12:00:00-05:00",
       inLanguage: "en-US",
       wordCount: 668,
       
@@ -559,8 +559,8 @@ export const beefWellingtonEventSchema = {
         { "@id": "https://www.bleuprovencenaples.com/images/schema/beef-wellington#image1" },
         { "@id": "https://www.bleuprovencenaples.com/images/schema/beef-wellington#image2" }
       ],
-      startDate: "2026-03-29T17:00:00-05:00",
-      endDate: "2026-03-29T22:00:00-05:00",
+      startDate: "2026-03-29T17:00:00-04:00",
+      endDate: "2026-03-29T22:00:00-04:00",
       organizer: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
@@ -658,8 +658,8 @@ export const easterSpecialsSchema = {
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#organization"
       },
-      datePublished: "2026-03-26T12:00:00-05:00",
-      dateModified: "2026-03-26T12:00:00-05:00",
+      datePublished: "2026-03-26T12:00:00-04:00",
+      dateModified: "2026-03-26T12:00:00-04:00",
       inLanguage: "en-US",
       wordCount: 491,
       
@@ -688,8 +688,8 @@ export const easterSpecialsSchema = {
         { "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image1" },
         { "@id": "https://www.bleuprovencenaples.com/images/schema/easter-specials#image2" }
       ],
-      startDate: "2026-04-05T14:00:00-05:00",
-      endDate: "2026-04-05T21:00:00-05:00",
+      startDate: "2026-04-05T14:00:00-04:00",
+      endDate: "2026-04-05T21:00:00-04:00",
       organizer: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
