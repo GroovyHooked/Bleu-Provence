@@ -1,20 +1,11 @@
+# ============================================
+# robots.txt — bleuprovencenaples.com
+# ============================================
+
 User-agent: *
+
+# Allow access to the entire site
 Allow: /
 
-Disallow: /assets/
-Disallow: /public/images/
-
+# Sitemap
 Sitemap: https://www.bleuprovencenaples.com/sitemap.xml
-
-# Allows spécifiques pour bots sociaux
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
