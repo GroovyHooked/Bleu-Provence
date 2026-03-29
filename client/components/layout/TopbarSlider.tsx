@@ -28,10 +28,6 @@ export const TopbarSlider = ({
 
   const slides: Slide[] = [
   {
-    text: "20% OFF your entire check daily 5 PM - 5:30 PM",
-    href: "/blog/early-dining"
-  },
-  {
     text: "Chef Gaspard's Beef Wellington",
     href: "/blog/beef-wellington"
   },
@@ -40,13 +36,19 @@ export const TopbarSlider = ({
     href: "/blog/easter-menu"
   },
   {
+    text: "No Early Dining · Easter Weekend",
+    href: "/blog/early-dining"
+  },
+  {
+    text: "Happy Hour: 5 PM - 6 PM daily",
+    href: "/blog/happy-hour"
+  },
+  {
     text: "Chef Gaspard's Dover Sole Meunière – Fridays",
     href: "/blog/dover-sole"
   },
-  { text: "Happy Hour: 5 PM - 6 PM daily", 
-    href: "/blog/happy-hour" 
-  },
-  { text: "Clément Cariot's Sparkling Wine Secrets", 
+  {
+    text: "Clément Cariot's Sparkling Wine Secrets",
     href: "/blog/unique-sparkling-wines"
   }
 ];
