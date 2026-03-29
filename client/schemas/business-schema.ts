@@ -76,16 +76,13 @@ export const homeSchema = {
         addressCountry: "US"
       },
 
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 26.1325,
-        longitude: -81.7951
-      },
-
       areaServed: {
         "@type": "City",
-        "@id": "https://en.wikipedia.org/wiki/Naples,_Florida",
-        name: "Naples"
+        name: "Naples, FL",
+        sameAs: [
+          "https://en.wikipedia.org/wiki/Naples,_Florida",
+          "https://www.wikidata.org/wiki/Q257830"
+        ]
       },
 
       founder: [

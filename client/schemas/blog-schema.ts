@@ -118,10 +118,6 @@ export const blogSchema = {
                 name: "Bleu Provence",
                 url: "https://www.bleuprovencenaples.com"
               },
-              performer: {
-                "@type": "Person",
-                name: "Chef Gaspard"
-              },
               location: {
                 "@type": "Place",
                 name: "Bleu Provence",

@@ -126,7 +126,7 @@ export const doverSoleSchema = {
       },
       offers: {
         "@type": "Offer",
-        availability: "https://schema.org/InStock",
+        availability: "https://schema.org/LimitedAvailability",
         validFrom: "2026-01-01",
         validThrough: "2026-04-15",
         url: "https://www.bleuprovencenaples.com/blog/dover-sole",
@@ -569,7 +569,7 @@ export const beefWellingtonEventSchema = {
       },
       offers: {
         "@type": "Offer",
-        availability: "https://schema.org/InStock",
+        availability: "https://schema.org/LimitedAvailability",
         validFrom: "2026-03-22",
         validThrough: "2026-03-29",
         url: "https://www.resy.com/cities/naples-fl/venues/bleu-provence",
