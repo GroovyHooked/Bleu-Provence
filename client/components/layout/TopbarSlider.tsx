@@ -36,7 +36,7 @@ export const TopbarSlider = ({
     href: "/blog/easter-menu"
   },
   {
-    text: "No Early Dining · Easter Weekend",
+    text: "No Early Dining · Easter Sunday, Apr 5",
     href: "/blog/early-dining"
   },
   {
