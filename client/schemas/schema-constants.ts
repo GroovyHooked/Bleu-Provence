@@ -6,6 +6,8 @@ export const restaurantSchema =  {
   description: "Award-winning French restaurant in Naples, FL, serving refined Provençal cuisine with farm-to-table ingredients from Sanctuary Organic Farm. Wine Spectator Grand Award-winning cellar with 3,000+ references.",
   telephone: "+12392618239",
 
+  mainEntityOfPage: { "@id": "https://www.bleuprovencenaples.com/#webpage" },
+
   logo: {
     "@type": "ImageObject",
     "@id": "https://www.bleuprovencenaples.com/#logo",
@@ -89,7 +91,9 @@ export const restaurantSchema =  {
 
   servesCuisine: ["French", "Provençal", "Mediterranean"],
 
-  menu: "https://www.bleuprovencenaples.com/menu",
+  hasMenu: "https://www.bleuprovencenaples.com/menu",
+
+  acceptsReservations: "https://resy.com/cities/naples-fl/venues/bleu-provence",
 
   priceRange: "$$$",
   paymentAccepted: "Cash, Credit Card",
@@ -102,7 +106,101 @@ export const restaurantSchema =  {
   department: {
     "@type": "Store",
     name: "Bleu Provence Fine Wines",
-    url: "https://www.bleuprovencefinewines.com"
+    description: "Adjacent retail wine shop offering 3,000+ curated artisanal and organic wines from the Bleu Provence cellar.",
+    url: "https://www.bleuprovencefinewines.com",
+
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+      contentUrl: "https://www.bleuprovencenaples.com/images/schema/BleuProvenceFineWinesLogo.jpg",
+      width: 565,
+      height: 291,
+      caption: "Bleu Provence Fine Wines Logo"
+    },
+
+    telephone: "+12392618239",
+
+    image:[ 
+      {
+        "@type": "ImageObject",
+        "@id": "https://www.bleuprovencenaples.com/#wine-room-image-16x9",
+        url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.webp",
+        width: 1600,
+        height: 900,
+        caption: "Wine Cellar at Bleu Provence"
+      }, 
+      {
+        "@type": "ImageObject",
+        "@id": "https://www.bleuprovencenaples.com/#wine-room-image-4x3",
+        url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.webp",
+        width: 1600,
+        height: 1200,
+        caption: "Wine Cellar at Bleu Provence"
+      }, 
+      {
+        "@type": "ImageObject",
+        "@id": "https://www.bleuprovencenaples.com/#wine-room-image-1x1",
+        url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
+        contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.webp",
+        width: 1200,
+        height: 1200,
+        caption: "Wine Cellar at Bleu Provence"
+      }
+    ],
+
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "794 12th Avenue South",
+      addressLocality: "Naples",
+      addressRegion: "FL",
+      postalCode: "34102",
+      addressCountry: "US"
+    },
+
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 26.132531228988928,
+      longitude: -81.7952474573374
+    },
+
+    hasMap: "https://www.google.com/maps?cid=17333793078568203422",
+
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday",
+          "https://schema.org/Saturday",
+          "https://schema.org/Sunday"
+        ],
+        opens: "15:00",
+        closes: "21:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday",
+          "https://schema.org/Saturday"
+        ],
+        opens: "09:00",
+        closes: "12:00"
+      }
+    ],
+    sameAs: [
+      "https://www.instagram.com/bleuprovencefinewines/",
+      "https://www.facebook.com/bleuprovencenaples",
+      "https://x.com/BleuProvenceUS"
+    ]
   },
 
   sameAs: [

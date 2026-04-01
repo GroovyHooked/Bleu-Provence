@@ -25,8 +25,8 @@ export const homeSchema = {
       "@type": "WebPage",
       "@id": "https://www.bleuprovencenaples.com/#webpage",
       url: "https://www.bleuprovencenaples.com",
-      name: "Bleu Provence - Fine Dining Restaurant in Naples, FL",
-      description: "Bleu Provence offers authentic French cuisine, an award-winning wine cellar, and private event spaces in the heart of Naples, Florida.",
+      name: "Bleu Provence | French Restaurant Naples FL | Family-Owned Since 1999",
+      description: "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, and 3,000+ wine selections.",
       inLanguage: "en-US",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/#website"
