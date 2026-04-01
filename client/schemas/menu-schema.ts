@@ -17,28 +17,45 @@ export function generateMenuSchema(menuData: any) {
         "@id": "https://www.bleuprovencenaples.com/#website",
         name: "Bleu Provence",
         url: "https://www.bleuprovencenaples.com",
-        publisher: { "@id": "https://www.bleuprovencenaples.com/#organization" },
+        publisher: { 
+          "@id": "https://www.bleuprovencenaples.com/#restaurant" 
+        },
         inLanguage: "en-US"
+      },
+      
+      // ───────────────────────────────────────────
+      // 2. Webpage
+      // ───────────────────────────────────────────
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bleuprovencenaples.com/menu#webpage",
+        name: "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
+        url: "https://www.bleuprovencenaples.com/menu",
+        description: "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
+        inLanguage: "en-US",
+        isPartOf: {
+          "@id": "https://www.bleuprovencenaples.com/#website"
+        },
+        mainEntity: {
+          "@id": "https://www.bleuprovencenaples.com/menu#menu"
+        },
+        breadcrumb: {
+          "@id": "https://www.bleuprovencenaples.com/menu#breadcrumb"
+        }
       },
 
       // ───────────────────────────────────────────
-      // 2. Restaurant
+      // 3. Restaurant
       // ───────────────────────────────────────────
       restaurantSchema,
 
       // ───────────────────────────────────────────
-      // 3. Menu
+      // 4. Menu
       // ───────────────────────────────────────────
       {
         "@type": "Menu",
         "@id": "https://www.bleuprovencenaples.com/menu#menu",
-        name: "Dinner Menu",
-        description:
-          "Bleu Provence dinner menu featuring refined Provençal cuisine, farm-to-table dishes, and seasonal specialties.",
         inLanguage: "en-US",
-        mainEntityOfPage: {
-          "@id": "https://www.bleuprovencenaples.com/menu#webpage" 
-        },
         hasMenuSection: menuData.sections.map((section) => {
           const menuSection: any = {
             "@type": "MenuSection",
@@ -97,7 +114,7 @@ export function generateMenuSchema(menuData: any) {
       },
 
       // ───────────────────────────────────────────
-      // 3. BreadcrumbList
+      // 5. BreadcrumbList
       // ───────────────────────────────────────────
       {
         "@type": "BreadcrumbList",
@@ -116,29 +133,6 @@ export function generateMenuSchema(menuData: any) {
             item: "https://www.bleuprovencenaples.com/menu"
           }
         ]
-      },
-      // ───────────────────────────────────────────
-      // 4. Webpage
-      // ───────────────────────────────────────────
-      {
-        "@type": "WebPage",
-        "@id": "https://www.bleuprovencenaples.com/menu#webpage",
-        name: "Bleu Provence Menu",
-        url: "https://www.bleuprovencenaples.com/menu",
-        description: "Bleu Provence dinner menu featuring refined Provençal cuisine, farm-to-table dishes, and seasonal specialties.",
-        inLanguage: "en-US",
-        isPartOf: {
-          "@id": "https://www.bleuprovencenaples.com/#website"
-        },
-        about: {
-          "@id": "https://www.bleuprovencenaples.com/menu#menu"
-        },
-        mainEntity: {
-          "@id": "https://www.bleuprovencenaples.com/menu#menu"
-        },
-        breadcrumb: {
-          "@id": "https://www.bleuprovencenaples.com/menu#breadcrumb"
-        }
       }
     ]
   };
