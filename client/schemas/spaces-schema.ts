@@ -305,7 +305,7 @@ export const spacesSchema = {
       description: "Discover our elegant private spaces at Bleu Provence. Perfect for weddings, corporate events, and special celebrations.",
       inLanguage: "en-US",
       isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/#website",
+        "@id": "https://www.bleuprovencenaples.com/#website"
       },
       mainEntity: {
         "@id": "https://www.bleuprovencenaples.com/spaces#venue"
