@@ -197,25 +197,6 @@ export const tapenadeSchema = {
         sodiumContent: "324 mg"
       }
     },
-
-    // ───────────────────────────────────────────
-    // 2. Product
-    // ───────────────────────────────────────────
-    {
-      "@type": "Product",
-      "@id": "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade#product",
-      name: "Olive Tapenade - Bleu Provence",
-      description: "Artisanal black olive tapenade from Bleu Provence, available from our fine wines & gourmet shop online.",
-      url: "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade",
-      image: {
-        "@type": "ImageObject",
-        url: "https://www.bleuprovencefinewines.com/cdn/shop/files/olive-tapenade.jpg"
-      },
-      brand: {
-        "@type": "Brand",
-        name: "Bleu Provence Fine Wines"
-      }
-    },
     authorSchema,
     restaurantSchema,
     webPageSchema(
@@ -364,39 +345,6 @@ export const quicheSchema = {
       },
     },
 
-    // ───────────────────────────────────────────
-    // 2. Products
-    // ───────────────────────────────────────────
-    {
-      "@type": "Product",
-      "@id": "https://www.bleuprovencefinewines.com/collections/food/products/quiche-single-serving/#product",
-      name: "Quiche Lorraine — Single Serving",
-      description: "Individual serving of Bleu Provence's artisanal Quiche Lorraine.",
-      url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-single-serving",
-      image: {
-        "@type": "ImageObject",
-        url: "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg"
-      },
-      brand: {
-        "@type": "Brand",
-        name: "Bleu Provence Fine Wines"
-      }
-    },
-    {
-      "@type": "Product",
-      "@id": "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole/#product",
-      name: "Quiche Lorraine — Whole",
-      description: "Whole Quiche Lorraine, perfect for 8–10 people, from Bleu Provence.",
-      url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole",
-      image: {
-        "@type": "ImageObject",
-        url: "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg"
-      },
-      brand: {
-       "@type": "Brand",
-        name: "Bleu Provence Fine Wines"
-      }
-    },
     authorSchema,
     restaurantSchema,
     breadcrumbSchema(
