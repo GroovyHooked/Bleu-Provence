@@ -6,7 +6,10 @@ export const restaurantSchema =  {
   description: "Award-winning French restaurant in Naples, FL, serving refined Provençal cuisine with farm-to-table ingredients from Sanctuary Organic Farm. Wine Spectator Grand Award-winning cellar with 3,000+ references.",
   telephone: "+12392618239",
 
-  mainEntityOfPage: { "@id": "https://www.bleuprovencenaples.com/#webpage" },
+  mainEntityOfPage: { 
+    "@id": "https://www.bleuprovencenaples.com/#webpage",
+    url: "https://www.bleuprovencenaples.com"
+  },
 
   logo: {
     "@type": "ImageObject",

@@ -98,7 +98,8 @@ export const farmSchema = {
         "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
       inLanguage: "en-US",
       isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/#website"
+        "@id": "https://www.bleuprovencenaples.com/#website",
+        url: "https://www.bleuprovencenaples.com"
       },
       mainEntity: {
         "@id": "https://www.bleuprovencenaples.com/farm#farm"
