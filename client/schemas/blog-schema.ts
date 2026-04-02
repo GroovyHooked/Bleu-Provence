@@ -115,8 +115,6 @@ export const blogSchema = {
                 "https://schema.org/OfflineEventAttendanceMode",
               organizer: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant",
-                name: "Bleu Provence",
-                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",
@@ -206,8 +204,6 @@ export const blogSchema = {
                 "https://schema.org/OfflineEventAttendanceMode",
               organizer: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant",
-                name: "Bleu Provence",
-                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",
@@ -335,8 +331,6 @@ export const blogSchema = {
                 "https://schema.org/OfflineEventAttendanceMode",
               organizer: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant",
-                name: "Bleu Provence",
-                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",
@@ -419,8 +413,6 @@ export const blogSchema = {
               endDate: "2026-03-29T22:00:00-05:00",
               organizer: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant",
-                name: "Bleu Provence",
-                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",
@@ -494,8 +486,6 @@ export const blogSchema = {
               endDate: "2026-04-05T21:00:00-04:00",
               organizer: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant",
-                name: "Bleu Provence",
-                url: "https://www.bleuprovencenaples.com"
               },
               location: {
                 "@type": "Place",

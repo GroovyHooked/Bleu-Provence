@@ -1,5 +1,23 @@
 import { restaurantSchema } from "./schema-constants";
 
+const recipeItems = [
+  {
+    "@type": "ListItem",
+    position: 1,
+    url: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
+  },
+  {
+    "@type": "ListItem",
+    position: 2,
+    url: "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine",
+  },
+  {
+    "@type": "ListItem",
+    position: 3,
+    url: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
+  },
+];
+
 export const recipesSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -10,16 +28,16 @@ export const recipesSchema = {
     {
       "@type": "CollectionPage",
       "@id": "https://www.bleuprovencenaples.com/recipes/#page",
-      name: "Recipes from Bleu Provence",
+      name: "Recipes | Bleu Provence Naples",
       description:
-        "Discover exclusive Provençal recipes from Bleu Provence — authentic French classics shaped by savoir-faire, seasonal harvests, and a family legacy since 1999.",
+        "Explore our exclusive Provençal recipes, culinary tips, and signature dishes from Bleu Provence.",
       url: "https://www.bleuprovencenaples.com/recipes",
       inLanguage: "en-US",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/#website"
       },
       about: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant",
       },
       mainEntity: {
         "@id": "https://www.bleuprovencenaples.com/recipes/#list"
@@ -34,27 +52,8 @@ export const recipesSchema = {
       "@id": "https://www.bleuprovencenaples.com/recipes/#list",
       name: "Bleu Provence Recipes",
       itemListOrder: "https://schema.org/ItemListUnordered",
-      numberOfItems: 3,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Lysielle's Provençal Ratatouille",
-          url: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille"
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Lysielle's Classic Quiche Lorraine",
-          url: "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine"
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Artisanal Black Olive Provençal Tapenade",
-          url: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade"
-        }
-      ]
+      numberOfItems: recipeItems.length,
+      itemListElement: recipeItems,
     },
 
     // ───────────────────────────────────────────

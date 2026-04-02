@@ -22,7 +22,6 @@ export function generateMenuSchema(menuData: any) {
         inLanguage: "en-US",
         isPartOf: {
           "@id": "https://www.bleuprovencenaples.com/#website",
-          url: "https://www.bleuprovencenaples.com"
         },
         mainEntity: {
           "@id": "https://www.bleuprovencenaples.com/menu#menu"
