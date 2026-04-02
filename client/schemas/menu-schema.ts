@@ -9,22 +9,9 @@ export function generateMenuSchema(menuData: any) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      // ───────────────────────────────────────────
-      // 1. WebSite
-      // ───────────────────────────────────────────
-      {
-        "@type": "WebSite",
-        "@id": "https://www.bleuprovencenaples.com/#website",
-        name: "Bleu Provence",
-        url: "https://www.bleuprovencenaples.com",
-        publisher: { 
-          "@id": "https://www.bleuprovencenaples.com/#restaurant" 
-        },
-        inLanguage: "en-US"
-      },
       
       // ───────────────────────────────────────────
-      // 2. Webpage
+      // 1. Webpage
       // ───────────────────────────────────────────
       {
         "@type": "WebPage",
@@ -34,7 +21,8 @@ export function generateMenuSchema(menuData: any) {
         description: "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
         inLanguage: "en-US",
         isPartOf: {
-          "@id": "https://www.bleuprovencenaples.com/#website"
+          "@id": "https://www.bleuprovencenaples.com/#website",
+          url: "https://www.bleuprovencenaples.com"
         },
         mainEntity: {
           "@id": "https://www.bleuprovencenaples.com/menu#menu"
@@ -45,12 +33,12 @@ export function generateMenuSchema(menuData: any) {
       },
 
       // ───────────────────────────────────────────
-      // 3. Restaurant
+      // 2  . Restaurant
       // ───────────────────────────────────────────
       restaurantSchema,
 
       // ───────────────────────────────────────────
-      // 4. Menu
+      // 3. Menu
       // ───────────────────────────────────────────
       {
         "@type": "Menu",
@@ -114,7 +102,7 @@ export function generateMenuSchema(menuData: any) {
       },
 
       // ───────────────────────────────────────────
-      // 5. BreadcrumbList
+      // 4. BreadcrumbList
       // ───────────────────────────────────────────
       {
         "@type": "BreadcrumbList",

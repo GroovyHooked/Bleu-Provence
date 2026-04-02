@@ -4,23 +4,8 @@ export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
 
-
-    // ─────────────────────────────────────────
-    // 1. WebSite
-    // ─────────────────────────────────────────
-    {
-      "@type": "WebSite",
-      "@id": "https://www.bleuprovencenaples.com/#website",
-      name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com",
-      publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
-      },
-      inLanguage: "en-US"
-    },
-
     // ───────────────────────────────────────────────
-    // 2. WebPage
+    // 1. WebPage
     // ───────────────────────────────────────────────
 
     {
@@ -32,7 +17,8 @@ export const giftCardSchema = {
         "Bleu Provence gift card capture the spirit of Provence with flexible digital and physical options for every celebration.",
       inLanguage: "en-US",
       isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/#website"
+        "@id": "https://www.bleuprovencenaples.com/#website",
+        url: "https://www.bleuprovencenaples.com"
       },
       mainEntity: {
         "@id": "https://www.bleuprovencenaples.com/giftcard#product"
@@ -44,13 +30,13 @@ export const giftCardSchema = {
 
 
     // ══════════════════════════════════════════════
-    //  3. RESTAURANT
+    //  2. RESTAURANT
     // ══════════════════════════════════════════════
 
     restaurantSchema,
 
     // ══════════════════════════════════════════════
-    //  4. PRODUCT (Gift Card)
+    //  3. PRODUCT (Gift Card)
     // ══════════════════════════════════════════════
 
     {
@@ -170,7 +156,7 @@ export const giftCardSchema = {
     },
 
     // ───────────────────────────────────────────────
-    // 5. BreadcrumbList
+    // 4. BreadcrumbList
     // ───────────────────────────────────────────────
 
     {
