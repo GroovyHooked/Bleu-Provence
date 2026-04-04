@@ -31,12 +31,11 @@ export const blogSchema = {
       "@type": "CollectionPage",
       "@id": "https://www.bleuprovencenaples.com/blog#webpage",
       url: "https://www.bleuprovencenaples.com/blog",
-      name: "Blog & Events – Bleu Provence Naples",
+      name: "News & Events | Bleu Provence Naples",
       description:
-        "Discover the latest news, exclusive events, and expert wine tips from Bleu Provence in Naples, FL.",
+        "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
       inLanguage: "en-US",
       isPartOf: {
-        "@type": "WebSite",
         "@id": "https://www.bleuprovencenaples.com/#website"
       },
       breadcrumb: {
