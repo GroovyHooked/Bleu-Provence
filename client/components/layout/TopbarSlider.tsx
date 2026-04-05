@@ -28,10 +28,6 @@ export const TopbarSlider = ({
 
   const slides: Slide[] = [
   {
-    text: "Chef Gaspard's Beef Wellington",
-    href: "/blog/beef-wellington"
-  },
-  {
     text: "Easter Menu – A Celebration at the Table",
     href: "/blog/easter-menu"
   },
