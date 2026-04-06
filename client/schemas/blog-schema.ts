@@ -17,7 +17,7 @@ export const blogSchema = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Blog & Events",
+          name: "News & Events",
           item: "https://www.bleuprovencenaples.com/blog"
         }
       ]
@@ -56,8 +56,9 @@ export const blogSchema = {
             position: 1,
             url: "https://www.bleuprovencenaples.com/blog/dover-sole",
             item: {
-              "@type": ["FoodEvent", "Event"],
+              "@type": "Event",
               "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#event",
+              eventType: "FoodEvent",
               name: "Chef Gaspard's Signature Dover Sole Meunière – Fridays This Season",
               description: "Every Friday night during the winter season, enjoy Chef Gaspard's signature Sole Meunière at Bleu Provence — a whole Dover sole fillet, pan-seared in clarified butter, finished with lemon, fresh parsley, and a lemon-caper sauce. Served with velvety mashed potatoes and seasonal vegetables. Perfect wine pairing with Chablis, Sancerre, or Meursault from our cellar of over 3,000 selections (Wine Spectator Grand Award). Limited availability — reservations recommended.",
               url: "https://www.bleuprovencenaples.com/blog/dover-sole",
@@ -140,8 +141,9 @@ export const blogSchema = {
             position: 2,
             url: "https://www.bleuprovencenaples.com/blog/happy-hour",
             item: {
-              "@type": ["FoodEvent", "Event"],
+              "@type": "Event",
               "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#event",
+              eventType: "FoodEvent",
               name: "Exclusive Happy Hour: Joie de Vivre at Bleu Provence",
               description: "Experience French elegance at Bleu Provence with an exclusive daily Happy Hour from 5 PM to 6 PM. Enjoy a curated selection of wines by the glass, signature handcrafted cocktails, and gourmet bar bites inspired by French cuisine — including escargots, quiche Lorraine, mussels, and truffle fries. No reservation required.",
               url: "https://www.bleuprovencenaples.com/blog/happy-hour",
@@ -261,8 +263,9 @@ export const blogSchema = {
             position: 3,
             url: "https://www.bleuprovencenaples.com/blog/early-dining",
             item: {
-              "@type": ["FoodEvent", "Event"],
+              "@type": "Event",
               "@id": "https://www.bleuprovencenaples.com/blog/early-dining#event",
+              eventType: "FoodEvent",
               name: "Discover Early Dining at Bleu Provence – 20 % Off",
               description: "Save 20 % off the entire menu every day when your dinner starts between 5:00 PM and 5:30 PM. Savor signature Provençal dishes like Pan-Seared Grouper, Duck Leg Confit, and Wagyu Beef Sirloin. Reservation recommended. Dine-in only; order placed by 5:15 PM. Excludes holidays and special events.",
               url: "https://www.bleuprovencenaples.com/blog/early-dining",
@@ -358,8 +361,9 @@ export const blogSchema = {
             position: 4,
             url: "https://www.bleuprovencenaples.com/blog/beef-wellington",
             item: {
-              "@type": ["FoodEvent", "Event"],
+              "@type": "Event",
               "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#event",
+              eventType: "FoodEvent",
               name: "Chef Gaspard's Wagyu Beef Wellington Returns",
               description: "Experience the culinary artistry of Beef Wellington, a timeless French classic, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
               url: "https://www.bleuprovencenaples.com/blog/beef-wellington",
@@ -438,8 +442,9 @@ export const blogSchema = {
             position: 5,
             url: "https://www.bleuprovencenaples.com/blog/easter-menu",
             item: {
-              "@type": ["FoodEvent", "Event"],
+              "@type": "Event",
               "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#event",
+              eventType: "FoodEvent",
               name: "Chef Gaspard's Easter Menu | April 5, 2026",
               description: "Experience the culinary artistry of Easter menu, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
               url: "https://www.bleuprovencenaples.com/blog/easter-menu",
