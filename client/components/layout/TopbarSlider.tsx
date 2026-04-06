@@ -28,11 +28,7 @@ export const TopbarSlider = ({
 
   const slides: Slide[] = [
   {
-    text: "Easter Menu – A Celebration at the Table",
-    href: "/blog/easter-menu"
-  },
-  {
-    text: "No Early Dining · Easter Sunday, Apr 5",
+    text: "20% OFF your entire check daily 5 PM - 5:30 PM",
     href: "/blog/early-dining"
   },
   {
@@ -46,6 +42,10 @@ export const TopbarSlider = ({
   {
     text: "Clément Cariot's Sparkling Wine Secrets",
     href: "/blog/unique-sparkling-wines"
+  },
+  {
+    text: "Uncover Bleu Provence’s Recipes",
+    href: "/recipes",
   }
 ];
 
