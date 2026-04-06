@@ -12,14 +12,18 @@ export const spacesSchema = {
       "@id": "https://www.bleuprovencenaples.com/spaces/#venue",
       name: "Bleu Provence Private Event Spaces",
       url: "https://www.bleuprovencenaples.com/spaces",
-      mainEntityOfPage: "https://www.bleuprovencenaples.com/spaces",
-      description:
-        "Three elegant private event spaces at Bleu Provence for weddings, corporate events, receptions, and private celebrations in Naples, FL.",
+
+      mainEntityOfPage: {
+        "@id": "https://www.bleuprovencenaples.com/spaces#webpage"
+      },
+
+      description: "Three elegant private event spaces at Bleu Provence for weddings, corporate events, receptions, and private celebrations in Naples, FL.",
       maximumAttendeeCapacity: 200,
+
       image: [
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/spaces#imagePrimary",
+          "@id": "https://www.bleuprovencenaples.com/spaces/#image-venue-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-16x9.jpg",
           contentUrl: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-16x9.jpg",
           width: 1898,
@@ -28,7 +32,7 @@ export const spacesSchema = {
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/spaces#image1",
+          "@id": "https://www.bleuprovencenaples.com/spaces/#image-venue-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-4x3.jpg",
           contentUrl: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-4x3.jpg",
           width: 1900,
@@ -37,7 +41,7 @@ export const spacesSchema = {
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/spaces#image2",
+          "@id": "https://www.bleuprovencenaples.com/spaces/#image-venue-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-1x1.jpg",
           contentUrl: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-1x1.jpg",
           width: 1421,
@@ -88,10 +92,34 @@ export const spacesSchema = {
           name: "Main Dining Room",
           description:
             "Elegant dining room overlooking the outdoor garden and the restaurant kitchen. Ideal for private luncheons, receptions, and celebrations.",
-          image: [
-            { "@id": "https://www.bleuprovencenaples.com/images/schema/spaces#imagePrimary"},
-            { "@id": "https://www.bleuprovencenaples.com/images/schema/spaces#image1"},
-            { "@id": "https://www.bleuprovencenaples.com/images/schema/spaces#image2"}
+          image:  [
+            {
+              "@type": "ImageObject",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-venue-16x9",
+              url: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-16x9.jpg",
+              contentUrl: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-16x9.jpg",
+              width: 1898,
+              height: 1068,
+              caption: "Main dining room at Bleu Provence"
+            },
+            {
+              "@type": "ImageObject",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-venue-4x3",
+              url: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-4x3.jpg",
+              contentUrl: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-4x3.jpg",
+              width: 1900,
+              height: 1421,
+              caption: "Main dining room at Bleu Provence"
+            },
+            {
+              "@type": "ImageObject",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-venue-1x1",
+              url: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-1x1.jpg",
+              contentUrl: "https://www.bleuprovencenaples.com/images/schema/main-dining/main-dining-1x1.jpg",
+              width: 1421,
+              height: 1421,
+              caption: "Main dining room at Bleu Provence"
+            }
           ],
           containedInPlace: {
             "@id": "https://www.bleuprovencenaples.com/spaces/#venue"
@@ -101,7 +129,7 @@ export const spacesSchema = {
           }
         },
         {
-          "@type": "MeetingRoom",
+          "@type": "EventVenue",
           "@id": "https://www.bleuprovencenaples.com/spaces/#crayton-room",
           name: "Crayton Room",
           description:
@@ -109,7 +137,7 @@ export const spacesSchema = {
           image:[ 
             {
               "@type": "ImageObject",
-              "@id": "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-16x9#crayton-room-16x9",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-crayton-16x9",
               url: "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-16x9.jpg",
               contentUrl: "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-16x9.jpg",
               width: 1899,
@@ -118,7 +146,7 @@ export const spacesSchema = {
             },
             {
               "@type": "ImageObject",
-              "@id": "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-4x3#crayton-room-4x3",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-crayton-4x3",
               url: "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-4x3.jpg",
               contentUrl: "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-4x3.jpg",
               width: 1900,
@@ -127,7 +155,7 @@ export const spacesSchema = {
             },
             {
               "@type": "ImageObject",
-              "@id": "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-1x1#crayton-room-1x1",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-crayton-1x1",
               url: "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-1x1.jpg",
               contentUrl: "https://www.bleuprovencenaples.com/images/schema/crayton-room/crayton-room-1x1.jpg",
               width: 1425,
@@ -151,7 +179,7 @@ export const spacesSchema = {
           image: [ 
             {
               "@type": "ImageObject",
-              "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9#wine-room-16x9",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-wine-16x9",
               url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.jpg",
               contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-16x9.jpg",
               width: 1600,
@@ -160,7 +188,7 @@ export const spacesSchema = {
             }, 
             {
               "@type": "ImageObject",
-              "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3#wine-room-4x3",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-wine-4x3",
               url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.jpg",
               contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-4x3.jpg",
               width: 1600,
@@ -169,7 +197,7 @@ export const spacesSchema = {
             }, 
             {
               "@type": "ImageObject",
-              "@id": "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1#wine-room-1x1",
+              "@id": "https://www.bleuprovencenaples.com/spaces/#image-wine-1x1",
               url: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.jpg",
               contentUrl: "https://www.bleuprovencenaples.com/images/schema/wine-room/wine-room-1x1.jpg",
               width: 1200,
@@ -197,22 +225,23 @@ export const spacesSchema = {
       description:
         "Host weddings, corporate events, private dinners, galas, and celebrations in the elegant event spaces of Bleu Provence.",
       provider: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       serviceType: "Private Event Hosting",
+
       areaServed: {
         "@type": "City",
-        name: "Naples",
-        "@id": "https://en.wikipedia.org/wiki/Naples,_Florida"
+        name: "Naples, FL",
+        sameAs: "https://en.wikipedia.org/wiki/Naples,_Florida"
       },
+
       availableChannel: {
         "@type": "ServiceChannel",
         serviceUrl: "https://www.bleuprovencenaples.com/spaces",
         servicePhone: {
           "@type": "ContactPoint",
           telephone: "+12392618239",
-          email: "bleuprovencenaples@hotmail.com",
-          contactType: "Event Booking",
+          contactType: "reservations",
           availableLanguage: ["English", "French"]
         }
       },
@@ -228,15 +257,13 @@ export const spacesSchema = {
       "@type": "Offer",
       "@id": "https://www.bleuprovencenaples.com/spaces/#booking-offer",
       name: "Private Event Space Reservation",
-      description:
-        "Full buyout, partial buyout, or private room reservation for events at Bleu Provence.",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "USD",
+      description: "Full buyout, partial buyout, or private room reservation for events at Bleu Provence. Pricing available upon request.",
+      availability: "https://schema.org/LimitedAvailability",
       itemOffered: {
         "@id": "https://www.bleuprovencenaples.com/spaces/#event-service"
       },
       offeredBy: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       }
     },
 
@@ -274,14 +301,11 @@ export const spacesSchema = {
       "@type": "WebPage",
       "@id": "https://www.bleuprovencenaples.com/spaces#webpage",
       url: "https://www.bleuprovencenaples.com/spaces",
-      name: "Private Event Spaces at Bleu Provence | Naples, FL",
-      description: "Discover Bleu Provence's elegant private event spaces in Naples, FL — perfect for weddings, corporate events, receptions, and special celebrations.",
+      name: "Bleu Provence | Private Events & Spaces",
+      description: "Discover our elegant private spaces at Bleu Provence. Perfect for weddings, corporate events, and special celebrations.",
       inLanguage: "en-US",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/#website"
-      },
-      about: {
-        "@id": "https://www.bleuprovencenaples.com/spaces#venue"
       },
       mainEntity: {
         "@id": "https://www.bleuprovencenaples.com/spaces#venue"

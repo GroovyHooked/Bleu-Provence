@@ -37,6 +37,26 @@ const breadcrumbSchema = (slug: string, title: string) => {
   }
 }
 
+const webPageSchema = (slug: string, title: string, description: string) => {
+  return {
+    "@type": "WebPage",
+    "@id": `https://www.bleuprovencenaples.com/recipes/${slug}#webpage`,
+    name: title,
+    url: `https://www.bleuprovencenaples.com/recipes/${slug}`,
+    description: description,
+    inLanguage: "en-US",
+    isPartOf: {
+      "@id": "https://www.bleuprovencenaples.com/#website"
+    },
+    mainEntity: {
+      "@id": `https://www.bleuprovencenaples.com/recipes/${slug}#recipe`
+    },
+    breadcrumb: {
+      "@id": `https://www.bleuprovencenaples.com/recipes/${slug}#breadcrumb`
+    }
+  }
+}
+
 export const tapenadeSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -47,7 +67,7 @@ export const tapenadeSchema = {
     {
       "@type": "Recipe",
       "@id": "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade/#recipe",
-      "mainEntityOfPage": "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
+      mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
       name: "Artisanal Black Olive Provençal Tapenade",
       description: "The Authentic Tapenade Recipe from Bleu Provence. A centuries-old family recipe, straight from our Naples, Florida restaurant.",
       datePublished: "2025-11-29",
@@ -83,9 +103,6 @@ export const tapenadeSchema = {
       // ── Author by reference @id ──
       author: {
         "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot"
-      },
-      publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
       },
 
       // ── Temps & portions ──
@@ -180,40 +197,17 @@ export const tapenadeSchema = {
         sodiumContent: "324 mg"
       }
     },
-
-    // ───────────────────────────────────────────
-    // 2. Product
-    // ───────────────────────────────────────────
-    {
-      "@type": "Product",
-      "@id": "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade#product",
-      name: "Olive Tapenade - Bleu Provence",
-      description: "Artisanal black olive tapenade from Bleu Provence, available from our fine wines & gourmet shop online.",
-      url: "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade",
-      image: "https://www.bleuprovencefinewines.com/cdn/shop/files/olive-tapenade.jpg",
-      brand: {
-        "@type": "Brand",
-        name: "Bleu Provence Fine Wines"
-      },
-      isRelatedTo: {
-        "@id": "https://www.bleuprovencefinewines.com/recipes/artisanal-black-olive-provencal-tapenade/#recipe"
-      },
-      offers: {
-        "@type": "Offer",
-        url: "https://www.bleuprovencefinewines.com/collections/food/products/olive-tapenade",
-        priceCurrency: "USD",
-        price: 12.99,
-        availability: "https://schema.org/InStock",
-        seller: {
-          "@id": "https://www.bleuprovencefinewines.com/#winestore",
-          "@type": "Organization",
-          name: "Bleu Provence Fine Wines"
-        }
-      },
-    },
     authorSchema,
     restaurantSchema,
-    breadcrumbSchema("artisanal-black-olive-provencal-tapenade", "Artisanal Black Olive Provençal Tapenade")
+    webPageSchema(
+      "artisanal-black-olive-provencal-tapenade",
+      "Artisanal Black Olive Provençal Tapenade | Bleu Provence",
+      "The Authentic Tapenade Recipe from Bleu Provence"
+    ),
+    breadcrumbSchema(
+      "artisanal-black-olive-provencal-tapenade",
+      "Artisanal Black Olive Provençal Tapenade"
+    )
   ]
 };
 
@@ -225,13 +219,10 @@ export const quicheSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Recipe",
-      "@id":
-        "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe",
-      mainEntityOfPage:
-        "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine",
+      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe",
+      mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine",
       name: "Lysielle's Classic Quiche Lorraine",
-      description:
-        "A timeless French delight, rich with family heritage. Lysielle's classic Quiche Lorraine made with artisanal Comté and thick-cut bacon.",
+      description: "A timeless French delight, rich with family heritage. Lysielle's classic Quiche Lorraine made with artisanal Comté and thick-cut bacon.",
       datePublished: "2025-02-10",
       inLanguage: "en-US",
 
@@ -265,9 +256,6 @@ export const quicheSchema = {
       // ── Author by reference @id ──
       author: {
         "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
-      },
-      publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization",
       },
 
       // ── Temps & portions ──
@@ -357,77 +345,17 @@ export const quicheSchema = {
       },
     },
 
-    // ───────────────────────────────────────────
-    // 2. Products
-    // ───────────────────────────────────────────
-    {
-      "@type": "Product",
-      "@id":
-        "https://www.bleuprovencefinewines.com/collections/food/products/quiche-single-serving/#product",
-      name: "Quiche Lorraine — Single Serving",
-      description:
-        "Individual serving of Bleu Provence's artisanal Quiche Lorraine.",
-      url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-single-serving",
-      image:
-        "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg",
-      brand: {
-        "@type": "Brand",
-        name: "Bleu Provence Fine Wines"
-      },
-      isRelatedTo: {
-        "@id":
-          "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe",
-      },
-      offers: {
-        "@type": "Offer",
-        url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-single-serving",
-        priceCurrency: "USD",
-        price: 19.99,
-        availability: "https://schema.org/InStock",
-        seller: {
-          "@id": "https://www.bleuprovencefinewines.com/#winestore",
-          "@type": "Organization",
-          name: "Bleu Provence Fine Wines",
-        },
-      },
-    },
-    {
-      "@type": "Product",
-      "@id":
-        "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole/#product",
-      name: "Quiche Lorraine — Whole",
-      description:
-        "Whole Quiche Lorraine, perfect for 8–10 people, from Bleu Provence.",
-      url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole",
-      image:
-        "https://www.bleuprovencefinewines.com/cdn/shop/products/Quiche2_720x.jpg",
-      brand: {
-       "@type": "Brand",
-        name: "Bleu Provence Fine Wines"
-      },
-      isRelatedTo: {
-        "@id":
-          "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe",
-      },
-      offers: {
-        "@type": "Offer",
-        url: "https://www.bleuprovencefinewines.com/collections/food/products/quiche-whole",
-        priceCurrency: "USD",
-        price: 50.0,
-        availability: "https://schema.org/InStock",
-        seller: {
-          "@id": "https://www.bleuprovencefinewines.com/#winestore",
-          "@type": "Organization",
-          name: "Bleu Provence Fine Wines",
-        },
-      },
-    },
     authorSchema,
     restaurantSchema,
     breadcrumbSchema(
       "lysielle-classic-quiche-lorraine",
       "Lysielle’s Classic Quiche Lorraine",
     ),
+    webPageSchema(
+      "lysielle-classic-quiche-lorraine",
+      "Lysielle’s Classic Quiche Lorraine | Bleu Provence",
+      "A timeless French delight, rich with family heritage"
+    )
   ],
 };
 
@@ -439,13 +367,10 @@ export const ratatouilleSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Recipe",
-      "@id":
-        "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille/#recipe",
-      mainEntityOfPage:
-        "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
+      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille/#recipe",
+      mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
       name: "Lysielle’s Provençal Ratatouille",
-      description:
-        "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
+      description: "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
       datePublished: "2026-03-08",
       inLanguage: "en-US",
 
@@ -480,9 +405,6 @@ export const ratatouilleSchema = {
       author: {
         "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
       },
-      publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization",
-      },
 
       // ── Temps & portions ──
       prepTime: "PT15M",
@@ -493,8 +415,7 @@ export const ratatouilleSchema = {
       // ── Classification ──
       recipeCategory: "Side Dish",
       recipeCuisine: "French",
-      keywords:
-        "Provençal ratatouille recipe, traditional French ratatouille, Lysielle ratatouille Bleu Provence, eggplant zucchini tomatoes peppers, ripe tomatoes farm fresh, olive oil thyme bay leaf garlic, slow cooked ratatouille vegetables separately, authentic Provençal technique, summer vegetable stew, Florida farm ratatouille Corkscrew Swamp, Bleu Provence Naples recipe, Mediterranean Provençal cuisine, easy homemade ratatouille serves 4, chilled ratatouille appetizer side dish, ratatouille with herbes de Provence",
+      keywords: "Provençal ratatouille recipe, traditional French ratatouille, Lysielle ratatouille Bleu Provence, eggplant zucchini tomatoes peppers, ripe tomatoes farm fresh, olive oil thyme bay leaf garlic, slow cooked ratatouille vegetables separately, authentic Provençal technique, summer vegetable stew, Florida farm ratatouille Corkscrew Swamp, Bleu Provence Naples recipe, Mediterranean Provençal cuisine, easy homemade ratatouille serves 4, chilled ratatouille appetizer side dish, ratatouille with herbes de Provence",
 
       // ── Ingredients ──
       recipeIngredient: [
@@ -558,5 +479,10 @@ export const ratatouilleSchema = {
       "lysielle-provencal-ratatouille",
       "Lysielle’s Provençal Ratatouille",
     ),
+    webPageSchema(
+      "lysielle-provencal-ratatouille",
+      "Lysielle’s Provençal Ratatouille | Bleu Provence",
+      "A Celebration of Sun and Simplicity from our farm to your table."
+    )
   ],
 };

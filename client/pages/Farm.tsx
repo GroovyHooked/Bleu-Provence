@@ -42,7 +42,7 @@ export default function Farm() {
   useDocumentHead({
     title: "Our Farm | Bleu Provence | Sustainable Agriculture",
     description:
-      "Discover our 10-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
+      "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
     canonical: "/farm",
     jsonLd,
   });

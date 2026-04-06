@@ -18,24 +18,27 @@ export const farmSchema = {
       image: [
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9#famille_cariot_16x9",
+          "@id": "https://www.bleuprovencenaples.com/farm#famille_cariot_16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9.jpg",
           width: 1200,
           height: 675,
           caption: "The Cariot Family at the farm"
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3#famille_cariot_4x3",
+          "@id": "https://www.bleuprovencenaples.com/farm#famille_cariot_4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3.jpg",
           width: 1200,
           height: 900,
           caption: "The Cariot Family at the farm"
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1#famille_cariot_1x1",
+          "@id": "https://www.bleuprovencenaples.com/farm#famille_cariot_1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1.jpg",
+          contentUrl: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1.jpg",
           width: 1200,
           height: 1200,
           caption: "The Cariot Family at the farm"
@@ -56,8 +59,9 @@ export const farmSchema = {
         {
           "@type": "PropertyValue",
           name: "Farm Size",
-          value: "65 acres",
-          unitCode: "ACR"
+          value: 65,
+          unitCode: "ACR",
+          unitText: "acres"
         },
         {
           "@type": "PropertyValue",
@@ -66,27 +70,15 @@ export const farmSchema = {
         },
         {
           "@type": "PropertyValue",
-          name: "Public Access",
-          value: "Private — not open to the public"
+          name: "Produce",
+          value: "Organic Vegetables, Fresh Fruits, Fresh Herbs (basil, thyme, rosemary), and Free-range Farm-Fresh Eggs grown exclusively for Bleu Provence restaurant"
         },
         {
           "@type": "PropertyValue",
-          "name": "Produce",
-          "value": "Organic Vegetables, Fresh Fruits, Fresh Herbs (basil, thyme, rosemary), and Free-range Farm-Fresh Eggs grown exclusively for Bleu Provence restaurant"
+          name: "Operated By",
+          value: "Bleu Provence Restaurant"
         }
-      ],
-
-      parentOrganization: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
-      },
-
-      // ── Relationship with the restaurant ──
-      isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
-      },
-
-      // ── Keywords ──
-      keywords: "organic farm, farm-to-table, sustainable agriculture, Corkscrew Swamp, Naples Florida"
+      ]
     },
 
     // ══════════════════════════════════════════════
@@ -101,15 +93,12 @@ export const farmSchema = {
       "@type": "WebPage",
       "@id": "https://www.bleuprovencenaples.com/farm#webpage",
       url: "https://www.bleuprovencenaples.com/farm",
-      name: "Sanctuary Organic Farm — Bleu Provence | Farm-to-Table Naples FL",
+      name: "Our Farm | Bleu Provence | Sustainable Agriculture",
       description:
-        "Discover Sanctuary Organic Farm, Bleu Provence's private 65-acre organic farm in Corkscrew Swamp, supplying fresh vegetables, fruits, herbs, and eggs to the restaurant.",
+        "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
       inLanguage: "en-US",
       isPartOf: {
         "@id": "https://www.bleuprovencenaples.com/#website"
-      },
-      about: {
-        "@id": "https://www.bleuprovencenaples.com/farm#farm"
       },
       mainEntity: {
         "@id": "https://www.bleuprovencenaples.com/farm#farm"

@@ -73,7 +73,7 @@ export const chefArticleSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#primaryimage",
+      "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
       width: 1600,
@@ -82,7 +82,7 @@ export const chefArticleSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image1",
+      "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
       width: 1600,
@@ -91,7 +91,7 @@ export const chefArticleSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image2",
+      "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
       width: 1600,
@@ -129,13 +129,13 @@ export const chefArticleSchema = {
       },
 
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
 
       image:[ 
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#primaryimage"},
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image1"},
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/the-three-pillars-of-our-cuisine#image2"}
+        {"@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#primaryimage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image1"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image2"}
       ],
 
       mainEntityOfPage: {
@@ -145,25 +145,27 @@ export const chefArticleSchema = {
       isPartOf: {
         "@type": "CollectionPage",
         "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "Blog & Events",
+        name: "News & Events | Bleu Provence Naples",
         url: "https://www.bleuprovencenaples.com/blog"
       },
 
       about: [
-        { "@type": "Thing", name: "French Cuisine" },
-        { "@type": "Thing", name: "Broths & Stocks" },
-        { "@type": "Thing", name: "Provençal Cooking Techniques" }
-      ],
-
-      mentions: [
-        { "@type": "Thing", name: "Chicken Broth" },
-        { "@type": "Thing", name: "Veal Stock" },
-        { "@type": "Thing", name: "Fish & Shellfish Fumet" },
-        { "@type": "Thing", name: "Vegetable Broth" }
-      ],
-
-      keywords:
-        "French broth recipes, Provençal cuisine foundations, base broths, chicken stock, veal stock, fish fumet, Chef Gaspard Toulouppe, Bleu Provence, Naples FL French restaurant"
+        {
+          "@type": "Thing",
+          name: "French cuisine",
+          sameAs: "https://en.wikipedia.org/wiki/French_cuisine"
+        },
+        {
+          "@type": "Thing",
+          name: "Broth",
+          sameAs: "https://en.wikipedia.org/wiki/Broth"
+        },
+        {
+          "@type": "Thing",
+          name: "Provençal cuisine",
+          sameAs: "https://en.wikipedia.org/wiki/Proven%C3%A7al_cuisine"
+        }
+      ]
     }
   ]
 } 
@@ -190,7 +192,7 @@ export const sparklingWinesArticleSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#primaryimage",
+      "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
       width: 1900,
@@ -199,7 +201,7 @@ export const sparklingWinesArticleSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image1",
+      "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
       width: 1280,
@@ -208,7 +210,7 @@ export const sparklingWinesArticleSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image2",
+      "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
       width: 1706,
@@ -232,10 +234,10 @@ export const sparklingWinesArticleSchema = {
       articleSection: "Wine & Sommelier Insights",
 
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
 
       contributor: {
@@ -255,9 +257,9 @@ export const sparklingWinesArticleSchema = {
       },
 
       image:[ 
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#primaryimage"},
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image1"},
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines#image2"}
+        {"@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#primaryimage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image1"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image2"}
       ],
 
       mainEntityOfPage: {
@@ -267,7 +269,7 @@ export const sparklingWinesArticleSchema = {
       isPartOf: {
         "@type": "CollectionPage",
         "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "Blog & Events",
+        name: "News & Events | Bleu Provence Naples",
         url: "https://www.bleuprovencenaples.com/blog"
       },
 
@@ -282,22 +284,10 @@ export const sparklingWinesArticleSchema = {
       },
 
       about: [
-        { "@type": "Thing", name: "Sparkling Wines" },
-        { "@type": "Thing", name: "Champagne" },
-        { "@type": "Thing", name: "Traditional Method (Méthode Champenoise)" }
-      ],
-
-      mentions: [
-        { "@type": "Thing", name: "Cava" },
-        { "@type": "Thing", name: "Crémant" },
-        { "@type": "Thing", name: "Prosecco" },
-        { "@type": "Thing", name: "Blanc de Blancs" },
-        { "@type": "Thing", name: "Blanc de Noirs" },
-        { "@type": "Thing", name: "Charmat Method" }
-      ],
-
-      keywords:
-        "sparkling wines, Champagne, Cava, Crémant, Prosecco, Blanc de Blancs, Blanc de Noirs, wine pairings, Clément Cariot, Bleu Provence, Naples FL wine"
+        { "@type": "Thing", name: "Sparkling Wines", sameAs: "https://en.wikipedia.org/wiki/Sparkling_wine" },
+        { "@type": "Thing", name: "Champagne", sameAs: "https://en.wikipedia.org/wiki/Champagne" },
+        { "@type": "Thing", name: "Traditional Method (Méthode Champenoise)", sameAs: "https://en.wikipedia.org/wiki/Traditional_method" }
+      ]
     }
   ]
 }
@@ -323,7 +313,7 @@ export const frenchTermsArticleSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#primaryimage",
+      "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
       width: 1700,
@@ -332,7 +322,7 @@ export const frenchTermsArticleSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image1",
+      "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
       width: 1700,
@@ -341,7 +331,7 @@ export const frenchTermsArticleSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image2",
+      "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
       width: 1700,
@@ -358,10 +348,10 @@ export const frenchTermsArticleSchema = {
       description: "Bleu Provence Team decodes five essential French culinary terms from our menu: à la plancha, sauce Béarnaise, beurre blanc, confit, and tartare—unveiling techniques, origins, and signature dishes like dry-aged Black Angus and house-made duck confit.",
       articleBody: "At Bleu Provence in Naples, Florida, we celebrate the living heritage of great French cuisine every single day. Behind every dish lies a story, an ancestral technique, and a precise vocabulary that forms the very richness of our craft.\n\nTo help you fully savor your experience, we have selected five essential terms from French gastronomy—those you will frequently encounter on our menu—and we explain them with the respect they deserve.\n\n1. À la Plancha – “On the plate”\n\nFar from the high flames of an American grill, the plancha is a wide steel plate heated to a perfectly even temperature. It sears ingredients gently, preserves their natural juices, and delivers a delicate caramelization. At Bleu Provence, our Mediterranean red prawns, Galician octopus, or locally sourced market vegetables are often prepared \"à la plancha\": a cooking method that intensifies flavors while maintaining exceptional tenderness.\n\n2. Sauce Béarnaise – The soul of the perfect steak\n\nBorn in the Béarn region in the 19th century, this “mother sauce” of haute cuisine is the historic companion to entrecôte or tournedos Rossini. Clarified butter emulsified with egg yolks, white wine vinegar, gently cooked shallots, crushed peppercorns, fresh tarragon, and chervil—each component must be measured with a goldsmith’s precision to achieve that velvety texture and unmistakable fragrance. Our maître saucier prepares it to order, exactly as tradition demands, to accompany our dry-aged Black Angus beef or milk-fed veal tenderloin.\n\n3. Beurre Blanc – Nantais elegance personified\n\nOriginating along the banks of the Loire Valley, beurre blanc is a symphony of refined simplicity: finely diced shallots, white wine vinegar, and dry white wine reduced almost to a glaze, then progressively whisked with cold butter to create a pearlescent emulsion. One degree too high and the sauce splits; one degree too low and it becomes heavy. This is why we make it fresh for every order, draping our noble fish—Dover sole, wild turbot, or Breton langoustines—in airy creaminess balanced by a bright touch of acidity.\n\n4. Confit – Patience rewarded\n\nConfit is the art of slow, gentle cooking in fat at a very low temperature. Duck from the Southwest, garlic, heirloom tomatoes, or even Menton lemons: each ingredient emerges with incomparable tenderness and depth of flavor after many hours of cooking. Our house-made duck confit, served with sautéed cèpes and a red-wine reduction, remains one of the signature dishes that has brought our loyal guests back for more than two decades.\n\n5. Tartare – The purity of the knife\n\nNo machine, no heat—just the edge of a perfectly sharpened blade and absolute freshness. Our Charolais beef tartare is hand-chopped, lightly seasoned with old-style mustard, capers, cornichons, shallot, and raw egg yolk, then plated with quiet elegance. A preparation that demands the very finest meat and unwavering control of the cold chain—two standards we never compromise.\n\nWhy do these terms matter?\n\nMastering this vocabulary is the first step into the Bleu Provence universe. It means understanding that behind every word lies a gesture, a region of France, a story spanning centuries. The next time you peruse our menu, you will know exactly what “à la plancha”, “béarnaise”, or “confit” truly mean… and, more importantly, what they promise to your palate.\n\nReserve your table and allow us to tell you—plate by plate—the most beautiful dictionary of French gastronomy.\n\nBleu Provence – Naples, Florida",
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       datePublished: "2025-11-29T00:00:00-05:00",
       dateModified: "2025-11-29T00:00:00-05:00",
@@ -369,53 +359,46 @@ export const frenchTermsArticleSchema = {
       isPartOf: {
         "@type": "CollectionPage",
         "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "Blog & Events",
+        name: "News & Events | Bleu Provence Naples",
         url: "https://www.bleuprovencenaples.com/blog"
       },
       image: [
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#primaryimage" },
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image1" },
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/french-culinary-terms-bleu-provence#image2" }
+        { "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image2" }
       ],
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#webpage"
       },
       inLanguage: "en-US",
       articleSection: "French Culinary Terms",
-      hasPart: [
+      about: [
         {
-          "@type": "WebPageElement",
+          "@type": "Thing",
           name: "À la Plancha",
-          description: "Steel plate searing for prawns, octopus, vegetables."
+          sameAs: "https://en.wikipedia.org/wiki/Griddle"
         },
         {
-          "@type": "WebPageElement",
+          "@type": "Thing",
           name: "Sauce Béarnaise",
-          description: "Emulsified mother sauce for dry-aged Black Angus or veal."
+          sameAs: "https://en.wikipedia.org/wiki/B%C3%A9arnaise_sauce"
         },
         {
-          "@type": "WebPageElement",
+          "@type": "Thing",
           name: "Beurre Blanc",
-          description: "Loire Valley emulsion for Dover sole, turbot, langoustines."
+          sameAs: "https://en.wikipedia.org/wiki/Beurre_blanc"
         },
         {
-          "@type": "WebPageElement",
+          "@type": "Thing",
           name: "Confit",
-          description: "Slow-cooked duck with cèpes and red wine reduction."
+          sameAs: "https://en.wikipedia.org/wiki/Confit"
         },
         {
-          "@type": "WebPageElement",
+          "@type": "Thing",
           name: "Tartare",
-          description: "Hand-chopped Charolais beef with mustard and egg yolk."
+          sameAs: "https://en.wikipedia.org/wiki/Tartare"
         }
-      ],
-      about: {
-        "@type": "Thing",
-        name: "French Gastronomy Vocabulary",
-        description: "À la plancha, Béarnaise, Beurre Blanc, Confit, Tartare in Provençal cuisine."
-      },
-      keywords: 
-        "French culinary terms,Bleu Provence menu glossary, haute cuisine techniques, à la plancha, béarnaise, beurre blanc, confit, tartare, Bleu Provence menu, French terms, Naples FL French restaurant"
+      ]
     }
   ]
 };
@@ -441,7 +424,7 @@ export const mediterraneanDietSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#primaryimage",
+      "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
       width: 1918,
@@ -450,7 +433,7 @@ export const mediterraneanDietSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image1",
+      "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
       width: 1659,
@@ -459,7 +442,7 @@ export const mediterraneanDietSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image2",
+      "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
       width: 1244,
@@ -484,16 +467,16 @@ export const mediterraneanDietSchema = {
       articleSection: "Nutrition & Wellness",
 
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
 
       image: [
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#primaryimage" },
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image1" },
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/the-secrets-of-the-mediterranean-diet#image2" }
+        { "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image2" }
       ],
 
       mainEntityOfPage: {
@@ -503,63 +486,57 @@ export const mediterraneanDietSchema = {
       isPartOf: {
         "@type": "CollectionPage",
         "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "Blog & Events – Bleu Provence",
+        name: "News & Events | Bleu Provence Naples",
         url: "https://www.bleuprovencenaples.com/blog"
       },
 
-      hasPart: [
+      about: [
         {
           "@type": "DefinedTerm",
           name: "Olive Oil",
-          description: "Extra-virgin from Provence, rich in polyphenols and antioxidants."
+          sameAs: "https://en.wikipedia.org/wiki/Olive_oil"
         },
         {
           "@type": "DefinedTerm",
           name: "Fruits & Vegetables",
-          description: "Seasonal produce sourced from local Florida farms, served daily."
+          sameAs: [
+            "https://en.wikipedia.org/wiki/Vegetable",
+            "https://en.wikipedia.org/wiki/Fruit"
+          ]
         },
         {
           "@type": "DefinedTerm",
           name: "Fish & Shellfish",
-          description: "Bouillabaisse, grilled sea bass, and fresh catches featured 2–3 times per week."
+          sameAs: [
+            "https://en.wikipedia.org/wiki/Fish",
+            "https://en.wikipedia.org/wiki/Seafood"
+          ]
         },
         {
           "@type": "DefinedTerm",
           name: "Meat & Poultry",
-          description: "Wagyu Bourguignon and duck confit enjoyed occasionally as accent proteins."
+          sameAs: [
+            "https://en.wikipedia.org/wiki/Meat",
+            "https://en.wikipedia.org/wiki/Poultry"
+          ]
         },
         {
           "@type": "DefinedTerm",
           name: "Whole Grains & Legumes",
-          description: "Grain salads, lentils, and artisanal breads providing sustained energy."
+          sameAs: [
+            "https://en.wikipedia.org/wiki/Whole_grain",
+            "https://en.wikipedia.org/wiki/Legume"
+          ]
         },
         {
           "@type": "DefinedTerm",
           name: "Seasonings & Fresh Herbs",
-          description: "Basil, thyme, rosemary, and lavender — the aromatic signature of Provence."
+          sameAs: [
+            "https://en.wikipedia.org/wiki/Herb",
+            "https://en.wikipedia.org/wiki/Seasoning"
+          ]
         }
-      ],
-
-      about: [
-        { "@type": "Thing", name: "Mediterranean Diet" },
-        { "@type": "Thing", name: "Provençal Cuisine" },
-        { "@type": "Thing", name: "Nutritional Wellness" }
-      ],
-
-      mentions: [
-        { "@type": "Thing", name: "Bouillabaisse" },
-        { "@type": "Thing", name: "Wagyu Bourguignon" },
-        { "@type": "Thing", name: "Duck Confit" },
-        { "@type": "Thing", name: "Extra-Virgin Olive Oil" },
-        {
-          "@type": "Thing",
-          name: "UNESCO Intangible Cultural Heritage",
-          sameAs: "https://ich.unesco.org/en/RL/mediterranean-diet-00884"
-        }
-      ],
-
-      keywords:
-        "Mediterranean diet, Provence cuisine, olive oil, bouillabaisse, duck confit, Wagyu Bourguignon, health benefits, UNESCO intangible heritage, Bleu Provence, Naples FL"
+      ]
     }
   ]
 };
@@ -585,7 +562,7 @@ export const winePairingSchema = {
     // ── ImageObject ─────────────────────────────────────────
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#primaryimage",
+      "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
       width: 1899,
@@ -594,7 +571,7 @@ export const winePairingSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image1",
+      "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
       width: 1543,
@@ -603,7 +580,7 @@ export const winePairingSchema = {
     },
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image2",
+      "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
       contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
       width: 995,
@@ -658,13 +635,13 @@ export const winePairingSchema = {
       },
 
       publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#organization"
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
       },
 
       image: [
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#primaryimage" },
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image1" },
-        { "@id": "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing#image2" }
+        { "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image2" }
       ],
 
       mainEntityOfPage: {
@@ -674,7 +651,7 @@ export const winePairingSchema = {
       isPartOf: {
         "@type": "CollectionPage",
         "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "Blog & Events – Bleu Provence",
+        name: "News & Events | Bleu Provence Naples",
         url: "https://www.bleuprovencenaples.com/blog"
       },
 
@@ -712,25 +689,22 @@ export const winePairingSchema = {
       ],
 
       about: [
-        { "@type": "Thing", name: "Food & Wine Pairing" },
-        { "@type": "Thing", name: "Sommelier Expertise" },
-        { "@type": "Thing", name: "French Wine Regions" }
+        { "@type": "Thing", name: "Food & Wine Pairing", sameAs: "https://en.wikipedia.org/wiki/Wine_and_food_pairing" },
+        { "@type": "Thing", name: "Sommelier Expertise", sameAs: "https://en.wikipedia.org/wiki/Sommelier" },
+        { "@type": "Thing", name: "French Wine Regions", sameAs: "https://en.wikipedia.org/wiki/French_wine" }
       ],
 
       mentions: [
-        { "@type": "Thing", name: "Sancerre" },
-        { "@type": "Thing", name: "Chablis" },
-        { "@type": "Thing", name: "Vermentino" },
-        { "@type": "Thing", name: "Bordeaux" },
-        { "@type": "Thing", name: "Syrah" },
-        { "@type": "Thing", name: "Meursault" },
-        { "@type": "Thing", name: "Côte-Rôtie" },
-        { "@type": "Thing", name: "White Burgundy" },
-        { "@type": "Thing", name: "Champagne" }
-      ],
-
-      keywords:
-        "food wine pairing, sommelier tips, acidity balance, Champagne, Sancerre, Bordeaux, Meursault, Côte-Rôtie, Bleu Provence, Naples FL wine dining"
+        { "@type": "Thing", name: "Sancerre", sameAs: "https://en.wikipedia.org/wiki/Sancerre" },
+        { "@type": "Thing", name: "Chablis", sameAs: "https://en.wikipedia.org/wiki/Chablis" },
+        { "@type": "Thing", name: "Vermentino", sameAs: "https://en.wikipedia.org/wiki/Vermentino" },
+        { "@type": "Thing", name: "Bordeaux", sameAs: "https://en.wikipedia.org/wiki/Bordeaux_wine" },
+        { "@type": "Thing", name: "Syrah", sameAs: "https://en.wikipedia.org/wiki/Syrah" },
+        { "@type": "Thing", name: "Meursault", sameAs: "https://en.wikipedia.org/wiki/Meursault" },
+        { "@type": "Thing", name: "Côte-Rôtie", sameAs: "https://en.wikipedia.org/wiki/Côte-Rôtie" },
+        { "@type": "Thing", name: "White Burgundy", sameAs: "https://en.wikipedia.org/wiki/Burgundy" },
+        { "@type": "Thing", name: "Champagne", sameAs: "https://en.wikipedia.org/wiki/Champagne" }
+      ]
     }
   ]
 };
