@@ -255,7 +255,7 @@ export const quicheSchema = {
 
       // ── Author by reference @id ──
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
+        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot"
       },
 
       // ── Temps & portions ──
@@ -403,7 +403,7 @@ export const ratatouilleSchema = {
 
       // ── Author by reference @id ──
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot",
+        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot"
       },
 
       // ── Temps & portions ──
@@ -484,5 +484,147 @@ export const ratatouilleSchema = {
       "Lysielle’s Provençal Ratatouille | Bleu Provence",
       "A Celebration of Sun and Simplicity from our farm to your table."
     )
+  ],
+};
+
+export const lavenderCremeBruleeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    // ───────────────────────────────────────────
+    // 1. Recipe
+    // ───────────────────────────────────────────
+    {
+      "@type": "Recipe",
+      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-lavender-creme-brulee/#recipe",
+      mainEntityOfPage:
+        "https://www.bleuprovencenaples.com/recipes/lysielle-lavender-creme-brulee",
+      name: "Lysielle’s Lavender Crème Brûlée",
+      description:
+        "A timeless French custard delicately infused with lavender, finished with a glass-like caramelized sugar crust and inspired by the quiet elegance of Provence.",
+      datePublished: "2026-04-10",
+      inLanguage: "en-US",
+
+      image: [
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-16x9.jpg",
+          contentUrl:
+            "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-16x9.jpg",
+          width: 1999,
+          height: 1124,
+          caption: "Lysielle’s Lavender Crème Brûlée",
+        },
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-4x3.jpg",
+          contentUrl:
+            "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-4x3.jpg",
+          width: 1777,
+          height: 1333,
+          caption: "Lysielle’s Lavender Crème Brûlée",
+        },
+        {
+          "@type": "ImageObject",
+          url: "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-1x1.jpg",
+          contentUrl:
+            "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-1x1.jpg",
+          width: 1332,
+          height: 1333,
+          caption: "Lysielle’s Lavender Crème Brûlée",
+        },
+      ],
+
+      // ── Author by reference @id ──
+      author: {
+        "@id": "https://www.bleuprovencenaples.com/#lysielle-cariot"
+      },
+
+      // ── Temps & portions ──
+      prepTime: "PT25M",
+      cookTime: "PT45M",
+      totalTime: "PT5H10M",
+      recipeYield: "6 servings",
+
+      // ── Classification ──
+      recipeCategory: "Dessert",
+      recipeCuisine: "French",
+      keywords:
+        "lavender crème brûlée recipe, French crème brûlée with lavender, Lysielle lavender crème brûlée Bleu Provence, classic French custard dessert, baked vanilla lavender custard, caramelized sugar crust dessert, Provençal dessert recipe, elegant dinner party dessert, lavender infused crème brûlée, vanilla bean custard recipe, refined French dessert serves 6, Bleu Provence Naples dessert recipe, floral French custard, traditional crème brûlée with culinary lavender, make-ahead French dessert",
+
+      // ── Ingredients ──
+      recipeIngredient: [
+        "2 cups heavy cream",
+        "5 large egg yolks",
+        "1/2 cup granulated sugar",
+        "1 tablespoon culinary dried lavender",
+        "1 vanilla bean, split and scraped, or 2 teaspoons pure vanilla extract",
+        "1 pinch fine sea salt",
+        "4 to 6 tablespoons superfine sugar",
+        "Fresh berries (optional garnish)",
+        "1 small lavender sprig (optional garnish)",
+        "Delicate shortbread (optional, for serving)",
+      ],
+
+      // ── Instructions ──
+      recipeInstructions: [
+        {
+          "@type": "HowToStep",
+          name: "Infuse the cream",
+          text: "Preheat the oven to 300°F. In a saucepan, combine the heavy cream, vanilla, lavender, and sea salt. Warm gently over medium-low heat until hot but not boiling, then remove from the heat and let steep for 10 minutes.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Prepare the custard base",
+          text: "In a mixing bowl, whisk the egg yolks and granulated sugar until smooth and pale. Slowly pour the warm infused cream into the yolk mixture, whisking constantly until silky.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Strain and fill",
+          text: "Strain the custard through a fine sieve to remove the lavender buds and any solids. Divide evenly among six ramekins, then place the ramekins in a deep baking dish.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Bake gently",
+          text: "Pour hot water into the baking dish until it reaches halfway up the sides of the ramekins. Bake for 35 to 45 minutes, until the edges are set but the centers still tremble slightly.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Chill completely",
+          text: "Remove the ramekins from the water bath and let cool to room temperature. Refrigerate for at least 4 hours, or preferably overnight, until smooth and firmly set.",
+        },
+        {
+          "@type": "HowToStep",
+          name: "Caramelize before serving",
+          text: "Just before serving, sprinkle a thin, even layer of superfine sugar over each custard. Caramelize with a kitchen torch until deeply golden and crisp, then let rest for 1 to 2 minutes before serving.",
+        },
+      ],
+
+      nutrition: {
+        "@type": "NutritionInformation",
+        servingSize: "6 servings (123 g)",
+        calories: "432 calories",
+        fatContent: "33.4 g",
+        saturatedFatContent: "19.7 g",
+        transFatContent: "1.0 g",
+        carbohydrateContent: "30.8 g",
+        fiberContent: "0 g",
+        sugarContent: "30.0 g",
+        proteinContent: "3.9 g",
+        sodiumContent: "37 mg",
+        cholesterolContent: "263 mg"
+}
+    },
+
+    authorSchema,
+    restaurantSchema,
+    breadcrumbSchema(
+      "lysielle-lavender-creme-brulee",
+      "Lysielle’s Lavender Crème Brûlée"
+    ),
+    webPageSchema(
+      "lysielle-lavender-creme-brulee",
+      "Lysielle’s Lavender Crème Brûlée | Bleu Provence",
+      "A timeless French dessert with the gentle fragrance of Provence."
+    ),
   ],
 };

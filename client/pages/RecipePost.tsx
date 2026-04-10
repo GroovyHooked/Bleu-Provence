@@ -25,12 +25,13 @@ interface Recipe extends CommonPost {
 
 type Post = Recipe 
 
-const { tapenadeSchema, quicheSchema, ratatouilleSchema } = recipesSchema;
+const { tapenadeSchema, quicheSchema, ratatouilleSchema, lavenderCremeBruleeSchema } = recipesSchema;
 
 const storedSchemas = {
   "artisanal-black-olive-provencal-tapenade": tapenadeSchema,
   "lysielle-classic-quiche-lorraine": quicheSchema,
   "lysielle-provencal-ratatouille": ratatouilleSchema,
+  "lysielle-lavender-creme-brulee": lavenderCremeBruleeSchema,
 };
 
 export default function RecipePost() {
