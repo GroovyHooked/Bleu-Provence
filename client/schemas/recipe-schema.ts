@@ -16,6 +16,11 @@ const recipeItems = [
     position: 3,
     url: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
   },
+  {
+    "@type": "ListItem",
+    position: 4,
+    url: "https://www.bleuprovencenaples.com/recipes/lysielle-lavender-creme-brulee",
+  },
 ];
 
 export const recipesSchema = {
