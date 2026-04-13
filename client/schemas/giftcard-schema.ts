@@ -48,7 +48,7 @@ export const giftCardSchema = {
       image: [
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/#gift-card-16x9",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
           width: 1900,
           height: 1069,
@@ -56,7 +56,7 @@ export const giftCardSchema = {
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/#gift-card-4x3",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
           width: 1900,
           height: 1425,
@@ -64,7 +64,7 @@ export const giftCardSchema = {
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/#gift-card-1x1",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
           width: 1200,
           height: 1200,

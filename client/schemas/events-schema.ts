@@ -123,15 +123,9 @@ export const doverSoleSchema = {
         validThrough: "2026-04-15",
         url: "https://www.bleuprovencenaples.com/blog/dover-sole",
         priceCurrency: "USD",
-        price: 85.99,
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: 85.99,
-          maxPrice: 87.99,
-          priceCurrency: "USD"
-        },
+        price: 87.99,
         description:
-          "No cover charge — Dover Sole dish available for purchase at market price during Friday dinner service."
+          "No cover charge — Dover Sole dish available during Friday dinner service."
       },
       subjectOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#article",
