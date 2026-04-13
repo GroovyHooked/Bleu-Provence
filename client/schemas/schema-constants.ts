@@ -212,5 +212,42 @@ export const restaurantRef = {
   "@type": "Restaurant",
   "@id": "https://www.bleuprovencenaples.com/#restaurant",
   name: "Bleu Provence",
-  url: "https://www.bleuprovencenaples.com"
+  url: "https://www.bleuprovencenaples.com",
+  telephone: "+12392618239",
+  priceRange: "$$$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "794 12th Avenue South",
+    addressLocality: "Naples",
+    addressRegion: "FL",
+    postalCode: "34102",
+    addressCountry: "US"
+  },
+  servesCuisine: "French, Provençal, Mediterranean",
+  image: [
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/#image-hero-16x9",
+      url: "https://www.bleuprovencenaples.com/images/schema/hero/hero-16x9.webp",
+      width: 1920,
+      height: 1080,
+      caption: "Provencal fish soup"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/#image-hero-4x3",
+      "url": "https://www.bleuprovencenaples.com/images/schema/hero/hero-4x3.webp",
+      "width": 1706,
+      "height": 1280,
+      "caption": "Provencal fish soup"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/#image-hero-1x1",
+      "url": "https://www.bleuprovencenaples.com/images/schema/hero/hero-1x1.webp",
+      "width": 1280,
+      "height": 1280,
+      "caption": "Provencal fish soup"
+    }
+  ]
 };
