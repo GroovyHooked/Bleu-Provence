@@ -7,8 +7,7 @@ export const restaurantSchema =  {
   telephone: "+12392618239",
 
   mainEntityOfPage: { 
-    "@id": "https://www.bleuprovencenaples.com/#webpage",
-    url: "https://www.bleuprovencenaples.com"
+    "@id": "https://www.bleuprovencenaples.com/#webpage"
   },
 
   logo: {

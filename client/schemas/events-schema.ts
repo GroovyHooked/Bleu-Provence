@@ -486,10 +486,10 @@ export const beefWellingtonEventSchema = {
       "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#article",
       isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#webpage" // TODO: check this
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
       mainEntityOfPage: {
-        "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#webpage" // TODO: check this
+        "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#webpage"
       },
       headline: "Chef Gaspard's Wagyu Beef Wellington Returns",
       alternativeHeadline: "A Timeless French Classic Reimagined with Wagyu Beef",

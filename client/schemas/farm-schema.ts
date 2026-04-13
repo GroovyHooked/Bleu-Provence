@@ -10,7 +10,7 @@ export const farmSchema = {
     {
       "@type": "Place",
       "@id": "https://www.bleuprovencenaples.com/farm#farm",
-      additionalType: "https://www.wikidata.org/wiki/Q131596", // TODO: Supprimer additionalType. Si vous voulez enrichir la sémantique, utilisez sameAs à la place 
+      sameAs: "https://www.wikidata.org/entity/Q131596",
       name: "Sanctuary Organic Farm",
       url: "https://www.bleuprovencenaples.com/farm",
       description:

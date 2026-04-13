@@ -128,23 +128,7 @@ export const giftCardSchema = {
           }
         ]
       },
-      additionalProperty: [ // TODO: Supprimer additionalProperty. Intégrer ces informations dans la description du Product si nécessaire.
-        {
-          "@type": "PropertyValue",
-          name: "Expiration",
-          value: "No expiration date"
-        },
-        {
-          "@type": "PropertyValue",
-          name: "Delivery Method (Digital)",
-          value: "Email delivery — instant"
-        },
-        {
-          "@type": "PropertyValue",
-          name: "Redeemable For",
-          value: "Food, wine, and beverages at Bleu Provence restaurant"
-        }
-      ]
+      }
     },
 
     // ───────────────────────────────────────────────

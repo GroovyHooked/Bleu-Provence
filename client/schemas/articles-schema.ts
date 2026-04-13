@@ -41,8 +41,8 @@ export const webpageSchema = (path: string, name: string, description: string, s
     breadcrumb: {
       "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#breadcrumb`
     },
-    primaryimageOfPage: {
-      "@id": `https://www.bleuprovencenaples.com/images/schema/${slug}#primaryimage`
+    primaryImageOfPage: {
+      "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#primaryimage`
     },
     mainEntity: {
       "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#${mainEntityHashtag}`
