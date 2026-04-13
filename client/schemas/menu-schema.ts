@@ -1,4 +1,4 @@
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 /**
  * Generates the Schema.org JSON-LD @graph for the Menu page.
@@ -34,7 +34,7 @@ export function generateMenuSchema(menuData: any) {
       // ───────────────────────────────────────────
       // 2  . Restaurant
       // ───────────────────────────────────────────
-      restaurantSchema,
+      restaurantRef,
 
       // ───────────────────────────────────────────
       // 3. Menu

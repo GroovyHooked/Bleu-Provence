@@ -1,4 +1,4 @@
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 const recipeItems = [
   {
@@ -64,7 +64,7 @@ export const recipesSchema = {
     // ───────────────────────────────────────────
     // 3. Restaurant
     // ───────────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
 
     // ───────────────────────────────────────────
     // 4. BreadcrumbList

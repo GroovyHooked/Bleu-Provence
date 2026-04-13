@@ -1,4 +1,4 @@
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 export const blogSchema = {
   "@context": "https://schema.org",
@@ -24,7 +24,7 @@ export const blogSchema = {
     },
 
     // ── Restaurant ──────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
 
     // ── CollectionPage ──────────────────────────────────────
     {
@@ -56,18 +56,16 @@ export const blogSchema = {
             position: 1,
             url: "https://www.bleuprovencenaples.com/blog/dover-sole",
             item: {
-              "@type": "Event",
+              "@type": "FoodEvent",
               "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#event",
-              eventType: "FoodEvent",
               name: "Chef Gaspard's Signature Dover Sole Meunière – Fridays This Season",
               description: "Every Friday night during the winter season, enjoy Chef Gaspard's signature Sole Meunière at Bleu Provence — a whole Dover sole fillet, pan-seared in clarified butter, finished with lemon, fresh parsley, and a lemon-caper sauce. Served with velvety mashed potatoes and seasonal vegetables. Perfect wine pairing with Chablis, Sancerre, or Meursault from our cellar of over 3,000 selections (Wine Spectator Grand Award). Limited availability — reservations recommended.",
               url: "https://www.bleuprovencenaples.com/blog/dover-sole",
               image:[
                 {
                   "@type": "ImageObject",
-                  "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#primaryImage",
+                  "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-16x9.jpg",
                   width: 1896,
                   height: 1066,
                   caption: "Chef Gaspard’s Signature Dover Sole Meunière"
@@ -76,7 +74,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-4x3.jpg",
                   width: 1686,
                   height: 1264,
                   caption: "Chef Gaspard’s Signature Dover Sole Meunière"
@@ -85,7 +82,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-1x1.jpg",
                   width: 1264,
                   height: 1264,
                   caption: "Chef Gaspard’s Signature Dover Sole Meunière"
@@ -141,18 +137,16 @@ export const blogSchema = {
             position: 2,
             url: "https://www.bleuprovencenaples.com/blog/happy-hour",
             item: {
-              "@type": "Event",
+              "@type": "FoodEvent",
               "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#event",
-              eventType: "FoodEvent",
               name: "Exclusive Happy Hour: Joie de Vivre at Bleu Provence",
               description: "Experience French elegance at Bleu Provence with an exclusive daily Happy Hour from 5 PM to 6 PM. Enjoy a curated selection of wines by the glass, signature handcrafted cocktails, and gourmet bar bites inspired by French cuisine — including escargots, quiche Lorraine, mussels, and truffle fries. No reservation required.",
               url: "https://www.bleuprovencenaples.com/blog/happy-hour",
               image: [
                 {
                   "@type": "ImageObject",
-                  "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryImage",
+                  "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-16x9.jpg",
                   width: 1898,
                   height: 1067,
                   caption: "Cocktails at Bleu Provence"
@@ -161,7 +155,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-4x3.jpg",
                   width: 1686,
                   height: 1264,
                   caption: "Cocktails at Bleu Provence"
@@ -170,7 +163,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-1x1.jpg",
                   width: 1200,
                   height: 1200,
                   caption: "Cocktails at Bleu Provence"
@@ -263,18 +255,16 @@ export const blogSchema = {
             position: 3,
             url: "https://www.bleuprovencenaples.com/blog/early-dining",
             item: {
-              "@type": "Event",
+              "@type": "FoodEvent",
               "@id": "https://www.bleuprovencenaples.com/blog/early-dining#event",
-              eventType: "FoodEvent",
               name: "Discover Early Dining at Bleu Provence – 20 % Off",
               description: "Save 20 % off the entire menu every day when your dinner starts between 5:00 PM and 5:30 PM. Savor signature Provençal dishes like Pan-Seared Grouper, Duck Leg Confit, and Wagyu Beef Sirloin. Reservation recommended. Dine-in only; order placed by 5:15 PM. Excludes holidays and special events.",
               url: "https://www.bleuprovencenaples.com/blog/early-dining",
               image: [
                 {
                   "@type": "ImageObject",
-                  "@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryImage",
+                  "@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-16x9.jpg",
                   width: 1870,
                   height: 1052,
                   caption: "Dishes on a table"
@@ -283,7 +273,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-4x3.jpg",
                   width: 1402,
                   height: 1052,
                   caption: "Dishes on a table"
@@ -292,7 +281,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-1x1.jpg",
                   width: 1052,
                   height: 1052,
                   caption: "Dishes on a table"
@@ -361,9 +349,8 @@ export const blogSchema = {
             position: 4,
             url: "https://www.bleuprovencenaples.com/blog/beef-wellington",
             item: {
-              "@type": "Event",
+              "@type": "FoodEvent",
               "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#event",
-              eventType: "FoodEvent",
               name: "Chef Gaspard's Wagyu Beef Wellington Returns",
               description: "Experience the culinary artistry of Beef Wellington, a timeless French classic, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
               url: "https://www.bleuprovencenaples.com/blog/beef-wellington",
@@ -372,7 +359,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
                   width: 1599,
                   height: 899,
                   caption: "Beef Wellington at Bleu Provence"
@@ -381,7 +367,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
                   width: 1599,
                   height: 1199,
                   caption: "Beef Wellington at Bleu Provence"
@@ -390,7 +375,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
                   width: 1200,
                   height: 1200,
                   caption: "Beef Wellington at Bleu Provence"
@@ -442,9 +426,8 @@ export const blogSchema = {
             position: 5,
             url: "https://www.bleuprovencenaples.com/blog/easter-menu",
             item: {
-              "@type": "Event",
+              "@type": "FoodEvent",
               "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#event",
-              eventType: "FoodEvent",
               name: "Chef Gaspard's Easter Menu | April 5, 2026",
               description: "Experience the culinary artistry of Easter menu, prepared with the finest ingredients and served with seasonal accompaniments. A special event at Bleu Provence.",
               url: "https://www.bleuprovencenaples.com/blog/easter-menu",
@@ -453,7 +436,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/images/schema/easter-menu#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-16x9.jpg",
                   width: 1918,
                   height: 1079,
                   caption: "Easter eggs"
@@ -462,7 +444,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/images/schema/easter-menu#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-4x3.jpg",
                   width: 1560,
                   height: 1170,
                   caption: "Easter eggs"
@@ -471,7 +452,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/images/schema/easter-menu#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-1x1.jpg",
                   width: 1170,
                   height: 1170,
                   caption: "Easter eggs"
@@ -545,7 +525,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
                   width: 1600,
                   height: 900,
                   caption: "Chef Gaspard Toulouppe holding a fish"
@@ -554,7 +533,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
                   width: 1600,
                   height: 1200,
                   caption: "Chef Gaspard Toulouppe holding a fish"
@@ -563,7 +541,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
                   width: 1600,
                   height: 1600,
                   caption: "Chef Gaspard Toulouppe holding a fish"
@@ -595,7 +572,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
                   width: 1900,
                   height: 1068,
                   caption: "Champagne glass tray"
@@ -604,7 +580,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
                   width: 1280,
                   height: 1280,
                   caption: "Champagne glass tray"
@@ -613,7 +588,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
                   width: 1706,
                   height: 1280,
                   caption: "Champagne glass tray"
@@ -645,7 +619,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
                   width: 1700,
                   height: 953,
                   caption: "Béarnaise sauce in a white bowl"
@@ -654,7 +627,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
                   width: 1700,
                   height: 1275,
                   caption: "Béarnaise sauce in a white bowl"
@@ -663,7 +635,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
                   width: 1700,
                   height: 1700,
                   caption: "Béarnaise sauce in a white bowl"
@@ -695,7 +666,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
                   width: 1918,
                   height: 1078,
                   caption: "Mediterranean vegetables on a table"
@@ -704,7 +674,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
                   width: 1659,
                   height: 1244,
                   caption: "Mediterranean vegetables on a table"
@@ -713,7 +682,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
                   width: 1244,
                   height: 1244,
                   caption: "Mediterranean vegetables on a table"
@@ -751,7 +719,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#primaryimage",
                   url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
                   width: 1899,
                   height: 1068,
                   caption: "Food and wine pairing"
@@ -760,7 +727,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image1",
                   url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
                   width: 1543,
                   height: 1158,
                   caption: "Food and wine pairing"
@@ -769,7 +735,6 @@ export const blogSchema = {
                   "@type": "ImageObject",
                   "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image2",
                   url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
-                  contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
                   width: 995,
                   height: 995,
                   caption: "Food and wine pairing"

@@ -1,4 +1,4 @@
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 export const breadcrumbSchema = (slug: string, title: string) => {
   return {
@@ -36,13 +36,12 @@ export const webpageSchema = (path: string, name: string, description: string, s
     description,
     inLanguage: "en-US",
     isPartOf: {
-      "@type": "WebSite",
       "@id": "https://www.bleuprovencenaples.com/#website"
     },
     breadcrumb: {
       "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#breadcrumb`
     },
-    primaryImageOfPage: {
+    primaryimageOfPage: {
       "@id": `https://www.bleuprovencenaples.com/images/schema/${slug}#primaryimage`
     },
     mainEntity: {
@@ -59,7 +58,7 @@ export const chefArticleSchema = {
     breadcrumbSchema("the-three-pillars-of-our-cuisine", "The Three Pillars of Our Cuisine"),
 
     // ── Restaurant ──────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
 
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -75,7 +74,6 @@ export const chefArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-16x9.jpg",
       width: 1600,
       height: 900,
       caption: "Chef Gaspard Toulouppe holding a fish"
@@ -84,7 +82,6 @@ export const chefArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-4x3.jpg",
       width: 1600,
       height: 1200,
       caption: "Chef Gaspard Toulouppe holding a fish"
@@ -93,7 +90,6 @@ export const chefArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/three-pillars/chef_fish_portrait-1x1.jpg",
       width: 1600,
       height: 1600,
       caption: "Chef Gaspard Toulouppe holding a fish"
@@ -143,10 +139,7 @@ export const chefArticleSchema = {
       },
 
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
 
       about: [
@@ -178,7 +171,7 @@ export const sparklingWinesArticleSchema = {
     breadcrumbSchema("unique-sparkling-wines", "Unique Sparkling Wines"),
 
     // ── Restaurant ──────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
 
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -194,7 +187,6 @@ export const sparklingWinesArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-16x9.jpg",
       width: 1900,
       height: 1068,
       caption: "Champagne glass tray"
@@ -203,7 +195,6 @@ export const sparklingWinesArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-1x1.jpg",
       width: 1280,
       height: 1280,
       caption: "Champagne glass tray"
@@ -212,7 +203,6 @@ export const sparklingWinesArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/unique-sparkling-wines/champagne-4x3.jpg",
       width: 1706,
       height: 1280,
       caption: "Champagne glass tray"
@@ -267,10 +257,7 @@ export const sparklingWinesArticleSchema = {
       },
 
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
 
       citation: {
@@ -299,7 +286,7 @@ export const frenchTermsArticleSchema = {
     breadcrumbSchema("french-culinary-terms-bleu-provence", "French Culinary Terms"),
 
     // ── Restaurant ──────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
     
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -315,7 +302,6 @@ export const frenchTermsArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-16x9.jpg",
       width: 1700,
       height: 953,
       caption: "Béarnaise sauce in a white bowl"
@@ -324,7 +310,6 @@ export const frenchTermsArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-4x3.jpg",
       width: 1700,
       height: 1275,
       caption: "Béarnaise sauce in a white bowl"
@@ -333,7 +318,6 @@ export const frenchTermsArticleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/culinary-terms/bernaise-1x1.jpg",
       width: 1700,
       height: 1700,
       caption: "Béarnaise sauce in a white bowl"
@@ -357,10 +341,7 @@ export const frenchTermsArticleSchema = {
       dateModified: "2025-11-29T00:00:00-05:00",
       wordCount: 548,
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
       image: [
         { "@id": "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence#primaryimage" },
@@ -410,7 +391,7 @@ export const mediterraneanDietSchema = {
     breadcrumbSchema("the-secrets-of-the-mediterranean-diet", "The Secrets of the Mediterranean Diet"),
     
     // ── Restaurant ──────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
 
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -426,7 +407,6 @@ export const mediterraneanDietSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-16x9.jpg",
       width: 1918,
       height: 1078,
       caption: "Mediterranean vegetables on a table"
@@ -435,7 +415,6 @@ export const mediterraneanDietSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-4x3.jpg",
       width: 1659,
       height: 1244,
       caption: "Mediterranean vegetables on a table"
@@ -444,7 +423,6 @@ export const mediterraneanDietSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/mediterranean-diet/the-secrets-of-the-mediterranean-diet-1x1.jpg",
       width: 1244,
       height: 1244,
       caption: "Mediterranean vegetables on a table"
@@ -484,20 +462,17 @@ export const mediterraneanDietSchema = {
       },
 
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
 
       about: [
         {
-          "@type": "DefinedTerm",
+          "@type": "Thing",
           name: "Olive Oil",
           sameAs: "https://en.wikipedia.org/wiki/Olive_oil"
         },
         {
-          "@type": "DefinedTerm",
+          "@type": "Thing",
           name: "Fruits & Vegetables",
           sameAs: [
             "https://en.wikipedia.org/wiki/Vegetable",
@@ -505,7 +480,7 @@ export const mediterraneanDietSchema = {
           ]
         },
         {
-          "@type": "DefinedTerm",
+          "@type": "Thing",
           name: "Fish & Shellfish",
           sameAs: [
             "https://en.wikipedia.org/wiki/Fish",
@@ -513,7 +488,7 @@ export const mediterraneanDietSchema = {
           ]
         },
         {
-          "@type": "DefinedTerm",
+          "@type": "Thing",
           name: "Meat & Poultry",
           sameAs: [
             "https://en.wikipedia.org/wiki/Meat",
@@ -521,7 +496,7 @@ export const mediterraneanDietSchema = {
           ]
         },
         {
-          "@type": "DefinedTerm",
+          "@type": "Thing",
           name: "Whole Grains & Legumes",
           sameAs: [
             "https://en.wikipedia.org/wiki/Whole_grain",
@@ -529,7 +504,7 @@ export const mediterraneanDietSchema = {
           ]
         },
         {
-          "@type": "DefinedTerm",
+          "@type": "Thing",
           name: "Seasonings & Fresh Herbs",
           sameAs: [
             "https://en.wikipedia.org/wiki/Herb",
@@ -548,7 +523,7 @@ export const winePairingSchema = {
     breadcrumbSchema("food-wine-pairing", "Food & Wine Pairing"),
 
     // ── Restaurant ──────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
     
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -564,7 +539,6 @@ export const winePairingSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-16x9.jpg",
       width: 1899,
       height: 1068,
       caption: "Food and wine pairing"
@@ -573,7 +547,6 @@ export const winePairingSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-4x3.jpg",
       width: 1543,
       height: 1158,
       caption: "Food and wine pairing"
@@ -582,7 +555,6 @@ export const winePairingSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/food-wine-pairing#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/food-wine-pairing/food-wine-pairing-1x1.jpg",
       width: 995,
       height: 995,
       caption: "Food and wine pairing"
@@ -649,61 +621,13 @@ export const winePairingSchema = {
       },
 
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
-
-      hasPart: [
-        {
-          "@type": "DefinedTerm",
-          name: "Acidity Balance",
-          description: "Match acidic dishes like ceviche with crisp wines — Sancerre, Chablis, or Vermentino."
-        },
-        {
-          "@type": "DefinedTerm",
-          name: "Power & Weight Matching",
-          description: "Pair full-bodied dishes like roasted lamb with structured wines — Bordeaux or Syrah."
-        },
-        {
-          "@type": "DefinedTerm",
-          name: "Flavor Threads",
-          description: "Echo dominant flavors — butter-rich dishes with Meursault, smoky preparations with Côte-Rôtie."
-        },
-        {
-          "@type": "DefinedTerm",
-          name: "Texture Harmony",
-          description: "Align textures — silky seared scallops with round White Burgundy."
-        },
-        {
-          "@type": "DefinedTerm",
-          name: "Sweet & Savory Care",
-          description: "Keep sweet and savory distinct to avoid metallic or discordant notes."
-        },
-        {
-          "@type": "DefinedTerm",
-          name: "Champagne Universality",
-          description: "Champagne's acidity, bubbles, and complexity make it versatile for virtually any dish."
-        }
-      ],
 
       about: [
         { "@type": "Thing", name: "Food & Wine Pairing", sameAs: "https://en.wikipedia.org/wiki/Wine_and_food_pairing" },
         { "@type": "Thing", name: "Sommelier Expertise", sameAs: "https://en.wikipedia.org/wiki/Sommelier" },
         { "@type": "Thing", name: "French Wine Regions", sameAs: "https://en.wikipedia.org/wiki/French_wine" }
-      ],
-
-      mentions: [
-        { "@type": "Thing", name: "Sancerre", sameAs: "https://en.wikipedia.org/wiki/Sancerre" },
-        { "@type": "Thing", name: "Chablis", sameAs: "https://en.wikipedia.org/wiki/Chablis" },
-        { "@type": "Thing", name: "Vermentino", sameAs: "https://en.wikipedia.org/wiki/Vermentino" },
-        { "@type": "Thing", name: "Bordeaux", sameAs: "https://en.wikipedia.org/wiki/Bordeaux_wine" },
-        { "@type": "Thing", name: "Syrah", sameAs: "https://en.wikipedia.org/wiki/Syrah" },
-        { "@type": "Thing", name: "Meursault", sameAs: "https://en.wikipedia.org/wiki/Meursault" },
-        { "@type": "Thing", name: "Côte-Rôtie", sameAs: "https://en.wikipedia.org/wiki/Côte-Rôtie" },
-        { "@type": "Thing", name: "White Burgundy", sameAs: "https://en.wikipedia.org/wiki/Burgundy" },
-        { "@type": "Thing", name: "Champagne", sameAs: "https://en.wikipedia.org/wiki/Champagne" }
       ]
     }
   ]
