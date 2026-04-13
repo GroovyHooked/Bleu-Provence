@@ -118,6 +118,7 @@ export const blogSchema = {
               offers: {
                 "@type": "Offer",
                 url: "https://www.bleuprovencenaples.com/blog/dover-sole",
+                price: 85.99,
                 priceCurrency: "USD",
                 priceSpecification: {
                   "@type": "PriceSpecification",
@@ -326,10 +327,12 @@ export const blogSchema = {
                 "@type": "Offer",
                 name: "Early Dining – 20 % Off Entire Menu",
                 url: "https://www.bleuprovencenaples.com/blog/early-dining",
+                price: 0,
                 priceCurrency: "USD",
                 availability: "https://schema.org/InStock",
                 validFrom: "2025-11-01",
                 validThrough: "2026-12-31",
+                description: "20% off the entire menu for dinner started between 5:00 PM and 5:30 PM",
                 priceSpecification: {
                   "@type": "UnitPriceSpecification",
                   priceCurrency: "USD",
