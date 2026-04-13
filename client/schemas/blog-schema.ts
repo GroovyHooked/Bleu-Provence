@@ -565,7 +565,18 @@ export const blogSchema = {
               datePublished: "2025-12-31T12:00:00-05:00",
               dateModified: "2025-12-31T12:00:00-05:00",
               author: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@type": "Person",
+                "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+                name: "Thomas Cariot",
+                jobTitle: "Digital Marketing Manager",
+                worksFor: {
+                  "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                },
+                sameAs: [
+                  "https://www.facebook.com/thomas.cariot.1",
+                  "hhttps://www.instagram.com/groovyhooked/",
+                  "https://www.linkedin.com/in/thomascariot/"
+                ]
               },
               publisher: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -612,7 +623,18 @@ export const blogSchema = {
               datePublished: "2025-11-29T12:00:00-05:00",
               dateModified: "2025-11-29T12:00:00-05:00",
               author: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@type": "Person",
+                "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+                name: "Thomas Cariot",
+                jobTitle: "Digital Marketing Manager",
+                worksFor: {
+                  "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                },
+                sameAs: [
+                  "https://www.facebook.com/thomas.cariot.1",
+                  "hhttps://www.instagram.com/groovyhooked/",
+                  "https://www.linkedin.com/in/thomascariot/"
+                ]
               },
               publisher: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -659,7 +681,18 @@ export const blogSchema = {
               datePublished: "2025-11-28T12:00:00-05:00",
               dateModified: "2025-11-28T12:00:00-05:00",
               author: {
-                "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                "@type": "Person",
+                "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+                name: "Thomas Cariot",
+                jobTitle: "Digital Marketing Manager",
+                worksFor: {
+                  "@id": "https://www.bleuprovencenaples.com/#restaurant"
+                },
+                sameAs: [
+                  "https://www.facebook.com/thomas.cariot.1",
+                  "hhttps://www.instagram.com/groovyhooked/",
+                  "https://www.linkedin.com/in/thomas-cariot/"
+                ]
               },
               publisher: {
                 "@id": "https://www.bleuprovencenaples.com/#restaurant"

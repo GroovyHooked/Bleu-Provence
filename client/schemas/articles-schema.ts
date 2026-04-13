@@ -224,7 +224,18 @@ export const sparklingWinesArticleSchema = {
       articleSection: "Wine & Sommelier Insights",
 
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomascariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -332,7 +343,18 @@ export const frenchTermsArticleSchema = {
       description: "Bleu Provence Team decodes five essential French culinary terms from our menu: à la plancha, sauce Béarnaise, beurre blanc, confit, and tartare—unveiling techniques, origins, and signature dishes like dry-aged Black Angus and house-made duck confit.",
       articleBody: "At Bleu Provence in Naples, Florida, we celebrate the living heritage of great French cuisine every single day. Behind every dish lies a story, an ancestral technique, and a precise vocabulary that forms the very richness of our craft.\n\nTo help you fully savor your experience, we have selected five essential terms from French gastronomy—those you will frequently encounter on our menu—and we explain them with the respect they deserve.\n\n1. À la Plancha – “On the plate”\n\nFar from the high flames of an American grill, the plancha is a wide steel plate heated to a perfectly even temperature. It sears ingredients gently, preserves their natural juices, and delivers a delicate caramelization. At Bleu Provence, our Mediterranean red prawns, Galician octopus, or locally sourced market vegetables are often prepared \"à la plancha\": a cooking method that intensifies flavors while maintaining exceptional tenderness.\n\n2. Sauce Béarnaise – The soul of the perfect steak\n\nBorn in the Béarn region in the 19th century, this “mother sauce” of haute cuisine is the historic companion to entrecôte or tournedos Rossini. Clarified butter emulsified with egg yolks, white wine vinegar, gently cooked shallots, crushed peppercorns, fresh tarragon, and chervil—each component must be measured with a goldsmith’s precision to achieve that velvety texture and unmistakable fragrance. Our maître saucier prepares it to order, exactly as tradition demands, to accompany our dry-aged Black Angus beef or milk-fed veal tenderloin.\n\n3. Beurre Blanc – Nantais elegance personified\n\nOriginating along the banks of the Loire Valley, beurre blanc is a symphony of refined simplicity: finely diced shallots, white wine vinegar, and dry white wine reduced almost to a glaze, then progressively whisked with cold butter to create a pearlescent emulsion. One degree too high and the sauce splits; one degree too low and it becomes heavy. This is why we make it fresh for every order, draping our noble fish—Dover sole, wild turbot, or Breton langoustines—in airy creaminess balanced by a bright touch of acidity.\n\n4. Confit – Patience rewarded\n\nConfit is the art of slow, gentle cooking in fat at a very low temperature. Duck from the Southwest, garlic, heirloom tomatoes, or even Menton lemons: each ingredient emerges with incomparable tenderness and depth of flavor after many hours of cooking. Our house-made duck confit, served with sautéed cèpes and a red-wine reduction, remains one of the signature dishes that has brought our loyal guests back for more than two decades.\n\n5. Tartare – The purity of the knife\n\nNo machine, no heat—just the edge of a perfectly sharpened blade and absolute freshness. Our Charolais beef tartare is hand-chopped, lightly seasoned with old-style mustard, capers, cornichons, shallot, and raw egg yolk, then plated with quiet elegance. A preparation that demands the very finest meat and unwavering control of the cold chain—two standards we never compromise.\n\nWhy do these terms matter?\n\nMastering this vocabulary is the first step into the Bleu Provence universe. It means understanding that behind every word lies a gesture, a region of France, a story spanning centuries. The next time you peruse our menu, you will know exactly what “à la plancha”, “béarnaise”, or “confit” truly mean… and, more importantly, what they promise to your palate.\n\nReserve your table and allow us to tell you—plate by plate—the most beautiful dictionary of French gastronomy.\n\nBleu Provence – Naples, Florida",
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomascariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -445,7 +467,18 @@ export const mediterraneanDietSchema = {
       articleSection: "Nutrition & Wellness",
 
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomascariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"

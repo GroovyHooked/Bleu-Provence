@@ -56,7 +56,18 @@ export const doverSoleSchema = {
       articleSection: "Events",
       
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
 
       publisher: {
@@ -199,7 +210,18 @@ export const happyHourSchema = {
         sameAs: "https://en.wikipedia.org/wiki/Happy_hour"
       },
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
@@ -359,7 +381,18 @@ export const earlyDiningSchema = {
         {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#image2"},
       ],
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
@@ -502,7 +535,18 @@ export const beefWellingtonEventSchema = {
         sameAs: "https://en.wikipedia.org/wiki/Beef_Wellington"
       },
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -623,7 +667,18 @@ export const easterMenuSchema = {
         sameAs: "https://en.wikipedia.org/wiki/Easter"
       },
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
