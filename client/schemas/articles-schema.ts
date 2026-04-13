@@ -274,6 +274,33 @@ export const sparklingWinesArticleSchema = {
       citation: {
         "@type": "NewsArticle",
         headline: "Experience the Sensation of Unique Sparkling Wines",
+        image: [
+          {
+            "@type": "ImageObject",
+            "@id": "https://www.bleuprovencenaples.com/blog/sparkling-wine-article-16x9#primaryimage",
+            url: "https://www.bleuprovencenaples.com/blog/sparkling-wine-article-16x9.jpg",
+            width: 1279,
+            height: 719,
+            caption: "Sparkling Wine being poured into a glass"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://www.bleuprovencenaples.com/blog/sparkling-wine-article-4x3#primaryimage",
+            url: "https://www.bleuprovencenaples.com/blog/sparkling-wine-article-4x3.jpg",
+            width: 1279,
+            height: 959,
+            caption: "Sparkling Wine being poured into a glass"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://www.bleuprovencenaples.com/blog/sparkling-wine-article-1x1#primaryimage",
+            url: "https://www.bleuprovencenaples.com/blog/sparkling-wine-article-1x1.jpg",
+            width: 1279,
+            height: 1279,
+            caption: "Sparkling Wine being poured into a glass"
+          }
+        ],
+          
         author: {
           "@type": "Person",
           name: "Nicole Carbon",
