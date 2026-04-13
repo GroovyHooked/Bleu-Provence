@@ -274,6 +274,16 @@ export const sparklingWinesArticleSchema = {
       citation: {
         "@type": "NewsArticle",
         headline: "Experience the Sensation of Unique Sparkling Wines",
+        author: {
+          "@type": "Person",
+          name: "Nicole Carbon",
+          jobTitle: "Freelance Writer and Editor",
+          sameAs: [
+            "https://www.facebook.com/nicole.carbon",
+            "https://www.clippings.me/users/nicolecarbon",
+            "https://x.com/NicCarbon"
+          ]
+        },
         publisher: {
           "@type": "NewsMediaOrganization",
           name: "Naples Press"
