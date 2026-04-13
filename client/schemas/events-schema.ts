@@ -1,5 +1,5 @@
 import { breadcrumbSchema, webpageSchema } from "./articles-schema";
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 export const doverSoleSchema = {
   "@context": "https://schema.org",
@@ -15,13 +15,11 @@ export const doverSoleSchema = {
       "dover-sole",
       "event"
     ),
-    restaurantSchema,
+    restaurantRef,
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#primaryImage",
+      "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-16x9.jpg",
-      contentUrl:
-        "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-16x9.jpg",
       width: 1896,
       height: 1066,
       caption: "Chef Gaspard’s Signature Dover Sole Meunière"
@@ -30,8 +28,6 @@ export const doverSoleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-4x3.jpg",
-      contentUrl:
-        "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-4x3.jpg",
       width: 1686,
       height: 1264,
       caption: "Chef Gaspard’s Signature Dover Sole Meunière"
@@ -40,8 +36,6 @@ export const doverSoleSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-1x1.jpg",
-      contentUrl:
-        "https://www.bleuprovencenaples.com/images/schema/dover-sole/dover-sole-1x1.jpg",
       width: 1264,
       height: 1264,
       caption: "Chef Gaspard’s Signature Dover Sole Meunière"
@@ -62,7 +56,18 @@ export const doverSoleSchema = {
       articleSection: "Events",
       
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
 
       publisher: {
@@ -73,16 +78,13 @@ export const doverSoleSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#webpage",
       },
       image:[ 
-        {"@id": "https://www.bleuprovencenaples.com/blog/dover-sole#primaryImage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/dover-sole#primaryimage"},
         {"@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image1"},
         {"@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image2"}
       ],
 
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
       
       about: {
@@ -94,9 +96,8 @@ export const doverSoleSchema = {
     },
     // ── FoodEvent ─────────────────────────────────────────────
     {
-      "@type": "Event",
+      "@type": "FoodEvent",
       "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#event",
-      eventType: "FoodEvent",
       name: "Chef Gaspard's Signature Dover Sole Meunière",
       description:
         "Served with potato purée and seasonal fish vegetables, finished with a lemon caper sauce that highlights the fish's delicate sweetness. Every Friday evening while fresh Dover sole is available.",
@@ -106,9 +107,9 @@ export const doverSoleSchema = {
       startDate: "2026-01-01T17:00:00-05:00",
       endDate: "2026-04-15T22:00:00-04:00",
       image:[ 
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/dover-sole#primaryImage"},
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/dover-sole#image1"},
-        {"@id": "https://www.bleuprovencenaples.com/images/schema/dover-sole#image2"}
+        {"@id": "https://www.bleuprovencenaples.com/blog/dover-sole#primaryimage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image1"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/dover-sole#image2"}
       ],
       organizer: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -133,14 +134,9 @@ export const doverSoleSchema = {
         validThrough: "2026-04-15",
         url: "https://www.bleuprovencenaples.com/blog/dover-sole",
         priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: 85.99,
-          maxPrice: 87.99,
-          priceCurrency: "USD"
-        },
+        price: 87.99,
         description:
-          "No cover charge — Dover Sole dish available for purchase at market price during Friday dinner service."
+          "No cover charge — Dover Sole dish available during Friday dinner service."
       },
       subjectOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#article",
@@ -164,12 +160,11 @@ export const happyHourSchema = {
       "happy-hour",
       "event"
     ),
-    restaurantSchema,
+    restaurantRef,
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryImage",
+      "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-16x9.jpg",
       width: 1898,
       height: 1067,
       caption: "Cocktails at Bleu Provence"
@@ -178,7 +173,6 @@ export const happyHourSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-4x3.jpg",
       width: 1686,
       height: 1264,
       caption: "Cocktails at Bleu Provence"
@@ -187,7 +181,6 @@ export const happyHourSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/happy-hour/cocktails-1x1.jpg",
       width: 1200,
       height: 1200,
       caption: "Cocktails at Bleu Provence"
@@ -197,10 +190,7 @@ export const happyHourSchema = {
       "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#article",
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#webpage",
@@ -210,7 +200,7 @@ export const happyHourSchema = {
         "Daily ritual at the bar from 5pm to 6pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
       articleBody: "At Bleu Provence, we believe life's most refined pleasures deserve to be celebrated daily. It is in this spirit that we invite you to join our daily ritual: Happy Hour at the bar, from 5 PM to 6 PM, where French elegance meets warm and discreet conviviality.\n\nBleu Provence Happy Hour \u2013 Daily from 5 PM to 6 PM\n\nSettle in at the counter and let yourself be enveloped by the intimate ambiance that has been the signature of our French house for over twenty years.\n\nExclusive offer at the bar\n\nGlasses of wine at $10. A curated selection including Rivarose Brut Ros\u00e9, Sommariva Prosecco di Conegliano-Valdobbiadene Superiore Brut N.V., Honig Sauvignon Blanc 2023, Ch\u00e2teau Ducasse 2023, Alexander Valley Chardonnay 2023, Bonanza Cabernet Sauvignon, and Domaine Sanssouci Grenache-Syrah 2021.\n\nSignature cocktails at $12: Black Cherry Cosmo with black cherry infused vodka, Cointreau, cranberry, and lime; Aperol Spritz with Aperol, Sommariva Prosecco, and club soda; Lychee Margarita with tequila, Cointreau, lime, and JF Haden lychee liquor; 11even Vodka Martini straight-up or on-the-rocks.\n\nBar bites from $8 to $13: Cheese Plate with Fourme d'Ambert, Truffle Pecorino, Aged Comt\u00e9, condiments, confit, and bread ($13); Lysielle's Quiche Lorraine with bacon and Gruy\u00e8re ($10); Escargots in white Burgundy, garlic, parsley butter ($13); Crispy Pistou Goat Cheese Salad with arugula, apple, snow peas, shallots, pancetta, almonds, honey mustard vinaigrette ($12); Mesclun Salad with cantaloupe, cucumbers, cherry tomatoes, shallots, Mediterranean olives, balsamic basil vinaigrette ($8); Pan-Grilled Mussels with lemon, garlic, parsley ($12); Parmesan Pomme Frites ($8); Truffle Fries ($10).\n\nWhy is our Happy Hour different?\n\nAt Bleu Provence, Happy Hour isn't a noisy discount, but an elegant interlude designed for our regulars and visiting connoisseurs.\n\nIt's the hour when the sun sets over Naples, conversations gently come to life, and we savor the present moment with the same attention we give to each of our star-rated dishes.\n\nWhether you're finishing a day of shopping in Naples' boutiques, meeting a long-time friend, or simply wishing to extend the sweetness of a Florida afternoon, our bar becomes your space for conviviality.\n\nReserve Your Moment of Joie de Vivre\n\nNo reservation is required for Happy Hour \u2013 simply push open the door and let yourself be guided.\n\nCome celebrate the most beautiful hour of the day with us.\n\nSee you soon, over a drink.",
       image: [
-        {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryImage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryimage"},
         {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image1"},
         {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image2"},
       ],
@@ -220,7 +210,18 @@ export const happyHourSchema = {
         sameAs: "https://en.wikipedia.org/wiki/Happy_hour"
       },
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
@@ -235,19 +236,18 @@ export const happyHourSchema = {
 
     // ── Event ─────────────────────────────────────────────
     {
-      "@type": "Event",
+      "@type": "FoodEvent",
       "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#event",
-      eventType: "FoodEvent",
       name: "Exclusive Happy Hour at Bleu Provence",
       description:
-        "Daily ritual at the bar from 5 pm to 6 pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality.",
+        "Daily ritual at the bar from 5 pm to 6 pm: $10 featured glasses of wine, $12 specialty cocktails and small bites. French elegance meets discreet conviviality. Typical Age Range: 21+",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       url: "https://www.bleuprovencenaples.com/blog/happy-hour",
       startDate: "2026-01-01T17:00:00-05:00",
       endDate: "2026-12-31T18:00:00-05:00",
       image: [
-        {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryImage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#primaryimage"},
         {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image1"},
         {"@id": "https://www.bleuprovencenaples.com/blog/happy-hour#image2"},
       ],
@@ -320,8 +320,7 @@ export const happyHourSchema = {
       subjectOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/happy-hour#article",
       },
-      inLanguage: "en-US",
-      typicalAgeRange: "21+"
+      inLanguage: "en-US"
     },
   ],
 };
@@ -337,13 +336,11 @@ export const earlyDiningSchema = {
       "early-dining",
       "event"
     ),
-    restaurantSchema,
+    restaurantRef,
     {
       "@type": "ImageObject",
-      "@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryImage",
+      "@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-16x9.jpg",
-      contentUrl:
-        "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-16x9.jpg",
       width: 1870,
       height: 1052,
       caption: "Dishes on a table"
@@ -352,8 +349,6 @@ export const earlyDiningSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-4x3.jpg",
-      contentUrl:
-        "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-4x3.jpg",
       width: 1402,
       height: 1052,
       caption: "Dishes on a table"
@@ -362,8 +357,6 @@ export const earlyDiningSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/early-dining#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-1x1.jpg",
-      contentUrl:
-        "https://www.bleuprovencenaples.com/images/schema/early-dining/early-dining-1x1.jpg",
       width: 1052,
       height: 1052,
       caption: "Dishes on a table"
@@ -373,10 +366,7 @@ export const earlyDiningSchema = {
       "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/early-dining#article",
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/early-dining#webpage"
@@ -386,12 +376,23 @@ export const earlyDiningSchema = {
         "Join us daily from 5 to 6 pm and enjoy 20% off the entire menu at Bleu Provence, Naples' French fine dining destination.",
       articleBody: "20% off the entire menu, every day from 5:00 PM to 5:30 PM.\n\nAt Bleu Provence, we believe elegance doesn't have to wait for late hours to express itself. That's why we are delighted to offer you, every day, our Early Dining Experience: an exceptional 20% discount on the entire menu, for any dinner started between 5:00 PM and 5:30 PM.\n\nA privileged moment, designed for you\n\nImagine yourself settled in our intimate dining room, bathed in the soft glow of twilight, as the first aromas of our Proven\u00e7al cuisine envelop you. Pan-Seared Grouper, Duck Leg Confit, perfectly cooked Wagyu Beef Sirloin\u2026 All our signature dishes, all our starters, all our desserts are offered at a 20% discount, without any exception.\n\nThis exclusive time slot was designed for those who love to savor the tranquility of a dinner in the very early evening: natural light still present, particularly attentive service, and the certainty of fully enjoying every moment before the dining room fully comes to life.\n\nEarly Dining Offer Terms \u2013 Transparency and Elegance\n\nReservation or arrival between 5:00 PM and 5:30 PM. The entire order must be placed before 5:15 PM (we want you to fully enjoy your evening without constraint). Offer valid only for dine-in. Cannot be combined with any other discount or promotion. Not valid on holidays and during certain special events.\n\nWhy our regulars already love Early Dining\n\n\"It has become our Wednesday ritual: we arrive at 5:00 PM, have an aperitif at the counter, then sit down to enjoy the full menu at a price rarely seen in a restaurant of this caliber. The service is even more personalized at that time.\" \u2013 Mr. & Mrs. Richard L., long-time members, Port Royal.\n\nReserve your Early Dining table now\n\nReserve by Phone: (239) 261-8239 \u2013 Open daily from 5:00 PM.\n\nOffer valid every day, excluding holidays, until further notice.\n\nWe look forward to welcoming you earlier for an even more intimate and generous Bleu Provence experience.\n\nSee you very soon,",
       image: [
-        {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryImage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryimage"},
         {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#image1"},
         {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#image2"},
       ],
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant",
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant",
@@ -405,9 +406,8 @@ export const earlyDiningSchema = {
     },
     // ── FoodEvent ─────────────────────────────────────────────
     {
-      "@type": "Event",
+      "@type": "FoodEvent",
       "@id": "https://www.bleuprovencenaples.com/blog/early-dining#event",
-      eventType: "FoodEvent",
       name: "Discover Early Dining at Bleu Provence",
       description:
         "Every day from 5 pm to 6 pm, enjoy 20% off the entire menu. A refined French dining experience at a gentler pace, before the evening rush.",
@@ -417,7 +417,7 @@ export const earlyDiningSchema = {
       startDate: "2026-01-01T17:00:00-05:00",
       endDate: "2026-12-31T18:00:00-05:00",
       image: [
-        {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryImage"},
+        {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#primaryimage"},
         {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#image1"},
         {"@id": "https://www.bleuprovencenaples.com/blog/early-dining#image2"},
       ],
@@ -449,19 +449,12 @@ export const earlyDiningSchema = {
         "@type": "Offer",
         name: "Early Dining – 20 % Off Entire Menu",
         url: "https://www.bleuprovencenaples.com/blog/early-dining",
+        price: 0,
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
+        description: "20% off the entire menu for dinner started between 5:00 PM and 5:30 PM",
         validFrom: "2025-11-01",
-        validThrough: "2026-12-31",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          priceCurrency: "USD",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: "20",
-            unitCode: "P1"
-          }
-        }
+        validThrough: "2026-12-31"
       },
       subjectOf: {
         "@id": "https://www.bleuprovencenaples.com/blog/early-dining#article"
@@ -486,13 +479,12 @@ export const beefWellingtonEventSchema = {
       "beef-wellington",
       "event"
     ),
-    restaurantSchema,
+    restaurantRef,
     // ── ImageObject 1 ─────────────────────────────────────────
     {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-16x9.jpg",
       width: 1599,
       height: 899,
       caption: "Beef Wellington at Bleu Provence"
@@ -502,7 +494,6 @@ export const beefWellingtonEventSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-4x3.jpg",
       width: 1599,
       height: 1199,
       caption: "Beef Wellington at Bleu Provence"
@@ -512,7 +503,6 @@ export const beefWellingtonEventSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/beef-wellington/beef-wellington-1x1.jpg",
       width: 1200,
       height: 1200,
       caption: "Beef Wellington at Bleu Provence"
@@ -523,7 +513,7 @@ export const beefWellingtonEventSchema = {
       "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#article",
       isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#webpage"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/beef-wellington#webpage"
@@ -545,7 +535,18 @@ export const beefWellingtonEventSchema = {
         sameAs: "https://en.wikipedia.org/wiki/Beef_Wellington"
       },
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"
@@ -605,7 +606,7 @@ export const easterMenuSchema = {
     breadcrumbSchema("easter-menu", "Chef Gaspard's Easter Menu | April 5, 2026"),
 
     // ── Restaurant ──────────────────────────────────────
-    restaurantSchema,
+    restaurantRef,
 
     // ── WebPage ─────────────────────────────────────────────
     webpageSchema(
@@ -621,7 +622,6 @@ export const easterMenuSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#primaryimage",
       url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-16x9.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-16x9.jpg",
       width: 1918,
       height: 1079,
       caption: "Easter eggs"
@@ -630,7 +630,6 @@ export const easterMenuSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#image1",
       url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-4x3.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-4x3.jpg",
       width: 1560,
       height: 1170,
       caption: "Easter eggs"
@@ -639,7 +638,6 @@ export const easterMenuSchema = {
       "@type": "ImageObject",
       "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#image2",
       url: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-1x1.jpg",
-      contentUrl: "https://www.bleuprovencenaples.com/images/schema/easter-menu/easter-menu-1x1.jpg",
       width: 1170,
       height: 1170,
       caption: "Easter eggs"
@@ -650,10 +648,7 @@ export const easterMenuSchema = {
       "@type": "BlogPosting",
       "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#article",
       isPartOf: {
-        "@type": "CollectionPage",
-        "@id": "https://www.bleuprovencenaples.com/blog#webpage",
-        name: "News & Events | Bleu Provence Naples",
-        url: "https://www.bleuprovencenaples.com/blog"
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
       },
       mainEntityOfPage: {
         "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#webpage"
@@ -672,7 +667,18 @@ export const easterMenuSchema = {
         sameAs: "https://en.wikipedia.org/wiki/Easter"
       },
       author: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
       },
       publisher: {
         "@id": "https://www.bleuprovencenaples.com/#restaurant"

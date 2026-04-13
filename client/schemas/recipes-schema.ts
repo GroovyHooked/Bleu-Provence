@@ -1,4 +1,4 @@
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 const authorSchema = {
   "@type": "Person",
@@ -77,7 +77,6 @@ export const tapenadeSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-16x9.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-16x9.jpg",
           width: 1722,
           height: 969,
           caption: "Artisanal Black Olive Provençal Tapenade"
@@ -85,7 +84,6 @@ export const tapenadeSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-4x3.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-4x3.jpg",
           width: 1722,
           height: 1292,
           caption: "Artisanal Black Olive Provençal Tapenade"
@@ -93,7 +91,6 @@ export const tapenadeSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-1x1.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/tapenade/tapenade-1x1.jpg",
           width: 1292,
           height: 1292,
           caption: "Artisanal Black Olive Provençal Tapenade"
@@ -198,7 +195,7 @@ export const tapenadeSchema = {
       }
     },
     authorSchema,
-    restaurantSchema,
+    restaurantRef,
     webPageSchema(
       "artisanal-black-olive-provencal-tapenade",
       "Artisanal Black Olive Provençal Tapenade | Bleu Provence",
@@ -230,7 +227,6 @@ export const quicheSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-16x9.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-16x9.jpg",
           width: 1900,
           height: 1069,
           caption: "Lysielle's Classic Quiche Lorraine",
@@ -238,7 +234,6 @@ export const quicheSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-4x3.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-4x3.jpg",
           width: 1689,
           height: 1267,
           caption: "Lysielle's Classic Quiche Lorraine",
@@ -246,7 +241,6 @@ export const quicheSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-1x1.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/quiche/quiche-1x1.jpg",
           width: 1267,
           height: 1267,
           caption: "Lysielle's Classic Quiche Lorraine",
@@ -346,7 +340,7 @@ export const quicheSchema = {
     },
 
     authorSchema,
-    restaurantSchema,
+    restaurantRef,
     breadcrumbSchema(
       "lysielle-classic-quiche-lorraine",
       "Lysielle’s Classic Quiche Lorraine",
@@ -378,7 +372,6 @@ export const ratatouilleSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-16x9.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-16x9.jpg",
           width: 1774,
           height: 998,
           caption: "Lysielle’s Provençal Ratatouille"
@@ -386,7 +379,6 @@ export const ratatouilleSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-4x3.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-4x3.jpg",
           width: 1331,
           height: 998,
           caption: "Lysielle’s Provençal Ratatouille"
@@ -394,7 +386,6 @@ export const ratatouilleSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-1x1.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/ratatouille/ratatouille-1x1.jpg",
           width: 998,
           height: 998,
           caption: "Lysielle’s Provençal Ratatouille"
@@ -474,7 +465,7 @@ export const ratatouilleSchema = {
       },
     },
     authorSchema,
-    restaurantSchema,
+    restaurantRef,
     breadcrumbSchema(
       "lysielle-provencal-ratatouille",
       "Lysielle’s Provençal Ratatouille",
@@ -508,8 +499,6 @@ export const lavenderCremeBruleeSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-16x9.jpg",
-          contentUrl:
-            "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-16x9.jpg",
           width: 1999,
           height: 1124,
           caption: "Lysielle’s Lavender Crème Brûlée",
@@ -517,8 +506,6 @@ export const lavenderCremeBruleeSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-4x3.jpg",
-          contentUrl:
-            "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-4x3.jpg",
           width: 1777,
           height: 1333,
           caption: "Lysielle’s Lavender Crème Brûlée",
@@ -526,8 +513,6 @@ export const lavenderCremeBruleeSchema = {
         {
           "@type": "ImageObject",
           url: "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-1x1.jpg",
-          contentUrl:
-            "https://www.bleuprovencenaples.com/images/schema/lavender-creme-brulee/lavender-creme-brulee-1x1.jpg",
           width: 1332,
           height: 1333,
           caption: "Lysielle’s Lavender Crème Brûlée",
@@ -616,7 +601,7 @@ export const lavenderCremeBruleeSchema = {
     },
 
     authorSchema,
-    restaurantSchema,
+    restaurantRef,
     breadcrumbSchema(
       "lysielle-lavender-creme-brulee",
       "Lysielle’s Lavender Crème Brûlée"

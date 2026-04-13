@@ -39,6 +39,22 @@ export const homeSchema = {
     // ─────────────────────────────────────────
     // 3. Restaurant
     // ─────────────────────────────────────────
-    restaurantSchema
+    restaurantSchema,
+
+    // ─────────────────────────────────────────
+    // 4. BreadcrumbList
+    // ─────────────────────────────────────────
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bleuprovencenaples.com/#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.bleuprovencenaples.com"
+        }
+      ]
+    }
   ]
 }

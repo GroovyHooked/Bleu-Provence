@@ -1,4 +1,4 @@
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 export const farmSchema = {
   "@context": "https://schema.org",
@@ -10,7 +10,7 @@ export const farmSchema = {
     {
       "@type": "Place",
       "@id": "https://www.bleuprovencenaples.com/farm#farm",
-      additionalType: "https://www.wikidata.org/wiki/Q131596",
+      sameAs: "https://www.wikidata.org/entity/Q131596",
       name: "Sanctuary Organic Farm",
       url: "https://www.bleuprovencenaples.com/farm",
       description:
@@ -20,7 +20,6 @@ export const farmSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/farm#famille_cariot_16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_16x9.jpg",
           width: 1200,
           height: 675,
           caption: "The Cariot Family at the farm"
@@ -29,7 +28,6 @@ export const farmSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/farm#famille_cariot_4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_4x3.jpg",
           width: 1200,
           height: 900,
           caption: "The Cariot Family at the farm"
@@ -38,7 +36,6 @@ export const farmSchema = {
           "@type": "ImageObject",
           "@id": "https://www.bleuprovencenaples.com/farm#famille_cariot_1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1.jpg",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/farm/famille_cariot_1x1.jpg",
           width: 1200,
           height: 1200,
           caption: "The Cariot Family at the farm"
@@ -84,7 +81,7 @@ export const farmSchema = {
     // ══════════════════════════════════════════════
     //  2. RESTAURANT
     // ══════════════════════════════════════════════
-    restaurantSchema,
+    restaurantRef,
 
     // ══════════════════════════════════════════════
     //  3. WEBPAGE

@@ -1,4 +1,4 @@
-import { restaurantSchema } from "./schema-constants";
+import { restaurantRef } from "./schema-constants";
 
 export const giftCardSchema = {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@ export const giftCardSchema = {
     //  2. RESTAURANT
     // ══════════════════════════════════════════════
 
-    restaurantSchema,
+    restaurantRef,
 
     // ══════════════════════════════════════════════
     //  3. PRODUCT (Gift Card)
@@ -48,27 +48,24 @@ export const giftCardSchema = {
       image: [
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/#gift-card-16x9",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-16x9",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
           width: 1900,
           height: 1069,
           caption: "Gift Card at Bleu Provence"
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/#gift-card-4x3",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-4x3",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
           width: 1900,
           height: 1425,
           caption: "Gift Card at Bleu Provence"
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/#gift-card-1x1",
+          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-1x1",
           url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
-          contentUrl: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
           width: 1200,
           height: 1200,
           caption: "Gift Card at Bleu Provence"
@@ -130,28 +127,7 @@ export const giftCardSchema = {
             }
           }
         ]
-      },
-      audience: {
-        "@type": "PeopleAudience",
-        audienceType: "Fine dining and French cuisine enthusiasts"
-      },
-      additionalProperty: [
-        {
-          "@type": "PropertyValue",
-          name: "Expiration",
-          value: "No expiration date"
-        },
-        {
-          "@type": "PropertyValue",
-          name: "Delivery Method (Digital)",
-          value: "Email delivery — instant"
-        },
-        {
-          "@type": "PropertyValue",
-          name: "Redeemable For",
-          value: "Food, wine, and beverages at Bleu Provence restaurant"
-        }
-      ]
+      }
     },
 
     // ───────────────────────────────────────────────
