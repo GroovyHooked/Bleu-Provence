@@ -66,7 +66,7 @@ export const tapenadeSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Recipe",
-      "@id": "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade/#recipe",
+      "@id": "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade#recipe",
       mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes/artisanal-black-olive-provencal-tapenade",
       name: "Artisanal Black Olive Provençal Tapenade",
       description: "The Authentic Tapenade Recipe from Bleu Provence. A centuries-old family recipe, straight from our Naples, Florida restaurant.",
@@ -216,11 +216,11 @@ export const quicheSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Recipe",
-      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine/#recipe",
+      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine#recipe",
       mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes/lysielle-classic-quiche-lorraine",
       name: "Lysielle's Classic Quiche Lorraine",
       description: "A timeless French delight, rich with family heritage. Lysielle's classic Quiche Lorraine made with artisanal Comté and thick-cut bacon.",
-      datePublished: "2025-02-10",
+      datePublished: "2026-02-10",
       inLanguage: "en-US",
 
       image: [
@@ -361,7 +361,7 @@ export const ratatouilleSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Recipe",
-      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille/#recipe",
+      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille#recipe",
       mainEntityOfPage: "https://www.bleuprovencenaples.com/recipes/lysielle-provencal-ratatouille",
       name: "Lysielle’s Provençal Ratatouille",
       description: "Inspired by our farm to your table, Lysielle's Provençal Ratatouille is a celebration of sun and simplicity.",
@@ -486,13 +486,13 @@ export const lavenderCremeBruleeSchema = {
     // ───────────────────────────────────────────
     {
       "@type": "Recipe",
-      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-lavender-creme-brulee/#recipe",
+      "@id": "https://www.bleuprovencenaples.com/recipes/lysielle-lavender-creme-brulee#recipe",
       mainEntityOfPage:
         "https://www.bleuprovencenaples.com/recipes/lysielle-lavender-creme-brulee",
       name: "Lysielle’s Lavender Crème Brûlée",
       description:
         "A timeless French custard delicately infused with lavender, finished with a glass-like caramelized sugar crust and inspired by the quiet elegance of Provence.",
-      datePublished: "2026-04-10",
+      datePublished: "2026-04-08",
       inLanguage: "en-US",
 
       image: [
@@ -586,18 +586,18 @@ export const lavenderCremeBruleeSchema = {
 
       nutrition: {
         "@type": "NutritionInformation",
-        servingSize: "6 servings (123 g)",
+        servingSize: "1 serving (123 grams)",
         calories: "432 calories",
-        fatContent: "33.4 g",
-        saturatedFatContent: "19.7 g",
-        transFatContent: "1.0 g",
-        carbohydrateContent: "30.8 g",
-        fiberContent: "0 g",
-        sugarContent: "30.0 g",
-        proteinContent: "3.9 g",
+        fatContent: "33.4 grams",
+        saturatedFatContent: "19.7 grams",
+        transFatContent: "1.0 grams",
+        carbohydrateContent: "30.8 grams",
+        fiberContent: "0 grams",
+        sugarContent: "30.0 grams",
+        proteinContent: "3.9 grams",
         sodiumContent: "37 mg",
         cholesterolContent: "263 mg"
-}
+      }
     },
 
     authorSchema,
