@@ -28,16 +28,16 @@ export const TopbarSlider = ({
 
   const slides: Slide[] = [
     {
-      text: "Uncover Bleu Provence’s Recipes",
-      href: "/recipes",
-    },
-    {
       text: "20% OFF your entire check daily 5 PM - 5:30 PM",
       href: "/blog/early-dining"
     },
     {
       text: "Happy Hour: 5 PM - 6 PM daily",
       href: "/blog/happy-hour"
+    },
+    {
+      text: "Discover Bleu Provence’s Recipes",
+      href: "/recipes",
     },
     {
       text: "Chef Gaspard's Dover Sole Meunière – Fridays",
