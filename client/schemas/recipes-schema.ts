@@ -527,7 +527,7 @@ export const lavenderCremeBruleeSchema = {
       // ── Temps & portions ──
       prepTime: "PT25M",
       cookTime: "PT45M",
-      totalTime: "PT5H10M",
+      totalTime: "PT1H10M",
       recipeYield: "6 servings",
 
       // ── Classification ──
