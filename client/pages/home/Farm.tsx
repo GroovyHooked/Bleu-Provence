@@ -71,7 +71,7 @@ export default function Farm() {
               inspire our
               <strong className="text-brand-navy"> daily specials</strong> and{" "}
               <strong className="text-brand-navy">seasonal menus</strong>. When you dine with us, you are
-              experiencing
+              experiencing{" "}
               <strong className="text-gold">pure, peak flavor</strong>, truly a
               <strong className="text-brand-navy"> journey from our soil to your plate</strong>.
             </p>
