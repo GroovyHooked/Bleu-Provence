@@ -47,7 +47,7 @@ export const blogSchema = {
         "@type": "ItemList",
         "@id": "https://www.bleuprovencenaples.com/blog#item-list",
         name: "News, Events & Articles from Bleu Provence",
-        numberOfItems: 10,
+        numberOfItems: 11,
         itemListOrder: "https://schema.org/ItemListUnordered",
         itemListElement: [
           // ─── 1 · Dover Sole (Event) ───────────────────────
@@ -500,10 +500,88 @@ export const blogSchema = {
             }
           },
 
-          // ─── 6 · Blog — Base Broths ───────────────────────
+          // ─── 6 · Mother's Day (Event) ───────────────────────
           {
             "@type": "ListItem",
             position: 6,
+            url: "https://www.bleuprovencenaples.com/blog/mothers-day",
+            item: {
+              "@type": "FoodEvent",
+              "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#event",
+              name: "Mother's Day at Bleu Provence",
+              description: "Celebrate Mother's Day at Bleu Provence with a special three-course prix fixe menu. Enjoy classic French dishes prepared with fresh, seasonal ingredients, including our signature Lobster Bisque, Beef Bourguignon, and Crème Brûlée. Perfect for a memorable family meal in a charming Provençal setting.",
+              url: "https://www.bleuprovencenaples.com/blog/mothers-day",
+              image: [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#primaryimage",
+                  "url": "https://www.bleuprovencenaples.com/images/schema/mothers-day/mothers-day-16x9.jpg",
+                  "width": 640,
+                  "height": 360,
+                  "caption": "Mother's Day at Bleu Provence"
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image1",
+                  "url": "https://www.bleuprovencenaples.com/images/schema/mothers-day/mothers-day-4x3.jpg",
+                  "width": 569,
+                  "height": 427,
+                  "caption": "Mother's Day at Bleu Provence"
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image2",
+                  "url": "https://www.bleuprovencenaples.com/images/schema/mothers-day/mothers-day-1x1.jpg",
+                  "width": 426,
+                  "height": 426,
+                  "caption": "Mother's Day at Bleu Provence"
+                }
+              ],
+              startDate: "2026-05-10T16:00:00-04:00",
+              endDate: "2026-05-10T21:00:00-04:00",
+              eventSchedule: {
+                "@type": "Schedule",
+                "byDay": "https://schema.org/Sunday",
+                "startTime": "16:00",
+                "endTime": "21:00",
+                "startDate": "2026-05-10",
+                "endDate": "2026-05-10",
+                "scheduleTimezone": "America/New_York"
+              },
+              eventStatus: "https://schema.org/EventScheduled",
+              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+              organizer: {
+                "@id": "https://www.bleuprovencenaples.com/#restaurant",
+              },
+              location: {
+                "@type": "Place",
+                name: "Bleu Provence",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "1234 8th Street South",
+                  addressLocality: "Naples",
+                  addressRegion: "FL",
+                  postalCode: "34102",
+                  addressCountry: "US"
+                }
+              },
+              offers: {
+                "@type": "Offer",
+                url: "https://www.bleuprovencenaples.com/blog/mothers-day",
+                price: 80,
+                priceCurrency: "USD",
+                availability: "https://schema.org/LimitedAvailability",
+                validFrom: "2026-04-10",
+                validThrough: "2026-05-10",
+                bookingTime: "2026-04-10T09:00:00-04:00"
+              }
+            }
+          },
+
+          // ─── 7 · Blog — Base Broths ───────────────────────
+          {
+            "@type": "ListItem",
+            position: 7,
             url: "https://www.bleuprovencenaples.com/blog/the-three-pillars-of-our-cuisine",
             item: {
               "@type": "BlogPosting",
@@ -552,10 +630,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 7 · Blog — Sparkling Wines ───────────────────
+          // ─── 8 · Blog — Sparkling Wines ───────────────────
           {
             "@type": "ListItem",
-            position: 7,
+            position: 8,
             url: "https://www.bleuprovencenaples.com/blog/unique-sparkling-wines",
             item: {
               "@type": "BlogPosting",
@@ -610,10 +688,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 8 · Blog — French Culinary Terms ─────────────
+          // ─── 9 · Blog — French Culinary Terms ─────────────
           {
             "@type": "ListItem",
-            position: 8,
+            position: 9,
             url: "https://www.bleuprovencenaples.com/blog/french-culinary-terms-bleu-provence",
             item: {
               "@type": "BlogPosting",
@@ -668,10 +746,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 9 · Blog — Mediterranean Diet ────────────────
+          // ─── 10 · Blog — Mediterranean Diet ────────────────
           {
             "@type": "ListItem",
-            position: 9,
+            position: 10,
             url: "https://www.bleuprovencenaples.com/blog/the-secrets-of-the-mediterranean-diet",
             item: {
               "@type": "BlogPosting",
@@ -726,10 +804,10 @@ export const blogSchema = {
             }
           },
 
-          // ─── 10 · Blog — Food & Wine Pairing ──────────────
+          // ─── 11 · Blog — Food & Wine Pairing ──────────────
           {
             "@type": "ListItem",
-            position: 10,
+            position: 11,
             url: "https://www.bleuprovencenaples.com/blog/food-wine-pairing",
             item: {
               "@type": "BlogPosting",
