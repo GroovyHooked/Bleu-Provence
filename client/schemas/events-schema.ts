@@ -139,9 +139,9 @@ export const doverSoleSchema = {
           "No cover charge — Dover Sole dish available during Friday dinner service."
       },
       subjectOf: {
-        "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#article",
+        "@id": "https://www.bleuprovencenaples.com/blog/dover-sole#article"
       },
-      inLanguage: "en-US",
+      inLanguage: "en-US"
     },
   ],
 };
@@ -727,6 +727,169 @@ export const easterMenuSchema = {
         "@id": "https://www.bleuprovencenaples.com/blog/easter-menu#article",
       },
       inLanguage: "en-US",
+    }
+  ]
+}
+
+export const mothersDay2026Schema = {
+    "@context": "https://schema.org",
+  "@graph": [
+
+    // ── BreadcrumbList ──────────────────────────────────────
+    breadcrumbSchema(
+      "mothers-day",
+      "Chef Gaspard's Mother's Day Menu | May 10, 2026"
+    ),
+
+    // ── WebPage ─────────────────────────────────────────────
+    webpageSchema(
+      "blog",
+      "Chef Gaspard's Mother's Day Menu | May 10, 2026 | Bleu Provence",
+      "Celebrate Mother's Day in Naples, FL at Bleu Provence with an elegant $80 three-course prix fixe menu on Sunday, May 10, 2026, from 4 to 9 PM.",
+      "mothers-day",
+      "event"
+    ),
+
+    // ── Restaurant ──────────────────────────────────────────
+    restaurantRef,
+
+    // ── Images ───────────────────────────────────────────────
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#primaryimage",
+      url: "https://www.bleuprovencenaples.com/images/schema/mothers-day/mothers-day-16x9.jpg",
+      width: 640,
+      height: 360,
+      caption: "Mother's Day picture"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image1",
+      url: "https://www.bleuprovencenaples.com/images/schema/mothers-day/mothers-day-4x3.jpg",
+      width: 569,
+      height: 427,
+      caption: "Mother's Day picture"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image2",
+      url: "https://www.bleuprovencenaples.com/images/schema/mothers-day/mothers-day-1x1.jpg",
+      width: 426,
+      height: 426,
+      caption: "Mother's Day picture"
+    },
+
+    // ── Blog Post ────────────────────────────────────────────
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#article",
+      headline: "Mother’s Day Menu – Sunday, May 10th",
+      alternativeHeadline: "Chef Gaspard’s Mother’s Day Menu: Provençal Specialties, Fresh Ingredients, Elegant Setting",
+      description: "Celebrate Mother's Day with a special 3-course menu at Bleu Provence on Sunday, May 10th, 2026. Featuring French Provençal specialties, fresh seasonal ingredients, and an elegant dining experience.",
+      url: "https://www.bleuprovencenaples.com/blog/mothers-day",
+      datePublished: "2026-03-26T12:00:00-05:00",
+      dateModified: "2026-03-26T12:00:00-05:00",
+      inLanguage: "en-US",
+      wordCount: 311,
+      articleSection: "Events",
+
+      author: {
+        "@type": "Person",
+        "@id": "https://www.bleuprovencenaples.com/#thomas-cariot",
+        name: "Thomas Cariot",
+        jobTitle: "Digital Marketing Manager",
+        worksFor: {
+          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+        },
+        sameAs: [
+          "https://www.facebook.com/thomas.cariot.1",
+          "hhttps://www.instagram.com/groovyhooked/",
+          "https://www.linkedin.com/in/thomas-cariot/"
+        ]
+      },
+
+      publisher: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+
+      mainEntityOfPage: {
+        "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#webpage"
+      },
+      image: [
+        { "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image2" }
+      ],
+
+      isPartOf: {
+        "@id": "https://www.bleuprovencenaples.com/blog#webpage"
+      },
+
+      about: {
+        "@type": "Thing",
+        name: "Mother's Day Menu",
+        sameAs: "https://en.wikipedia.org/wiki/Mother's_Day"
+      },
+
+      mentions: [
+        {
+          "@type": "CreativeWork",
+          name: "French Provençal Cuisine",
+          sameAs: "https://en.wikipedia.org/wiki/French_cuisine"
+        },
+        {
+          "@type": "Thing",
+          name: "Seasonal Ingredients",
+          sameAs: "https://en.wikipedia.org/wiki/Seasonal_food"
+        }
+      ]
+    },
+
+    // ── FoodEvent ────────────────────────────────────────────
+    {
+      "@type": "FoodEvent",
+      "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#event",
+      name: "Mother’s Day Menu",
+      description: "Celebrate Mom with a special three-course menu featuring French Provençal specialties, fresh seasonal ingredients, and exclusive offerings for this special occasion.",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      url: "https://www.bleuprovencenaples.com/blog/mothers-day",
+      startDate: "2026-05-10T14:00:00-04:00",
+      endDate: "2026-05-10T21:00:00-04:00",
+      image: [
+        { "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#primaryimage" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image1" },
+        { "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#image2" }
+      ],
+
+      organizer: {
+        "@type": "Restaurant",
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      location: {
+        "@id": "https://www.bleuprovencenaples.com/#restaurant"
+      },
+      eventSchedule: {
+        "@type": "Schedule",
+        startTime: "16:00",
+        endTime: "21:00",
+        startDate: "2026-05-10",
+        endDate: "2026-05-10",
+        scheduleTimezone: "America/New_York"
+      },
+      offers: {
+        "@type": "Offer",
+        "price": 80.00,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/LimitedAvailability",
+        "validFrom": "2026-03-26",
+        "validThrough": "2026-05-10",
+        "url": "https://www.resy.com/cities/naples-fl/venues/bleu-provence"
+      },
+      subjectOf: {
+        "@id": "https://www.bleuprovencenaples.com/blog/mothers-day#article"
+      },
+      inLanguage: "en-US"
     }
   ]
 }

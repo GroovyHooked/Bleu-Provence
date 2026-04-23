@@ -27,7 +27,13 @@ export const breadcrumbSchema = (slug: string, title: string) => {
   }
 }
 
-export const webpageSchema = (path: string, name: string, description: string, slug: string, mainEntityHashtag: string) => {
+export const webpageSchema = (
+  path: string,
+  name: string,
+  description: string,
+  slug: string,
+  mainEntityHashtag: string
+) => {
   return {
     "@type": "WebPage",
     "@id": `https://www.bleuprovencenaples.com/${path}/${slug}#webpage`,
