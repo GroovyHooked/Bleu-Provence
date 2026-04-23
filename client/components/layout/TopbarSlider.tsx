@@ -36,6 +36,10 @@ export const TopbarSlider = ({
       href: "/blog/happy-hour"
     },
     {
+      text: "Mother's Day Menu - Sunday, May 10th",
+      href: "/blog/mothers-day"
+    },
+    {
       text: "Discover Bleu Provence’s Recipes",
       href: "/recipes",
     },
