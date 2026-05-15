@@ -34,17 +34,10 @@
           "glutenFree": true
         },
         {
-          "name": "Beet and Feta Tartare",
-          "nameFr": "Tartare de Betterave et Feta, Poire, Oignons Rouges, Basilic, Vinaigrette au Champagne et au Miel et Mousse de Pistache ",
-          "description": "Pear, Red Onions, Basil, Champagne and Honey Vinaigrette, Pistachio and Feta Foam",
+          "name": "Beets and Feta Salad",
+          "nameFr": "Salade de Betterave et Feta, Haricots de Mer, Tomates Cerises, Myrtilles, Pignons de Pin, Pesto, Estragon et Vinaigrette au Citron",
+          "description": "Sea Beans, Cherry Tomatoes, Blueberry, Pine Nuts, Pesto, Tarragon and Lemon Vinaigrette",
           "price": "$18.99",
-          "glutenFree": true
-        },
-        {
-          "name": "Red Snapper Ceviche",
-          "nameFr": "Ceviche de Vivaneau Rouge, Salade de Choux Violet et Vert, Oignons Marinés, Leche de Tigre, Extrait de Chou Rouge",
-          "description": "Purple and Green Cabbage Salad, Pickled Onions, Leche de Tigre, Red Cabbage Extraction",
-          "price": "$22.99",
           "glutenFree": true
         },
         {
@@ -54,9 +47,9 @@
           "price": "$18.99"
         },
         {
-          "name": "Mesclun Mixed Green Salad",
-          "nameFr": "Mesclun Salade Verte avec Melon, Concombres, Tomates Cerises, Échalotes, Olives et Vinaigrette Balsamique au Basilic",
-          "description": "Cantaloupe, Cucumbers, Cherry Tomatoes, Shallots, Olives and a Balsamic Basil Vinaigrette",
+          "name": "Sanctuary Mixed Greens Salad",
+          "nameFr": "Salade Verte de la ferme, Radis, Tomates Cerises, Segments d'Orange, Concombres, Oignons Rouges et Vinaigrette au Fruit de la Passion",
+          "description": "Radish, Cherry Tomatoes, Orange Segments, Cucumbers, Red Onions and Passion Fruit Vinaigrette",
           "price": "$14.99",
           "glutenFree": true
         }
@@ -69,8 +62,8 @@
       "items": [
         {
           "name": "Seared Foie Gras",
-          "nameFr": "Foie Gras Poêlé Servi avec de la Brioche Grillée, Confiture de Papaye, Gastrique au Vin Rouge et à la Cannelle",
-          "description": "Toasted Brioche, Papaya Jam, Cinnamon Red Wine Gastrique",
+          "nameFr": "Foie Gras Poêlé Servi avec de la Brioche Caramélisée, Compote de Pomme, Confiture de Papaye et Gastrique au Porto",
+          "description": "Caramelized Brioche, Apple Compote, Papaya Jam and Port Wine Gastrique",
           "price": "$28.99"
         },
         {
@@ -87,10 +80,10 @@
           "glutenFree": true
         },
         {
-          "name": "Roasted Maine Lobster",
-          "nameFr": "Homard Rôti du Maine 85g de Chair de Homard, Houmous de Pois Chiches, Gel de Yuzu, Émulsion de Bisque de Homard et Huile d'Origan",
-          "description": "3oz of Lobster Meat, Chickpea Hummus, Yuzu Gel, Lobster Bisque Emulsion and Oregano Oil",
-          "price": "$28.99",
+          "name": "Wagyu Beef Thinly Sliced",
+          "nameFr": "Bœuf Wagyu Finement Tranché, Houmous à l'Ail Rôti, Crème de Piment Vert et Segment d'Orange",
+          "description": "Roasted Garlic Hummus, Green Chili Cream and Orange Segment",
+          "price": "$25.99",
           "glutenFree": true
         },
         {
@@ -107,10 +100,10 @@
           "glutenFree": true
         },
         {
-          "name": "Homemade Smoked Salmon Carpaccio",
-          "nameFr": "Carpaccio de Saumon Fumé Maison, Huile d'Olive Infusée au Citron, Câpres Frites, Oignons Rouges et Sorbet Citron",
-          "description": "Lemon Infused Olive Oil, Fried Capers, Red Onions, and Lemon Sorbet",
-          "price": "$18.99",
+          "name": "Smoked Salmon Mosaic",
+          "nameFr": "Mosaïque de Saumon Fumé, Crème Agrumes Infusée, Huile d'Origan, Légumes Marinés et Œufs de Poisson Volant",
+          "description": "Infused Citrus Cream, Oregano Oil, Pickled Vegetables and Flying Fish Roe",
+          "price": "$19.99",
           "glutenFree": true
         },
         {
@@ -121,16 +114,9 @@
         },
         {
           "name": "Cheese Plate",
-          "nameFr": "Plateau de Fromages : Fourme d’Ambert, Pecorino à la Truffe, Comté Affiné, Fruits Sèches Torréfiés, Condiments Confits et Pain",
-          "description": "Fourme d'Ambert, Truffle Pecorino, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
+          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Chabichou au Miel et au Thym, Comté Affiné, Fruits Secs Torréfiés, Condiments Confits et Pain",
+          "description": "Fourme d'Ambert, Honey and Thyme Chabichou, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
           "price": "$21.99"
-        },
-        {
-          "name": "Warm Artisan Bread",
-          "nameFr": "Pain Artisanaux Chaud servi avec Beurre Fouetté à l'ail et au Romarin et Tapenade",
-          "description": "Served with Whipped Garlic & Rosemary Butter and Olive Tapenade",
-          "priceText": true,
-          "price": "Available upon Request"
         }
       ]
     },
@@ -140,16 +126,10 @@
       "subtitle": "FISH & SHELLFISH",
       "items": [
         {
-          "name": "Red Snapper",
-          "nameFr": "Vivaneau Rouge Poêlé Côté Peau, Sauce Vierge à la Papaye et au Citron Vert, Mousseline de Carotte au Curcuma, Chips de Patate Douce",
-          "description": "Skin-on Pan-Sautéed, Papaya and Lime Vierge Sauce, Carrot and Turmeric Mousseline, Sweet Potato Chips",
-          "price": "$44.99"
-        },
-        {
           "name": "Gulf Shrimp A la Provençale",
           "nameFr": "Crevettes du Golfe à la Provençale, Risotto au Carnaroli, Petits Pois Français, Huile de chou frisé et Sauce Homardine",
           "description": "Carnaroli Risotto, French Peas and Kale Oil, Lobster Homardine Sauce",
-          "price": "$43.99",
+          "price": "$41.99",
           "glutenFree": true
         },
         {
@@ -180,8 +160,8 @@
         },
         {
           "name": "Duck Leg Confit",
-          "nameFr": "Confit de Cuisse de Canard Servie avec sa demi-glace à l'Orange et aux Baies, une Mousseline Onctueuse de Patate Douce Fumée et une Panisse Niçoise de Pois Chiches",
-          "description": "Orange and Berries Demi-Glace, served with Smoked Sweet Potato Mousseline and Chickpeas Panisse Niçoise",
+          "nameFr": "Confit de Cuisse de Canard, Demi-Glace à l'Orange et aux Baies, Pommes de Terre Grenaille Rôties à la Graisse de Canard et Mousseline Orange-Carotte",
+          "description": "Orange and Berry Demi-Glace, Duck Fat Roasted Baby Potatoes with Orange-Carrot Mousseline",
           "price": "$44.99"
         },
         {
@@ -200,8 +180,8 @@
       "items": [
         {
           "name": "Creekstone Farm Filet Mignon (7oz)",
-          "nameFr": "Filet Mignon de la Ferme Creekstone Accompli de Pommes de Terre Fingerling Écrasées à l’Ail, Épinards Sautéés et Sauce au Poivre Vert",
-          "description": "Served with Smashed Garlic Fingerling Potatoes, Sautéed Spinach, Green Peppercorn Sauce",
+          "nameFr": "Filet Mignon de la Ferme Creekstone Accompagné d'un Gratin Dauphinois, d'Asperges Grillées et d'une Sauce au Poivre Vert",
+          "description": "Served with Gratin Dauphinois, Grilled Asparagus and Green Peppercorn Sauce",
           "price": "$56.99",
           "glutenFree": true
         },
@@ -224,11 +204,10 @@
       "title": "VEGETARIAN",
       "items": [
         {
-          "name": "Provençal Ratatouille",
-          "nameFr": "Ratatouille à la Provençale avec Tomate, Aubergine, Gratiné Chèvre et Parmesan",
-          "description": "Served with a Skewer of Grilled Artichokes and Baby Potatoes",
-          "price": "$33.99",
-          "glutenFree": true
+          "name": "Provençal Vegetable Couscous",
+          "nameFr": "Couscous de Légumes Provençal, Poivron Rouge, Fenouil, Carotte, Abricot, Oignon dans un Bouillon de Tomate Épicé",
+          "description": "Red Pepper, Fennel, Carrot, Apricot, Onion in a Spiced Tomato Broth",
+          "price": "$32.99"
         }
       ]
     },
@@ -257,6 +236,12 @@
           "description": "Wild mushrooms sautéed in butter, garlic, and herbs. Gluten-free.",
           "price": "$8",
           "glutenFree": true
+        },
+        {
+          "name": "Gratin Dauphinois",
+          "description": "Classic French potato gratin with cream, garlic and Gruyere.",
+          "price": "$8",
+          "glutenFree": true
         }
       ]
     },
@@ -265,40 +250,35 @@
       "title": "DESSERTS",
       "items": [
         {
-          "name": "Flan Pâtissier",
-          "nameFr": "Flan pâtissier à la vanille accompagné d’un coulis de framboise",
-          "description": "Vanilla Custard Pie with Raspberry Coulis",
-          "price": "$14.50"
-        },
-        {
-          "name": "Infused Honey Lavender Crème Brûlée",
-          "nameFr": "Crème Brûlée au Miel Infusé et à la Lavande",
-          "description": "Silky custard infused with Provencal lavender and golden honey, topped with a delicate caramelized sugar crust",
+          "name": "Vanilla Bourbon Crème Brûlée",
+          "nameFr": "Crème Brûlée à la Vanille Bourbon",
+          "description": "Silky custard infused with Bourbon vanilla, topped with a delicate caramelized sugar crust",
           "price": "$14.50",
           "glutenFree": true
         },
         {
           "name": "Profiteroles",
-          "nameFr": "Servi avec une Glace à la Vanille, une Sauce au Chocolat et des Amandes Effilées",
-          "description": "Served with Vanilla Ice Cream, Chocolate Sauce and Shaved Almonds",
+          "nameFr": "Servis avec une Glace à la Vanille, une Sauce au Chocolat et des Amandes Effilées",
+          "description": "Vanilla Ice Cream, Chocolate Sauce, Shaved Almonds",
           "price": "$14.50"
         },
         {
-          "name": "Lemon Strawberry Sablé Breton",
-          "nameFr": "Sablé breton beurré, crémeux au citron",
-          "description": "Buttery Breton Shortbread, Lemon Crémeux",
-          "price": "$14.50"
+          "name": "Fennel in Bloom",
+          "nameFr": "Éclosion de Fenouil, Fenouil Confit, Crumble aux Graines de Fenouil Rôties, Meringue à l'Anis et Sorbet Citron Vert-Fenouil",
+          "description": "Fennel Confit, Roasted Fennel Seed Crumble, Anis Meringue and Lime Fennel Sorbet",
+          "price": "$15.50",
+          "glutenFree": false
         },
         {
           "name": "Apple Tart Tatin",
-          "nameFr": "Tarte Tatin aux Pommes servi avec Glace a la Vanille",
-          "description": "Served with Vanilla Ice Cream",
+          "nameFr": "Tarte Tatin aux Pommes Servie avec une Glace au Miel et à la Lavande",
+          "description": "Served with Honey Lavender Ice Cream",
           "price": "$15.50"
         },
         {
           "name": "Warm Chocolate Cake",
-          "nameFr": "Fondant au Chocolat avec sa Boule de Glace au Chocolat, servi avec une Crème Anglaise Dulcey Caramélisée",
-          "description": "Topped with Chocolate Ice Cream, Served with Caramelized Dulcey Crème Anglaise",
+          "nameFr": "Fondant au Chocolat Servi avec un Crémeux Praliné, Noisettes Torréfiées et Glace au Caramel Beurre Salé",
+          "description": "Served with Praliné Crémeux, Roasted Hazelnut and Sea Salt Caramel Ice Cream",
           "price": "$15.50"
         },
         {
@@ -309,15 +289,15 @@
         },
         {
           "name": "Ice Cream & Sorbets",
-          "nameFr": "Vanilla, Chocolate, Strawberry, Raspberry, Lemon",
-          "description": "Vanille, chocolat, fraise, framboise, citron",
+          "nameFr": "Vanilla, Chocolate, Strawberry, Honey Lavender, Caramel, Lime Fennel, Blood Orange",
+          "description": "Vanille, Chocolat, Fraise, Miel Lavande, Caramel, Citron Vert-Fenouil, Orange Sanguine",
           "priceText": true,
           "price": ["1 Scoop $6", "2 Scoops $11", "3 Scoops $15.50"]
         },
         {
           "name": "Cheese Plate",
-          "nameFr": "Plateau de fromages : Fourme d’Ambert, pecorino à la truffe, comté affiné, fruits secs torréfiés, condiments confits et pain",
-          "description": "Fourme d'Ambert, Truffle Pecorino, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
+          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Chabichou au Miel et au Thym, Comté Affiné, Fruits Secs Torréfiés, Condiments Confits et Pain",
+          "description": "Fourme d'Ambert, Honey and Thyme Chabichou, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
           "price": "$21.99"
         }
       ]
