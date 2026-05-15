@@ -70,11 +70,11 @@
           "name": "Tuna Tartare",
           "nameFr": "Tartare de Thon, Guacamole, Échalotes, Tomates, Coriandre, Radis, Jalapeño et Marinade Soja-Gingembre-Citron Vert",
           "description": "Guacamole, Shallots, Tomatoes, Cilantro, Radish, Jalapeño, Soy Ginger Lime Marinade",
-          "price": "$23.99"
+          "price": "$22.99"
         },
         {
           "name": "Escargot",
-          "nameFr": "Escargot de Bourgogne, Beurre à l'Ail et au Persil",
+          "nameFr": "6 Escargots de Bourgogne, Beurre à l'Ail et au Persil",
           "description": "(6) Cooked in White Burgundy, Garlic and Parsley Butter",
           "price": "$19.99",
           "glutenFree": true
@@ -188,13 +188,7 @@
           "name": "Steak Tartare",
           "nameFr": "Steak Tartare de Filet Mignon avec Câpres, Échalotes, Parmesan, Persil, Tomates Séchées, Pignons de Pin et Notre Sauce Signature servis avec des Frites",
           "description": "Chopped Wagyu Filet Mignon with Capers, Shallots, Parmesan, Parsley, Sundried Tomato, Pinenuts and our Signature Sauce Served with French Fries",
-          "price": "$44.99"
-        },
-        {
-          "name": "Côte de Boeuf A la Bordelaise (26oz)",
-          "nameFr": "Côte de Bœuf à la Bordelaise (pour deux personnes) : Côte de Bœuf Grillée avec os, servie avec gratin dauphinois à la truffe, asperges grillées et sauce bordelaise",
-          "description": "For two: Grilled Prime Bone-in Ribeye Served with Truffle Gratin Dauphinois, Grilled Asparagus, and Bordelaise Sauce",
-          "price": "$144.99"
+          "price": "$42.99"
         }
       ]
     },
@@ -206,7 +200,8 @@
           "name": "Provençal Vegetable Couscous",
           "nameFr": "Couscous de Légumes Provençal, Poivron Rouge, Fenouil, Carotte, Abricot, Oignon dans un Bouillon de Tomate Épicé",
           "description": "Red Pepper, Fennel, Carrot, Apricot, Onion in a Spiced Tomato Broth",
-          "price": "$32.99"
+          "price": "$32.99",
+          "glutenFree": true
         }
       ]
     },
