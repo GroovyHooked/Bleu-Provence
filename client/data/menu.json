@@ -165,11 +165,10 @@
           "price": "$44.99"
         },
         {
-          "name": "Lamb Parmentier",
-          "nameFr": "Hachis Parmentier d’Agneau braisé à la tomate, à l’ail et au thym, couronné d’une mousseline de pommes de terre crémeuse gratinée",  
-          "description": "Braised Lamb with Tomato, Garlic and Thyme, topped with Gratinated Creamy Potato Mousseline",
-          "price": "$43.99",
-          "glutenFree": true
+          "name": "Lamb Pastilla",
+          "nameFr": "Pastilla d'Agneau Effiloché Mijoté aux Épices Marocaines, Amandes, Abricot et Herbes, Enveloppé dans une Pâte Filo Croustillante et Servi avec des Épinards Sautés",
+          "description": "Slow Braised Lamb with Warm Moroccan Spices, Almonds, Apricot and Herbs wrapped in Crispy Filo Pastry, served with Sautéed Spinach",
+          "price": "$43.99"
         }
       ]
     },
