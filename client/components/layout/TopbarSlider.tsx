@@ -36,16 +36,8 @@ export const TopbarSlider = ({
       href: "/blog/happy-hour"
     },
     {
-      text: "Mother's Day Menu - Sunday, May 10th",
-      href: "/blog/mothers-day"
-    },
-    {
       text: "Discover Bleu Provence’s Recipes",
       href: "/recipes",
-    },
-    {
-      text: "Chef Gaspard's Dover Sole Meunière – Fridays",
-      href: "/blog/dover-sole"
     },
     {
       text: "Clément Cariot's Sparkling Wine Secrets",
