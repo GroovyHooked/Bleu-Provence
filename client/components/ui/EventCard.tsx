@@ -47,7 +47,7 @@ export function EventCard({
         className,
       )}
     >
-      <div className="aspect-[16/9] overflow-hidden">
+      <div className="relative h-64 overflow-hidden group aspect-[16/9]">
         <Link
           to={`/blog/${event.slug}`}
           onClick={() => trackEvent('event_click_card', { event_name: event.title })}
