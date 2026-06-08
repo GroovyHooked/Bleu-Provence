@@ -32,10 +32,6 @@ export const TopbarSlider = ({
       href: "/blog/early-dining"
     },
     {
-      text: "Live Electric Violin — June 6, 6–9 PM",
-      href: "/blog/electric-violin-sarah-ball"
-    },
-    {
       text: "Happy Hour: 5 PM - 6 PM daily",
       href: "/blog/happy-hour"
     },
