@@ -27,6 +27,7 @@ export const TopbarSlider = ({
   const { trackEvent } = useUmami();
 
   const slides: Slide[] = [
+    {text: "June 25: Closed for a private event" },
     {
       text: "20% OFF your entire check daily 5 PM - 5:30 PM",
       href: "/blog/early-dining"
