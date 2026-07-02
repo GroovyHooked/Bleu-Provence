@@ -48,7 +48,7 @@ export function ArticleCard({
             fallbackSrc={article.fallbackImg}
             alt={article.title}
             title={article.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className={cn( article.slug === "bleu-provence-receives-wine-spectators-grand-award" ? "h-full w-full object-fill transition-transform duration-500 group-hover:scale-105" : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105")}
             loading={loading}
             decoding={decoding}
             fetchPriority={fetchPriority}
