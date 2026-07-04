@@ -92,6 +92,12 @@ export const Footer = () => {
                     <Linkedin className="h-[25px] w-[25px]" />
                   </a>
                 </div>
+                <div className="space-y-2 pt-4">
+                  <h3 className="font-display text-lg tracking-wide">Dress Code</h3>
+                  <p className="text-sm text-brand-cream/80 leading-relaxed">
+                    Bleu Provence embraces a refined, business casual ambiance. We kindly ask our guests to avoid t-shirts, athletic shoes, flip-flops, caps, shorts, or torn/faded denim — a gesture of respect for the elegant experience we offer.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
