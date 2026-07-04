@@ -80,13 +80,6 @@
           "glutenFree": true
         },
         {
-          "name": "Wagyu Beef Thinly Sliced",
-          "nameFr": "Bœuf Wagyu Finement Tranché, Houmous à l'Ail Rôti, Crème de Piment Vert et Segment d'Orange",
-          "description": "Roasted Garlic Hummus, Green Chili Cream and Orange Segment",
-          "price": "$25.99",
-          "glutenFree": true
-        },
-        {
           "name": "Grilled Scallops on the Shell",
           "nameFr": "Saint-Jacques Grillées sur la Coquille Servies sur un lit de salicorne et nappées d’un beurre blanc au piment de Cayenne",
           "description": "Served on a bed of Sea Bean and Topped with Cayenne Pepper Beurre Blanc",
@@ -255,13 +248,6 @@
           "nameFr": "Servis avec une Glace à la Vanille, une Sauce au Chocolat et des Amandes Effilées",
           "description": "Vanilla Ice Cream, Chocolate Sauce, Shaved Almonds",
           "price": "$14.50"
-        },
-        {
-          "name": "Fennel in Bloom",
-          "nameFr": "Éclosion de Fenouil, Fenouil Confit, Crumble aux Graines de Fenouil Rôties, Meringue à l'Anis et Sorbet Citron Vert-Fenouil",
-          "description": "Fennel Confit, Roasted Fennel Seed Crumble, Anis Meringue and Lime Fennel Sorbet",
-          "price": "$15.50",
-          "glutenFree": false
         },
         {
           "name": "Apple Tart Tatin",
