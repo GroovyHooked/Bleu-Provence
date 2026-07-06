@@ -79,7 +79,7 @@ export default function Reservation() {
               <br />
               Friday – Saturday: 5pm – 10pm
             </p>
-            <p className="ml-7 text-base text-brand-navy/60">Open all week</p>
+            <p className="ml-7 text-base text-brand-navy/60">Monday closures during summer season</p>
           </div>
           <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-md">
             <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
