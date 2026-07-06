@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { useUmami } from "@/hooks/useUmami";
-import { Mail, MapPin, Newspaper, Phone, Clock, Star, ExternalLink } from "lucide-react";
+import { Mail, MapPin, Newspaper, Phone, Clock, Star, ExternalLink, DoorClosedLocked } from "lucide-react";
 import { useEffect, useState } from "preact/hooks";
 import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
@@ -224,7 +224,14 @@ export const Footer = () => {
                   aria-hidden="true"
                 />
                 Sunday – Thursday : 5pm – 9pm <br />
-                Friday – Saturday : 5pm – 10pm
+                Friday – Saturday : 5pm – 10pm <br />
+              </p>
+              <p className="flex items-start gap-2">
+                <DoorClosedLocked
+                  className="mt-1 h-4 w-4 text-brand-cream"
+                  aria-hidden="true"
+                />
+                Monday closures during summer season
               </p>
             </div>
           </div>
