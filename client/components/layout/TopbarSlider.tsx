@@ -46,6 +46,10 @@ export const TopbarSlider = ({
     {
       text: "Clément Cariot's Sparkling Wine Secrets",
       href: "/blog/unique-sparkling-wines"
+    },
+    {
+      text: "11th Consecutive Wine Spectator Grand Award",
+      href: "/blog/bleu-provence-receives-wine-spectators-grand-award"
     }
   ];
 
