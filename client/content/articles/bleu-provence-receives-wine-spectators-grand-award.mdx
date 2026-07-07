@@ -52,11 +52,13 @@ import clementCariotWebp from "../../../public/images/blog/clement-cariot-wine-c
             <ImageOptimized
                 src={scoutGuideJacquesImageWebp}
                 fallbackSrc={scoutGuideJacquesImage}
-                alt="Bleu Provence"
-                title="Bleu Provence"
+                alt="Jacques Cariot, founder of Bleu Provence"
+                title="Jacques Cariot"
                 className="w-full h-[400px] md:h-[642px] object-cover object-top rounded-lg"
                 width={926}
                 height={642}
+                fetchPriority="low"
+                loading="lazy"
             />
             <figcaption className="text-sm italic text-brand-navy/70 mt-2 text-center">
                 The beginnings of Bleu Provence: the heart and soul of a restaurant whose wine cellar has continued to grow.
@@ -91,11 +93,13 @@ The Meaning of the Grand Award
             <ImageOptimized
                 src={clementCariotWebp}
                 fallbackSrc={clementCariot}
-                alt="Bleu Provence"
-                title="Bleu Provence"
+                alt="Clément Cariot, carrying on the legacy of Bleu Provence"
+                title="Clément Cariot"
                 className="w-full h-[400px] md:h-[642px] object-cover object-top rounded-lg"
                 width={926}
                 height={642}
+                fetchPriority="low"
+                loading="lazy"
             />
             <figcaption className="text-sm italic text-brand-navy/70 mt-2 text-center">
                 The next generation, with the same passion for wine. Clément Cariot carries on the legacy of his father, Jacques, and keeps the soul of Bleu Provence's wine list alive, glass after glass.
