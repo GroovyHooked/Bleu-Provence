@@ -36,6 +36,10 @@ export const TopbarSlider = ({
       href: "/blog/happy-hour"
     },
     {
+      text: "11th Consecutive Wine Spectator Grand Award",
+      href: "/blog/bleu-provence-receives-wine-spectators-grand-award"
+    },
+    {
       text: "Discover Bleu Provence’s Recipes",
       href: "/recipes",
     },
