@@ -35,9 +35,9 @@
         },
         {
           "name": "Beets and Feta Salad",
-          "nameFr": "Salade de Betterave et Feta, Haricots de Mer, Tomates Cerises, Myrtilles, Pignons de Pin, Pesto, Estragon et Vinaigrette au Citron",
-          "description": "Sea Beans, Cherry Tomatoes, Blueberry, Pine Nuts, Pesto, Tarragon and Lemon Vinaigrette",
-          "price": "$18.99",
+          "nameFr": "Salade de Betteraves et Feta, Raisins rouges, oignons rouges, tomates cerises, pistaches grillées et vinaigrette au pistache",
+          "description": "Red Grapes, Red Onions, Cherry Tomatoes, Roasted Pistachios and Pistacchio Vinaigrette",
+          "price": "$17.99",
           "glutenFree": true
         },
         {
@@ -81,7 +81,7 @@
         },
         {
           "name": "Grilled Scallops on the Shell",
-          "nameFr": "Saint-Jacques Grillées sur la Coquille Servies sur un lit de salicorne et nappées d’un beurre blanc au piment de Cayenne",
+          "nameFr": "Saint-Jacques Grillées sur Coquille, nappées d'un beurre blanc au poivre de Cayenne",
           "description": "Served on a bed of Sea Bean and Topped with Cayenne Pepper Beurre Blanc",
           "price": "$24.99"
         },
@@ -93,9 +93,9 @@
           "glutenFree": true
         },
         {
-          "name": "Smoked Salmon Mosaic",
-          "nameFr": "Mosaïque de Saumon Fumé, Crème Agrumes Infusée, Huile d'Origan, Légumes Marinés et Œufs de Poisson Volant",
-          "description": "Infused Citrus Cream, Oregano Oil, Pickled Vegetables and Flying Fish Roe",
+          "name": "Homemade Smoked Salmon",
+          "nameFr": "Saumon Fumé Maison, Crème d'agrumes infusée, huile d'origan, fenouil finement tranché et herbes fraîches",
+          "description": "Infused Citrus Cream, Oregano Oil, Shaved Fennel and Fresh Herbs",
           "price": "$19.99",
           "glutenFree": true
         },
