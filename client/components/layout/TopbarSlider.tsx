@@ -291,7 +291,9 @@ export const TopbarSlider = ({
     >
       <div
         className={cn(
-          "relative h-8 touch-pan-y select-none",
+          // select-none + no native image/link drag so desktop pointer gestures
+          // always move the slider instead of dragging slide text/URLs.
+          "relative h-8 touch-pan-y select-none [&_a]:[-webkit-user-drag:none] [&_span]:[-webkit-user-drag:none]",
           isDragging ? "cursor-grabbing" : "cursor-grab",
         )}
         onPointerDown={handlePointerDown}
@@ -300,6 +302,9 @@ export const TopbarSlider = ({
         onPointerCancel={handlePointerCancel}
         onLostPointerCapture={handleLostPointerCapture}
         onClickCapture={handleClickCapture}
+        onDragStart={(event) => {
+          event.preventDefault();
+        }}
       >
         <div
           ref={trackRef}
@@ -308,12 +313,13 @@ export const TopbarSlider = ({
           {SLIDES.map((slide, index) => (
             <div key={index} className="flex-shrink-0 w-full text-center px-4">
               {!slide.href ? (
-                <span className="text-sm font-800 font-josefin">
+                <span className="text-sm font-800 font-josefin" draggable={false}>
                   {slide.text}
                 </span>
               ) : slide.external ? (
                 <a
                   href={slide.href}
+                  draggable={false}
                   onClick={() => {
                     setIsMenuOpen(false);
                     trackEvent("ui_topbar_click_slide", {
@@ -329,6 +335,7 @@ export const TopbarSlider = ({
               ) : (
                 <Link
                   to={slide.href}
+                  draggable={false}
                   onClick={() => {
                     setIsMenuOpen(false);
                     trackEvent("ui_topbar_click_slide", {
