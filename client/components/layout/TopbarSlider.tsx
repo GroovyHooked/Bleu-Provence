@@ -24,10 +24,39 @@ const SWIPE_THRESHOLD_PX = 40;
 const DRAG_SLOP_PX = 8;
 const SLIDE_TRANSITION_MS = 700;
 
+const SLIDES: Slide[] = [
+  {
+    text: "20% OFF your entire check daily 5 PM - 5:30 PM",
+    href: "/blog/early-dining",
+  },
+  {
+    text: "Happy Hour: 5 PM - 6 PM daily",
+    href: "/blog/happy-hour",
+  },
+  {
+    text: "11th Consecutive Wine Spectator Grand Award",
+    href: "/blog/bleu-provence-receives-wine-spectators-grand-award",
+  },
+  {
+    text: "Discover Bleu Provence’s Recipes",
+    href: "/recipes",
+  },
+  {
+    text: "States of Summer: New Menu Every Week",
+    href: "/blog/states-of-summer",
+  },
+  {
+    text: "Clément Cariot's Sparkling Wine Secrets",
+    href: "/blog/unique-sparkling-wines",
+  },
+];
+
 interface DragState {
   active: boolean;
   pointerId: number | null;
   startX: number;
+  /** Slide index captured at pointerdown — source of truth for the gesture. */
+  startSlide: number;
   deltaX: number;
   didDrag: boolean;
   suppressClick: boolean;
@@ -37,10 +66,16 @@ const initialDragState = (): DragState => ({
   active: false,
   pointerId: null,
   startX: 0,
+  startSlide: 0,
   deltaX: 0,
   didDrag: false,
   suppressClick: false,
 });
+
+function normalizeSlideIndex(index: number, length: number): number {
+  if (length <= 0) return 0;
+  return ((index % length) + length) % length;
+}
 
 export const TopbarSlider = ({
   isScrolled,
@@ -48,52 +83,21 @@ export const TopbarSlider = ({
   setIsTopbarSliderVisible,
   setIsMenuOpen,
 }: TopbarSliderProps) => {
-  const [currentSlide, setCurrentSlide] = useState<number>(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const { trackEvent } = useUmami();
 
   const trackRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState>(initialDragState());
-  const currentSlideRef = useRef(currentSlide);
-  const settleTimeoutRef = useRef<number | null>(null);
+  const currentSlideRef = useRef(0);
+  const isDraggingRef = useRef(false);
 
-  currentSlideRef.current = currentSlide;
-
-  const slides: Slide[] = [
-    {
-      text: "20% OFF your entire check daily 5 PM - 5:30 PM",
-      href: "/blog/early-dining",
-    },
-    {
-      text: "Happy Hour: 5 PM - 6 PM daily",
-      href: "/blog/happy-hour",
-    },
-    {
-      text: "11th Consecutive Wine Spectator Grand Award",
-      href: "/blog/bleu-provence-receives-wine-spectators-grand-award",
-    },
-    {
-      text: "Discover Bleu Provence’s Recipes",
-      href: "/recipes",
-    },
-    {
-      text: "States of Summer: New Menu Every Week",
-      href: "/blog/states-of-summer",
-    },
-    {
-      text: "Clément Cariot's Sparkling Wine Secrets",
-      href: "/blog/unique-sparkling-wines",
-    },
-  ];
-
-  const clearInlineTrackStyles = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    track.style.transition = "";
-    track.style.transform = "";
-  }, []);
-
-  const setTrackOffset = useCallback(
+  /**
+   * Single source of truth for the track transform.
+   * Kept off React's `style` prop so re-renders never clobber drag offsets
+   * and we never wipe `transform` back to the identity (slide 0).
+   */
+  const applyTransform = useCallback(
     (slideIndex: number, offsetPx: number, animate: boolean) => {
       const track = trackRef.current;
       if (!track) return;
@@ -105,29 +109,36 @@ export const TopbarSlider = ({
     [],
   );
 
-  const clearSettleTimeout = useCallback(() => {
-    if (settleTimeoutRef.current !== null) {
-      window.clearTimeout(settleTimeoutRef.current);
-      settleTimeoutRef.current = null;
-    }
-  }, []);
+  // Keep refs aligned with state for event handlers / effects.
+  useEffect(() => {
+    currentSlideRef.current = currentSlide;
+  }, [currentSlide]);
+
+  useEffect(() => {
+    isDraggingRef.current = isDragging;
+  }, [isDragging]);
+
+  // Initial position + sync when autoplay / external slide changes (not mid-drag).
+  useEffect(() => {
+    if (isDraggingRef.current || dragRef.current.active) return;
+    applyTransform(currentSlide, 0, true);
+  }, [currentSlide, applyTransform]);
+
+  // Mount: place track without animation.
+  useEffect(() => {
+    applyTransform(0, 0, false);
+  }, [applyTransform]);
 
   // Autoplay — paused while dragging; timer resets when the slide changes.
   useEffect(() => {
     if (isDragging || !isTopbarSliderVisible) return;
 
     const interval = window.setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
+      setCurrentSlide((prev) => normalizeSlideIndex(prev + 1, SLIDES.length));
     }, 5000);
 
     return () => window.clearInterval(interval);
-  }, [slides.length, isDragging, isTopbarSliderVisible, currentSlide]);
-
-  useEffect(() => {
-    return () => {
-      clearSettleTimeout();
-    };
-  }, [clearSettleTimeout]);
+  }, [isDragging, isTopbarSliderVisible, currentSlide]);
 
   const endDrag = useCallback(
     (captureTarget?: EventTarget | null) => {
@@ -138,6 +149,7 @@ export const TopbarSlider = ({
       const pointerId = drag.pointerId;
       const deltaX = drag.deltaX;
       const didDrag = drag.didDrag;
+      const startSlide = drag.startSlide;
 
       // Mark inactive before releasePointerCapture so lostpointercapture is a no-op.
       drag.active = false;
@@ -153,37 +165,30 @@ export const TopbarSlider = ({
         }
       }
 
-      const slideIndex = currentSlideRef.current;
-      let nextIndex = slideIndex;
-
+      let nextIndex = startSlide;
       if (didDrag && Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
         // Swipe left → next; swipe right → previous. One slide max per gesture.
-        nextIndex =
-          deltaX < 0
-            ? (slideIndex + 1) % slides.length
-            : (slideIndex - 1 + slides.length) % slides.length;
+        nextIndex = normalizeSlideIndex(
+          deltaX < 0 ? startSlide + 1 : startSlide - 1,
+          SLIDES.length,
+        );
       }
 
-      // Animate to the settled position, then hand control back to React/Preact.
-      setTrackOffset(nextIndex, 0, true);
-
-      if (nextIndex !== slideIndex) {
-        setCurrentSlide(nextIndex);
-      }
-
-      clearSettleTimeout();
-      settleTimeoutRef.current = window.setTimeout(() => {
-        clearInlineTrackStyles();
-        settleTimeoutRef.current = null;
-      }, SLIDE_TRANSITION_MS);
+      // Settle visually first, then commit React state.
+      applyTransform(nextIndex, 0, true);
+      currentSlideRef.current = nextIndex;
+      setCurrentSlide(nextIndex);
 
       drag.deltaX = 0;
       drag.didDrag = false;
       drag.startX = 0;
+      drag.startSlide = nextIndex;
       drag.suppressClick = didDrag;
+
+      isDraggingRef.current = false;
       setIsDragging(false);
     },
-    [clearInlineTrackStyles, clearSettleTimeout, setTrackOffset, slides.length],
+    [applyTransform],
   );
 
   const handlePointerDown = useCallback(
@@ -192,12 +197,12 @@ export const TopbarSlider = ({
       if (event.button !== 0) return;
       if (event.pointerType === "mouse" && event.buttons !== 1) return;
 
-      clearSettleTimeout();
-
+      const startSlide = currentSlideRef.current;
       const drag = dragRef.current;
       drag.active = true;
       drag.pointerId = event.pointerId;
       drag.startX = event.clientX;
+      drag.startSlide = startSlide;
       drag.deltaX = 0;
       drag.didDrag = false;
       drag.suppressClick = false;
@@ -208,10 +213,11 @@ export const TopbarSlider = ({
         // Safari edge cases: capture can fail if the element is detached.
       }
 
-      setTrackOffset(currentSlideRef.current, 0, false);
+      isDraggingRef.current = true;
+      applyTransform(startSlide, 0, false);
       setIsDragging(true);
     },
-    [clearSettleTimeout, setTrackOffset],
+    [applyTransform],
   );
 
   const handlePointerMove = useCallback(
@@ -228,10 +234,10 @@ export const TopbarSlider = ({
 
       // Visual feedback only after slop — keeps taps crisp.
       if (drag.didDrag) {
-        setTrackOffset(currentSlideRef.current, deltaX, false);
+        applyTransform(drag.startSlide, deltaX, false);
       }
     },
-    [setTrackOffset],
+    [applyTransform],
   );
 
   const handlePointerUp = useCallback(
@@ -247,7 +253,7 @@ export const TopbarSlider = ({
     (event: JSX.TargetedPointerEvent<HTMLDivElement>) => {
       const drag = dragRef.current;
       if (!drag.active || drag.pointerId !== event.pointerId) return;
-      // Cancel: snap back, never change slide.
+      // Cancel: snap back to the slide where the gesture started.
       drag.deltaX = 0;
       drag.didDrag = false;
       endDrag(event.currentTarget);
@@ -297,10 +303,9 @@ export const TopbarSlider = ({
       >
         <div
           ref={trackRef}
-          className="absolute top-0 left-0 w-full flex transition-transform duration-700 ease-in-out will-change-transform"
-          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          className="absolute top-0 left-0 w-full flex will-change-transform"
         >
-          {slides.map((slide, index) => (
+          {SLIDES.map((slide, index) => (
             <div key={index} className="flex-shrink-0 w-full text-center px-4">
               {!slide.href ? (
                 <span className="text-sm font-800 font-josefin">
