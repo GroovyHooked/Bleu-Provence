@@ -166,7 +166,10 @@ export const TopbarSlider = ({
       }
 
       let nextIndex = startSlide;
-      if (didDrag && Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
+      const didSwipe =
+        didDrag && Math.abs(deltaX) >= SWIPE_THRESHOLD_PX;
+
+      if (didSwipe) {
         // Swipe left → next; swipe right → previous. One slide max per gesture.
         nextIndex = normalizeSlideIndex(
           deltaX < 0 ? startSlide + 1 : startSlide - 1,
@@ -179,6 +182,21 @@ export const TopbarSlider = ({
       currentSlideRef.current = nextIndex;
       setCurrentSlide(nextIndex);
 
+      // Track completed swipes only (not taps, jitter, or cancelled gestures).
+      if (didSwipe && nextIndex !== startSlide) {
+        const fromSlide = SLIDES[startSlide];
+        const toSlide = SLIDES[nextIndex];
+        trackEvent("ui_topbar_swipe", {
+          direction: deltaX < 0 ? "next" : "prev",
+          from_index: startSlide,
+          to_index: nextIndex,
+          from_text: fromSlide?.text,
+          to_text: toSlide?.text,
+          from_href: fromSlide?.href,
+          to_href: toSlide?.href,
+        });
+      }
+
       drag.deltaX = 0;
       drag.didDrag = false;
       drag.startX = 0;
@@ -188,7 +206,7 @@ export const TopbarSlider = ({
       isDraggingRef.current = false;
       setIsDragging(false);
     },
-    [applyTransform],
+    [applyTransform, trackEvent],
   );
 
   const handlePointerDown = useCallback(
