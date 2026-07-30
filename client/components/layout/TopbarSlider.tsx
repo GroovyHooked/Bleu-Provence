@@ -38,6 +38,10 @@ const SLIDES: Slide[] = [
     href: "/blog/bleu-provence-receives-wine-spectators-grand-award",
   },
   {
+    text: "Meet Chef Gaspard Toulouppe",
+    href: "/blog/meet-chef-gaspard-toulouppe",
+  },
+  {
     text: "Discover Bleu Provence’s Recipes",
     href: "/recipes",
   },
