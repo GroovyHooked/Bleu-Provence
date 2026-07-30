@@ -229,15 +229,11 @@ export const TopbarSlider = ({
       drag.didDrag = false;
       drag.suppressClick = false;
 
-      try {
-        event.currentTarget.setPointerCapture(event.pointerId);
-      } catch {
-        // Safari edge cases: capture can fail if the element is detached.
-      }
-
-      isDraggingRef.current = true;
+      // Do NOT capture the pointer or enter dragging state yet.
+      // Capture is deferred to handlePointerMove once the drag slop
+      // threshold is crossed.  This lets simple taps/clicks propagate
+      // naturally to the underlying <Link> / <a> elements.
       applyTransform(startSlide, 0, false);
-      setIsDragging(true);
     },
     [applyTransform],
   );
@@ -252,6 +248,17 @@ export const TopbarSlider = ({
 
       if (!drag.didDrag && Math.abs(deltaX) >= DRAG_SLOP_PX) {
         drag.didDrag = true;
+
+        // Now that we know this is a real drag, capture the pointer so
+        // move/up events keep arriving even if the cursor leaves the element.
+        try {
+          event.currentTarget.setPointerCapture(event.pointerId);
+        } catch {
+          // Safari: capture can fail if the element is detached.
+        }
+
+        isDraggingRef.current = true;
+        setIsDragging(true);
       }
 
       // Visual feedback only after slop — keeps taps crisp.
