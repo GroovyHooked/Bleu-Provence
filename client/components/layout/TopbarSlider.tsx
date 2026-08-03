@@ -34,6 +34,10 @@ const SLIDES: Slide[] = [
     href: "/blog/happy-hour",
   },
   {
+    text: "Family Sundays: 50% Off Under 18",
+    href: "/blog/from-our-family-to-yours",
+  },
+  {
     text: "11th Consecutive Wine Spectator Grand Award",
     href: "/blog/bleu-provence-receives-wine-spectators-grand-award",
   },
@@ -170,8 +174,7 @@ export const TopbarSlider = ({
       }
 
       let nextIndex = startSlide;
-      const didSwipe =
-        didDrag && Math.abs(deltaX) >= SWIPE_THRESHOLD_PX;
+      const didSwipe = didDrag && Math.abs(deltaX) >= SWIPE_THRESHOLD_PX;
 
       if (didSwipe) {
         // Swipe left → next; swipe right → previous. One slide max per gesture.
@@ -342,7 +345,10 @@ export const TopbarSlider = ({
           {SLIDES.map((slide, index) => (
             <div key={index} className="flex-shrink-0 w-full text-center px-4">
               {!slide.href ? (
-                <span className="text-sm font-800 font-josefin" draggable={false}>
+                <span
+                  className="text-sm font-800 font-josefin"
+                  draggable={false}
+                >
                   {slide.text}
                 </span>
               ) : slide.external ? (
