@@ -46,6 +46,10 @@ const SLIDES: Slide[] = [
     href: "/blog/meet-chef-gaspard-toulouppe",
   },
   {
+    text: "5 Provençal Ingredients We Can't Cook Without",
+    href: "/blog/five-provencal-ingredients",
+  },
+  {
     text: "Discover Bleu Provence’s Recipes",
     href: "/recipes",
   },
