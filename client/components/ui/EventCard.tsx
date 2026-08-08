@@ -47,7 +47,6 @@ export function EventCard({
         className,
       )}
     >
-      <div className="relative h-64 overflow-hidden group aspect-[16/9]">
         <Link
           to={`/blog/${event.slug}`}
           onClick={() => trackEvent('event_click_card', { event_name: event.title })}
@@ -69,7 +68,7 @@ export function EventCard({
         <div className="absolute top-4 left-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-white shadow-sm">
           Event
         </div>
-      </div>
+
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex items-center gap-2 text-base font-medium text-brand-gold">
           <Calendar className="h-4 w-4" />
