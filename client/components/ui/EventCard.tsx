@@ -39,7 +39,7 @@ export function EventCard({
       day: "numeric",
     });
   };
-
+  
   return (
     <Reveal
       className={cn(
@@ -50,7 +50,9 @@ export function EventCard({
         <Link
           to={`/blog/${event.slug}`}
           onClick={() => trackEvent('event_click_card', { event_name: event.title })}
-          className="aspect-[3/2] overflow-hidden block"
+          className={cn("aspect-[3/2] overflow-hidden block",
+            event.id === "sizzle-dining-2026-menus" && "border border-brand-gold rounded-t-xl"
+          )}
         >
           <ImageOptimized
             src={event.image}
