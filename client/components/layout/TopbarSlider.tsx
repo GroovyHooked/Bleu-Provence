@@ -34,8 +34,8 @@ const SLIDES: Slide[] = [
     href: "/blog/happy-hour",
   },
   {
-    text: "Family Sundays: 50% Off Under 18",
-    href: "/blog/from-our-family-to-yours",
+    text: "Sizzle Dining Menus: September 1–30",
+    href: "/blog/sizzle-dining-2026-menus",
   },
   {
     text: "11th Consecutive Wine Spectator Grand Award",
@@ -54,7 +54,7 @@ const SLIDES: Slide[] = [
     href: "/recipes",
   },
   {
-    text: "States of Summer: New Menu Every Week",
+    text: "States of Summer: Last Menu This Week!",
     href: "/blog/states-of-summer",
   },
   {
