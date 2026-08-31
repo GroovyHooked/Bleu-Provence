@@ -54,10 +54,6 @@ const SLIDES: Slide[] = [
     href: "/recipes",
   },
   {
-    text: "States of Summer: Last Menu This Week!",
-    href: "/blog/states-of-summer",
-  },
-  {
     text: "Clément Cariot's Sparkling Wine Secrets",
     href: "/blog/unique-sparkling-wines",
   },
