@@ -110,6 +110,12 @@
           "nameFr": "Plateau de Fromages : Fourme d'Ambert, Chabichou au Miel et au Thym, Comté Affiné, Fruits Secs Torréfiés, Condiments Confits et Pain",
           "description": "Fourme d'Ambert, Honey and Thyme Chabichou, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
           "price": "$21.99"
+        },
+        {
+          "name": "Country Pâté",
+          "nameFr": "Pâté de campagne, Cornichons, oignons rouges marinés et pain",
+          "description": "Cornichons, Red Onions Pickles and Bread",
+          "price": "$18.99"
         }
       ]
     },
@@ -162,6 +168,13 @@
           "nameFr": "Pastilla d'Agneau Effiloché Mijoté aux Épices Marocaines, Amandes, Abricot et Herbes, Enveloppé dans une Pâte Filo Croustillante et Servi avec des Épinards Sautés",
           "description": "Slow Braised Lamb with Warm Moroccan Spices, Almonds, Apricot and Herbs wrapped in Crispy Filo Pastry, served with Sautéed Spinach",
           "price": "$43.99"
+        },
+        {
+          "name": "Braised Kurobuta Pork Shank",
+          "nameFr": "Jarret de porc Kurobuta braisé, Polenta crémeuse au romarin, jus au miel et thym",
+          "description": "Creamy Rosemary Polenta and Honey Thyme Jus",
+          "price": "$42.99",
+          "glutenFree": true
         }
       ]
     },
@@ -262,6 +275,13 @@
           "price": "$15.50"
         },
         {
+          "name": "Île Flottante",
+          "nameFr": "Île flottante, crème anglaise à la lavande, caramel et amandes torréfiées",
+          "description": "Lavender Crème Anglaise, Caramel and Toasted Almonds",
+          "price": "$14.50",
+          "glutenFree": true
+        },
+        {
           "name": "Crêpe Suzette",
           "nameFr": "Crêpe Suzette flambée au Grand Marnier, nappée de caramel à l’orange et accompagnée d’un sorbet à l’orange sanguine",
           "description": "Topped with Orange Grand Marnier Caramel, Blood Orange Sorbet",
@@ -279,6 +299,12 @@
           "nameFr": "Plateau de Fromages : Fourme d'Ambert, Chabichou au Miel et au Thym, Comté Affiné, Fruits Secs Torréfiés, Condiments Confits et Pain",
           "description": "Fourme d'Ambert, Honey and Thyme Chabichou, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
           "price": "$21.99"
+        },
+        {
+          "name": "Hummingbird Cake",
+          "nameFr": "Gâteau colibri, Banane, ananas, noix de pécan torréfiées et chantilly au cream cheese",
+          "description": "Banana, Pineapple, Toasted Pecans and Cream Cheese Chantilly",
+          "price": "$14.50"
         }
       ]
     }
