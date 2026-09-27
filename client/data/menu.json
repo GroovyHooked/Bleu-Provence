@@ -203,11 +203,10 @@
       "title": "VEGETARIAN",
       "items": [
         {
-          "name": "Provençal Vegetable Couscous",
-          "nameFr": "Couscous de Légumes Provençal, Poivron Rouge, Fenouil, Carotte, Abricot, Oignon dans un Bouillon de Tomate Épicé",
-          "description": "Red Pepper, Fennel, Carrot, Apricot, Onion in a Spiced Tomato Broth",
-          "price": "$32.99",
-          "glutenFree": true
+          "name": "Provençal Eggplant Lasagna",
+          "nameFr": "Lasagnes d’aubergines provençales, sauce tomate, fromage de chèvre, cheddar gratiné",
+          "description": "Tomato Sauce, Goat Cheese, Gratinated Cheddar",
+          "price": "$32.99"        
         }
       ]
     },
@@ -273,13 +272,6 @@
           "nameFr": "Fondant au Chocolat Servi avec un Crémeux Praliné, Noisettes Torréfiées et Glace au Caramel Beurre Salé",
           "description": "Served with Praliné Crémeux, Roasted Hazelnut and Sea Salt Caramel Ice Cream",
           "price": "$15.50"
-        },
-        {
-          "name": "Île Flottante",
-          "nameFr": "Île flottante, crème anglaise à la lavande, caramel et amandes torréfiées",
-          "description": "Lavender Crème Anglaise, Caramel and Toasted Almonds",
-          "price": "$14.50",
-          "glutenFree": true
         },
         {
           "name": "Crêpe Suzette",
