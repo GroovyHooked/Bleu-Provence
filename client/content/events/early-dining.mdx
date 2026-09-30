@@ -10,92 +10,100 @@ link: "#reservation"
 class: "50% 10%"
 active: true
 ---
-import { buttonPrimary } from "@/constants/buttonStyles";
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  20% off the entire menu, every day from 5:00 PM to 5:30 PM.
+import { buttonPrimary } from "@/constants/buttonStyles"
+import { Link } from "react-router-dom"
+
+
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">At Bleu Provence, we believe elegance doesn't have to wait for late hours to express itself. That's why we are delighted to offer you, every day, our Early Dining Experience: an exceptional 20% discount on the entire menu, for any dinner started between 5:00 PM and 5:30 PM.</p>
+
+<hr className="border-brand-gold mb-8" />
+
+
+<div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10 mb-8 px-4 md:px-0">
+    <div className="w-full md:w-1/2 flex flex-col gap-6">
+        <h2 className="text-2xl font-bold text-brand-navy mb-2">
+            A Privileged Moment, Designed for You
+        </h2>
+
+        <p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-2">Imagine yourself settled in our intimate dining room, bathed in the soft glow of twilight, as the first aromas of our Provençal cuisine envelop you. Pan-Seared Grouper, Duck Leg Confit, perfectly cooked Wagyu Beef Sirloin… All our signature dishes, all our starters, all our desserts are offered at a 20% discount, without any exception.</p>
+
+        <p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">This exclusive time slot was designed for those who love to savor the tranquility of a dinner in the very early evening: natural light still present, particularly attentive service, and the certainty of fully enjoying every moment before the dining room fully comes to life.</p>
+    </div>
+
+    <div className="w-full md:w-1/2">
+        <div className="rounded-lg bg-brand-navy px-8 py-12 text-center shadow-sm">
+            <p className="text-lg font-300 uppercase tracking-[0.2em] text-brand-gold mb-4">Every Day • 5:00 PM – 5:30 PM</p>
+            <p className="text-4xl font-bold text-white mb-4">20% Off</p>
+            <p className="text-xl font-300 text-white mb-6">On the entire menu</p>
+
+            <div className="h-px w-20 bg-brand-gold mx-auto mb-6"></div>
+
+            <p className="text-lg font-300 text-white">For any dinner started between 5:00 PM and 5:30 PM</p>
+        </div>
+    </div>
+</div>
+
+<hr className="border-brand-gold mb-8" />
+
+
+<h2 className="text-2xl font-bold text-brand-navy mb-4">
+    Early Dining Offer Terms – Transparency and Elegance
 </h2>
 
-<br />
+<ul className="space-y-3 text-[18px] font-300 leading-relaxed text-brand-navy mb-8 list-disc pl-6">
+    <li>Reservation or arrival between <strong>5:00 PM and 5:30 PM</strong></li>
+    <li>The entire order must be placed <strong>before 5:15 PM</strong> (we want you to fully enjoy your evening without constraint)</li>
+    <li>Offer valid <strong>only for dine-in</strong></li>
+    <li><strong>Cannot be combined</strong> with any other discount or promotion</li>
+    <li><strong>Not valid on holidays</strong> and during certain <strong>special events</strong></li>
+</ul>
 
-<p className="text-[18px] font-300 leading-relaxed">At Bleu Provence, we believe elegance doesn't have to wait for late hours to express itself. That's why we are delighted to offer you, every day, our <strong>Early Dining Experience: an exceptional 20% discount on the entire menu</strong>, for any dinner started <strong>between 5:00 PM and 5:30 PM</strong>.</p>
+<hr className="border-brand-gold mb-8" />
 
-<br />
 
-<h3 className="text-xl font-bold text-brand-navy">
-  A privileged moment, designed for you
-</h3>
+<h2 className="text-2xl font-bold text-brand-navy mb-4">
+    Why Our Regulars Love Early Dining
+</h2>
 
-<br />
+<blockquote className="text-[18px] border-l-4 border-brand-gold pl-4 italic text-brand-navy/90 my-8">
+    “It has become our Wednesday ritual: we arrive at 5:00 PM, have an aperitif at the counter, then sit down to enjoy the full menu at a price rarely seen in a restaurant of this caliber. The service is even more personalized at that time.”
+    <span className="block not-italic text-base font-normal text-brand-navy mt-2">— Mr. & Mrs. Richard L., long-time members, Port Royal</span>
+</blockquote>
 
-<p className="text-[18px] font-300 leading-relaxed">Imagine yourself settled in our <strong>intimate dining room</strong>, bathed in the soft glow of twilight, as the first aromas of our <strong>Provençal cuisine</strong> envelop you. <strong>Pan-Seared Grouper</strong>, <strong>Duck Leg Confit</strong>, perfectly cooked <strong>Wagyu Beef Sirloin</strong>… <strong>All our signature dishes, all our starters, all our desserts</strong> are offered at a <strong>20% discount</strong>, without any exception.</p>
+<hr className="border-brand-gold mb-8" />
 
-<br />
 
-<p className="text-[18px] font-300 leading-relaxed">This exclusive time slot was designed for those who love to savor the <strong>tranquility</strong> of a dinner in the very early evening: <strong>natural light</strong> still present, <strong>particularly attentive service</strong>, and the certainty of fully enjoying every moment before the dining room fully comes to life.</p>
+<h2 className="text-2xl font-bold text-brand-navy mb-4">
+    Reserve Your Early Dining Table
+</h2>
 
-<br />
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Reserve by Phone: <strong className="font-semibold">(239) 261-8239</strong> – Open daily from 5:00 PM</p>
 
-<h3 className="text-xl font-bold text-brand-navy">
-  Early Dining Offer Terms – Transparency and Elegance
-</h3>
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">Offer valid every day, excluding holidays, until further notice.</p>
 
-<br />
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">We look forward to welcoming you earlier for an even more intimate and generous Bleu Provence experience.</p>
 
-<p className="text-[18px] font-bold leading-relaxed">- Reservation or arrival between 5:00 PM and 5:30 PM</p>
-<p className="text-[18px] font-300 leading-relaxed">- The entire order must be placed <strong>before 5:15 PM</strong> (we want you to fully enjoy your evening without constraint)</p>
-<p className="text-[18px] font-300 leading-relaxed">- Offer valid <strong>only for dine-in</strong></p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>Cannot be combined</strong> with any other discount or promotion</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>Not valid on holidays</strong> and during certain <strong>special events</strong></p>
+<p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-12">The Bleu Provence Team</p>
 
-<br />
 
-<h3 className="text-xl font-bold text-brand-navy">
-  Why our regulars already love Early Dining
-</h3>
+<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row text-brand-navy">
+    <a
+        href="https://resy.com/cities/naples-fl/venues/bleu-provence"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={buttonPrimary}
+    >
+        Book a Table Online
+    </a>
 
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">"It has become our <strong>Wednesday ritual</strong>: we arrive at <strong>5:00 PM</strong>, have an <strong>aperitif</strong> at the counter, then sit down to enjoy the <strong>full menu</strong> at a price rarely seen in a restaurant of this caliber. The service is even more <strong>personalized</strong> at that time."</p>
-
-<p className="text-[18px] font-300 leading-relaxed">– Mr. & Mrs. Richard L., long-time members, Port Royal</p>
-
-<br />
-
-<h3 className="text-xl font-bold text-brand-navy">
-  Reserve your Early Dining table now
-</h3>
-
-<br />
-
-<p className="text-[18px] font-bold leading-relaxed">Reserve by Phone</p>
-
-<p className="text-[18px] font-300 leading-relaxed"><strong>(239) 261-8239</strong> – Open daily from <strong>5:00 pm</strong></p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed"><strong>Offer valid every day</strong>, excluding holidays, <strong>until further notice</strong>.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">We look forward to welcoming you earlier for an even more <strong>intimate</strong> and <strong>generous</strong> Bleu Provence experience.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">See you very soon,</p>
-
-<br />
-
-<p className="text-[18px] font-bold leading-relaxed">The Bleu Provence Team</p>
-
-<br />
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<a href="https://resy.com/cities/naples-fl/venues/bleu-provence" rel="noopener noreferrer" className={buttonPrimary}>
-  Book a Table Online
-</a>
-
-<a href="https://www.bleuprovencefinewines.com" rel="noopener noreferrer" className={buttonPrimary}>
-  Check Our Wine Store
-</a>
+    <a
+        href="https://www.bleuprovencefinewines.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={buttonPrimary}
+    >
+        Check Our Wine Store
+    </a>
 </div>
+
