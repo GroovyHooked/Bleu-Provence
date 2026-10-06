@@ -34,10 +34,6 @@ const SLIDES: Slide[] = [
     href: "/blog/happy-hour",
   },
   {
-    text: "Sizzle Dining Menus: September 1–30",
-    href: "/blog/sizzle-dining-2026-menus",
-  },
-  {
     text: "11th Consecutive Wine Spectator Grand Award",
     href: "/blog/bleu-provence-receives-wine-spectators-grand-award",
   },
