@@ -226,13 +226,6 @@ export const Footer = () => {
                 Sunday – Thursday : 5pm – 9pm <br />
                 Friday – Saturday : 5pm – 10pm <br />
               </p>
-              <p className="flex items-start gap-2">
-                <DoorClosedLocked
-                  className="mt-1 h-4 w-4 text-brand-cream"
-                  aria-hidden="true"
-                />
-                Monday closures during summer season
-              </p>
             </div>
           </div>
 
