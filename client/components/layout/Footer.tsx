@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { useUmami } from "@/hooks/useUmami";
-import { Mail, MapPin, Newspaper, Phone, Clock, Star, ExternalLink, DoorClosedLocked } from "lucide-react";
-import { useEffect, useState } from "preact/hooks";
+import { Mail, MapPin, Newspaper, Phone, Clock } from "lucide-react";
 import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
