@@ -164,17 +164,10 @@
           "price": "$44.99"
         },
         {
-          "name": "Lamb Pastilla",
-          "nameFr": "Pastilla d'Agneau Effiloché Mijoté aux Épices Marocaines, Amandes, Abricot et Herbes, Enveloppé dans une Pâte Filo Croustillante et Servi avec des Épinards Sautés",
-          "description": "Slow Braised Lamb with Warm Moroccan Spices, Almonds, Apricot and Herbs wrapped in Crispy Filo Pastry, served with Sautéed Spinach",
-          "price": "$43.99"
-        },
-        {
-          "name": "Braised Kurobuta Pork Shank",
-          "nameFr": "Jarret de porc Kurobuta braisé, Polenta crémeuse au romarin, jus au miel et thym",
-          "description": "Creamy Rosemary Polenta and Honey Thyme Jus",
-          "price": "$42.99",
-          "glutenFree": true
+          "name": "Hot Honey Roasted Chicken Breast",
+          "nameFr": "Suprême de poulet rôti au miel pimenté, mousseline de maïs doux, haricots verts sautés, jus au miel et au thym",
+          "description": "Sweet Corn Mousseline, Sautéed Green Beans and Honey-Thyme Jus",
+          "price": "$42.99"
         }
       ]
     },
@@ -184,8 +177,8 @@
       "subtitle": "GRILLED & SAUTÉED MEATS",
       "items": [
         {
-          "name": "Creekstone Farm Filet Mignon (7oz)",
-          "nameFr": "Filet Mignon de la Ferme Creekstone Accompagné d'un Gratin Dauphinois, d'Asperges Grillées et d'une Sauce au Poivre Vert",
+          "name": "Wagyu Filet Mignon (7oz)",
+          "nameFr": "Filet de bœuf Wagyu, gratin dauphinois, asperges grillées, sauce au poivre vert",
           "description": "Served with Gratin Dauphinois, Grilled Asparagus and Green Peppercorn Sauce",
           "price": "$56.99",
           "glutenFree": true
@@ -272,12 +265,6 @@
           "nameFr": "Fondant au Chocolat Servi avec un Crémeux Praliné, Noisettes Torréfiées et Glace au Caramel Beurre Salé",
           "description": "Served with Praliné Crémeux, Roasted Hazelnut and Sea Salt Caramel Ice Cream",
           "price": "$15.50"
-        },
-        {
-          "name": "Crêpe Suzette",
-          "nameFr": "Crêpe Suzette flambée au Grand Marnier, nappée de caramel à l’orange et accompagnée d’un sorbet à l’orange sanguine",
-          "description": "Topped with Orange Grand Marnier Caramel, Blood Orange Sorbet",
-          "price": "$14.50"
         },
         {
           "name": "Ice Cream & Sorbets",
