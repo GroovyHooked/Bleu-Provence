@@ -66,7 +66,7 @@ const MenuItem = memo(({ item, index, sectionId }: MenuItemProps) => {
         <div
           className={
             item.priceText && Array.isArray(item.price)
-              ? "mt-[-15px] md:mt-[-40px]"
+              ? "mt-[-15px] md:mt-[-40px] md:max-w-[70vw] lg:max-w-[80%]"
               : ""
           }
         >

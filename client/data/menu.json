@@ -73,6 +73,13 @@
           "price": "$22.99"
         },
         {
+          "name": "Roasted Half Maine Lobster",
+          "nameFr": "Demi-Homard du Maine rôti, Houmous de pois chiches, crème froide d’épinards et de cresson, gel de yuzu",
+          "description": "Chickpea Hummus, Chilled Spinach-Watercress Cream and Yuzu Gel",
+          "price": "$23.99",
+          "glutenFree": true
+        },
+        {
           "name": "Escargot",
           "nameFr": "6 Escargots de Bourgogne, Beurre à l'Ail et au Persil",
           "description": "(6) Cooked in White Burgundy, Garlic and Parsley Butter",
@@ -83,7 +90,8 @@
           "name": "Grilled Scallops on the Shell",
           "nameFr": "Saint-Jacques Grillées sur Coquille, nappées d'un beurre blanc au poivre de Cayenne",
           "description": "Topped with Cayenne Pepper Beurre Blanc",
-          "price": "$24.99"
+          "price": "$24.99",
+          "glutenFree": true
         },
         {
           "name": "Pan-Grilled Mussels",
@@ -103,13 +111,13 @@
           "name": "Lysielle's Lorraine",
           "nameFr": "Quiche au Bacon et au Gruyère Accompagnée d’une Salade Mixte",
           "description": "Quiche with Bacon and Gruyere Cheese served with Mixed Salad",
-          "price": "$20.99"
+          "price": "$19.99"
         },
         {
           "name": "Cheese Plate",
-          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Chabichou au Miel et au Thym, Comté Affiné, Fruits Secs Torréfiés, Condiments Confits et Pain",
-          "description": "Fourme d'Ambert, Honey and Thyme Chabichou, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
-          "price": "$21.99"
+          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Ossau-Iraty, Brillat-Savarin truffé,Noix grillées, condiments et pain",
+          "description": "Fourme d'Ambert, Ossau-Iraty, Truffle Brillat-Savarin, Roasted Nuts, Condiments, Bread",
+          "price": "$22.99"
         },
         {
           "name": "Country Pâté",
@@ -178,8 +186,8 @@
       "items": [
         {
           "name": "Wagyu Filet Mignon (7oz)",
-          "nameFr": "Filet de bœuf Wagyu, gratin dauphinois, asperges grillées, sauce au poivre vert",
-          "description": "Served with Gratin Dauphinois, Grilled Asparagus and Green Peppercorn Sauce",
+          "nameFr": "Filet de bœuf Wagyu, gratin dauphinois, asperges grillées, sauce crémeuse aux morilles",
+          "description": "Served with Gratin Dauphinois, Grilled Asparagus and and Creamy Morel Mushrooms Sauce",
           "price": "$56.99",
           "glutenFree": true
         },
@@ -242,9 +250,9 @@
       "title": "DESSERTS",
       "items": [
         {
-          "name": "Vanilla Bourbon Crème Brûlée",
-          "nameFr": "Crème Brûlée à la Vanille Bourbon",
-          "description": "Silky custard infused with Bourbon vanilla, topped with a delicate caramelized sugar crust",
+          "name": "Pumpkin Crème Brûlée",
+          "nameFr": "Crème Brûlée à la Citrouille",
+          "description": "",
           "price": "$14.50",
           "glutenFree": true
         },
@@ -262,28 +270,35 @@
         },
         {
           "name": "Warm Chocolate Cake",
-          "nameFr": "Fondant au Chocolat Servi avec un Crémeux Praliné, Noisettes Torréfiées et Glace au Caramel Beurre Salé",
+          "nameFr": "Fondant au Chocolat Servi avec un Crémeux Praliné, des Noisettes Torréfiées et une Glace au Caramel au Sel de Mer",
           "description": "Served with Praliné Crémeux, Roasted Hazelnut and Sea Salt Caramel Ice Cream",
           "price": "$15.50"
         },
         {
           "name": "Ice Cream & Sorbets",
-          "nameFr": "Vanilla, Chocolate, Strawberry, Honey Lavender, Caramel, Lime Fennel, Blood Orange",
-          "description": "Vanille, Chocolat, Fraise, Miel Lavande, Caramel, Citron Vert-Fenouil, Orange Sanguine",
+          "nameFr": "Glaces et Sorbets : Vanille, Chocolat, Miel et Lavande, Caramel au Sel de Mer, Citron et Romarin, Fraise, Framboise",
+          "description": "Vanilla, Chocolate, Honey Lavender, Sea Salt Caramel, Rosemary Lemon, Strawberry, Raspberry",
           "priceText": true,
           "price": ["1 Scoop $6", "2 Scoops $11", "3 Scoops $15.50"]
         },
         {
           "name": "Cheese Plate",
-          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Chabichou au Miel et au Thym, Comté Affiné, Fruits Secs Torréfiés, Condiments Confits et Pain",
-          "description": "Fourme d'Ambert, Honey and Thyme Chabichou, Aged Comté, Roasted Nuts, Condiments Confit, Bread",
-          "price": "$21.99"
+          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Ossau-Iraty, Brillat-Savarin à la Truffe, Fruits Secs Torréfiés, Condiments et Pain",
+          "description": "Fourme d'Ambert, Ossau-Iraty, Truffle Brillat-Savarin, Roasted Nuts, Condiments, Bread",
+          "price": "$22.99"
         },
         {
-          "name": "Hummingbird Cake",
-          "nameFr": "Gâteau colibri, Banane, ananas, noix de pécan torréfiées et chantilly au cream cheese",
-          "description": "Banana, Pineapple, Toasted Pecans and Cream Cheese Chantilly",
-          "price": "$14.50"
+          "name": "Pecan Tart",
+          "nameFr": "Tarte aux Noix de Pécan, Compotée de Fruits Rouges et Gelato au Citron et au Romarin",
+          "description": "Wild Berry Compotée and Rosemary Lemon Gelato",
+          "price": "$15.50"
+        },
+        {
+          "name": "Basque Cheesecake",
+          "nameFr": "Cheesecake Basque, Caramel au Café et Grains de Café Croquants au Chocolat",
+          "description": "Coffee Caramel and Crunchy Chocolate Coffee Beans",
+          "price": "$14.50",
+          "glutenFree": true
         }
       ]
     }
