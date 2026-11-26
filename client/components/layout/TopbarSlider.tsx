@@ -34,6 +34,10 @@ const SLIDES: Slide[] = [
     href: "/blog/happy-hour",
   },
   {
+    text: "Wagyu Monday: Wagyu Steak Frites for $34.99",
+    href: "/blog/wagyu-monday",
+  },
+  {
     text: "11th Consecutive Wine Spectator Grand Award",
     href: "/blog/bleu-provence-receives-wine-spectators-grand-award",
   },
