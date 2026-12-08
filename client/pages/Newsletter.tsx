@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { newsletterSchema } from "@/schemas/newsletter-schema";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
@@ -72,11 +73,14 @@ export default function Newsletter() {
     }
   }, [searchParams, deviceType.isMobile]);
 
+  const jsonLd = useMemo(() => newsletterSchema, []);
+
   useDocumentHead({
     title: "Newsletter | Bleu Provence | Stay Updated",
     description:
       "Sign up for our newsletter to receive the latest news, special offers, and information about Bleu Provence French restaurant and Bleu Provence Fine Wines retail store.",
-    canonical: "/newsletter"
+    canonical: "/newsletter",
+    jsonLd,
   });
 
   const backgroundStyle = useMemo<BackgroundStyle>(
@@ -549,34 +553,6 @@ export default function Newsletter() {
         </section>
         <BackToTopButton />
       </PageLayout>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: "Newsletter Subscription - Bleu Provence",
-            description:
-              "Subscribe to the Bleu Provence newsletter for the latest news, special offers, and information about our French restaurant and wine retail store.",
-            url: "https://bleuprovencenaples.com/newsletter",
-            publisher: {
-              "@type": "Restaurant",
-              name: "Bleu Provence",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "1234 8th Street South",
-                addressLocality: "Naples",
-                addressRegion: "FL",
-                postalCode: "34102",
-                addressCountry: "US",
-              },
-              telephone: CONTACT_INFO.phoneFormatted,
-              email: CONTACT_INFO.email,
-            },
-          }),
-        }}
-      />
     </>
   );
 }

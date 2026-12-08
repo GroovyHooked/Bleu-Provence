@@ -1,60 +1,41 @@
-import { restaurantSchema } from "./schema-constants";
+import {
+  SITE_URL,
+  websiteRef,
+  restaurantSchema,
+  authors,
+  createBreadcrumbSchema,
+} from "./schema-constants";
 
 export const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
-
-    // ─────────────────────────────────────────
-    // 1. WebSite
-    // ─────────────────────────────────────────
-    {
-      "@type": "WebSite",
-      "@id": "https://www.bleuprovencenaples.com/#website",
-      name: "Bleu Provence",
-      url: "https://www.bleuprovencenaples.com",
-      publisher: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
-      },
-      inLanguage: "en-US"
-    },
-
-    // ─────────────────────────────────────────
-    // 2. WebPage
-    // ─────────────────────────────────────────
+    websiteRef,
     {
       "@type": "WebPage",
-      "@id": "https://www.bleuprovencenaples.com/#webpage",
-      url: "https://www.bleuprovencenaples.com",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
       name: "Bleu Provence | French Restaurant Naples FL | Family-Owned Since 1999",
-      description: "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, and 3,000+ wine selections.",
+      description:
+        "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, and 3,000+ wine selections.",
       inLanguage: "en-US",
       isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/#website"
+        "@id": `${SITE_URL}/#website`,
+      },
+      primaryImageOfPage: {
+        "@id": `${SITE_URL}/#image-hero-16x9`,
+      },
+      breadcrumb: {
+        "@id": `${SITE_URL}/#breadcrumb`,
       },
       mainEntity: {
-        "@id": "https://www.bleuprovencenaples.com/#restaurant"
-      }
+        "@id": `${SITE_URL}/#restaurant`,
+      },
     },
-
-    // ─────────────────────────────────────────
-    // 3. Restaurant
-    // ─────────────────────────────────────────
     restaurantSchema,
-
-    // ─────────────────────────────────────────
-    // 4. BreadcrumbList
-    // ─────────────────────────────────────────
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.bleuprovencenaples.com/#breadcrumb",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.bleuprovencenaples.com"
-        }
-      ]
-    }
-  ]
-}
+    authors.jacquesCariot,
+    authors.lysielleCariot,
+    createBreadcrumbSchema(`${SITE_URL}/#breadcrumb`, [
+      { name: "Home", item: `${SITE_URL}/` },
+    ]),
+  ],
+};

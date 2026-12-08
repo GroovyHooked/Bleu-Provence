@@ -1,126 +1,194 @@
-import { restaurantRef } from "./schema-constants";
+import {
+  SITE_URL,
+  websiteRef,
+  restaurantRef,
+  createBreadcrumbSchema,
+  createWebPageSchema,
+} from "./schema-constants";
+
+const MENU_URL = `${SITE_URL}/menu`;
+
+interface MenuItemData {
+  name: string;
+  nameFr?: string;
+  description?: string;
+  price?: string | string[];
+  glutenFree?: boolean;
+  vegetarian?: boolean;
+}
+
+interface MenuSectionData {
+  id: string;
+  title: string;
+  subtitle?: string;
+  items?: MenuItemData[];
+}
+
+interface MenuNavEntry {
+  id: string;
+  name: string;
+  href?: string;
+}
+
+interface MenuData {
+  menu?: MenuNavEntry[];
+  sections?: MenuSectionData[];
+}
 
 /**
  * Generates the Schema.org JSON-LD @graph for the Menu page.
  */
-export function generateMenuSchema(menuData: any) {
+export function generateMenuSchema(menuData: MenuData | null | undefined) {
   if (!menuData?.sections) return null;
+
+  const englishNavNames = new Map(
+    (menuData.menu || []).map((entry) => [entry.id, entry.name])
+  );
+
+  const menuSections: Record<string, unknown>[] = menuData.sections.map(
+    (section) => {
+      const englishName = englishNavNames.get(section.id) || section.title;
+      const isVegetarianSection = section.id === "vegetarian";
+
+      const menuSection: Record<string, unknown> = {
+        "@type": "MenuSection",
+        "@id": `${MENU_URL}#section-${section.id}`,
+        name: englishName,
+      };
+
+      if (
+        section.title &&
+        section.title.toLowerCase() !== englishName.toLowerCase()
+      ) {
+        menuSection.alternateName = section.title;
+      }
+      if (
+        section.subtitle &&
+        section.subtitle.toLowerCase() !== englishName.toLowerCase()
+      ) {
+        menuSection.description = section.subtitle;
+      }
+
+      menuSection.hasMenuItem = (section.items || []).map((item, idx) => {
+        const menuItem: Record<string, unknown> = {
+          "@type": "MenuItem",
+          "@id": `${MENU_URL}#item-${section.id}-${idx + 1}`,
+          name: item.name,
+        };
+
+        if (item.description?.trim()) {
+          menuItem.description = item.description.trim();
+        }
+        if (item.nameFr?.trim()) {
+          menuItem.alternateName = item.nameFr.trim();
+        }
+
+        const diets: string[] = [];
+        if (item.glutenFree) diets.push("https://schema.org/GlutenFreeDiet");
+        if (item.vegetarian || isVegetarianSection) {
+          diets.push("https://schema.org/VegetarianDiet");
+        }
+        if (diets.length === 1) {
+          menuItem.suitableForDiet = diets[0];
+        } else if (diets.length > 1) {
+          menuItem.suitableForDiet = diets;
+        }
+
+        // Single price (string)
+        if (
+          typeof item.price === "string" &&
+          item.price.trim().startsWith("$")
+        ) {
+          const parsed = parseFloat(item.price.replace(/[^0-9.]/g, ""));
+          if (!Number.isNaN(parsed)) {
+            menuItem.offers = {
+              "@type": "Offer",
+              price: parsed,
+              priceCurrency: "USD",
+              availability: "https://schema.org/InStock",
+            };
+          }
+        }
+
+        // Multiple prices (array)
+        if (Array.isArray(item.price)) {
+          const offers = item.price
+            .map((p) => {
+              const priceMatch = p.match(/\$([\d.]+)/);
+              const parsed = priceMatch ? parseFloat(priceMatch[1]) : NaN;
+              const name = p.replace(/\$[\d.]+/, "").trim();
+              return !Number.isNaN(parsed)
+                ? {
+                    "@type": "Offer",
+                    name,
+                    price: parsed,
+                    priceCurrency: "USD",
+                    availability: "https://schema.org/InStock",
+                  }
+                : null;
+            })
+            .filter(Boolean);
+
+          if (offers.length > 0) {
+            menuItem.offers = offers;
+          }
+        }
+
+        return menuItem;
+      });
+
+      return menuSection;
+    }
+  );
+
+  const wineNav = (menuData.menu || []).find((m) => m.id === "wines" && m.href);
+  if (wineNav?.href) {
+    menuSections.push({
+      "@type": "MenuSection",
+      "@id": `${MENU_URL}#section-wines`,
+      name: "Wine List",
+      description:
+        "Wine Spectator Grand Award-winning cellar featuring over 3,000 references.",
+      url: wineNav.href,
+    });
+  }
 
   return {
     "@context": "https://schema.org",
     "@graph": [
-      
-      // ───────────────────────────────────────────
-      // 1. Webpage
-      // ───────────────────────────────────────────
+      websiteRef,
       {
-        "@type": "WebPage",
-        "@id": "https://www.bleuprovencenaples.com/menu#webpage",
-        name: "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
-        url: "https://www.bleuprovencenaples.com/menu",
-        description: "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
-        inLanguage: "en-US",
-        isPartOf: {
-          "@id": "https://www.bleuprovencenaples.com/#website",
+        ...restaurantRef,
+        hasMenu: {
+          "@id": `${MENU_URL}#menu`,
         },
-        mainEntity: {
-          "@id": "https://www.bleuprovencenaples.com/menu#menu"
-        },
-        breadcrumb: {
-          "@id": "https://www.bleuprovencenaples.com/menu#breadcrumb"
-        }
       },
-
-      // ───────────────────────────────────────────
-      // 2  . Restaurant
-      // ───────────────────────────────────────────
-      restaurantRef,
-
-      // ───────────────────────────────────────────
-      // 3. Menu
-      // ───────────────────────────────────────────
+      createWebPageSchema({
+        url: MENU_URL,
+        name: "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
+        description:
+          "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
+        mainEntityId: `${MENU_URL}#menu`,
+        breadcrumbId: `${MENU_URL}#breadcrumb`,
+        primaryImageId: `${SITE_URL}/#image-hero-16x9`,
+      }),
       {
         "@type": "Menu",
-        "@id": "https://www.bleuprovencenaples.com/menu#menu",
+        "@id": `${MENU_URL}#menu`,
+        name: "Bleu Provence Dinner Menu",
+        description:
+          "Authentic French and Provençal dinner menu featuring soups, salads, appetizers, seafood, slow-cooked and grilled meats, vegetarian creations, desserts, and our Wine Spectator Grand Award wine list.",
+        url: MENU_URL,
         inLanguage: "en-US",
-        hasMenuSection: menuData.sections.map((section) => {
-          const menuSection: any = {
-            "@type": "MenuSection",
-            "@id": `https://www.bleuprovencenaples.com/menu#section-${section.id}`,
-            name: section.title,
-          };
-          if (section.subtitle) menuSection.description = section.subtitle;
-
-          menuSection.hasMenuItem = (section.items || []).map((item: any) => {
-            const menuItem: any = {
-              "@type": "MenuItem",
-              name: item.name,
-            };
-
-            if (item.description) menuItem.description = item.description;
-            if (item.nameFr) menuItem.alternateName = item.nameFr;
-            if (item.glutenFree) menuItem.suitableForDiet = "https://schema.org/GlutenFreeDiet";
-
-            // Single price (string)
-            if (typeof item.price === "string" && item.price.trim().startsWith("$")) {
-              const parsed = parseFloat(item.price.replace(/[^0-9.]/g, ""));
-              if (!isNaN(parsed)) {
-                menuItem.offers = {
-                  "@type": "Offer",
-                  price: parsed,
-                  priceCurrency: "USD",
-                  availability: "https://schema.org/InStock"
-                };
-              }
-            }
-
-            // Multiple prices (array)
-            if (Array.isArray(item.price)) {
-              menuItem.offers = item.price
-                .map((p: string) => {
-                  // Extract the price after the $ symbol
-                  const priceMatch = p.match(/\$([\d.]+)/);
-                  const parsed = priceMatch ? parseFloat(priceMatch[1]) : NaN;
-                  // Extract the name by removing the "$XX.XX" part
-                  const name = p.replace(/\$[\d.]+/, "").trim();
-                  return !isNaN(parsed) ? {
-                    "@type": "Offer",
-                    name: name,
-                    price: parsed,
-                    priceCurrency: "USD",
-                    availability: "https://schema.org/InStock"
-                  } : null;
-                })
-                .filter(Boolean);
-            }
-
-            return menuItem;
-          });
-          return menuSection;
-        })
+        mainEntityOfPage: {
+          "@id": `${MENU_URL}#webpage`,
+        },
+        hasMenuSection: menuSections,
       },
-
-      // ───────────────────────────────────────────
-      // 4. BreadcrumbList
-      // ───────────────────────────────────────────
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.bleuprovencenaples.com/menu#breadcrumb",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://www.bleuprovencenaples.com"
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Menu",
-            item: "https://www.bleuprovencenaples.com/menu"
-          }
-        ]
-      }
-    ]
+      createBreadcrumbSchema(`${MENU_URL}#breadcrumb`, [
+        { name: "Home", item: `${SITE_URL}/` },
+        { name: "Menu", item: MENU_URL },
+      ]),
+    ],
   };
 }
