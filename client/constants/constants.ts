@@ -3,7 +3,6 @@ export const knownPaths = [
   "/menu",
   "/giftcard",
   "/spaces",
-  "/newsletter",
   "/farm",
   "/recipes",
   "/blog",

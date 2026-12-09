@@ -87,13 +87,11 @@ export function useDocumentHead({ title, description, canonical, jsonLd }: Docum
       canonicalData.element.setAttribute("href", absCanonical);
     }
 
-    // Setting JSON-LD
-    if (jsonLd !== undefined) {
-      if (jsonLd) {
-        jsonLdData.element.textContent = JSON.stringify(jsonLd);
-      } else {
-        jsonLdData.element.textContent = '';
-      }
+    // Setting JSON-LD (always clear when absent to avoid stale schemas across SPA routes)
+    if (jsonLd) {
+      jsonLdData.element.textContent = JSON.stringify(jsonLd);
+    } else {
+      jsonLdData.element.textContent = '';
     }
 
     return () => {

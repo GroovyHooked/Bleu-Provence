@@ -106,12 +106,7 @@ export default function BlogPost() {
 
   const schema = useMemo(() => {
     if (!slug) return null;
-
-    for (const schemaName in storedSchemas) {
-      if (slug?.includes(schemaName)) {
-        return storedSchemas[schemaName];
-      }
-    }
+    return storedSchemas[slug as keyof typeof storedSchemas] ?? null;
   }, [slug]);
 
   useDocumentHead({

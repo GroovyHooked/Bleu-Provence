@@ -1,156 +1,160 @@
-import { restaurantRef } from "./schema-constants";
+import {
+  SITE_URL,
+  websiteRef,
+  restaurantRef,
+  createBreadcrumbSchema,
+  createWebPageSchema,
+} from "./schema-constants";
+
+const GIFTCARD_URL = `${SITE_URL}/giftcard`;
+
+const giftCardReturnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "US",
+  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+};
 
 export const giftCardSchema = {
   "@context": "https://schema.org",
   "@graph": [
-
-    // ───────────────────────────────────────────────
-    // 1. WebPage
-    // ───────────────────────────────────────────────
-
-    {
-      "@type": "WebPage",
-      "@id": "https://www.bleuprovencenaples.com/giftcard#webpage",
-      url: "https://www.bleuprovencenaples.com/giftcard",
+    websiteRef,
+    restaurantRef,
+    createWebPageSchema({
+      url: GIFTCARD_URL,
       name: "Bleu Provence | Gift Card",
       description:
-        "Bleu Provence gift card capture the spirit of Provence with flexible digital and physical options for every celebration.",
-      inLanguage: "en-US",
-      isPartOf: {
-        "@id": "https://www.bleuprovencenaples.com/#website",
-      },
-      mainEntity: {
-        "@id": "https://www.bleuprovencenaples.com/giftcard#product"
-      },
-      breadcrumb: {
-        "@id": "https://www.bleuprovencenaples.com/giftcard#breadcrumb"
-      }
-    },
-
-
-    // ══════════════════════════════════════════════
-    //  2. RESTAURANT
-    // ══════════════════════════════════════════════
-
-    restaurantRef,
-
-    // ══════════════════════════════════════════════
-    //  3. PRODUCT (Gift Card)
-    // ══════════════════════════════════════════════
-
+        "Bleu Provence gift cards capture the spirit of Provence with flexible digital and physical options for every celebration.",
+      mainEntityId: `${GIFTCARD_URL}#product`,
+      breadcrumbId: `${GIFTCARD_URL}#breadcrumb`,
+      primaryImageId: `${GIFTCARD_URL}#gift-card-16x9`,
+    }),
     {
       "@type": "Product",
-      "@id": "https://www.bleuprovencenaples.com/giftcard#product",
+      "@id": `${GIFTCARD_URL}#product`,
       name: "Bleu Provence Gift Card",
-      url: "https://www.bleuprovencenaples.com/giftcard",
+      url: GIFTCARD_URL,
+      mainEntityOfPage: {
+        "@id": `${GIFTCARD_URL}#webpage`,
+      },
       description:
         "Elegant digital or physical gift cards for an unforgettable dining experience at Bleu Provence, a refined French restaurant in Naples, Florida. Perfect for birthdays, anniversaries, and special occasions.",
       image: [
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-16x9",
-          url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-16x9.webp",
+          "@id": `${GIFTCARD_URL}#gift-card-16x9`,
+          url: `${SITE_URL}/images/schema/giftcard/gifcard-16x9.jpg`,
+          contentUrl: `${SITE_URL}/images/schema/giftcard/gifcard-16x9.jpg`,
           width: 1900,
           height: 1069,
-          caption: "Gift Card at Bleu Provence"
+          caption: "Gift Card at Bleu Provence",
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-4x3",
-          url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-4x3.webp",
+          "@id": `${GIFTCARD_URL}#gift-card-4x3`,
+          url: `${SITE_URL}/images/schema/giftcard/gifcard-4x3.jpg`,
+          contentUrl: `${SITE_URL}/images/schema/giftcard/gifcard-4x3.jpg`,
           width: 1900,
           height: 1425,
-          caption: "Gift Card at Bleu Provence"
+          caption: "Gift Card at Bleu Provence",
         },
         {
           "@type": "ImageObject",
-          "@id": "https://www.bleuprovencenaples.com/giftcard#gift-card-1x1",
-          url: "https://www.bleuprovencenaples.com/images/schema/giftcard/gift-card-1x1.webp",
+          "@id": `${GIFTCARD_URL}#gift-card-1x1`,
+          url: `${SITE_URL}/images/schema/giftcard/gifcard-1x1.jpg`,
+          contentUrl: `${SITE_URL}/images/schema/giftcard/gifcard-1x1.jpg`,
           width: 1200,
           height: 1200,
-          caption: "Gift Card at Bleu Provence"
-        }
+          caption: "Gift Card at Bleu Provence",
+        },
       ],
       brand: {
         "@type": "Brand",
-        name: "Bleu Provence"
+        "@id": `${SITE_URL}/#brand`,
+        name: "Bleu Provence",
       },
       category: "Restaurant Gift Card",
       sku: "BP-GIFTCARD",
-
-      // ── Offers ──
       offers: {
         "@type": "AggregateOffer",
-        "@id": "https://www.bleuprovencenaples.com/giftcard#offers",
+        "@id": `${GIFTCARD_URL}#offers`,
         lowPrice: 5,
         highPrice: 500,
         priceCurrency: "USD",
         offerCount: 2,
         availability: "https://schema.org/InStock",
         seller: {
-          "@id": "https://www.bleuprovencenaples.com/#restaurant"
+          "@id": `${SITE_URL}/#restaurant`,
         },
         offers: [
           {
             "@type": "Offer",
-            "@id": "https://www.bleuprovencenaples.com/giftcard#digital-offer",
+            "@id": `${GIFTCARD_URL}#digital-offer`,
             name: "Digital Gift Card",
             description:
               "Delivered instantly via email. Redeemable at Bleu Provence. No expiration date.",
             url: "https://order.toasttab.com/egiftcards/bleu-provence",
+            price: 5,
             priceCurrency: "USD",
             priceSpecification: {
               "@type": "PriceSpecification",
               priceCurrency: "USD",
               minPrice: 5,
               maxPrice: 500,
-              description: "Choose any amount between $5 and $500"
+              description: "Choose any amount between $5 and $500",
             },
-            availability: "https://schema.org/InStock"
+            itemCondition: "https://schema.org/NewCondition",
+            availability: "https://schema.org/InStock",
+            availableDeliveryMethod:
+              "https://schema.org/DeliveryModeDirectDownload",
+            hasMerchantReturnPolicy: giftCardReturnPolicy,
+            seller: {
+              "@id": `${SITE_URL}/#restaurant`,
+            },
           },
           {
             "@type": "Offer",
-            "@id": "https://www.bleuprovencenaples.com/giftcard#physical-offer",
+            "@id": `${GIFTCARD_URL}#physical-offer`,
             name: "Physical Gift Card",
-            description: "Available for purchase at Bleu Provence restaurant. No expiration date.",
+            description:
+              "Available for purchase at Bleu Provence restaurant or mailed upon request. No expiration date.",
+            url: GIFTCARD_URL,
+            price: 5,
             priceCurrency: "USD",
             priceSpecification: {
               "@type": "PriceSpecification",
               priceCurrency: "USD",
               minPrice: 5,
               maxPrice: 500,
-              description: "Choose any amount between $5 and $500"
+              description: "Choose any amount between $5 and $500",
             },
+            itemCondition: "https://schema.org/NewCondition",
             availability: "https://schema.org/InStoreOnly",
             availableAtOrFrom: {
-              "@id": "https://www.bleuprovencenaples.com/#restaurant"
-            }
-          }
-        ]
-      }
+              "@id": `${SITE_URL}/#restaurant`,
+            },
+            hasMerchantReturnPolicy: giftCardReturnPolicy,
+            shippingDetails: {
+              "@type": "OfferShippingDetails",
+              shippingRate: {
+                "@type": "MonetaryAmount",
+                value: 0,
+                currency: "USD",
+              },
+              shippingDestination: {
+                "@type": "DefinedRegion",
+                addressCountry: "US",
+              },
+            },
+            seller: {
+              "@id": `${SITE_URL}/#restaurant`,
+            },
+          },
+        ],
+      },
     },
-
-    // ───────────────────────────────────────────────
-    // 4. BreadcrumbList
-    // ───────────────────────────────────────────────
-
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.bleuprovencenaples.com/giftcard#breadcrumb",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.bleuprovencenaples.com"
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Gift Cards",
-          item: "https://www.bleuprovencenaples.com/giftcard"
-        }
-      ]
-    }
-  ]
+    createBreadcrumbSchema(`${GIFTCARD_URL}#breadcrumb`, [
+      { name: "Home", item: `${SITE_URL}/` },
+      { name: "Gift Cards", item: GIFTCARD_URL },
+    ]),
+  ],
 };
