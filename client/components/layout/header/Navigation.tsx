@@ -103,8 +103,7 @@ export const Navigation = ({
       "/giftcard": "GiftCard",
       "/farm": "Farm",
       "/spaces": "Spaces",
-      "/blog": "Blog",
-      // "/newsletter": "Newsletter",
+      "/blog": "Blog"
     };
     return routeMap[href] || null;
   };

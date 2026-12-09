@@ -31,9 +31,6 @@ export const usePrefetch = () => {
           case 'Recipes':
             await import('../pages/Recipes');
             break;
-          case 'Newsletter':
-            await import('../pages/Newsletter');
-            break;
           default:
             console.warn(`No prefetch defined for route: ${routeName}`);
             return;

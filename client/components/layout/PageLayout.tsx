@@ -67,7 +67,6 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     menu: typeof window !== "undefined" && pathname === "/menu",
     giftcard: typeof window !== "undefined" && pathname === "/giftcard",
     spaces: typeof window !== "undefined" && pathname === "/spaces",
-    newsletter: typeof window !== "undefined" && pathname === "/newsletter",
     farm: typeof window !== "undefined" && pathname === "/farm",
     blog: typeof window !== "undefined" && pathname === "/blog",
     recipes: typeof window !== "undefined" && pathname === "/recipes",
