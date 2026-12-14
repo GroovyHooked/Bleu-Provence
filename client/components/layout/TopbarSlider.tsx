@@ -32,9 +32,14 @@ const SLIDES: Slide[] = [
   {
     text: "Happy Hour: 5 PM - 6 PM daily",
     href: "/blog/happy-hour",
-  },{
+  },
+  {
     text: "Christmas Eve Specials",
     href: "/blog/christmas-eve-specials-2026",
+  },
+  {
+    text: "New Year’s Eve Specials",
+    href: "/blog/new-years-eve-specials",
   },
   {
     text: "Wagyu Monday: Wagyu Steak Frites for $34.99",
