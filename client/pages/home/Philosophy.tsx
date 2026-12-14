@@ -50,39 +50,20 @@ export default function Philosophy() {
             </h2>
             <p className="text-lg leading-relaxed text-brand-cream/80">
               <strong className="text-brand-cream">Bleu Provence</strong>{" "}
-              embodies the true spirit of the
-              <strong className="text-brand-cream"> French bistro</strong>:
+              embodies the true spirit of the French bistro: simple, refined,
+              and flavorful cuisine made from{" "}
               <strong className="text-brand-cream">
-                {" "}
-                simple, refined, and flavorful cuisine
-              </strong>{" "}
-              made from
-              <strong className="text-brand-cream">
-                {" "}
                 fresh, raw, and unprocessed ingredients
               </strong>
-              . Many of our products come directly from our{" "}
-              <strong className="text-brand-cream">farm</strong>, ensuring
-              <strong className="text-brand-cream">
-                {" "}
-                unmatched flavors and freshness
-              </strong>
-              .
+              . Many of our products come directly from our farm, ensuring
+              unmatched flavors and freshness.
             </p>
             <p className="text-lg leading-relaxed text-brand-cream/80">
-              Every dish tells the story of
-              <strong className="text-brand-cream"> homemade flavor</strong> and
-              <strong className="text-brand-cream"> authentic terroir</strong>.
-              From
+              Every dish tells the story of homemade flavor and{" "}
+              <strong className="text-brand-cream">authentic terroir</strong>.
+              From sun-drenched produce to delicate herbs, our cuisine
+              celebrates{" "}
               <strong className="text-brand-cream">
-                {" "}
-                sun-drenched produce
-              </strong>{" "}
-              to
-              <strong className="text-brand-cream"> delicate herbs</strong>, our
-              <strong className="text-brand-cream"> cuisine</strong> celebrates
-              <strong className="text-brand-cream">
-                {" "}
                 Provençal tradition and excellence
               </strong>
               .

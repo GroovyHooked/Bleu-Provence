@@ -55,10 +55,9 @@ export default function Menu() {
   const menuSchema = useMemo(() => generateMenuSchema(menuData), []);
 
   useDocumentHead({
-    title:
-      "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
+    title: "French Dinner Menu | Bleu Provence — Naples, FL",
     description:
-      "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
+      "Explore Chef Gaspard Toulouppe's seasonal French dinner menu in Naples, FL—featuring classic Provençal dishes, farm-fresh ingredients, and curated wine pairings.",
     canonical: "/menu",
     jsonLd: menuSchema,
   });

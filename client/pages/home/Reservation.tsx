@@ -63,7 +63,8 @@ export default function Reservation() {
                 className="h-5 w-5 flex-shrink-0 text-brand-gold"
                 aria-hidden="true"
               />
-              Complimentary valet parking available nightly
+              Complimentary valet parking available nightly from November
+              through May (Fridays &amp; Saturdays from June through October).
             </div>
           </div>
           <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-md">
