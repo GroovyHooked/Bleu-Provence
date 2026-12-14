@@ -11,6 +11,7 @@ import { Instagram } from "../ui/InstagramSvg";
 export const Footer = () => {
   const { prefetchRoute } = usePrefetch();
   const { trackEvent } = useUmami();
+  
 
   // Function to determine whether an href requires prefetching
   const getRouteNameForPrefetch = (href: string): string | null => {
