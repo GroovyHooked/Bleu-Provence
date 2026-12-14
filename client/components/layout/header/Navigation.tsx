@@ -25,6 +25,7 @@ const navItems: NavItem[] = [
   { label: "Spaces", href: "/spaces" },
   { label: "Recipes", href: "/recipes" },
   { label: "News & Events", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
   {
     label: "Newsletter",
     href: CONSTANT_CONTACT_LINK,
@@ -103,7 +104,8 @@ export const Navigation = ({
       "/giftcard": "GiftCard",
       "/farm": "Farm",
       "/spaces": "Spaces",
-      "/blog": "Blog"
+      "/blog": "Blog",
+      "/faq": "Faq",
     };
     return routeMap[href] || null;
   };
