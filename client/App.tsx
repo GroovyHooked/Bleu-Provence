@@ -174,9 +174,8 @@ export default function App() {
   const [shouldLoadAnalytics, setShouldLoadAnalytics] = useState(false);
 
   useEffect(() => {
-    // Check sessionStorage on mount to determine if slider was previously closed in this session
-    const wasClosed = sessionStorage.getItem("topbarSliderClosed");
-    setIsTopbarSliderVisible(wasClosed !== "true");
+    // Note: TopbarSlider state is NOT persisted to sessionStorage to avoid CLS during SSR hydration.
+    // The slider will always show on first load, user can close it, but it resets on refresh.
 
     // Defer Analytics loading to not block LCP
     if (typeof requestIdleCallback !== "undefined") {
@@ -190,10 +189,7 @@ export default function App() {
 
   const handleSetTopBarSliderVisible = useCallback((visible: boolean) => {
     setIsTopbarSliderVisible(visible);
-    if (!visible) {
-      // When closed, store in sessionStorage
-      sessionStorage.setItem("topbarSliderClosed", "true");
-    }
+    // Note: Not persisting to sessionStorage to avoid CLS during SSR hydration
   }, []);
 
   const topbarSliderValue = useMemo(

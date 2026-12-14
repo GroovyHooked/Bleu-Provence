@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { useWhichDevice } from "@/hooks/use-mobile";
+
 import heroImage from "@/assets/images/home/Bouillabaisse.jpg";
 import heroImageWebp from "@/assets/images/home/Bouillabaisse.webp";
 import heroImage480 from "@/assets/images/home/Bouillabaisse-480.jpg";
@@ -17,14 +17,17 @@ import heroImageWebp1920 from "@/assets/images/home/Bouillabaisse-1920.webp";
 import logoImage from "@/assets/images/home/logo_bleu_provence.png";
 import logoImageWebp from "@/assets/images/home/logo_bleu_provence.webp";
 export default function Hero() {
-  const deviceType = useWhichDevice();
 
   return (
     <section
       id="home"
       className="scroll-mt-[75px] relative flex min-h-screen items-center justify-center overflow-hidden pb-8 pt-8 md:pb-0 md:pt-0"
+      style={{ minHeight: "100vh", position: "relative" }}
     >
-      <div className="absolute inset-0">
+      <div
+        className="hero-bg absolute inset-0"
+        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+      >
         <ImageOptimized
           src={heroImageWebp1024}
           srcSet={`${heroImageWebp480} 480w, ${heroImageWebp768} 768w, ${heroImageWebp1024} 1024w, ${heroImageWebp1440} 1440w, ${heroImageWebp1920} 1920w, ${heroImageWebp} 2500w`}
@@ -40,10 +43,10 @@ export default function Hero() {
           height={1667}
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
+        <div className="overlay absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
       </div>
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8 -mt-24">
-        <Reveal className="">
+      <div className="content relative z-10 mx-auto max-w-4xl flex flex-col items-center px-4 text-center text-brand-cream md:px-8 -mt-24">
+        <Reveal initiallyVisible className="">
           <ImageOptimized
             src={logoImageWebp}
             fallbackSrc={logoImage}
@@ -56,7 +59,7 @@ export default function Hero() {
             fetchPriority="high"
           />
         </Reveal>
-        <Reveal className="flex items-center gap-4 text-sm uppercase text-brand-gold">
+        <Reveal initiallyVisible className="text-gold flex items-center gap-4 text-sm uppercase text-brand-gold h-8 md:h-10 leading-tight">
           <p className="font-architects text-[0.8rem] font-[500] uppercase tracking-[0.25em] text-brand-cream drop-shadow-lg">
             Cariot Family · Since 1999
           </p>

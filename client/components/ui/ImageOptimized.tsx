@@ -69,7 +69,7 @@ export const ImageOptimized: React.FC<ImageOptimizedProps> = ({
   }
 
   return (
-    <picture>
+    <picture style={{ display: "contents" }}>
       {/* Primary source (WebP or original) */}
       <source srcSet={srcSet || src} type={mimeType} sizes={sizes} />
       {/* Fallback source (JPG/PNG) */}

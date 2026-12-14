@@ -12,6 +12,7 @@ import mdx from "@mdx-js/rollup";
 import remarkGfm from "remark-gfm";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
+import { vitePrerenderPlugin } from "vite-prerender-plugin";
 
 function postBuildTransformHtml(
   options: { isProduction: boolean } = { isProduction: true },
@@ -39,7 +40,6 @@ function postBuildTransformHtml(
           );
         }
 
-        // Find the blocking CSS tag and make it non-blocking
         html = html.replace(
           /<link rel="stylesheet"[^>]*href="([^"]+index-[^"]+\.css)"[^>]*>/,
           (_, href) => `
@@ -219,6 +219,25 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     preact(),
+    vitePrerenderPlugin({
+      renderTarget: "#root",
+      prerenderScript: "/client/prerender.tsx",
+      additionalPrerenderRoutes: [
+        "/giftcard",
+        "/menu",
+        "/farm",
+        "/spaces",
+        "/blog",
+        "/404",
+        "/blog/artisanal-black-olive-provencal-tapenade",
+        "/blog/food-wine-pairing",
+        "/blog/french-culinary-terms-bleu-provence",
+        "/blog/the-secrets-of-the-mediterranean-diet",
+        "/blog/beef-wellington",
+        "/blog/early-dining",
+        "/blog/happy-hour",
+      ],
+    }),
     mdx({
       jsxImportSource: "preact",
       remarkPlugins: [
