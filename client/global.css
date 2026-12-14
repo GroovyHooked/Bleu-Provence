@@ -154,3 +154,43 @@
     color: hsl(var(--primary-foreground));
   }
 }
+
+/* FAQ native <details> accordion styling & progressive slide animation */
+.faq-accordion details > summary {
+  list-style: none;
+}
+
+.faq-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion details > summary .faq-chevron {
+  rotate: -90deg;
+}
+
+.faq-accordion details[open] > summary .faq-chevron {
+  rotate: 0deg;
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details > summary .faq-chevron {
+    transition: rotate 0.2s ease-in-out;
+  }
+
+  .faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}

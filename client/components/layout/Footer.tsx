@@ -21,6 +21,7 @@ export const Footer = () => {
       "/spaces": "Spaces",
       "/blog": "Blog",
       "/recipes": "Recipes",
+      "/faq": "Faq",
     };
     return routeMap[href] || null;
   };
@@ -171,6 +172,17 @@ export const Footer = () => {
                 className="block w-28 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 News & Events
+              </Link>
+              <Link
+                to="/faq"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch("/faq");
+                  if (routeName) prefetchRoute(routeName);
+                }}
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
+                onClick={() => trackEvent("ui_footer_click_nav_faq")}
+              >
+                FAQ
               </Link>
               <a
                 href={CONSTANT_CONTACT_LINK}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "dinner-hours",
+    "question": "What are your dinner hours, and are you open on Mondays?",
+    "answer": "We serve dinner Tuesday through Thursday and Sunday from 5:00 PM to 9:00 PM, and Friday and Saturday from 5:00 PM to 10:00 PM. We are closed on Mondays to rest and tend to our farm."
+  },
+  {
+    "id": "reservations",
+    "question": "Do I need a reservation, and how can I book a table?",
+    "answer": "Reservations are strongly recommended to ensure your table is ready. You can easily reserve online through Resy or our website, or give our family team a call directly at (239) 261-8239."
+  },
+  {
+    "id": "early-dining-happy-hour",
+    "question": "Do you offer any early dining specials or happy hour?",
+    "answer": "Yes! Join us early to enjoy 20% off your entire check daily between 5:00 PM and 5:30 PM, alongside happy hour drinks and small bites in a relaxed, welcoming atmosphere."
+  },
+  {
+    "id": "wine-list-retail",
+    "question": "What makes your wine list special, and can I buy bottles to take home?",
+    "answer": "Our Wine Spectator Grand Award-winning cellar features over 3,000 selections, focusing on rare and classic French vintages. You can also browse and purchase bottles directly from our retail shop, Bleu Provence Fine Wines."
+  },
+  {
+    "id": "dietary-needs",
+    "question": "Do you accommodate vegetarian or specific dietary needs?",
+    "answer": "We craft fresh, farm-to-table Provençal dishes using produce from our Sanctuary Organic Farm, including vegetarian favorites like our Provençal Eggplant Lasagna and fresh salads. Please note we do not offer Halal-certified menu items."
+  },
+  {
+    "id": "outdoor-seating",
+    "question": "Is outdoor seating available?",
+    "answer": "Yes, we offer charming outdoor seating so you can enjoy authentic French art de vivre and the warm Naples evening breeze alongside your meal and wine."
+  },
+  {
+    "id": "children-policy",
+    "question": "Are children welcome at Bleu Provence?",
+    "answer": "To preserve an intimate, tranquil dining experience for all our guests, Bleu Provence is an adult-oriented venue and does not welcome children or offer a children's menu."
+  },
+  {
+    "id": "takeout-curbside-delivery",
+    "question": "Do you offer takeout, curbside pickup, or delivery?",
+    "answer": "We gladly offer takeout and curbside pickup so you can savor our classic Provençal dishes—from Escargot to Wagyu Short Ribs Bourguignon—at home. Please note we do not provide delivery or catering services."
+  },
+  {
+    "id": "wheelchair-accessibility",
+    "question": "Is the restaurant wheelchair accessible?",
+    "answer": "Yes, our dining room at 1234 8th Street South features a wheelchair-accessible entrance, ensuring comfortable and effortless access for all our guests."
+  },
+  {
+    "id": "payment-methods",
+    "question": "What forms of payment do you accept?",
+    "answer": "We accept all major credit and debit cards for your convenience—cash is never required."
+  }
+]
