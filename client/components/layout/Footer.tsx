@@ -16,6 +16,7 @@ export const Footer = () => {
   const getRouteNameForPrefetch = (href: string): string | null => {
     const routeMap: Record<string, string> = {
       "/menu": "Menu",
+      "/wine": "Wine",
       "/giftcard": "GiftCard",
       "/farm": "Farm",
       "/spaces": "Spaces",
@@ -122,6 +123,17 @@ export const Footer = () => {
                 className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 Menu
+              </Link>
+              <Link
+                to="/wine"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch("/wine");
+                  if (routeName) prefetchRoute(routeName);
+                }}
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
+                onClick={() => trackEvent("ui_footer_click_nav_wine")}
+              >
+                Wine
               </Link>
               <Link
                 to="/farm"

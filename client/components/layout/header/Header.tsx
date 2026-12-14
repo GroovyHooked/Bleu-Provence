@@ -35,7 +35,7 @@ export const Header = ({
 
   const isHeaderLogoWhite = () => {
     if (
-      (isOnPage.giftcard || isOnPage.spaces || isOnPage.farm) &&
+      (isOnPage.giftcard || isOnPage.spaces || isOnPage.farm || isOnPage.wine) &&
       !isScrolled &&
       isMenuOpen
     ) {
@@ -248,6 +248,7 @@ export const Header = ({
                 !isScrolled &&
                   (isOnPage.home ||
                     isOnPage.farm ||
+                    isOnPage.wine ||
                     isOnPage.spaces ||
                     isOnPage.newsletter) &&
                   "bg-transparent",

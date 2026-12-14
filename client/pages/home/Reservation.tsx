@@ -19,8 +19,9 @@ export default function Reservation() {
           </h2>
           <p className="text-lg leading-relaxed text-brand-navy/80">
             Reserve your table to savor farm-to-table Provence cuisine, or
-            explore our cellar of terroir wines to elevate every celebration. We
-            look forward to welcoming you in the heart of Naples.
+            explore our cellar of terroir wines to elevate every celebration.
+            Located in the heart of Crayton Cove in Old Naples, moments from 5th
+            Avenue South, we look forward to welcoming you.
           </p>
         </Reveal>
         <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

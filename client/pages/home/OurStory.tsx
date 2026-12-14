@@ -34,9 +34,10 @@ export default function OurStory() {
             <strong className="text-brand-navy">
               family-owned Naples institution
             </strong>{" "}
-            founded by Jacques and Lysielle Cariot. Today, the second
+            founded by Jacques and Lysielle Cariot in the heart of Crayton Cove
+            in Old Naples, moments from 5th Avenue South. Today, the second
             generation, Clément and Kevin Cariot, proudly carry on the tradition
-            with the same passion.
+            for guests across Southwest Florida and beyond.
           </p>
           <p className="text-lg leading-relaxed opacity-90">
             A family restaurant where authenticity, warmth, and dedication are

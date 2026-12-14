@@ -90,6 +90,118 @@
       content="Authentic Provençal bouillabaisse served at Bleu Provence, a French restaurant in Florida"
     />
 
+    <!-- Structured Data (Restaurant + FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Restaurant",
+            "@id": "https://www.bleuprovencenaples.com/#restaurant",
+            "name": "Bleu Provence",
+            "url": "https://www.bleuprovencenaples.com",
+            "telephone": "+1-239-261-8239",
+            "servesCuisine": "French",
+            "priceRange": "$$$$",
+            "acceptsReservations": "https://resy.com/cities/naples-fl/venues/bleu-provence",
+            "award": "Wine Spectator Grand Award",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1234 8th Street South",
+              "addressLocality": "Naples",
+              "addressRegion": "FL",
+              "postalCode": "34102",
+              "addressCountry": "US"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "https://schema.org/Sunday",
+                  "https://schema.org/Monday",
+                  "https://schema.org/Tuesday",
+                  "https://schema.org/Wednesday",
+                  "https://schema.org/Thursday"
+                ],
+                "opens": "17:00",
+                "closes": "21:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "https://schema.org/Friday",
+                  "https://schema.org/Saturday"
+                ],
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ],
+            "sameAs": [
+              "https://www.facebook.com/bleuprovencenaples",
+              "https://www.instagram.com/bleuprovencenaples",
+              "https://x.com/BleuProvenceUS",
+              "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all",
+              "https://resy.com/cities/naples-fl/venues/bleu-provence"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.bleuprovencenaples.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Where is Bleu Provence located in Naples, FL?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bleu Provence is located at 1234 8th Street South in Crayton Cove, Old Naples, just minutes from 5th Avenue South and downtown Naples."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need a reservation, and how can I book a table?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Reservations are strongly recommended, especially during season. You may reserve online anytime through Resy or by calling us directly at (239) 261-8239."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is valet parking available?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, complimentary valet parking is available nightly from November through May, and on Fridays and Saturdays from June through October."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the dress code at Bleu Provence?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We embrace a refined, business casual ambiance. We kindly ask guests to refrain from wearing t-shirts, athletic shoes, flip-flops, caps, shorts, or torn or faded denim."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you accommodate gluten-free or other dietary preferences?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Because Chef Gaspard Toulouppe prepares our sauces and dishes from scratch using fresh, unprocessed ingredients, we are pleased to accommodate gluten-free and other dietary needs—simply note your request when reserving or inform your server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you host private wine tastings or private dining events?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Bleu Provence offers intimate private dining spaces, our garden patio, and our award-winning Wine Cellar for private dinners, wine tastings, weddings, and corporate gatherings. Visit our Private Events page or call (239) 261-8239 to inquire."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 

@@ -1,4 +1,5 @@
-import { Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
@@ -86,6 +87,33 @@ export default function Philosophy() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal className="mx-auto max-w-4xl border-t border-brand-gold/25 pt-12 pb-6 text-center">
+          <p className="font-architects text-sm font-semibold uppercase tracking-[0.25em] text-brand-gold">
+            From the Kitchen
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-brand-cream/85">
+            Each evening, our kitchen honors classic Provençal{" "}
+            <em>savoir-faire</em> with signature dishes including{" "}
+            <em className="text-brand-cream">Coq au Vin</em>,{" "}
+            <em className="text-brand-cream">Bouillabaisse</em>,{" "}
+            <em className="text-brand-cream">Escargots à la Vigneronne</em>,{" "}
+            <em className="text-brand-cream">Loup de Mer</em>, and{" "}
+            <em className="text-brand-cream">
+              Lysielle&apos;s Classic Quiche Lorraine
+            </em>
+            .
+          </p>
+          <div className="mt-5">
+            <Link
+              to="/menu"
+              className="inline-flex items-center gap-2 text-base font-medium text-brand-gold underline-offset-4 transition-colors hover:text-brand-cream hover:underline"
+            >
+              Explore Our Dinner Menu
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -36,6 +36,7 @@ if ('scrollRestoration' in history) {
 
 const GiftCard = lazy(() => import("./pages/GiftCard"));
 const Menu = lazy(() => import("./pages/Menu"));
+const Wine = lazy(() => import("./pages/Wine"));
 const Farm = lazy(() => import("./pages/Farm"));
 const Spaces = lazy(() => import("./pages/Spaces"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -93,6 +94,14 @@ function AppRoutes() {
           element={
             <Suspense fallback={<LoadingFallback />}>
               <Menu />
+            </Suspense>
+          }
+        />
+        <Route
+          path="wine"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Wine />
             </Suspense>
           }
         />

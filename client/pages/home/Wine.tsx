@@ -1,4 +1,5 @@
-import { Sparkles, Wine } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Sparkles, Wine } from "lucide-react";
 import { useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { buttonSecondary } from "@/constants/buttonStyles";
@@ -59,6 +60,7 @@ export default function WineSection() {
             <div className="flex flex-col md:flex-row gap-4 items-center justify-center md-lg:justify-around">
               <a
                 href={WINE_LIST_LINK}
+                target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("ui_home_click_check_wine_list")}
                 className={cn(
@@ -70,6 +72,7 @@ export default function WineSection() {
               </a>
               <a
                 href="https://www.bleuprovencefinewines.com/"
+                target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("ui_home_click_shop_wine_online")}
                 className={cn(
@@ -79,6 +82,16 @@ export default function WineSection() {
               >
                 <p className="text-nowrap">Shop Wine Online</p>
               </a>
+            </div>
+            <div className="text-center md:text-left">
+              <Link
+                to="/wine"
+                onClick={() => trackEvent("ui_home_click_explore_wine_cellar")}
+                className="inline-flex items-center gap-2 text-base font-medium text-brand-gold underline-offset-4 transition-colors hover:text-brand-cream hover:underline"
+              >
+                Explore Our Wine Cellar
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
             <div className="grid gap-6 sm:grid-cols-2">
               <Reveal className="rounded-3xl bg-white/5 p-6 min-w-[150px] lg:min-w-[200px]">

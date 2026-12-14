@@ -12,6 +12,7 @@ const Philosophy = lazy(() => import("@/pages/home/Philosophy"));
 const Farm = lazy(() => import("@/pages/home/Farm"));
 const WineSection = lazy(() => import("@/pages/home/Wine"));
 const Reservation = lazy(() => import("@/pages/home/Reservation"));
+const HomeFaq = lazy(() => import("@/pages/home/HomeFaq"));
 
 export default function Index(): JSX.Element {
   const jsonLd = useMemo(() => homeSchema, []);
@@ -41,6 +42,7 @@ export default function Index(): JSX.Element {
           <Farm />
           <WineSection />
           <Reservation />
+          <HomeFaq />
         </Suspense>
         <BackToTopButton />
       </PageLayout>

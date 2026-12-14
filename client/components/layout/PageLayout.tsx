@@ -65,6 +65,7 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   const isOnPage = {
     home: typeof window !== "undefined" && pathname === "/",
     menu: typeof window !== "undefined" && pathname === "/menu",
+    wine: typeof window !== "undefined" && pathname === "/wine",
     giftcard: typeof window !== "undefined" && pathname === "/giftcard",
     spaces: typeof window !== "undefined" && pathname === "/spaces",
     farm: typeof window !== "undefined" && pathname === "/farm",
