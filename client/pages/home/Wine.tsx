@@ -46,23 +46,15 @@ export default function WineSection() {
             </h2>
             <p className="text-lg leading-relaxed text-brand-cream/80">
               Our wine list features over{" "}
-              <strong className="text-brand-cream">3,000</strong>
               <strong className="text-brand-cream">
-                {" "}
-                carefully selected references
+                3,000 carefully selected references
               </strong>
-              . A tribute to
-              <strong className="text-brand-cream"> artisan winemakers</strong>,
-              devoted to their craft and their land.{" "}
+              . A tribute to artisan winemakers, devoted to their craft and
+              their land.{" "}
               <strong className="text-brand-cream">
                 Authentic terroir wines
               </strong>
-              , chosen to
-              <strong className="text-brand-cream">
-                {" "}
-                elevate every dish and every moment
-              </strong>
-              .
+              , chosen to elevate every dish and every moment.
             </p>
             <div className="flex flex-col md:flex-row gap-4 items-center justify-center md-lg:justify-around">
               <a

@@ -51,29 +51,31 @@ export default function Farm() {
               loading="lazy"
             />
             <h2 className="text-3xl text-brand-navy md:text-4xl grow-2">
-              A s<strong>ustainable</strong> approach rooted in{" "}
+              A <strong>sustainable</strong> approach rooted in{" "}
               <strong>nature</strong> and <strong>flavor</strong>
             </h2>
             <p className="text-lg leading-relaxed text-brand-navy/80">
-              Nestled in Corkscrew Swamp, our <strong className="text-brand-navy">65-acre farm</strong> is
-              more than a source of ingredients—it's the{" "}
-              <strong className="text-brand-navy">heart of our culinary philosophy</strong>. Here, we use{" "}
-              <strong className="text-brand-navy">no chemical products or pesticides</strong>, growing
-              everything in <strong className="text-brand-navy">natural harmony</strong> and letting the
-              <strong className="text-brand-navy"> rhythms of the moon</strong> guide our harvest, not
-              control it.
+              Nestled in Corkscrew Swamp, our{" "}
+              <strong className="text-brand-navy">65-acre farm</strong> is more
+              than a source of ingredients—it's the heart of our culinary
+              philosophy. Here, we use{" "}
+              <strong className="text-brand-navy">
+                no chemical products or pesticides
+              </strong>
+              , growing everything in natural harmony and letting the rhythms of
+              the moon guide our harvest, not control it.
             </p>
             <p className="text-lg leading-relaxed text-brand-navy/80">
-              This <strong className="text-brand-navy">dedication to nature</strong> means every ingredient
-              tells a story. The <strong className="text-brand-navy">chef visits the fields</strong>,
-              letting the
-              <strong className="text-brand-navy"> season's bounty</strong>—from papayas to peppers—directly
-              inspire our
-              <strong className="text-brand-navy"> daily specials</strong> and{" "}
-              <strong className="text-brand-navy">seasonal menus</strong>. When you dine with us, you are
-              experiencing{" "}
-              <strong className="text-gold">pure, peak flavor</strong>, truly a
-              <strong className="text-brand-navy"> journey from our soil to your plate</strong>.
+              This dedication to nature means every ingredient tells a story.
+              The chef visits the fields, letting the{" "}
+              <strong className="text-brand-navy">season's bounty</strong>—from
+              papayas to peppers—directly inspire our daily specials and
+              seasonal menus. When you dine with us, you are experiencing pure,
+              peak flavor, truly a{" "}
+              <strong className="text-brand-navy">
+                journey from our soil to your plate
+              </strong>
+              .
             </p>
             <div className="flex justify-center items-center grow">
               <Link

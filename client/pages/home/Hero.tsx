@@ -62,7 +62,9 @@ export default function Hero() {
           </p>
         </Reveal>
       </div>
-      <h1 className="sr-only">Authentic French Bistro in Naples Florida</h1>
+      <h1 className="sr-only">
+        Authentic French Bistro & Award-Winning Wine Cellar in Naples, FL
+      </h1>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
     </section>
   );
