@@ -42,6 +42,7 @@ const Blog = lazy(() => import("./pages/Blog"));
 const Recipes = lazy(() => import("./pages/Recipes"));
 const RecipePost = lazy(() => import("./pages/RecipePost"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Faq = lazy(() => import("./pages/Faq"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 interface MenuContextValue {
@@ -140,6 +141,14 @@ function AppRoutes() {
           element={
             <Suspense fallback={<LoadingFallback />}>
               <RecipePost />
+            </Suspense>
+          }
+        />
+        <Route
+          path="faq"
+          element={
+            <Suspense fallback={<LoadingFallback />}>
+              <Faq />
             </Suspense>
           }
         />
