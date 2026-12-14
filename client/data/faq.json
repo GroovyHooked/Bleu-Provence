@@ -37,7 +37,7 @@
   {
     "id": "takeout-curbside-delivery",
     "question": "Do you offer takeout, curbside pickup, or delivery?",
-    "answer": "We gladly offer takeout and curbside pickup so you can savor our classic Provençal dishes—from Escargot to Wagyu Short Ribs Bourguignon—at home. Please note we do not provide delivery or catering services."
+    "answer": "We gladly offer takeout and curbside pickup so you can savor our classic Provençal dishes, from Escargot to Wagyu Short Ribs Bourguignon, at home. Please note we do not provide delivery or catering services."
   },
   {
     "id": "wheelchair-accessibility",
@@ -47,6 +47,6 @@
   {
     "id": "payment-methods",
     "question": "What forms of payment do you accept?",
-    "answer": "We accept all major credit and debit cards for your convenience—cash is never required."
+    "answer": "We accept all major credit and debit cards for your convenience. Cash is never required."
   }
 ]
