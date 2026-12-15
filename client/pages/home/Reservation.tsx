@@ -19,8 +19,9 @@ export default function Reservation() {
           </h2>
           <p className="text-lg leading-relaxed text-brand-navy/80">
             Reserve your table to savor farm-to-table Provence cuisine, or
-            explore our cellar of terroir wines to elevate every celebration. We
-            look forward to welcoming you in the heart of Naples.
+            explore our cellar of terroir wines to elevate every celebration.
+            Located in the heart of Crayton Cove in Old Naples, moments from 5th
+            Avenue South, we look forward to welcoming you.
           </p>
         </Reveal>
         <Reveal className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -63,7 +64,8 @@ export default function Reservation() {
                 className="h-5 w-5 flex-shrink-0 text-brand-gold"
                 aria-hidden="true"
               />
-              Complimentary valet parking available nightly
+              Complimentary valet parking available nightly from November
+              through May (Fridays &amp; Saturdays from June through October).
             </div>
           </div>
           <div className="space-y-3 rounded-3xl border border-brand-gold/30 bg-white/70 p-6 shadow-md">

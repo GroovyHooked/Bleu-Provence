@@ -16,6 +16,9 @@ export const usePrefetch = () => {
           case 'Menu':
             await import('../pages/Menu');
             break;
+          case 'Wine':
+            await import('../pages/Wine');
+            break;
           case 'GiftCard':
             await import('../pages/GiftCard');
             break;

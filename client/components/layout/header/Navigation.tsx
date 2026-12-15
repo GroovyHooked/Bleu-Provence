@@ -18,7 +18,7 @@ const navItems: NavItem[] = [
   { label: "Our Story", href: "/#our-story" },
   { label: "Philosophy", href: "/#philosophy" },
   { label: "Sanctuary", href: "/#farm" },
-  { label: "Wine", href: "/#wine" },
+  { label: "Wine", href: "/wine" },
   { label: "Menu", href: "/menu" },
   { label: "Gift Card", href: "/giftcard" },
   { label: "Farm", href: "/farm" },
@@ -101,6 +101,7 @@ export const Navigation = ({
   const getRouteNameForPrefetch = (href: string): string | null => {
     const routeMap: Record<string, string> = {
       "/menu": "Menu",
+      "/wine": "Wine",
       "/giftcard": "GiftCard",
       "/farm": "Farm",
       "/spaces": "Spaces",

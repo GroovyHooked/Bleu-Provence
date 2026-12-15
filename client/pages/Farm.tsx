@@ -40,9 +40,9 @@ export default function Farm() {
   const jsonLd = useMemo(() => farmSchema, []);
 
   useDocumentHead({
-    title: "Our Farm | Bleu Provence | Sustainable Agriculture",
+    title: "Sanctuary Organic Farm | Farm-to-Table French Dining in Naples, FL",
     description:
-      "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
+      "Discover Sanctuary Organic Farm, our 65-acre pesticide-free farm in Corkscrew Swamp supplying fresh, seasonal produce directly to Bleu Provence in Naples, FL.",
     canonical: "/farm",
     jsonLd,
   });

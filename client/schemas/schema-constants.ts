@@ -209,10 +209,10 @@ export const restaurantSchema = {
   "@type": "Restaurant",
   "@id": `${SITE_URL}/#restaurant`,
   name: "Bleu Provence",
-  url: `${SITE_URL}/`,
+  url: SITE_URL,
   description:
     "Award-winning French restaurant in Naples, FL, serving refined Provençal cuisine with farm-to-table ingredients from Sanctuary Organic Farm. Wine Spectator Grand Award-winning cellar with 3,000+ references.",
-  telephone: "+12392618239",
+  telephone: "+1-239-261-8239",
   email: "bleuprovencenaples@hotmail.com",
   foundingDate: "1999",
   founder: [
@@ -255,7 +255,7 @@ export const restaurantSchema = {
       closes: "22:00",
     },
   ],
-  servesCuisine: ["French", "Provençal", "Mediterranean"],
+  servesCuisine: "French",
   hasMenu: `${SITE_URL}/menu`,
   acceptsReservations: "https://resy.com/cities/naples-fl/venues/bleu-provence",
   potentialAction: {
@@ -273,13 +273,10 @@ export const restaurantSchema = {
       name: "Table Reservation at Bleu Provence",
     },
   },
-  priceRange: "$$$",
+  priceRange: "$$$$",
   currenciesAccepted: "USD",
   paymentAccepted: "Cash, Credit Card",
-  award: [
-    "Wine Spectator Grand Award (2015–2026)",
-    "Wine Spectator Best of Award of Excellence (2005–2014)",
-  ],
+  award: "Wine Spectator Grand Award",
   department: {
     "@type": ["Store", "LiquorStore"],
     "@id": `${SITE_URL}/#wine-shop`,
@@ -380,13 +377,11 @@ export const restaurantSchema = {
     ],
   },
   sameAs: [
-    "https://www.instagram.com/bleuprovencenaples",
     "https://www.facebook.com/bleuprovencenaples",
+    "https://www.instagram.com/bleuprovencenaples",
     "https://x.com/BleuProvenceUS",
-    "https://www.linkedin.com/company/bleu-provence",
-    "https://g.page/bleuprovencenaples",
-    "https://www.tripadvisor.com/Restaurant_Review-g34467-d393152-Reviews-Bleu_Provence-Naples_Florida.html",
-    "https://www.yelp.com/biz/bleu-provence-naples",
+    "https://www.linkedin.com/company/bleu-provence/posts/?feedView=all",
+    "https://resy.com/cities/naples-fl/venues/bleu-provence",
   ],
 };
 
@@ -394,12 +389,12 @@ export const restaurantRef = {
   "@type": "Restaurant",
   "@id": `${SITE_URL}/#restaurant`,
   name: "Bleu Provence",
-  url: `${SITE_URL}/`,
-  telephone: "+12392618239",
-  priceRange: "$$$",
+  url: SITE_URL,
+  telephone: "+1-239-261-8239",
+  priceRange: "$$$$",
   logo: logoObject,
   address: restaurantAddress,
   geo: restaurantGeo,
-  servesCuisine: ["French", "Provençal", "Mediterranean"],
+  servesCuisine: "French",
   image: heroImages,
 };

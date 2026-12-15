@@ -1,4 +1,5 @@
-import { Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
@@ -50,39 +51,20 @@ export default function Philosophy() {
             </h2>
             <p className="text-lg leading-relaxed text-brand-cream/80">
               <strong className="text-brand-cream">Bleu Provence</strong>{" "}
-              embodies the true spirit of the
-              <strong className="text-brand-cream"> French bistro</strong>:
+              embodies the true spirit of the French bistro: simple, refined,
+              and flavorful cuisine made from{" "}
               <strong className="text-brand-cream">
-                {" "}
-                simple, refined, and flavorful cuisine
-              </strong>{" "}
-              made from
-              <strong className="text-brand-cream">
-                {" "}
                 fresh, raw, and unprocessed ingredients
               </strong>
-              . Many of our products come directly from our{" "}
-              <strong className="text-brand-cream">farm</strong>, ensuring
-              <strong className="text-brand-cream">
-                {" "}
-                unmatched flavors and freshness
-              </strong>
-              .
+              . Many of our products come directly from our farm, ensuring
+              unmatched flavors and freshness.
             </p>
             <p className="text-lg leading-relaxed text-brand-cream/80">
-              Every dish tells the story of
-              <strong className="text-brand-cream"> homemade flavor</strong> and
-              <strong className="text-brand-cream"> authentic terroir</strong>.
-              From
+              Every dish tells the story of homemade flavor and{" "}
+              <strong className="text-brand-cream">authentic terroir</strong>.
+              From sun-drenched produce to delicate herbs, our cuisine
+              celebrates{" "}
               <strong className="text-brand-cream">
-                {" "}
-                sun-drenched produce
-              </strong>{" "}
-              to
-              <strong className="text-brand-cream"> delicate herbs</strong>, our
-              <strong className="text-brand-cream"> cuisine</strong> celebrates
-              <strong className="text-brand-cream">
-                {" "}
                 Provençal tradition and excellence
               </strong>
               .
@@ -105,6 +87,33 @@ export default function Philosophy() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal className="mx-auto max-w-4xl border-t border-brand-gold/25 pt-12 pb-6 text-center">
+          <p className="font-architects text-sm font-semibold uppercase tracking-[0.25em] text-brand-gold">
+            From the Kitchen
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-brand-cream/85">
+            Each evening, our kitchen honors classic Provençal{" "}
+            <em>savoir-faire</em> with signature dishes including{" "}
+            <em className="text-brand-cream">Coq au Vin</em>,{" "}
+            <em className="text-brand-cream">Bouillabaisse</em>,{" "}
+            <em className="text-brand-cream">Escargots à la Vigneronne</em>,{" "}
+            <em className="text-brand-cream">Loup de Mer</em>, and{" "}
+            <em className="text-brand-cream">
+              Lysielle&apos;s Classic Quiche Lorraine
+            </em>
+            .
+          </p>
+          <div className="mt-5">
+            <Link
+              to="/menu"
+              className="inline-flex items-center gap-2 text-base font-medium text-brand-gold underline-offset-4 transition-colors hover:text-brand-cream hover:underline"
+            >
+              Explore Our Dinner Menu
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

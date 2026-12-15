@@ -1,3 +1,4 @@
+import { HOME_FAQ_ITEMS } from "@/data/home-faq";
 import {
   SITE_URL,
   websiteRef,
@@ -14,9 +15,9 @@ export const homeSchema = {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: "Bleu Provence | French Restaurant Naples FL | Family-Owned Since 1999",
+      name: "Bleu Provence | Authentic French Restaurant & Wine Cellar in Naples, FL",
       description:
-        "Experience authentic French cuisine at Bleu Provence in Naples, Florida. Family-owned since 1999, featuring Provence specialties, and 3,000+ wine selections.",
+        "Family-owned since 1999 in Naples, FL. Savor authentic Provençal cuisine sourced from our 65-acre organic farm and an 11-time Wine Spectator Grand Award cellar.",
       inLanguage: "en-US",
       isPartOf: {
         "@id": `${SITE_URL}/#website`,
@@ -32,6 +33,19 @@ export const homeSchema = {
       },
     },
     restaurantSchema,
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      url: `${SITE_URL}/#faq`,
+      mainEntity: HOME_FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
     authors.jacquesCariot,
     authors.lysielleCariot,
     createBreadcrumbSchema(`${SITE_URL}/#breadcrumb`, [

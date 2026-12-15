@@ -16,6 +16,7 @@ export const Footer = () => {
   const getRouteNameForPrefetch = (href: string): string | null => {
     const routeMap: Record<string, string> = {
       "/menu": "Menu",
+      "/wine": "Wine",
       "/giftcard": "GiftCard",
       "/farm": "Farm",
       "/spaces": "Spaces",
@@ -93,7 +94,7 @@ export const Footer = () => {
                   </a>
                 </div>
                 <div className="space-y-2 pt-4">
-                  <h3 className="font-display text-lg tracking-wide">Dress Code</h3>
+                  <p className="font-display text-lg tracking-wide">Dress Code</p>
                   <p className="text-sm text-brand-cream/80 leading-relaxed">
                     Bleu Provence embraces a refined, business casual ambiance. We kindly ask our guests to avoid t-shirts, athletic shoes, flip-flops, caps, shorts, or torn/faded denim — a gesture of respect for the elegant experience we offer.
                   </p>
@@ -104,7 +105,7 @@ export const Footer = () => {
 
           {/* Navigation Section */}
           <div className="space-y-4 col-span-1 lg:col-span-2">
-            <h3 className="font-display text-lg tracking-wide">Navigation</h3>
+            <p className="font-display text-lg tracking-wide">Navigation</p>
             <nav className="space-y-2 text-base">
               <Link
                 to="/"
@@ -122,6 +123,17 @@ export const Footer = () => {
                 className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
               >
                 Menu
+              </Link>
+              <Link
+                to="/wine"
+                onMouseEnter={() => {
+                  const routeName = getRouteNameForPrefetch("/wine");
+                  if (routeName) prefetchRoute(routeName);
+                }}
+                className="block w-12 text-brand-cream/80 md:hover:text-brand-gold transition-colors"
+                onClick={() => trackEvent("ui_footer_click_nav_wine")}
+              >
+                Wine
               </Link>
               <Link
                 to="/farm"
@@ -196,7 +208,7 @@ export const Footer = () => {
 
           {/* Contact Section */}
           <div className="space-y-4 col-span-1 lg:col-span-3">
-            <h3 className="font-display text-lg tracking-wide">Contact</h3>
+            <p className="font-display text-lg tracking-wide">Contact</p>
             <div className="space-y-2 text-base text-brand-cream/80">
               <a
                 href={`tel:${CONTACT_INFO.phoneRaw}`}
@@ -242,7 +254,7 @@ export const Footer = () => {
 
           {/* Newsletter Section */}
           <div className="space-y-4 col-span-1 lg:col-span-3">
-            <h3 className="font-display text-lg tracking-wide">Newsletter</h3>
+            <p className="font-display text-lg tracking-wide">Newsletter</p>
             <p className="text-base text-brand-cream/80">
               Be the first to know about our seasonal menus, exclusive wine
               releases, special events, and limited-time offers. Our newsletter

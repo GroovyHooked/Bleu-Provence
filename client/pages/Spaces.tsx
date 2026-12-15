@@ -5,16 +5,14 @@ import {
   Sparkles,
   CheckCircle2,
   Phone,
-  Mail,
 } from "lucide-react";
 import { CONTACT_INFO } from "@/constants/contact";
 import { SpaceSections } from "@/components/layout/SpaceSections";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
-import { cn } from "@/lib/utils";
 import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
-import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
+import { buttonPrimary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
@@ -46,9 +44,9 @@ export default function Spaces() {
     
 
   useDocumentHead({
-    title: "Bleu Provence | Private Events & Spaces",
+    title: "Private Dining & Wedding Venue in Naples, FL | Bleu Provence",
     description:
-      "Discover our elegant private spaces at Bleu Provence. Perfect for weddings, corporate events, and special celebrations.",
+      "Host your private dinner, wedding reception, or corporate gathering at Bleu Provence in Old Naples. Intimate French dining rooms, garden patio, and wine cellar.",
     canonical: "/spaces",
     jsonLd,
   });
@@ -263,25 +261,11 @@ export default function Spaces() {
           <Reveal className="mt-8 flex flex-col items-center">
             <a
               href={`tel:${CONTACT_INFO.phoneRaw}`}
-              onClick={() => trackEvent('spaces_click_book_table')}
-              className={cn(
-                buttonPrimary,
-                "mb-2",
-              )}
+              onClick={() => trackEvent("spaces_click_book_table")}
+              className={buttonPrimary}
             >
               Contact Events Team
               <Phone className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href="mailto:bleuprovencenaple.com"
-              onClick={() => trackEvent('spaces_click_inquiry_email')}
-              className={cn(
-                buttonSecondary,
-                "text-brand-gold hover:text-white mt-2",
-              )}
-            >
-              Reach Events Team
-              <Mail className="h-4 w-4" aria-hidden="true" />
             </a>
           </Reveal>
         </div>

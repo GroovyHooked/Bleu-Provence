@@ -1,6 +1,7 @@
 export const knownPaths = [
   "/",
   "/menu",
+  "/wine",
   "/giftcard",
   "/spaces",
   "/farm",

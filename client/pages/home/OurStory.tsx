@@ -28,37 +28,24 @@ export default function OurStory() {
             <strong> authenticity</strong> and <strong>hospitality</strong>
           </h2>
           <p className="text-lg leading-relaxed text-brand-navy/80">
-            Since <strong className="text-brand-navy">1999</strong>,
-            <strong className="text-brand-navy"> Bleu Provence</strong> has been
-            a
+            Since 1999,{" "}
+            <strong className="text-brand-navy">Bleu Provence</strong> has been
+            a{" "}
             <strong className="text-brand-navy">
-              {" "}
               family-owned Naples institution
             </strong>{" "}
-            founded by Jacques and Lysielle Cariot. Today, the{" "}
-            <strong className="text-brand-navy">second generation</strong>,
-            Clément and Kevin Cariot, proudly{" "}
-            <strong className="text-brand-navy">carry on the tradition</strong>{" "}
-            with the same
-            <strong className="text-brand-navy"> passion</strong>.
+            founded by Jacques and Lysielle Cariot in the heart of Crayton Cove
+            in Old Naples, moments from 5th Avenue South. Today, the second
+            generation, Clément and Kevin Cariot, proudly carry on the tradition
+            for guests across Southwest Florida and beyond.
           </p>
           <p className="text-lg leading-relaxed opacity-90">
-            A <strong className="text-brand-navy">family restaurant</strong>{" "}
-            where
-            <strong className="text-brand-navy"> authenticity</strong>,
-            <strong className="text-brand-navy"> warmth</strong>, and
-            <strong className="text-brand-navy"> dedication</strong> are passed
-            down from generation to generation. Our{" "}
+            A family restaurant where authenticity, warmth, and dedication are
+            passed down from generation to generation. Our{" "}
             <strong className="text-brand-navy">elegant French bistro</strong>{" "}
-            celebrates
-            <strong className="text-brand-navy"> Provence cuisine</strong>,
-            <strong className="text-brand-navy"> artisanal savoir-faire</strong>
-            , and the
-            <strong className="text-brand-navy">
-              {" "}
-              stories shared around the table
-            </strong>
-            .
+            celebrates{" "}
+            <strong className="text-brand-navy">Provence cuisine</strong>,
+            artisanal savoir-faire, and the stories shared around the table.
           </p>
         </Reveal>
         <Reveal className="relative -mt-10 md:mt-0">
