@@ -4,6 +4,8 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/dinner",
@@ -20,7 +22,7 @@
       "destination": "/blog",
       "permanent": true
     },
-     {
+    {
       "source": "/valentines-day",
       "destination": "/blog",
       "permanent": true
@@ -83,11 +85,32 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|assets/|images/|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is https://*.contentsquare.net 'unsafe-inline' blob:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://eu.umami.is https://api-gateway.umami.dev https://api-gateway-eu.umami.dev https://*.contentsquare.net https://*.contentsquare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live https://*.contentsquare.net; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/assets/:path*",
       "headers": [
@@ -123,7 +146,6 @@
         }
       ]
     },
-
     {
       "source": "/(.*)\\.(jpg|jpeg|png|gif|webp|ico|svg)$",
       "headers": [
@@ -134,11 +156,11 @@
       ]
     },
     {
-      "source": "/sitemap.xml",
+      "source": "/robots.txt",
       "headers": [
         {
           "key": "Content-Type",
-          "value": "application/xml"
+          "value": "text/plain; charset=utf-8"
         },
         {
           "key": "Cache-Control",
@@ -147,41 +169,15 @@
       ]
     },
     {
-      "source": "/index.html",
+      "source": "/sitemap.xml",
       "headers": [
         {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/menu",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=0, must-revalidate"
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
         },
         {
-          "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'self'; default-src 'self'; img-src 'self' https: data: blob:; script-src 'self' https://vercel.live https://cloud.umami.is https://*.contentsquare.net 'unsafe-inline' blob:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://eu.umami.is https://api-gateway.umami.dev https://api-gateway-eu.umami.dev https://*.contentsquare.net https://*.contentsquare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https://vercel.live https://*.contentsquare.net; upgrade-insecure-requests"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     }

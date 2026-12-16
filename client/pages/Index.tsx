@@ -1,18 +1,16 @@
-import { useMemo, lazy, Suspense, type JSX } from "preact/compat";
+import { useMemo, type JSX } from "preact/compat";
 import { homeSchema } from "@/schemas/business-schema";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 import Hero from "@/pages/home/Hero";
-
-// Lazy load components below the fold for better LCP
-const OurStory = lazy(() => import("@/pages/home/OurStory"));
-const Philosophy = lazy(() => import("@/pages/home/Philosophy"));
-const Farm = lazy(() => import("@/pages/home/Farm"));
-const WineSection = lazy(() => import("@/pages/home/Wine"));
-const Reservation = lazy(() => import("@/pages/home/Reservation"));
-const HomeFaq = lazy(() => import("@/pages/home/HomeFaq"));
+import OurStory from "@/pages/home/OurStory";
+import Philosophy from "@/pages/home/Philosophy";
+import Farm from "@/pages/home/Farm";
+import WineSection from "@/pages/home/Wine";
+import Reservation from "@/pages/home/Reservation";
+import HomeFaq from "@/pages/home/HomeFaq";
 
 export default function Index(): JSX.Element {
   const jsonLd = useMemo(() => homeSchema, []);
@@ -30,20 +28,12 @@ export default function Index(): JSX.Element {
     <>
       <PageLayout>
         <Hero />
-        <Suspense
-          fallback={
-            <div className="min-h-[200px] flex items-center justify-center">
-              <div className="text-brand-navy">Loading...</div>
-            </div>
-          }
-        >
-          <OurStory />
-          <Philosophy />
-          <Farm />
-          <WineSection />
-          <Reservation />
-          <HomeFaq />
-        </Suspense>
+        <OurStory />
+        <Philosophy />
+        <Farm />
+        <WineSection />
+        <Reservation />
+        <HomeFaq />
         <BackToTopButton />
       </PageLayout>
     </>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "preact/hooks";
 import type { JSX } from "preact";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUmami } from "@/hooks/useUmami";
@@ -99,6 +99,7 @@ export const TopbarSlider = ({
   setIsTopbarSliderVisible,
   setIsMenuOpen,
 }: TopbarSliderProps) => {
+  const { pathname } = useLocation();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const { trackEvent } = useUmami();
@@ -326,7 +327,7 @@ export const TopbarSlider = ({
       className={cn(
         "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2 overflow-hidden",
         isTopbarSliderVisible ? "fixed" : "hidden",
-        !isScrolled && location.pathname === "/giftcard" && "bg-brand-header",
+        !isScrolled && pathname === "/giftcard" && "bg-brand-header",
       )}
     >
       <div
