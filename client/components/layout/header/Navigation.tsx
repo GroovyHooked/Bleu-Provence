@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from "preact/hooks";
+import { useEffect, useRef, useCallback, useState } from "preact/hooks";
 import { Link, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -55,6 +55,16 @@ export const Navigation = ({
   const { prefetchRoute } = usePrefetch();
   const { trackEvent } = useUmami();
   const navRef = useRef<HTMLDivElement>(null);
+  const [transitionsEnabled, setTransitionsEnabled] = useState(false);
+
+  // Enable slide/fade transitions only after initial paint so the closed
+  // prerendered sidebar never animates out on first load.
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      setTransitionsEnabled(true);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   // Scroll animation to indicate that there is more content
   useEffect(() => {
@@ -128,11 +138,13 @@ export const Navigation = ({
   const containerClasses = cn(
     isMobile
       ? isTopbarSliderVisible
-        ? "md:hidden transition-all duration-700 h-[calc(100dvh-112px)]"
-        : "md:hidden transition-all duration-700 h-[calc(100dvh-72px)]"
+        ? "md:hidden h-[calc(100dvh-112px)]"
+        : "md:hidden h-[calc(100dvh-72px)]"
       : isTopbarSliderVisible
-        ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden"
-        : "fixed inset-0 z-40 w-80 bg-brand-header transition-transform duration-300 md:block hidden",
+        ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header md:block hidden"
+        : "fixed inset-0 z-40 w-80 bg-brand-header md:block hidden",
+    transitionsEnabled &&
+      (isMobile ? "transition-all duration-700" : "transition-transform duration-300"),
     isOpen
       ? isMobile
         ? "opacity-100 visible"
@@ -166,7 +178,11 @@ export const Navigation = ({
   );
 
   return (
-    <div className={containerClasses}>
+    <div
+      id={isMobile ? "mobile-navigation" : "sidebar-navigation"}
+      aria-hidden={!isOpen}
+      className={containerClasses}
+    >
       <div ref={navRef} className={contentClasses}>
         {/* Header pour la sidebar desktop */}
         {!isMobile && (
