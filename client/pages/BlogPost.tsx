@@ -7,8 +7,16 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
+import { getCachedBlogPost, preloadBlogPost, type MdxPostModule } from "@/lib/content";
 import * as eventsSchema from "@/schemas/events-schema";
 import * as articlesSchema from "@/schemas/articles-schema";
+import {
+  SITE_URL,
+  websiteRef,
+  restaurantRef,
+  createBreadcrumbSchema,
+  createWebPageSchema,
+} from "@/schemas/schema-constants";
 
 interface CommonPost {
   title: string;
@@ -36,7 +44,14 @@ interface Event extends CommonPost {
 
 type Post = Article | Event;
 
-const { doverSoleSchema, happyHourSchema, earlyDiningSchema, beefWellingtonEventSchema, easterMenuSchema, mothersDay2026Schema } = eventsSchema;
+const {
+  doverSoleSchema,
+  happyHourSchema,
+  earlyDiningSchema,
+  beefWellingtonEventSchema,
+  easterMenuSchema,
+  mothersDay2026Schema,
+} = eventsSchema;
 const {
   chefArticleSchema,
   sparklingWinesArticleSchema,
@@ -45,7 +60,7 @@ const {
   winePairingSchema,
 } = articlesSchema;
 
-const storedSchemas = {
+const storedSchemas: Record<string, Record<string, any>> = {
   "dover-sole": doverSoleSchema,
   "happy-hour": happyHourSchema,
   "early-dining": earlyDiningSchema,
@@ -59,61 +74,163 @@ const storedSchemas = {
   "mothers-day": mothersDay2026Schema,
 };
 
+function buildFallbackBlogSchema(slug: string, meta: Post): Record<string, any> {
+  const url = `${SITE_URL}/blog/${slug}`;
+  const isArticle = "isArticle" in meta;
+  const datePublished = isArticle
+    ? (meta as Article).date
+    : (meta as Event).startDate;
+  const imagePath = meta.fallbackImg || meta.image;
+  const imageUrl = imagePath
+    ? imagePath.startsWith("http")
+      ? imagePath
+      : `${SITE_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`
+    : `${SITE_URL}/og-image.jpg`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteRef,
+      restaurantRef,
+      createBreadcrumbSchema(`${url}#breadcrumb`, [
+        { name: "Home", item: `${SITE_URL}/` },
+        { name: "News & Events", item: `${SITE_URL}/blog` },
+        { name: meta.title, item: url },
+      ]),
+      createWebPageSchema({
+        url,
+        name: `${meta.title} | Bleu Provence`,
+        description: meta.excerpt,
+        mainEntityId: `${url}#article`,
+        breadcrumbId: `${url}#breadcrumb`,
+        primaryImageId: `${url}#primaryimage`,
+      }),
+      {
+        "@type": "ImageObject",
+        "@id": `${url}#primaryimage`,
+        url: imageUrl,
+        contentUrl: imageUrl,
+        caption: meta.title,
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: meta.title,
+        description: meta.excerpt,
+        url,
+        inLanguage: "en-US",
+        ...(datePublished ? { datePublished, dateModified: datePublished } : {}),
+        author: {
+          "@type": "Organization",
+          name: meta.author || "Bleu Provence Team",
+        },
+        publisher: { "@id": `${SITE_URL}/#restaurant` },
+        mainEntityOfPage: { "@id": `${url}#webpage` },
+        isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
+        image: { "@id": `${url}#primaryimage` },
+      },
+    ],
+  };
+}
+
+function formatPostDate(dateStr?: string): string {
+  if (!dateStr) return "";
+  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    ...(isDateOnly ? { timeZone: "UTC" } : {}),
+  });
+}
+
 export default function BlogPost() {
   const { trackEvent } = useUmami();
-
   const { slug } = useParams();
-  const [Content, setContent] = useState<any>(null);
-  const [meta, setMeta] = useState<Post | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+
+  const initialMod = getCachedBlogPost(slug);
+  const [postState, setPostState] = useState<{
+    slug: string | undefined;
+    mod: MdxPostModule | null;
+    loading: boolean;
+    error: boolean;
+  }>(() => ({
+    slug,
+    mod: initialMod ?? null,
+    loading: initialMod === undefined,
+    error: initialMod === null,
+  }));
 
   useEffect(() => {
-    const loadContent = async () => {
-      if (!slug) return;
-      setLoading(true);
-      setError(false);
+    let cancelled = false;
+    if (!slug) return;
 
-      try {
-        const articles = import.meta.glob("/client/content/articles/*.mdx");
-        const events = import.meta.glob("/client/content/events/*.mdx");
+    const cached = getCachedBlogPost(slug);
+    if (cached !== undefined) {
+      setPostState({
+        slug,
+        mod: cached,
+        loading: false,
+        error: cached === null,
+      });
+      return;
+    }
 
-        const articlePath = `/client/content/articles/${slug}.mdx`;
-        const eventPath = `/client/content/events/${slug}.mdx`;
+    setPostState({ slug, mod: null, loading: true, error: false });
 
-        let loader = articles[articlePath];
-        if (!loader) {
-          loader = events[eventPath];
-        }
-
-        if (loader) {
-          const mod: any = await loader();
-          setContent(() => mod.default);
-          setMeta(mod.frontmatter);
-        } else {
-          setError(true);
-        }
-      } catch (e) {
+    preloadBlogPost(slug)
+      .then((mod) => {
+        if (cancelled) return;
+        setPostState({
+          slug,
+          mod,
+          loading: false,
+          error: mod === null,
+        });
+      })
+      .catch((e) => {
+        if (cancelled) return;
         console.error("Error loading post:", e);
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    };
+        setPostState({ slug, mod: null, loading: false, error: true });
+      });
 
-    loadContent();
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
+
+  // Keep synchronous lookup authoritative when slug changes before effect runs
+  const activeMod =
+    postState.slug === slug ? postState.mod : (getCachedBlogPost(slug) ?? null);
+  const loading =
+    postState.slug === slug
+      ? postState.loading
+      : getCachedBlogPost(slug) === undefined;
+  const error =
+    postState.slug === slug ? postState.error : getCachedBlogPost(slug) === null;
+
+  const Content = activeMod?.default ?? null;
+  const meta = (activeMod?.frontmatter as Post | undefined) ?? null;
 
   const schema = useMemo(() => {
     if (!slug) return null;
-    return storedSchemas[slug as keyof typeof storedSchemas] ?? null;
-  }, [slug]);
+    if (storedSchemas[slug]) return storedSchemas[slug];
+    if (meta) return buildFallbackBlogSchema(slug, meta);
+    return null;
+  }, [slug, meta]);
 
   useDocumentHead({
-    title: meta ? `${meta.title} | Bleu Provence` : "Loading...",
-    description: meta?.excerpt || "Loading...",
-    canonical: `/blog/${slug}`,
+    title: meta ? `${meta.title} | Bleu Provence` : "News & Events | Bleu Provence",
+    description:
+      meta?.excerpt ||
+      "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
+    canonical: slug ? `/blog/${slug}` : "/blog",
     jsonLd: schema,
+    ogType: "article",
+    ogImage: meta?.fallbackImg || meta?.image,
+    ogImageAlt: meta?.title,
   });
 
   if (loading) {
@@ -121,22 +238,13 @@ export default function BlogPost() {
       <PageLayout mainClassName="bg-brand-cream/70">
         <article className="pt-32 pb-16 md:pt-40 md:pb-24">
           <div className="container mx-auto px-4 max-w-4xl">
-            {/* Skeleton for back link */}
             <div className="h-4 w-32 bg-brand-navy/10 rounded mb-8 animate-pulse" />
-
-            {/* Skeleton for image */}
             <div className="h-[240px] overflow-hidden rounded-2xl bg-brand-navy/10 mb-10 animate-pulse" />
-
-            {/* Skeleton for metadata */}
             <div className="flex gap-6 mb-6">
               <div className="h-4 w-24 bg-brand-navy/10 rounded animate-pulse" />
               <div className="h-4 w-20 bg-brand-navy/10 rounded animate-pulse" />
             </div>
-
-            {/* Skeleton for title */}
             <div className="h-12 md:h-14 w-3/4 bg-brand-navy/10 rounded mb-8 animate-pulse" />
-
-            {/* Skeleton for content */}
             <div className="space-y-4">
               <div className="h-4 w-full bg-brand-navy/10 rounded animate-pulse" />
               <div className="h-4 w-5/6 bg-brand-navy/10 rounded animate-pulse" />
@@ -151,7 +259,6 @@ export default function BlogPost() {
   }
 
   if (error || !meta || !Content) {
-    console.log("Article not found");
     return <Navigate to="/blog" replace />;
   }
 
@@ -195,11 +302,7 @@ export default function BlogPost() {
                   const dateStr = isArticle
                     ? (meta as Article).date
                     : (meta as Event).startDate;
-                  return new Date(dateStr).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  });
+                  return formatPostDate(dateStr);
                 })()}
               </div>
 

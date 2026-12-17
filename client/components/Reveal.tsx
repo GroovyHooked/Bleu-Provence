@@ -22,22 +22,30 @@ export const Reveal = <T extends ElementType = "div">({
 }: RevealProps<T>) => {
   const Component = (as ?? "div") as ElementType;
   const ref = useRef<HTMLElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [state, setState] = useState<"initial" | "hidden" | "visible">("initial");
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+
+    const rect = element.getBoundingClientRect();
+    // Keep above-the-fold and already-visible elements immediately visible (protects LCP)
+    if (rect.top < window.innerHeight * 0.95) {
+      return;
+    }
+
+    setState("hidden");
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setIsVisible(true);
+            setState("visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.2 },
+      { threshold: 0.15 },
     );
 
     observer.observe(element);
@@ -49,8 +57,10 @@ export const Reveal = <T extends ElementType = "div">({
     <Component
       ref={ref as never}
       className={cn(
-        "opacity-0 translate-y-6 transition duration-700 ease-out will-change-transform",
-        isVisible && "opacity-100 translate-y-0 animate-fade-up",
+        state === "hidden" &&
+          "opacity-0 translate-y-6 transition duration-700 ease-out will-change-transform",
+        state === "visible" &&
+          "opacity-100 translate-y-0 transition duration-700 ease-out animate-fade-up",
         className,
       )}
       {...props}

@@ -1,11 +1,4 @@
-# ============================================
-# robots.txt — bleuprovencenaples.com
-# ============================================
-
 User-agent: *
-
-# Allow access to the entire site
 Allow: /
 
-# Sitemap
 Sitemap: https://www.bleuprovencenaples.com/sitemap.xml

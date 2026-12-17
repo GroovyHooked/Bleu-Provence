@@ -7,18 +7,12 @@ import {
   useMemo,
   lazy,
   Suspense,
+  type ComponentType,
 } from "preact/compat";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useWhichDevice } from "./hooks/use-mobile";
 import { useExitIntent } from "./hooks/useExitIntent";
-
-// const SpeedInsights = lazy(() =>
-//   import("@vercel/speed-insights/react").then(
-//     ({ SpeedInsights: SpeedInsightsComponent }) => ({
-//       default: SpeedInsightsComponent,
-//     }),
-//   ),
-// );
+import { preloadBlogPost, preloadRecipePost } from "@/lib/content";
 
 import UmamiAnalytics from "./components/umami/UmamiAnalytics";
 import NewsletterPopup from "./components/ui/NewsletterPopup";
@@ -30,21 +24,86 @@ import Index from "./pages/Index";
 
 // We prevent the browser from natively restoring the scroll when
 // clicking on "Back" and "Forward," to let React handle it.
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
+if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
 }
 
-const GiftCard = lazy(() => import("./pages/GiftCard"));
-const Menu = lazy(() => import("./pages/Menu"));
-const Wine = lazy(() => import("./pages/Wine"));
-const Farm = lazy(() => import("./pages/Farm"));
-const Spaces = lazy(() => import("./pages/Spaces"));
-const Blog = lazy(() => import("./pages/Blog"));
-const Recipes = lazy(() => import("./pages/Recipes"));
-const RecipePost = lazy(() => import("./pages/RecipePost"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
-const Faq = lazy(() => import("./pages/Faq"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const pageLoaders = {
+  giftcard: () => import("./pages/GiftCard"),
+  menu: () => import("./pages/Menu"),
+  wine: () => import("./pages/Wine"),
+  farm: () => import("./pages/Farm"),
+  spaces: () => import("./pages/Spaces"),
+  blog: () => import("./pages/Blog"),
+  recipes: () => import("./pages/Recipes"),
+  recipePost: () => import("./pages/RecipePost"),
+  blogPost: () => import("./pages/BlogPost"),
+  faq: () => import("./pages/Faq"),
+  notFound: () => import("./pages/NotFound"),
+} as const;
+
+type PageKey = keyof typeof pageLoaders;
+
+const resolvedPages: Partial<Record<PageKey, ComponentType<any>>> = {};
+
+const lazyPages: Record<PageKey, ComponentType<any>> = {
+  giftcard: lazy(pageLoaders.giftcard),
+  menu: lazy(pageLoaders.menu),
+  wine: lazy(pageLoaders.wine),
+  farm: lazy(pageLoaders.farm),
+  spaces: lazy(pageLoaders.spaces),
+  blog: lazy(pageLoaders.blog),
+  recipes: lazy(pageLoaders.recipes),
+  recipePost: lazy(pageLoaders.recipePost),
+  blogPost: lazy(pageLoaders.blogPost),
+  faq: lazy(pageLoaders.faq),
+  notFound: lazy(pageLoaders.notFound),
+};
+
+async function loadPage(key: PageKey): Promise<void> {
+  if (resolvedPages[key]) return;
+  const mod = await pageLoaders[key]();
+  resolvedPages[key] = mod.default;
+}
+
+/**
+ * Preloads the active route component (and its MDX post if applicable) so
+ * both build-time SSR and initial client hydration render synchronously
+ * without flashing a Suspense loading fallback.
+ */
+export async function preloadRoute(rawPath: string): Promise<void> {
+  const cleanPath = (rawPath.split(/[?#]/)[0] || "/").replace(/\/+$/, "") || "/";
+
+  if (cleanPath === "/") return;
+  if (cleanPath === "/giftcard") return loadPage("giftcard");
+  if (cleanPath === "/menu") return loadPage("menu");
+  if (cleanPath === "/wine") return loadPage("wine");
+  if (cleanPath === "/farm") return loadPage("farm");
+  if (cleanPath === "/spaces") return loadPage("spaces");
+  if (cleanPath === "/blog") return loadPage("blog");
+  if (cleanPath === "/recipes") return loadPage("recipes");
+  if (cleanPath === "/faq") return loadPage("faq");
+
+  const blogMatch = cleanPath.match(/^\/blog\/([^/]+)$/);
+  if (blogMatch) {
+    await Promise.all([
+      loadPage("blogPost"),
+      preloadBlogPost(decodeURIComponent(blogMatch[1])),
+    ]);
+    return;
+  }
+
+  const recipeMatch = cleanPath.match(/^\/recipes\/([^/]+)$/);
+  if (recipeMatch) {
+    await Promise.all([
+      loadPage("recipePost"),
+      preloadRecipePost(decodeURIComponent(recipeMatch[1])),
+    ]);
+    return;
+  }
+
+  await loadPage("notFound");
+}
 
 interface MenuContextValue {
   isMenuOpen: boolean;
@@ -61,6 +120,28 @@ export const useMenu = (): MenuContextValue => {
   return context;
 };
 
+const LoadingFallback = () => (
+  <div className="loading-fallback" role="status" aria-live="polite">
+    <div className="text-center p-8 text-brand-navy">
+      <h1 className="font-display mb-4 text-4xl font-bold">Bleu Provence</h1>
+      <p className="">Loading...</p>
+    </div>
+  </div>
+);
+
+function renderRoutePage(key: PageKey) {
+  const Resolved = resolvedPages[key];
+  if (Resolved) {
+    return <Resolved />;
+  }
+  const LazyComponent = lazyPages[key];
+  return (
+    <Suspense fallback={<LoadingFallback />}>
+      <LazyComponent />
+    </Suspense>
+  );
+}
+
 function AppRoutes() {
   const location = useLocation();
 
@@ -68,113 +149,27 @@ function AppRoutes() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  const LoadingFallback = () => (
-    <div className="loading-fallback" role="status" aria-live="polite">
-      <div className="text-center p-8 text-brand-navy">
-        <h1 className="font-display mb-4 text-4xl font-bold">Bleu Provence</h1>
-        <p className="">Loading...</p>
-      </div>
-    </div>
-  );
-
   return (
-    <div key={location.key}>
+    <div>
       <Routes location={location}>
         <Route index element={<Index />} />
-        <Route
-          path="giftcard"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <GiftCard />
-            </Suspense>
-          }
-        />
-        <Route
-          path="menu"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Menu />
-            </Suspense>
-          }
-        />
-        <Route
-          path="wine"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Wine />
-            </Suspense>
-          }
-        />
-        <Route
-          path="farm"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Farm />
-            </Suspense>
-          }
-        />
-        <Route
-          path="spaces"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Spaces />
-            </Suspense>
-          }
-        />
-        <Route
-          path="blog"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Blog />
-            </Suspense>
-          }
-        />
-        <Route
-          path="blog/:slug"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <BlogPost />
-            </Suspense>
-          }
-        />
-        <Route
-          path="recipes"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Recipes />
-            </Suspense>
-          }
-        />
-        <Route
-          path="recipes/:slug"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <RecipePost />
-            </Suspense>
-          }
-        />
-        <Route
-          path="faq"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Faq />
-            </Suspense>
-          }
-        />
-        <Route
-          path="*"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <NotFound />
-            </Suspense>
-          }
-        />
+        <Route path="giftcard" element={renderRoutePage("giftcard")} />
+        <Route path="menu" element={renderRoutePage("menu")} />
+        <Route path="wine" element={renderRoutePage("wine")} />
+        <Route path="farm" element={renderRoutePage("farm")} />
+        <Route path="spaces" element={renderRoutePage("spaces")} />
+        <Route path="blog" element={renderRoutePage("blog")} />
+        <Route path="blog/:slug" element={renderRoutePage("blogPost")} />
+        <Route path="recipes" element={renderRoutePage("recipes")} />
+        <Route path="recipes/:slug" element={renderRoutePage("recipePost")} />
+        <Route path="faq" element={renderRoutePage("faq")} />
+        <Route path="*" element={renderRoutePage("notFound")} />
       </Routes>
     </div>
   );
 }
 
-export default function App() {
+export function AppShell() {
   const deviceType = useWhichDevice();
   const { showPopup, hidePopup } = useExitIntent(deviceType, 30);
 
@@ -184,8 +179,12 @@ export default function App() {
 
   useEffect(() => {
     // Check sessionStorage on mount to determine if slider was previously closed in this session
-    const wasClosed = sessionStorage.getItem("topbarSliderClosed");
-    setIsTopbarSliderVisible(wasClosed !== "true");
+    try {
+      const wasClosed = sessionStorage.getItem("topbarSliderClosed");
+      setIsTopbarSliderVisible(wasClosed !== "true");
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
 
     // Defer Analytics loading to not block LCP
     if (typeof requestIdleCallback !== "undefined") {
@@ -200,8 +199,11 @@ export default function App() {
   const handleSetTopBarSliderVisible = useCallback((visible: boolean) => {
     setIsTopbarSliderVisible(visible);
     if (!visible) {
-      // When closed, store in sessionStorage
-      sessionStorage.setItem("topbarSliderClosed", "true");
+      try {
+        sessionStorage.setItem("topbarSliderClosed", "true");
+      } catch {
+        // Ignore storage errors
+      }
     }
   }, []);
 
@@ -223,15 +225,20 @@ export default function App() {
       <MenuContext.Provider value={menuValue}>
         {shouldLoadAnalytics && (
           <Suspense fallback={null}>
-            {/* <SpeedInsights /> */}
             <UmamiAnalytics />
           </Suspense>
         )}
-        <BrowserRouter>
-          <AppRoutes />
-          {showPopup && <NewsletterPopup onClose={hidePopup} />}
-        </BrowserRouter>
+        <AppRoutes />
+        {showPopup && <NewsletterPopup onClose={hidePopup} />}
       </MenuContext.Provider>
     </TopbarSliderContext.Provider>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
