@@ -5,7 +5,7 @@ import { Header } from "./header/Header";
 import { Footer } from "./Footer";
 
 import { cn } from "@/lib/utils";
-import { useMenu } from "@/App";
+import { useMenu } from "@/lib/menuContext";
 import { knownPaths } from "@/constants/constants";
 
 interface TopbarSliderContextValue {
@@ -91,12 +91,6 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   return (
     <TopbarSliderContext.Provider value={topbarSliderValue}>
       <div className="flex min-h-screen flex-col bg-background">
-        <TopbarSlider
-          isScrolled={isScrolled}
-          isTopbarSliderVisible={isTopbarSliderVisible}
-          setIsTopbarSliderVisible={setIsTopbarSliderVisible}
-          setIsMenuOpen={setIsMenuOpen}
-        />
         <Header
           isScrolled={isScrolled}
           isMenuOpen={isMenuOpen}
@@ -106,9 +100,14 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
         />
         <main className={cn("flex-1", padding(), mainClassName)}>
           {children}
-
         </main>
         <Footer />
+        <TopbarSlider
+          isScrolled={isScrolled}
+          isTopbarSliderVisible={isTopbarSliderVisible}
+          setIsTopbarSliderVisible={setIsTopbarSliderVisible}
+          setIsMenuOpen={setIsMenuOpen}
+        />
       </div>
     </TopbarSliderContext.Provider>
   );

@@ -20,6 +20,7 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { PAGE_SEO } from "@/constants/seo";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
@@ -78,11 +79,7 @@ export default function Wine() {
   const jsonLd = useMemo(() => wineSchema, []);
 
   useDocumentHead({
-    title:
-      "Award-Winning Wine Cellar & Wine Tasting in Naples, FL | Bleu Provence",
-    description:
-      "Explore Bleu Provence's 3,000+ bottle wine cellar in Old Naples—an 11-time consecutive Wine Spectator Grand Award winner featuring rare vintages, organic Provençal wines, and private tastings.",
-    canonical: "/wine",
+    ...PAGE_SEO.wine,
     jsonLd,
   });
 

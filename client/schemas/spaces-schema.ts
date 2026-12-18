@@ -1,3 +1,4 @@
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -244,9 +245,8 @@ export const spacesSchema = {
 
     createWebPageSchema({
       url: SPACES_URL,
-      name: "Bleu Provence | Private Events & Spaces",
-      description:
-        "Discover our elegant private spaces at Bleu Provence. Perfect for weddings, corporate events, and special celebrations.",
+      name: PAGE_SEO.spaces.title,
+      description: PAGE_SEO.spaces.description,
       mainEntityId: `${SPACES_URL}#venue`,
       breadcrumbId: `${SPACES_URL}#breadcrumb`,
       primaryImageId: `${SPACES_URL}#image-venue-16x9`,

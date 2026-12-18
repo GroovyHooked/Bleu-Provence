@@ -5,6 +5,7 @@ import { PageLayout, useTopbarSlider } from "@/components/layout/PageLayout";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { PAGE_SEO } from "@/constants/seo";
 import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import menuData from "@/data/menu.json";
@@ -55,10 +56,7 @@ export default function Menu() {
   const menuSchema = useMemo(() => generateMenuSchema(menuData), []);
 
   useDocumentHead({
-    title: "French Dinner Menu | Bleu Provence — Naples, FL",
-    description:
-      "Explore Chef Gaspard Toulouppe's seasonal French dinner menu in Naples, FL—featuring classic Provençal dishes, farm-fresh ingredients, and curated wine pairings.",
-    canonical: "/menu",
+    ...PAGE_SEO.menu,
     jsonLd: menuSchema,
   });
 
@@ -83,7 +81,7 @@ export default function Menu() {
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
       <h1 className="sr-only">
-        Menu Bleu Provence - Authentic French Cuisine in Naples, Florida
+        French Dinner Menu in Old Naples, FL — Bleu Provence
       </h1>
 
       {/* Menu Content */}

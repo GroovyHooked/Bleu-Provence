@@ -324,6 +324,9 @@ export const TopbarSlider = ({
 
   return (
     <div
+      role="region"
+      aria-label="Announcements"
+      data-nosnippet=""
       className={cn(
         "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2 overflow-hidden",
         isTopbarSliderVisible ? "fixed" : "hidden",

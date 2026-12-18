@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { PAGE_SEO } from "@/constants/seo";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
@@ -40,10 +41,7 @@ export default function Farm() {
   const jsonLd = useMemo(() => farmSchema, []);
 
   useDocumentHead({
-    title: "Sanctuary Organic Farm | Farm-to-Table French Dining in Naples, FL",
-    description:
-      "Discover Sanctuary Organic Farm, our 65-acre pesticide-free farm in Corkscrew Swamp supplying fresh, seasonal produce directly to Bleu Provence in Naples, FL.",
-    canonical: "/farm",
+    ...PAGE_SEO.farm,
     jsonLd,
   });
 
@@ -67,7 +65,7 @@ export default function Farm() {
               srcSet={`${cariotFamilyWebp480} 480w, ${cariotFamilyWebp768} 768w, ${cariotFamilyWebp1024} 1024w, ${cariotFamilyWebp1440} 1440w, ${cariotFamilyWebp1920} 1920w, ${cariotFamilyWebp} 2500w`}
               fallbackSrc={cariotFamily1024} // Passe la version JPG par défaut (pour l'<img> de repli)
               srcSetFallback={`${cariotFamily480} 480w, ${cariotFamily768} 768w, ${cariotFamily1024} 1024w, ${cariotFamily1440} 1440w, ${cariotFamily1920} 1920w, ${cariotFamily} 2500w`}
-              alt="Our 10-acre farm in Corkscrew Swamp with lush vegetation"
+              alt="Our 65-acre farm in Corkscrew Swamp with lush vegetation"
               title="Sanctuary Organic Farm Landscape"
               className="h-full w-full object-cover"
               loading="eager"
@@ -171,7 +169,7 @@ export default function Farm() {
               </Reveal>
               <Reveal>
                 <p className="mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-brand-navy/80">
-                  Discover some example of seasonal treasures that make their
+                  Discover some examples of seasonal treasures that make their
                   way from our farm to your table, each ingredient carefully
                   selected for its flavor and quality.
                 </p>
