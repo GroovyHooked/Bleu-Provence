@@ -1,131 +1,88 @@
-import { useEffect, useCallback, useMemo } from "preact/hooks";
+import { createContext } from "preact";
+import { useContext, useEffect } from "preact/hooks";
+import { SITE_URL } from "@/constants/seo";
 
-interface DocumentHeadOptions {
+export interface DocumentHeadOptions {
   title: string;
   description: string;
   canonical?: string;
   jsonLd?: Record<string, any> | null;
 }
 
+export interface SSRHeadCollector {
+  head: DocumentHeadOptions | null;
+}
+
+export const SSRHeadContext = createContext<SSRHeadCollector | null>(null);
+
+function resolveCanonicalUrl(canonical: string): string {
+  if (canonical.startsWith("http://") || canonical.startsWith("https://")) {
+    return canonical;
+  }
+  const normalizedPath = canonical.startsWith("/") ? canonical : `/${canonical}`;
+  return `${SITE_URL}${normalizedPath}`;
+}
+
+function upsertMeta(attr: "name" | "property", key: string, content: string) {
+  let element = document.querySelector<HTMLMetaElement>(
+    `meta[${attr}="${key}"]`,
+  );
+  if (!element) {
+    element = document.createElement("meta");
+    element.setAttribute(attr, key);
+    document.head.appendChild(element);
+  }
+  element.setAttribute("content", content);
+}
+
 /**
- * Custom hook to manage document metadata (title, description, canonical)
- * with automatic restoration when the component is removed
+ * Custom hook to manage document metadata (title, description, Open Graph,
+ * Twitter Card, canonical, and JSON-LD) across CSR navigation and SSR prerendering.
  */
-export function useDocumentHead({ title, description, canonical, jsonLd }: DocumentHeadOptions) {
-  // Caching the ensureMeta function to avoid mounting it each time it is rendered
-  const ensureMeta = useCallback((name: string) => {
-    let element = document.querySelector<HTMLMetaElement>(
-      `meta[name="${name}"]`,
-    );
-    let created = false;
-    if (!element) {
-      element = document.createElement("meta");
-      element.setAttribute("name", name);
-      document.head.appendChild(element);
-      created = true;
-    }
-    return { element, created };
-  }, []);
+export function useDocumentHead({
+  title,
+  description,
+  canonical,
+  jsonLd,
+}: DocumentHeadOptions) {
+  const ssrCollector = useContext(SSRHeadContext);
 
-  // Storing previous and new metadata
-  const metaData = useMemo(() => {
-    const descriptionMeta = ensureMeta("description");
-
-    const previousDescription = descriptionMeta.element.getAttribute("content");
-
-    return {
-      descriptionMeta,
-      previousDescription,
-    };
-  }, [ensureMeta]);
-
-  // Storing canonical link data
-  const canonicalData = useMemo(() => {
-    let element = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    let created = false;
-    let previousHref: string | null = null;
-
-    if (!element) {
-      element = document.createElement("link") as HTMLLinkElement;
-      element.setAttribute("rel", "canonical");
-      document.head.appendChild(element);
-      created = true;
-    } else {
-      previousHref = element.getAttribute("href");
-    }
-
-    return { element, created, previousHref };
-  }, []);
-
-  // Storing JSON-LD script data
-  const jsonLdData = useMemo(() => {
-    let element = document.querySelector('script[type="application/ld+json"]') as HTMLScriptElement | null;
-    let created = false;
-    let previousText: string | null = null;
-
-    if (!element) {
-      element = document.createElement("script") as HTMLScriptElement;
-      element.setAttribute("type", "application/ld+json");
-      document.head.appendChild(element);
-      created = true;
-    } else {
-      previousText = element.textContent || null;
-    }
-
-    return { element, created, previousText };
-  }, []);
+  if (ssrCollector) {
+    ssrCollector.head = { title, description, canonical, jsonLd };
+  }
 
   useEffect(() => {
-    const previousTitle = document.title;
+    if (typeof document === "undefined") return;
 
-    // Setting new metadata
     document.title = title;
-    metaData.descriptionMeta.element.setAttribute("content", description);
+    upsertMeta("name", "description", description);
+    upsertMeta("property", "og:title", title);
+    upsertMeta("property", "og:description", description);
+    upsertMeta("name", "twitter:title", title);
+    upsertMeta("name", "twitter:description", description);
 
     if (canonical !== undefined) {
-      const absCanonical = canonical.startsWith('/') ? `${window.location.origin}${canonical}` : canonical;
-      canonicalData.element.setAttribute("href", absCanonical);
+      const absCanonical = resolveCanonicalUrl(canonical);
+      let canonicalEl = document.querySelector<HTMLLinkElement>(
+        'link[rel="canonical"]',
+      );
+      if (!canonicalEl) {
+        canonicalEl = document.createElement("link");
+        canonicalEl.setAttribute("rel", "canonical");
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute("href", absCanonical);
+      upsertMeta("property", "og:url", absCanonical);
     }
 
-    // Setting JSON-LD (always clear when absent to avoid stale schemas across SPA routes)
-    if (jsonLd) {
-      jsonLdData.element.textContent = JSON.stringify(jsonLd);
-    } else {
-      jsonLdData.element.textContent = '';
+    let jsonLdEl = document.querySelector<HTMLScriptElement>(
+      'script[type="application/ld+json"]',
+    );
+    if (!jsonLdEl) {
+      jsonLdEl = document.createElement("script");
+      jsonLdEl.setAttribute("type", "application/ld+json");
+      document.head.appendChild(jsonLdEl);
     }
-
-    return () => {
-      // We only restore title during normal useEffect cleanup as document title doesn't break if unset
-      document.title = previousTitle;
-    };
-  }, [title, description, canonical, jsonLd, metaData, canonicalData, jsonLdData]);
-
-  // Clean up elements only on unmount
-  useEffect(() => {
-    return () => {
-      if (metaData.previousDescription) {
-        metaData.descriptionMeta.element.setAttribute("content", metaData.previousDescription);
-      } else if (metaData.descriptionMeta.created) {
-        metaData.descriptionMeta.element.remove();
-      } else {
-        metaData.descriptionMeta.element.removeAttribute("content");
-      }
-
-      // Restoring canonical
-      if (canonicalData.previousHref !== null) {
-        canonicalData.element.setAttribute("href", canonicalData.previousHref);
-      } else if (canonicalData.created) {
-        canonicalData.element.remove();
-      }
-
-      // Restoring JSON-LD
-      if (jsonLdData.previousText !== null) {
-        jsonLdData.element.textContent = jsonLdData.previousText;
-      } else if (jsonLdData.created) {
-        jsonLdData.element.remove();
-      } else {
-        jsonLdData.element.textContent = '';
-      }
-    };
-  }, [metaData, canonicalData, jsonLdData]);
+    jsonLdEl.textContent = jsonLd ? JSON.stringify(jsonLd) : "";
+  }, [title, description, canonical, jsonLd]);
 }

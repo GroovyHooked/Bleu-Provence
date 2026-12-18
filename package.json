@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "NODE_ENV=production vite build && cp dist/.vite/manifest.json dist/manifest.json",
+    "build": "NODE_ENV=production vite build && cp dist/.vite/manifest.json dist/manifest.json && NODE_ENV=production vite build --ssr client/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "serve:dist": "serve -s dist",
     "test": "vitest --run",
@@ -41,6 +41,7 @@
     "glob": "^11.0.3",
     "lightningcss": "^1.30.2",
     "nodemon": "^3.1.10",
+    "preact-render-to-string": "^6.8.4",
     "prettier": "^3.6.2",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",

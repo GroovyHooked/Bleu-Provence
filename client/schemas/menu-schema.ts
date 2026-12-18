@@ -1,3 +1,4 @@
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -165,9 +166,8 @@ export function generateMenuSchema(menuData: MenuData | null | undefined) {
       },
       createWebPageSchema({
         url: MENU_URL,
-        name: "Menu Bleu Provence | French Cuisine & Provence Specialties | Naples FL",
-        description:
-          "Explore our authentic French menu at Bleu Provence. Farm-to-table Provence cuisine, fresh seafood, artisanal dishes, and extensive wine pairings in Naples, Florida.",
+        name: PAGE_SEO.menu.title,
+        description: PAGE_SEO.menu.description,
         mainEntityId: `${MENU_URL}#menu`,
         breadcrumbId: `${MENU_URL}#breadcrumb`,
         primaryImageId: `${SITE_URL}/#image-hero-16x9`,

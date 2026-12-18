@@ -12,6 +12,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { useWhichDevice } from "@/hooks/use-mobile";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { PAGE_SEO } from "@/constants/seo";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
@@ -44,10 +45,7 @@ export default function Spaces() {
     
 
   useDocumentHead({
-    title: "Private Dining & Wedding Venue in Naples, FL | Bleu Provence",
-    description:
-      "Host your private dinner, wedding reception, or corporate gathering at Bleu Provence in Old Naples. Intimate French dining rooms, garden patio, and wine cellar.",
-    canonical: "/spaces",
+    ...PAGE_SEO.spaces,
     jsonLd,
   });
 

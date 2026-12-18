@@ -1,7 +1,5 @@
 import {
   useState,
-  createContext,
-  useContext,
   useEffect,
   useCallback,
   useMemo,
@@ -30,8 +28,8 @@ import Index from "./pages/Index";
 
 // We prevent the browser from natively restoring the scroll when
 // clicking on "Back" and "Forward," to let React handle it.
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
+if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
 }
 
 const GiftCard = lazy(() => import("./pages/GiftCard"));
@@ -46,20 +44,9 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Faq = lazy(() => import("./pages/Faq"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-interface MenuContextValue {
-  isMenuOpen: boolean;
-  setIsMenuOpen: (isOpen: boolean) => void;
-}
+import { MenuContext, useMenu } from "./lib/menuContext";
 
-export const MenuContext = createContext<MenuContextValue | null>(null);
-
-export const useMenu = (): MenuContextValue => {
-  const context = useContext(MenuContext);
-  if (!context) {
-    throw new Error("useMenu must be used within a MenuContext Provider");
-  }
-  return context;
-};
+export { MenuContext, useMenu };
 
 function AppRoutes() {
   const location = useLocation();
@@ -71,7 +58,7 @@ function AppRoutes() {
   const LoadingFallback = () => (
     <div className="loading-fallback" role="status" aria-live="polite">
       <div className="text-center p-8 text-brand-navy">
-        <h1 className="font-display mb-4 text-4xl font-bold">Bleu Provence</h1>
+        <p className="font-display mb-4 text-4xl font-bold">Bleu Provence</p>
         <p className="">Loading...</p>
       </div>
     </div>

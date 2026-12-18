@@ -1,7 +1,7 @@
 import { useState, useEffect } from "preact/hooks";
 import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useMenu } from "@/App";
+import { useMenu } from "@/lib/menuContext";
 import { useUmami } from "@/hooks/useUmami";
 interface BackToTopButtonProps {
   // Component without props for now - interface maintained for scalability

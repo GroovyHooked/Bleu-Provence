@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "preact/hooks";
+import { useState, useEffect, useMemo, useContext } from "preact/hooks";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
+import { SSRPostContext } from "@/lib/ssrPostContext";
 import * as recipesSchema from "@/schemas/recipes-schema";
 
 interface CommonPost {
@@ -38,9 +39,12 @@ export default function RecipePost() {
   const { trackEvent } = useUmami();
 
   const { slug } = useParams();
-  const [Content, setContent] = useState<any>(null);
-  const [meta, setMeta] = useState<Post | null>(null);
-  const [loading, setLoading] = useState(true);
+  const ssrPost = useContext(SSRPostContext);
+  const [Content, setContent] = useState<any>(() =>
+    ssrPost ? () => ssrPost.Content : null,
+  );
+  const [meta, setMeta] = useState<Post | null>(() => ssrPost?.meta ?? null);
+  const [loading, setLoading] = useState<boolean>(() => !ssrPost);
   const [error, setError] = useState(false);
 
   useEffect(() => {

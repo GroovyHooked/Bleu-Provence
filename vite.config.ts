@@ -64,7 +64,11 @@ function postBuildTransformHtml(
         }
 
         // Ajouter modulepreload statiques pour chunks critiques home (réduit chaîne LCP)
-        const manifestPath = path.resolve(__dirname, "dist/manifest.json");
+        const manifestPath = fs.existsSync(
+          path.resolve(__dirname, "dist/manifest.json"),
+        )
+          ? path.resolve(__dirname, "dist/manifest.json")
+          : path.resolve(__dirname, "dist/.vite/manifest.json");
         if (fs.existsSync(manifestPath)) {
           const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
           const criticalPatterns = [
@@ -104,7 +108,7 @@ function postBuildTransformHtml(
 }
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   server: {
     host: "::",
     port: 4000,
@@ -119,103 +123,109 @@ export default defineConfig(({ mode }) => ({
   define: {
     '__BUILD_TIMESTAMP__': JSON.stringify(new Date().toISOString()),
   },
-  build: {
-    outDir: "dist",
-    assetsDir: "assets",
-    manifest: true,
-    // Augmenter la limite d'avertissement pour les chunks (par défaut: 500)
-    chunkSizeWarningLimit: 800,
-    assetsInclude: [
-      "**/*.jpg",
-      "**/*.png",
-      "**/*.webp",
-      "**/*.svg",
-      "**/*.jpeg",
-    ],
-    rollupOptions: {
-      // Aggressive tree-shaking to eliminate unused code
-      treeshake: {
-        moduleSideEffects: false,
-        propertyReadSideEffects: false,
-        tryCatchDeoptimization: false,
-      },
-      output: {
-        // Stratégie de chunking améliorée
-        experimentalMinChunkSize: 1024, // Évite les micro-chunks < 1KB
-        manualChunks: (id) => {
-          // Librairies principales
-          if (id.includes("node_modules")) {
-            // ✅ Analytics fusionnés (non-critique, chargé après page interactive)
-            // if (
-            //   id.includes("@vercel/analytics") ||
-            //   id.includes("@vercel/speed-insights")
-            // ) {
-            //   return "vendor-analytics";
-            // }
-
-            // Core framework (critique)
-            if (
-              id.includes("preact/") ||
-              id.includes("preact-render-to-string/")
-            ) {
-              return "vendor-preact";
-            }
-
-            // Routing (critique)
-            if (id.includes("react-router")) {
-              return "vendor-router";
-            }
-
-            // UI core libraries (critique - utilisé partout)
-            if (
-              id.includes("lucide-react") ||
-              id.includes("@radix-ui/") ||
-              id.includes("clsx") ||
-              id.includes("tailwind-merge")
-            ) {
-              return "vendor-ui-core";
-            }
-
-            // ✅ Tout le reste des vendors fusionnés (TanStack, set-cookie-parser, etc.)
-            return "vendor-shared";
-          }
-
-          // Composants de la page d'accueil (lazy-loadés pour améliorer LCP)
-          if (id.includes("/components/layout/home/")) {
-            return "components-home";
-          }
-
-          // ✅ Composants partagés fusionnés (layout + ui + other)
-          if (id.includes("/components/")) {
-            return "components-shared";
-          }
+  build: isSsrBuild
+    ? {
+        outDir: "dist-ssr",
+        ssr: true,
+        rollupOptions: {
+          output: {
+            format: "esm",
+          },
         },
+      }
+    : {
+        outDir: "dist",
+        assetsDir: "assets",
+        manifest: true,
+        // Augmenter la limite d'avertissement pour les chunks (par défaut: 500)
+        chunkSizeWarningLimit: 800,
+        assetsInclude: [
+          "**/*.jpg",
+          "**/*.png",
+          "**/*.webp",
+          "**/*.svg",
+          "**/*.jpeg",
+        ],
+        rollupOptions: {
+          // Aggressive tree-shaking to eliminate unused code
+          treeshake: {
+            moduleSideEffects: false,
+            propertyReadSideEffects: false,
+            tryCatchDeoptimization: false,
+          },
+          output: {
+            // Stratégie de chunking améliorée
+            experimentalMinChunkSize: 1024, // Évite les micro-chunks < 1KB
+            manualChunks: (id) => {
+              // Librairies principales
+              if (id.includes("node_modules")) {
+                // Core framework (critique)
+                if (
+                  id.includes("preact/") ||
+                  id.includes("preact-render-to-string/")
+                ) {
+                  return "vendor-preact";
+                }
+
+                // Routing (critique)
+                if (id.includes("react-router")) {
+                  return "vendor-router";
+                }
+
+                // UI core libraries (critique - utilisé partout)
+                if (
+                  id.includes("lucide-react") ||
+                  id.includes("@radix-ui/") ||
+                  id.includes("clsx") ||
+                  id.includes("tailwind-merge")
+                ) {
+                  return "vendor-ui-core";
+                }
+
+                // ✅ Tout le reste des vendors fusionnés (TanStack, set-cookie-parser, etc.)
+                return "vendor-shared";
+              }
+
+              // Composants de la page d'accueil (lazy-loadés pour améliorer LCP)
+              if (id.includes("/components/layout/home/")) {
+                return "components-home";
+              }
+
+              // ✅ Composants partagés fusionnés (layout + ui + other)
+              if (id.includes("/components/")) {
+                return "components-shared";
+              }
+            },
+          },
+        },
+        minify: "terser",
+        terserOptions: {
+          compress: {
+            // Remove console logs in production
+            drop_console: true,
+            drop_debugger: true,
+            // Advanced dead code elimination
+            dead_code: true,
+            unused: true,
+            // Remove unreachable code
+            conditionals: true,
+            evaluate: true,
+            // Inline and optimize
+            inline: 2,
+            passes: 3,
+          },
+          mangle: {
+            safari10: true,
+          },
+          format: {
+            comments: false,
+          },
+        },
+        cssMinify: "lightningcss",
       },
-    },
-    minify: "terser",
-    terserOptions: {
-      compress: {
-        // Remove console logs in production
-        drop_console: true,
-        drop_debugger: true,
-        // Advanced dead code elimination
-        dead_code: true,
-        unused: true,
-        // Remove unreachable code
-        conditionals: true,
-        evaluate: true,
-        // Inline and optimize
-        inline: 2,
-        passes: 3,
-      },
-      mangle: {
-        safari10: true,
-      },
-      format: {
-        comments: false,
-      },
-    },
-    cssMinify: "lightningcss",
+  ssr: {
+    noExternal: true,
+    external: ["preact", "preact-render-to-string"],
   },
   plugins: [
     preact(),
@@ -228,54 +238,58 @@ export default defineConfig(({ mode }) => ({
       ],
       providerImportSource: "@mdx-js/react",
     }),
-    ViteImageOptimizer({
-      jpg: {
-        quality: 75, // Lower quality to reduce size
-        progressive: true, // Enable progressive JPEGs
-      },
-      webp: {
-        quality: 80,
-      },
-      png: {
-        quality: 80,
-      },
-      svg: {
-        plugins: [{ name: "removeViewBox" }, { name: "sortAttrs" }],
-      },
-    }),
-    // Brotli + gzip compression for ~70% reduction in asset size
-    compression({
-      verbose: true,
-      disable: false,
-      threshold: 10240,
-      algorithm: "brotliCompress",
-      ext: ".br",
-    }),
-    compression({
-      verbose: true,
-      disable: false,
-      threshold: 10240,
-      algorithm: "gzip",
-      ext: ".gz",
-    }),
-    webfontDownload([
-      "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Josefin+Sans:wght@700&family=Architects+Daughter&display=swap",
-    ]),
-    dynamicLcpPlugin({
-      configPath: "./lcp.config.json",
-      manifestPath: "dist/.vite/manifest.json",
-    }),
-    postBuildTransformHtml({ isProduction: mode === "production" }),
-    visualizer({
-      open: false,
-      filename: "stats.html",
-    }),
-    adapter(
-      analyzer({
-        analyzerMode: "static", // Generates a static HTML report
-        openAnalyzer: false, //
-      }),
-    ),
+    ...(!isSsrBuild
+      ? [
+          ViteImageOptimizer({
+            jpg: {
+              quality: 75, // Lower quality to reduce size
+              progressive: true, // Enable progressive JPEGs
+            },
+            webp: {
+              quality: 80,
+            },
+            png: {
+              quality: 80,
+            },
+            svg: {
+              plugins: [{ name: "removeViewBox" }, { name: "sortAttrs" }],
+            },
+          }),
+          // Brotli + gzip compression for ~70% reduction in asset size
+          compression({
+            verbose: true,
+            disable: false,
+            threshold: 10240,
+            algorithm: "brotliCompress",
+            ext: ".br",
+          }),
+          compression({
+            verbose: true,
+            disable: false,
+            threshold: 10240,
+            algorithm: "gzip",
+            ext: ".gz",
+          }),
+          webfontDownload([
+            "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Josefin+Sans:wght@700&family=Architects+Daughter&display=swap",
+          ]),
+          dynamicLcpPlugin({
+            configPath: "./lcp.config.json",
+            manifestPath: "dist/.vite/manifest.json",
+          }),
+          postBuildTransformHtml({ isProduction: mode === "production" }),
+          visualizer({
+            open: false,
+            filename: "stats.html",
+          }),
+          adapter(
+            analyzer({
+              analyzerMode: "static", // Generates a static HTML report
+              openAnalyzer: false, //
+            }),
+          ),
+        ]
+      : []),
   ],
   resolve: {
     alias: {

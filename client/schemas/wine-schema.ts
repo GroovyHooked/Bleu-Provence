@@ -1,3 +1,4 @@
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -59,9 +60,8 @@ export const wineSchema = {
     },
     createWebPageSchema({
       url: WINE_URL,
-      name: "Award-Winning Wine Cellar & Wine Tasting in Naples, FL | Bleu Provence",
-      description:
-        "Explore Bleu Provence's 3,000+ bottle wine cellar in Old Naples—an 11-time consecutive Wine Spectator Grand Award winner featuring rare vintages, organic Provençal wines, and private tastings.",
+      name: PAGE_SEO.wine.title,
+      description: PAGE_SEO.wine.description,
       mainEntityId: `${WINE_URL}#wine-cellar`,
       breadcrumbId: `${WINE_URL}#breadcrumb`,
       primaryImageId: `${WINE_URL}#primaryimage`,
