@@ -22,7 +22,7 @@
       "items": [
         {
           "name": "Provençal Fish Soup",
-          "nameFr": "Soupe de Poisson Provençale Servi avec de la Rouille, des Croutons et du Gruyère Rapé",
+          "nameFr": "Soupe de Poisson Provençale Servie avec de la Rouille, des Croutons et du Gruyère Rapé",
           "description": "Smoothly blended and served with Rouille, Croutons and Gruyere Cheese on the side",
           "price": "$14.99"
         },
@@ -115,7 +115,7 @@
         },
         {
           "name": "Cheese Plate",
-          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Ossau-Iraty, Brillat-Savarin truffé,Noix grillées, condiments et pain",
+          "nameFr": "Plateau de Fromages : Fourme d'Ambert, Ossau-Iraty, Brillat-Savarin truffé, Noix grillées, condiments et pain",
           "description": "Fourme d'Ambert, Ossau-Iraty, Truffle Brillat-Savarin, Roasted Nuts, Condiments, Bread",
           "price": "$22.99"
         },
@@ -161,7 +161,7 @@
       "items": [
         {
           "name": "Wagyu Short Ribs Bourguignon",
-          "nameFr": "Boeuf Bourguignon au Wagyu Braisé dans une Reduction de Vin Rouge, servi avec une Purée de Pommes de Terre et Champignons Sautéés",
+          "nameFr": "Boeuf Bourguignon au Wagyu Braisé dans une Reduction de Vin Rouge, servi avec une Purée de Pommes de Terre et Champignons Sautés",
           "description": "Braised in a Red Wine Reduction, Served with Potato Purée and Sautéed Mushrooms",
           "price": "$53.99"
         },
@@ -187,7 +187,7 @@
         {
           "name": "Wagyu Filet Mignon (7oz)",
           "nameFr": "Filet de bœuf Wagyu, gratin dauphinois, asperges grillées, sauce crémeuse aux morilles",
-          "description": "Served with Gratin Dauphinois, Grilled Asparagus and and Creamy Morel Mushrooms Sauce",
+          "description": "Served with Gratin Dauphinois, Grilled Asparagus and Creamy Morel Mushrooms Sauce",
           "price": "$56.99",
           "glutenFree": true
         },
