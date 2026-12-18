@@ -552,3 +552,146 @@ export const winePairingSchema = {
     },
   ],
 };
+
+export const cariotFamilyHistorySchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    websiteRef,
+    restaurantRef,
+    authors.jacquesCariot,
+    authors.lysielleCariot,
+    authors.clementCariot,
+    authors.kevinCariot,
+    authors.gaspardToulouppe,
+    breadcrumbSchema(
+      "since-1999-cariot-family-bleu-provence-crayton-cove",
+      "Since 1999: The Cariot Family Story"
+    ),
+    webpageSchema(
+      "blog",
+      "Since 1999: How the Cariot Family Brought a Piece of Provence to Crayton Cove | Bleu Provence",
+      "Discover how Jacques and Lysielle Cariot founded Bleu Provence in Crayton Cove in 1999, and how Clément, Kevin, and Chef Gaspard carry the legacy forward.",
+      "since-1999-cariot-family-bleu-provence-crayton-cove",
+      "article"
+    ),
+    ...createBlogImageTriplet(
+      "since-1999-cariot-family-bleu-provence-crayton-cove",
+      [
+        {
+          path: "/images/schema/farm/famille_cariot_16x9.jpg",
+          width: 1200,
+          height: 675,
+          caption: "The Cariot family gathered around a Provençal table at Sanctuary Organic Farm",
+        },
+        {
+          path: "/images/schema/farm/famille_cariot_4x3.jpg",
+          width: 1200,
+          height: 900,
+          caption: "The Cariot family gathered around a Provençal table at Sanctuary Organic Farm",
+        },
+        {
+          path: "/images/schema/farm/famille_cariot_1x1.jpg",
+          width: 1200,
+          height: 1200,
+          caption: "The Cariot family gathered around a Provençal table at Sanctuary Organic Farm",
+        },
+      ]
+    ),
+    {
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove#article`,
+      headline:
+        "Since 1999: How the Cariot Family Brought a Piece of Provence to Crayton Cove",
+      alternativeHeadline:
+        "The Cariot Family Legacy at Bleu Provence in Old Naples",
+      description:
+        "Discover how Jacques and Lysielle Cariot founded Bleu Provence in Crayton Cove in 1999, and how Clément, Kevin, and Chef Gaspard carry the legacy forward.",
+      url: `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove`,
+      inLanguage: "en-US",
+      datePublished: "2026-12-18T00:00:00-05:00",
+      dateModified: "2026-12-18T00:00:00-05:00",
+      wordCount: 764,
+      articleSection: "Our Story & Heritage",
+      keywords: [
+        "Bleu Provence",
+        "Cariot Family",
+        "Crayton Cove",
+        "Old Naples French Restaurant",
+        "Jacques and Lysielle Cariot",
+        "Clément and Kevin Cariot",
+        "Chef Gaspard Toulouppe",
+        "Sanctuary Organic Farm",
+        "Wine Spectator Grand Award",
+        "Provençal Cuisine",
+      ],
+      author: { "@id": `${SITE_URL}/#restaurant` },
+      publisher: { "@id": `${SITE_URL}/#restaurant` },
+      image: [
+        {
+          "@id": `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove#primaryimage`,
+        },
+        {
+          "@id": `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove#image1`,
+        },
+        {
+          "@id": `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove#image2`,
+        },
+      ],
+      mainEntityOfPage: {
+        "@id": `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove#webpage`,
+      },
+      isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
+      about: [
+        {
+          "@type": "Thing",
+          name: "Provençal cuisine",
+          sameAs: "https://en.wikipedia.org/wiki/Proven%C3%A7al_cuisine",
+        },
+        {
+          "@type": "Thing",
+          name: "French cuisine",
+          sameAs: "https://en.wikipedia.org/wiki/French_cuisine",
+        },
+        {
+          "@type": "Thing",
+          name: "Naples, Florida",
+          sameAs: "https://en.wikipedia.org/wiki/Naples,_Florida",
+        },
+        {
+          "@type": "Thing",
+          name: "French wine",
+          sameAs: "https://en.wikipedia.org/wiki/French_wine",
+        },
+        {
+          "@type": "Thing",
+          name: "Farm-to-table",
+          sameAs: "https://en.wikipedia.org/wiki/Farm-to-table",
+        },
+        {
+          "@type": "Thing",
+          name: "Wine Spectator",
+          sameAs: "https://en.wikipedia.org/wiki/Wine_Spectator",
+        },
+      ],
+      mentions: [
+        { "@id": `${SITE_URL}/#jacques-cariot` },
+        { "@id": `${SITE_URL}/#lysielle-cariot` },
+        { "@id": `${SITE_URL}/#clement-cariot` },
+        { "@id": `${SITE_URL}/#kevin-cariot` },
+        { "@id": `${SITE_URL}/#gaspard-toulouppe` },
+        {
+          "@type": ["Place", "Organization"],
+          "@id": `${SITE_URL}/farm#farm`,
+          name: "Sanctuary Organic Farm",
+          url: `${SITE_URL}/farm`,
+        },
+        {
+          "@type": ["Store", "LiquorStore"],
+          "@id": `${SITE_URL}/#wine-shop`,
+          name: "Bleu Provence Fine Wines",
+          url: "https://www.bleuprovencefinewines.com",
+        },
+      ],
+    },
+  ],
+};

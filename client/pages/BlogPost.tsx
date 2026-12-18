@@ -58,6 +58,7 @@ const {
   frenchTermsArticleSchema,
   mediterraneanDietSchema,
   winePairingSchema,
+  cariotFamilyHistorySchema,
 } = articlesSchema;
 
 const storedSchemas: Record<string, Record<string, any>> = {
@@ -70,6 +71,8 @@ const storedSchemas: Record<string, Record<string, any>> = {
   "french-culinary-terms-bleu-provence": frenchTermsArticleSchema,
   "the-secrets-of-the-mediterranean-diet": mediterraneanDietSchema,
   "food-wine-pairing": winePairingSchema,
+  "since-1999-cariot-family-bleu-provence-crayton-cove":
+    cariotFamilyHistorySchema,
   "easter-menu": easterMenuSchema,
   "mothers-day": mothersDay2026Schema,
 };

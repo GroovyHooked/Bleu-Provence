@@ -33,6 +33,10 @@ const blogItems = [
     url: `${BLOG_URL}/mothers-day`,
   },
   {
+    name: "Since 1999: How the Cariot Family Brought a Piece of Provence to Crayton Cove",
+    url: `${BLOG_URL}/since-1999-cariot-family-bleu-provence-crayton-cove`,
+  },
+  {
     name: "The Three Pillars of Our Cuisine: Our Base Broths",
     url: `${BLOG_URL}/the-three-pillars-of-our-cuisine`,
   },
