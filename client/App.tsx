@@ -1,7 +1,5 @@
 import {
   useState,
-  createContext,
-  useContext,
   useEffect,
   useCallback,
   useMemo,
@@ -105,20 +103,9 @@ export async function preloadRoute(rawPath: string): Promise<void> {
   await loadPage("notFound");
 }
 
-interface MenuContextValue {
-  isMenuOpen: boolean;
-  setIsMenuOpen: (isOpen: boolean) => void;
-}
+import { MenuContext, useMenu } from "./lib/menuContext";
 
-export const MenuContext = createContext<MenuContextValue | null>(null);
-
-export const useMenu = (): MenuContextValue => {
-  const context = useContext(MenuContext);
-  if (!context) {
-    throw new Error("useMenu must be used within a MenuContext Provider");
-  }
-  return context;
-};
+export { MenuContext, useMenu };
 
 const LoadingFallback = () => (
   <div className="loading-fallback" role="status" aria-live="polite">

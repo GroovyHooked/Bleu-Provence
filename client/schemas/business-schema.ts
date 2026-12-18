@@ -1,4 +1,5 @@
 import { HOME_FAQ_ITEMS } from "@/data/home-faq";
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -15,9 +16,8 @@ export const homeSchema = {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: "Bleu Provence | Authentic French Restaurant & Wine Cellar in Naples, FL",
-      description:
-        "Family-owned since 1999 in Naples, FL. Savor authentic Provençal cuisine sourced from our 65-acre organic farm and an 11-time Wine Spectator Grand Award cellar.",
+      name: PAGE_SEO.home.title,
+      description: PAGE_SEO.home.description,
       inLanguage: "en-US",
       isPartOf: {
         "@id": `${SITE_URL}/#website`,

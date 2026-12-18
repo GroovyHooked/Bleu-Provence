@@ -1,3 +1,4 @@
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -90,9 +91,8 @@ export const farmSchema = {
     },
     createWebPageSchema({
       url: FARM_URL,
-      name: "Our Farm | Bleu Provence | Sustainable Agriculture",
-      description:
-        "Discover our 65-acre farm in Corkscrew Swamp, where we grow organic produce for Bleu Provence using natural farming methods in harmony with nature.",
+      name: PAGE_SEO.farm.title,
+      description: PAGE_SEO.farm.description,
       mainEntityId: `${FARM_URL}#farm`,
       breadcrumbId: `${FARM_URL}#breadcrumb`,
       primaryImageId: `${FARM_URL}#primaryimage`,
