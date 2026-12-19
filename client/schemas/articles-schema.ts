@@ -552,3 +552,292 @@ export const winePairingSchema = {
     },
   ],
 };
+
+export const wineSpectatorGrandAwardSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    websiteRef,
+    restaurantRef,
+    authors.thomasCariot,
+    authors.jacquesCariot,
+    authors.lysielleCariot,
+    authors.clementCariot,
+    breadcrumbSchema(
+      "bleu-provence-receives-wine-spectators-grand-award",
+      "Bleu Provence Receives Wine Spectator's Grand Award for the 11th Consecutive Year"
+    ),
+    webpageSchema(
+      "blog",
+      "Bleu Provence Receives Wine Spectator's Grand Award for the 11th Consecutive Year | Bleu Provence",
+      "From 2015 to 2026, Bleu Provence has once again been honored with Wine Spectator's Grand Award — standing among 99 restaurants worldwide and just 4 in Florida.",
+      "bleu-provence-receives-wine-spectators-grand-award",
+      "article"
+    ),
+    ...createBlogImageTriplet(
+      "bleu-provence-receives-wine-spectators-grand-award",
+      [
+        {
+          path: "/images/schema/wine-spectator-grand-award-2026/wine-spectator-grand-award-2026-16x9.jpg",
+          width: 1252,
+          height: 704,
+          caption:
+            "Bleu Provence Wine Spectator Grand Award 2026 celebration",
+        },
+        {
+          path: "/images/schema/wine-spectator-grand-award-2026/wine-spectator-grand-award-2026-4x3.jpg",
+          width: 939,
+          height: 704,
+          caption:
+            "Bleu Provence Wine Spectator Grand Award 2026 celebration",
+        },
+        {
+          path: "/images/schema/wine-spectator-grand-award-2026/wine-spectator-grand-award-2026-1x1.jpg",
+          width: 704,
+          height: 704,
+          caption:
+            "Bleu Provence Wine Spectator Grand Award 2026 celebration",
+        },
+      ]
+    ),
+    {
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/bleu-provence-receives-wine-spectators-grand-award#article`,
+      headline:
+        "Bleu Provence Receives Wine Spectator's Grand Award for the 11th Consecutive Year",
+      alternativeHeadline:
+        "Eleven Consecutive Years Among the World's Finest Wine Lists (2015–2026)",
+      description:
+        "From 2015 to 2026, Bleu Provence has once again been honored with Wine Spectator's Grand Award — marking 11 consecutive years among the world's finest wine programs with over 3,000 curated references.",
+      url: `${SITE_URL}/blog/bleu-provence-receives-wine-spectators-grand-award`,
+      inLanguage: "en-US",
+      datePublished: "2026-07-01T00:00:00-04:00",
+      dateModified: "2026-07-01T00:00:00-04:00",
+      wordCount: 796,
+      articleSection: "Wine & Sommelier Insights",
+      author: { "@id": `${SITE_URL}/#thomas-cariot` },
+      publisher: { "@id": `${SITE_URL}/#restaurant` },
+      image: [
+        {
+          "@id": `${SITE_URL}/blog/bleu-provence-receives-wine-spectators-grand-award#primaryimage`,
+        },
+        {
+          "@id": `${SITE_URL}/blog/bleu-provence-receives-wine-spectators-grand-award#image1`,
+        },
+        {
+          "@id": `${SITE_URL}/blog/bleu-provence-receives-wine-spectators-grand-award#image2`,
+        },
+      ],
+      mainEntityOfPage: {
+        "@id": `${SITE_URL}/blog/bleu-provence-receives-wine-spectators-grand-award#webpage`,
+      },
+      isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
+      about: [
+        {
+          "@type": "Thing",
+          name: "Wine Spectator",
+          sameAs: "https://en.wikipedia.org/wiki/Wine_Spectator",
+        },
+        {
+          "@type": "Thing",
+          name: "Wine cellar",
+          sameAs: "https://en.wikipedia.org/wiki/Wine_cellar",
+        },
+        {
+          "@type": "Thing",
+          name: "French wine",
+          sameAs: "https://en.wikipedia.org/wiki/French_wine",
+        },
+      ],
+      mentions: [
+        { "@id": `${SITE_URL}/#jacques-cariot` },
+        { "@id": `${SITE_URL}/#lysielle-cariot` },
+        { "@id": `${SITE_URL}/#clement-cariot` },
+      ],
+    },
+  ],
+};
+
+export const fiveProvencalIngredientsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    websiteRef,
+    restaurantRef,
+    authors.thomasCariot,
+    breadcrumbSchema(
+      "five-provencal-ingredients",
+      "Five Provençal Ingredients We Could Not Cook Without"
+    ),
+    webpageSchema(
+      "blog",
+      "Five Provençal Ingredients We Could Not Cook Without | Bleu Provence",
+      "Olive oil, garlic, thyme, rosemary, and saffron: five humble ingredients that carry the warmth, fragrance, and memory of Provence into our kitchen.",
+      "five-provencal-ingredients",
+      "article"
+    ),
+    ...createBlogImageTriplet("five-provencal-ingredients", [
+      {
+        path: "/images/schema/five-provencal-ingredients/provencal-ingredients-16x9.jpg",
+        width: 640,
+        height: 360,
+        caption: "Essential Provençal ingredients at Bleu Provence",
+      },
+      {
+        path: "/images/schema/five-provencal-ingredients/provencal-ingredients-4x3.jpg",
+        width: 569,
+        height: 427,
+        caption: "Essential Provençal ingredients at Bleu Provence",
+      },
+      {
+        path: "/images/schema/five-provencal-ingredients/provencal-ingredients-1x1.jpg",
+        width: 427,
+        height: 427,
+        caption: "Essential Provençal ingredients at Bleu Provence",
+      },
+    ]),
+    {
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/five-provencal-ingredients#article`,
+      headline: "Five Provençal Ingredients We Could Not Cook Without",
+      alternativeHeadline:
+        "Olive Oil, Garlic, Thyme, Rosemary, and Saffron in Provençal Cuisine",
+      description:
+        "Olive oil, garlic, thyme, rosemary, and saffron: five humble ingredients that carry the warmth, fragrance, and memory of Provence into the Bleu Provence kitchen.",
+      url: `${SITE_URL}/blog/five-provencal-ingredients`,
+      inLanguage: "en-US",
+      datePublished: "2026-08-03T00:00:00-04:00",
+      dateModified: "2026-08-03T00:00:00-04:00",
+      wordCount: 740,
+      articleSection: "Provençal Cuisine & Ingredients",
+      author: { "@id": `${SITE_URL}/#thomas-cariot` },
+      publisher: { "@id": `${SITE_URL}/#restaurant` },
+      image: [
+        { "@id": `${SITE_URL}/blog/five-provencal-ingredients#primaryimage` },
+        { "@id": `${SITE_URL}/blog/five-provencal-ingredients#image1` },
+        { "@id": `${SITE_URL}/blog/five-provencal-ingredients#image2` },
+      ],
+      mainEntityOfPage: {
+        "@id": `${SITE_URL}/blog/five-provencal-ingredients#webpage`,
+      },
+      isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
+      about: [
+        {
+          "@type": "Thing",
+          name: "Provençal cuisine",
+          sameAs: "https://en.wikipedia.org/wiki/Proven%C3%A7al_cuisine",
+        },
+        {
+          "@type": "Thing",
+          name: "Olive oil",
+          sameAs: "https://en.wikipedia.org/wiki/Olive_oil",
+        },
+        {
+          "@type": "Thing",
+          name: "Garlic",
+          sameAs: "https://en.wikipedia.org/wiki/Garlic",
+        },
+        {
+          "@type": "Thing",
+          name: "Thyme",
+          sameAs: "https://en.wikipedia.org/wiki/Thyme",
+        },
+        {
+          "@type": "Thing",
+          name: "Rosemary",
+          sameAs: "https://en.wikipedia.org/wiki/Rosemary",
+        },
+        {
+          "@type": "Thing",
+          name: "Saffron",
+          sameAs: "https://en.wikipedia.org/wiki/Saffron",
+        },
+      ],
+    },
+  ],
+};
+
+export const meetChefGaspardSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    websiteRef,
+    restaurantRef,
+    authors.thomasCariot,
+    authors.gaspardToulouppe,
+    authors.jacquesCariot,
+    authors.lysielleCariot,
+    breadcrumbSchema(
+      "meet-chef-gaspard-toulouppe",
+      "Meet Chef Gaspard Toulouppe: A Provençal Heart in Naples"
+    ),
+    webpageSchema(
+      "blog",
+      "Meet Chef Gaspard Toulouppe: A Provençal Heart in Naples | Bleu Provence",
+      "From the Mediterranean shores of Marseille to the kitchen of Bleu Provence in Naples, Chef Gaspard Toulouppe shares the memories, values, and ingredients that shape his cuisine.",
+      "meet-chef-gaspard-toulouppe",
+      "article"
+    ),
+    ...createBlogImageTriplet("meet-chef-gaspard-toulouppe", [
+      {
+        path: "/images/schema/meet-chef-gaspard-toulouppe/chef-gaspard-16x9.jpg",
+        width: 640,
+        height: 360,
+        caption: "Executive Chef Gaspard Toulouppe at Bleu Provence",
+      },
+      {
+        path: "/images/schema/meet-chef-gaspard-toulouppe/chef-gaspard-4x3.jpg",
+        width: 569,
+        height: 427,
+        caption: "Executive Chef Gaspard Toulouppe at Bleu Provence",
+      },
+      {
+        path: "/images/schema/meet-chef-gaspard-toulouppe/chef-gaspard-1x1.jpg",
+        width: 427,
+        height: 427,
+        caption: "Executive Chef Gaspard Toulouppe at Bleu Provence",
+      },
+    ]),
+    {
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/meet-chef-gaspard-toulouppe#article`,
+      headline: "Meet Chef Gaspard Toulouppe: A Provençal Heart in Naples",
+      alternativeHeadline:
+        "From Marseille to Naples: Inside Executive Chef Gaspard Toulouppe's Kitchen",
+      description:
+        "From the Mediterranean shores of Marseille to the kitchen of Bleu Provence in Naples, Executive Chef Gaspard Toulouppe shares the memories, values, and farm-to-table ingredients that shape his cuisine.",
+      url: `${SITE_URL}/blog/meet-chef-gaspard-toulouppe`,
+      inLanguage: "en-US",
+      datePublished: "2026-07-29T00:00:00-04:00",
+      dateModified: "2026-07-29T00:00:00-04:00",
+      wordCount: 673,
+      articleSection: "Chef & Team Profiles",
+      author: { "@id": `${SITE_URL}/#thomas-cariot` },
+      contributor: { "@id": `${SITE_URL}/#gaspard-toulouppe` },
+      publisher: { "@id": `${SITE_URL}/#restaurant` },
+      image: [
+        { "@id": `${SITE_URL}/blog/meet-chef-gaspard-toulouppe#primaryimage` },
+        { "@id": `${SITE_URL}/blog/meet-chef-gaspard-toulouppe#image1` },
+        { "@id": `${SITE_URL}/blog/meet-chef-gaspard-toulouppe#image2` },
+      ],
+      mainEntityOfPage: {
+        "@id": `${SITE_URL}/blog/meet-chef-gaspard-toulouppe#webpage`,
+      },
+      isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
+      about: [
+        { "@id": `${SITE_URL}/#gaspard-toulouppe` },
+        {
+          "@type": "Thing",
+          name: "Provençal cuisine",
+          sameAs: "https://en.wikipedia.org/wiki/Proven%C3%A7al_cuisine",
+        },
+        {
+          "@type": "Thing",
+          name: "Marseille",
+          sameAs: "https://en.wikipedia.org/wiki/Marseille",
+        },
+      ],
+      mentions: [
+        { "@id": `${SITE_URL}/#lysielle-cariot` },
+        { "@id": `${SITE_URL}/#jacques-cariot` },
+      ],
+    },
+  ],
+};
