@@ -593,3 +593,112 @@ export const mothersDay2026Schema = {
     },
   ],
 };
+
+export const wagyuMondaySchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    websiteRef,
+    {
+      ...restaurantRef,
+      makesOffer: {
+        "@type": "Offer",
+        "@id": `${SITE_URL}/blog/wagyu-monday#offer`,
+        name: "Wagyu Monday – Carrara Australian Wagyu Sirloin Steak Frites",
+        url: `${SITE_URL}/blog/wagyu-monday`,
+        price: 34.99,
+        priceCurrency: "USD",
+        availability: "https://schema.org/LimitedAvailability",
+        validFrom: "2026-11-30",
+        validThrough: "2026-12-31",
+        description:
+          "7 oz Carrara Australian Wagyu Sirloin with homemade crispy Parmesan beef tallow fries and Chef Gaspard's signature Béarnaise-style house sauce for $34.99, every Monday evening from November 30 through December 31, 2026. No substitution, no discount applies.",
+        itemOffered: {
+          "@type": "MenuItem",
+          "@id": `${SITE_URL}/blog/wagyu-monday#menu-item`,
+          name: "Carrara Australian Wagyu Sirloin Steak Frites",
+          description:
+            "7 oz Carrara Australian Wagyu Sirloin seared to perfection, served with homemade crispy Parmesan French fries cooked in beef tallow and Chef Gaspard's signature Béarnaise-style butter and herb emulsion.",
+          image: { "@id": `${SITE_URL}/blog/wagyu-monday#primaryimage` },
+        },
+      },
+    },
+    authors.thomasCariot,
+    authors.gaspardToulouppe,
+    breadcrumbSchema(
+      "wagyu-monday",
+      "Wagyu Monday: A Gourmet Start to the Week at Bleu Provence"
+    ),
+    webpageSchema(
+      "blog",
+      "Wagyu Monday: A Gourmet Start to the Week at Bleu Provence",
+      "Transform your Mondays into a refined culinary tradition: savor our Carrara Australian Wagyu Sirloin Steak Frites with beef tallow fries and Chef Gaspard's signature sauce for $34.99, available every Monday through the end of December.",
+      "wagyu-monday",
+      "article"
+    ),
+    ...createEventImages("wagyu-monday", [
+      {
+        path: "/images/schema/wagyu-monday/wagyu-monday-16x9.jpg",
+        width: 640,
+        height: 360,
+        caption: "Carrara Australian Wagyu Sirloin Steak Frites at Bleu Provence",
+      },
+      {
+        path: "/images/schema/wagyu-monday/wagyu-monday-4x3.jpg",
+        width: 636,
+        height: 477,
+        caption: "Carrara Australian Wagyu Sirloin Steak Frites at Bleu Provence",
+      },
+      {
+        path: "/images/schema/wagyu-monday/wagyu-monday-1x1.jpg",
+        width: 479,
+        height: 479,
+        caption: "Carrara Australian Wagyu Sirloin Steak Frites at Bleu Provence",
+      },
+    ]),
+    {
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/wagyu-monday#article`,
+      url: `${SITE_URL}/blog/wagyu-monday`,
+      isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
+      mainEntityOfPage: { "@id": `${SITE_URL}/blog/wagyu-monday#webpage` },
+      headline: "Wagyu Monday: A Gourmet Start to the Week at Bleu Provence",
+      alternativeHeadline:
+        "Carrara Australian Wagyu Sirloin Steak Frites for $34.99 Every Monday Evening",
+      description:
+        "Transform your Mondays into a refined culinary tradition: savor our 7 oz Carrara Australian Wagyu Sirloin Steak Frites with homemade crispy Parmesan beef tallow fries and Chef Gaspard's signature Béarnaise-style sauce for $34.99, available every Monday evening through December 2026 at Bleu Provence.",
+      image: [
+        { "@id": `${SITE_URL}/blog/wagyu-monday#primaryimage` },
+        { "@id": `${SITE_URL}/blog/wagyu-monday#image1` },
+        { "@id": `${SITE_URL}/blog/wagyu-monday#image2` },
+      ],
+      about: [
+        {
+          "@type": "Thing",
+          name: "Steak frites",
+          sameAs: "https://en.wikipedia.org/wiki/Steak_frites",
+        },
+        {
+          "@type": "Thing",
+          name: "Wagyu",
+          sameAs: "https://en.wikipedia.org/wiki/Wagyu",
+        },
+      ],
+      mentions: [
+        { "@id": `${SITE_URL}/#gaspard-toulouppe` },
+        { "@id": `${SITE_URL}/blog/wagyu-monday#offer` },
+        {
+          "@type": "Thing",
+          name: "Béarnaise sauce",
+          sameAs: "https://en.wikipedia.org/wiki/B%C3%A9arnaise_sauce",
+        },
+      ],
+      author: { "@id": `${SITE_URL}/#thomas-cariot` },
+      publisher: { "@id": `${SITE_URL}/#restaurant` },
+      datePublished: "2026-11-26T12:00:00-05:00",
+      dateModified: "2026-12-01T12:00:00-05:00",
+      inLanguage: "en-US",
+      wordCount: 428,
+      articleSection: "Specials & Offers",
+    },
+  ],
+};

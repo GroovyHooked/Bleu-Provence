@@ -51,6 +51,7 @@ const {
   beefWellingtonEventSchema,
   easterMenuSchema,
   mothersDay2026Schema,
+  wagyuMondaySchema,
 } = eventsSchema;
 const {
   chefArticleSchema,
@@ -65,6 +66,7 @@ const storedSchemas: Record<string, Record<string, any>> = {
   "happy-hour": happyHourSchema,
   "early-dining": earlyDiningSchema,
   "beef-wellington": beefWellingtonEventSchema,
+  "wagyu-monday": wagyuMondaySchema,
   "the-three-pillars-of-our-cuisine": chefArticleSchema,
   "unique-sparkling-wines": sparklingWinesArticleSchema,
   "french-culinary-terms-bleu-provence": frenchTermsArticleSchema,

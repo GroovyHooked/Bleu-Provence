@@ -9,6 +9,10 @@ const BLOG_URL = `${SITE_URL}/blog`;
 
 const blogItems = [
   {
+    name: "Wagyu Monday: A Gourmet Start to the Week at Bleu Provence",
+    url: `${BLOG_URL}/wagyu-monday`,
+  },
+  {
     name: "Chef Gaspard's Wagyu Beef Wellington Returns",
     url: `${BLOG_URL}/beef-wellington`,
   },
