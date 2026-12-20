@@ -50,6 +50,10 @@ const SLIDES: Slide[] = [
     href: "/blog/bleu-provence-receives-wine-spectators-grand-award",
   },
   {
+    text: "Since 1999: The Cariot Family & Spirit of Provence",
+    href: "/blog/since-1999-cariot-family-bleu-provence-crayton-cove",
+  },
+  {
     text: "Meet Chef Gaspard Toulouppe",
     href: "/blog/meet-chef-gaspard-toulouppe",
   },
