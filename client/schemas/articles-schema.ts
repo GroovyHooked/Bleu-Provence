@@ -570,7 +570,7 @@ export const cariotFamilyHistorySchema = {
     webpageSchema(
       "blog",
       "Since 1999: How the Cariot Family Brought the Spirit of Provence to Crayton Cove | Bleu Provence",
-      "Discover how Jacques and Lysielle Cariot brought the spirit of Provence—joie de vivre, sunshine, the Mediterranean diet, and l’art de vivre—to Crayton Cove in 1999, and how their family carries the bistro legacy forward.",
+      "Discover how Jacques and Lysielle Cariot brought the spirit of Provence (joie de vivre, sunshine, the Mediterranean diet, and l’art de vivre) to Crayton Cove in 1999, and how their family carries the bistro legacy forward.",
       "since-1999-cariot-family-bleu-provence-crayton-cove",
       "article"
     ),
@@ -605,7 +605,7 @@ export const cariotFamilyHistorySchema = {
       alternativeHeadline:
         "The Cariot Family Legacy at Bleu Provence in Old Naples",
       description:
-        "Discover how Jacques and Lysielle Cariot brought the spirit of Provence—joie de vivre, sunshine, the Mediterranean diet, and l’art de vivre—to Crayton Cove in 1999, and how their family carries the bistro legacy forward.",
+        "Discover how Jacques and Lysielle Cariot brought the spirit of Provence (joie de vivre, sunshine, the Mediterranean diet, and l’art de vivre) to Crayton Cove in 1999, and how their family carries the bistro legacy forward.",
       url: `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove`,
       inLanguage: "en-US",
       datePublished: "2026-12-18T00:00:00-05:00",
