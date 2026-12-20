@@ -527,3 +527,194 @@ export const lavenderCremeBruleeSchema = buildRecipeGraph({
     },
   },
 });
+
+export const chilledTomatoSoupSchema = buildRecipeGraph({
+  slug: "chilled-tomato-soup",
+  pageTitle:
+    "Lysielle's Chilled Tomato Soup with Avocado Coulis | Bleu Provence",
+  pageDescription:
+    "A refreshing Provençal classic inspired by sun-ripened tomatoes and the elegance of simple ingredients.",
+  breadcrumbTitle: "Lysielle's Chilled Tomato Soup with Avocado Coulis",
+  images: [
+    {
+      suffix: "primaryimage",
+      path: "/images/schema/chilled-tomato-soup/chilled-tomato-soup-16x9.jpg",
+      width: 639,
+      height: 359,
+      caption: "Lysielle's Chilled Tomato Soup with Avocado Coulis",
+    },
+    {
+      suffix: "image1",
+      path: "/images/schema/chilled-tomato-soup/chilled-tomato-soup-4x3.jpg",
+      width: 595,
+      height: 446,
+      caption: "Lysielle's Chilled Tomato Soup with Avocado Coulis",
+    },
+    {
+      suffix: "image2",
+      path: "/images/schema/chilled-tomato-soup/chilled-tomato-soup-1x1.jpg",
+      width: 446,
+      height: 446,
+      caption: "Lysielle's Chilled Tomato Soup with Avocado Coulis",
+    },
+  ],
+  recipe: {
+    name: "Lysielle's Chilled Tomato Soup with Avocado Coulis",
+    description:
+      "A refreshing Provençal chilled soup of slow-roasted ripe plum tomatoes, red bell pepper, garlic, and Mediterranean herbs paired with a silky avocado coulis.",
+    datePublished: "2026-06-08",
+    prepTime: "PT20M",
+    cookTime: "PT2H",
+    totalTime: "PT2H20M",
+    recipeYield: "4 servings",
+    recipeCategory: "Appetizer",
+    recipeCuisine: "French",
+    suitableForDiet: [
+      "https://schema.org/VeganDiet",
+      "https://schema.org/VegetarianDiet",
+      "https://schema.org/GlutenFreeDiet",
+      "https://schema.org/DairyFreeDiet",
+    ],
+    keywords:
+      "chilled tomato soup, avocado coulis, Provençal summer soup, roasted tomato soup",
+    recipeIngredient: [
+      "2 pounds ripe plum tomatoes",
+      "1 red bell pepper, diced",
+      "1 red onion, peeled and diced",
+      "5 cloves garlic, peeled and thinly sliced",
+      "1 sprig fresh thyme",
+      "1 sprig fresh rosemary",
+      "1 sprig fresh basil",
+      "1 teaspoon sugar",
+      "1 cup extra virgin olive oil",
+      "Fine sea salt and freshly ground pepper to taste",
+      "1 ripe avocado, peeled and pitted",
+      "Juice of 1 lemon",
+      "2 tablespoons water",
+      "Small basil leaves (optional garnish)",
+      "Finely diced heirloom tomatoes (optional garnish)",
+    ],
+    recipeInstructions: [
+      {
+        "@type": "HowToStep",
+        name: "Roast the vegetables",
+        text: "Preheat the oven to 350°F. Wash and roughly chop the tomatoes, leaving the skins on. Arrange the tomatoes, bell pepper, onion, three cloves of sliced garlic, and basil on a large baking tray. Sprinkle with sugar, salt, and pepper. Place the thyme and rosemary over the vegetables and generously drizzle with olive oil.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Slow cook until tender",
+        text: "Cover the tray tightly with aluminum foil and bake for approximately 2 hours, until the vegetables become exceptionally soft and aromatic, releasing their natural juices.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Chill overnight",
+        text: "Remove the tray from the oven and allow the vegetables to cool completely. Transfer everything to the refrigerator and chill overnight so the flavors deepen and harmonize.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Blend and strain",
+        text: "Place the chilled vegetables into a blender and purée until smooth. Pass the mixture through a fine sieve or chinois for a silky texture. Taste and adjust seasoning if necessary, then refrigerate until thoroughly chilled.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Prepare the avocado coulis",
+        text: "Combine the avocado, lemon juice, water, salt, and pepper in a blender and process until smooth, creamy, and velvety.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Assemble and serve",
+        text: "Place a spoonful of avocado coulis at the bottom of each serving glass or shallow bowl. Pour the chilled tomato soup over it, finish with an additional touch of coulis on top, garnish as desired, and serve immediately while cold.",
+      },
+    ],
+  },
+});
+
+export const gratinDauphinoisSchema = buildRecipeGraph({
+  slug: "gratin-dauphinois",
+  pageTitle: "Gratin Dauphinois: A Classic French Potato Gratin | Bleu Provence",
+  pageDescription:
+    "A timeless French potato gratin, delicately scented with garlic, cream, and nutmeg.",
+  breadcrumbTitle: "Gratin Dauphinois: A Classic French Potato Gratin",
+  images: [
+    {
+      suffix: "primaryimage",
+      path: "/images/schema/gratin-dauphinois/gratin-dauphinois-16x9.jpg",
+      width: 640,
+      height: 360,
+      caption: "Gratin Dauphinois at Bleu Provence",
+    },
+    {
+      suffix: "image1",
+      path: "/images/schema/gratin-dauphinois/gratin-dauphinois-4x3.jpg",
+      width: 581,
+      height: 436,
+      caption: "Gratin Dauphinois at Bleu Provence",
+    },
+    {
+      suffix: "image2",
+      path: "/images/schema/gratin-dauphinois/gratin-dauphinois-1x1.jpg",
+      width: 436,
+      height: 436,
+      caption: "Gratin Dauphinois at Bleu Provence",
+    },
+  ],
+  recipe: {
+    name: "Gratin Dauphinois: A Classic French Potato Gratin",
+    description:
+      "A classic French Gratin Dauphinois of thinly sliced Yukon Gold potatoes slowly baked with heavy cream, garlic, butter, and finely grated Gruyère cheese beneath a golden crust.",
+    datePublished: "2026-08-07",
+    prepTime: "PT15M",
+    cookTime: "PT55M",
+    totalTime: "PT1H10M",
+    recipeYield: "6 servings",
+    recipeCategory: "Side Dish",
+    recipeCuisine: "French",
+    suitableForDiet: [
+      "https://schema.org/VegetarianDiet",
+      "https://schema.org/GlutenFreeDiet",
+    ],
+    keywords:
+      "Gratin Dauphinois, French potato gratin, scalloped potatoes, Gruyère potato gratin",
+    recipeIngredient: [
+      "3 pounds Yukon Gold potatoes",
+      "1 cup heavy cream",
+      "2 ounces Gruyère cheese, finely grated",
+      "2 tablespoons unsalted butter, softened, plus a few small cold pieces for finishing",
+      "1 garlic clove, peeled",
+      "Fine sea salt, to taste",
+      "Freshly ground black pepper, to taste",
+    ],
+    recipeInstructions: [
+      {
+        "@type": "HowToStep",
+        name: "Prepare the dish",
+        text: "Preheat the oven to 400°F. Rub the inside of a medium gratin dish with the peeled garlic clove, then generously butter the dish.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Slice the potatoes",
+        text: "Peel the potatoes and slice them into thin, even rounds about 1/8-inch thick using a mandoline. Do not rinse after slicing so the natural starch thickens the cream.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Build the layers",
+        text: "Arrange a first layer of overlapping potato slices in the dish, season lightly with salt and pepper, scatter with grated Gruyère, and drizzle with cream. Repeat until all ingredients are used, finishing with an even layer of potatoes topped with the remaining Gruyère.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Finish with butter",
+        text: "Dot the surface with small pieces of cold butter and press the potatoes down lightly so the cream settles evenly between the layers.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Bake until golden",
+        text: "Bake for 50 minutes until the potatoes are tender and the cream thickens. Raise the oven temperature to 465°F and bake for an additional 5 minutes until deeply golden and crisp at the edges.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Serve without delay",
+        text: "Let the gratin rest for a few minutes before bringing it to the table, and serve while warm and bubbling.",
+      },
+    ],
+  },
+});

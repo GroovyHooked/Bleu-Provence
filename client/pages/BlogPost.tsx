@@ -51,6 +51,17 @@ const {
   beefWellingtonEventSchema,
   easterMenuSchema,
   mothersDay2026Schema,
+  wagyuMondaySchema,
+  freedomWatersEventSchema,
+  christmasEve2026Schema,
+  christmasEve2025Schema,
+  electricViolinSarahBallSchema,
+  fathersDay2026Schema,
+  fromOurFamilyToYoursSchema,
+  newYearsEve2026Schema,
+  sizzleDining2026Schema,
+  statesOfSummerSchema,
+  valentinesDay2026Schema,
 } = eventsSchema;
 const {
   chefArticleSchema,
@@ -59,13 +70,31 @@ const {
   mediterraneanDietSchema,
   winePairingSchema,
   cariotFamilyHistorySchema,
+  wineSpectatorGrandAwardSchema,
+  fiveProvencalIngredientsSchema,
+  meetChefGaspardSchema,
 } = articlesSchema;
 
 const storedSchemas: Record<string, Record<string, any>> = {
+  // Events
   "dover-sole": doverSoleSchema,
   "happy-hour": happyHourSchema,
   "early-dining": earlyDiningSchema,
   "beef-wellington": beefWellingtonEventSchema,
+  "wagyu-monday": wagyuMondaySchema,
+  "easter-menu": easterMenuSchema,
+  "mothers-day": mothersDay2026Schema,
+  "bleu-provence-supports-freedom-waters-foundation": freedomWatersEventSchema,
+  "christmas-eve-specials-2026": christmasEve2026Schema,
+  "christmas-eves-specials": christmasEve2025Schema,
+  "electric-violin-sarah-ball": electricViolinSarahBallSchema,
+  "fathers-day": fathersDay2026Schema,
+  "from-our-family-to-yours": fromOurFamilyToYoursSchema,
+  "new-years-eve-specials": newYearsEve2026Schema,
+  "sizzle-dining-2026-menus": sizzleDining2026Schema,
+  "states-of-summer": statesOfSummerSchema,
+  "valentines-day-specials": valentinesDay2026Schema,
+  // Articles
   "the-three-pillars-of-our-cuisine": chefArticleSchema,
   "unique-sparkling-wines": sparklingWinesArticleSchema,
   "french-culinary-terms-bleu-provence": frenchTermsArticleSchema,
@@ -73,8 +102,10 @@ const storedSchemas: Record<string, Record<string, any>> = {
   "food-wine-pairing": winePairingSchema,
   "since-1999-cariot-family-bleu-provence-crayton-cove":
     cariotFamilyHistorySchema,
-  "easter-menu": easterMenuSchema,
-  "mothers-day": mothersDay2026Schema,
+  "bleu-provence-receives-wine-spectators-grand-award":
+    wineSpectatorGrandAwardSchema,
+  "five-provencal-ingredients": fiveProvencalIngredientsSchema,
+  "meet-chef-gaspard-toulouppe": meetChefGaspardSchema,
 };
 
 function buildFallbackBlogSchema(slug: string, meta: Post): Record<string, any> {

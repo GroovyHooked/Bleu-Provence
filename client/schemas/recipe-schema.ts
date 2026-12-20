@@ -11,26 +11,38 @@ const recipeItems = [
   {
     "@type": "ListItem",
     position: 1,
+    name: "Gratin Dauphinois: A Classic French Potato Gratin",
+    url: `${RECIPES_URL}/gratin-dauphinois`,
+  },
+  {
+    "@type": "ListItem",
+    position: 2,
+    name: "Lysielle's Chilled Tomato Soup with Avocado Coulis",
+    url: `${RECIPES_URL}/chilled-tomato-soup`,
+  },
+  {
+    "@type": "ListItem",
+    position: 3,
+    name: "Lysielle's Lavender Crème Brûlée",
+    url: `${RECIPES_URL}/lysielle-lavender-creme-brulee`,
+  },
+  {
+    "@type": "ListItem",
+    position: 4,
     name: "Lysielle's Provençal Ratatouille",
     url: `${RECIPES_URL}/lysielle-provencal-ratatouille`,
   },
   {
     "@type": "ListItem",
-    position: 2,
+    position: 5,
     name: "Lysielle's Classic Quiche Lorraine",
     url: `${RECIPES_URL}/lysielle-classic-quiche-lorraine`,
   },
   {
     "@type": "ListItem",
-    position: 3,
+    position: 6,
     name: "Artisanal Black Olive Provençal Tapenade",
     url: `${RECIPES_URL}/artisanal-black-olive-provencal-tapenade`,
-  },
-  {
-    "@type": "ListItem",
-    position: 4,
-    name: "Lysielle's Lavender Crème Brûlée",
-    url: `${RECIPES_URL}/lysielle-lavender-creme-brulee`,
   },
 ];
 

@@ -9,8 +9,52 @@ const BLOG_URL = `${SITE_URL}/blog`;
 
 const blogItems = [
   {
+    name: "New Year's Eve Specials: Celebrate la Saint-Sylvestre at Bleu Provence",
+    url: `${BLOG_URL}/new-years-eve-specials`,
+  },
+  {
+    name: "Christmas Eve Specials: Celebrate Le Réveillon de Noël at Bleu Provence",
+    url: `${BLOG_URL}/christmas-eve-specials-2026`,
+  },
+  {
+    name: "Wagyu Monday: A Gourmet Start to the Week at Bleu Provence",
+    url: `${BLOG_URL}/wagyu-monday`,
+  },
+  {
     name: "Chef Gaspard's Wagyu Beef Wellington Returns",
     url: `${BLOG_URL}/beef-wellington`,
+  },
+  {
+    name: "Sizzle Dining 2026: Our September Menus",
+    url: `${BLOG_URL}/sizzle-dining-2026-menus`,
+  },
+  {
+    name: "An Evening of Electric Violin with Sarah Ball | September 16, 2026",
+    url: `${BLOG_URL}/electric-violin-sarah-ball`,
+  },
+  {
+    name: "Provençal Family Tradition: 50% Off Under 18s + Free Dessert — Aug. 9 & 16",
+    url: `${BLOG_URL}/from-our-family-to-yours`,
+  },
+  {
+    name: "Five Provençal Ingredients We Could Not Cook Without",
+    url: `${BLOG_URL}/five-provencal-ingredients`,
+  },
+  {
+    name: "Meet Chef Gaspard Toulouppe: A Provençal Heart in Naples",
+    url: `${BLOG_URL}/meet-chef-gaspard-toulouppe`,
+  },
+  {
+    name: "Bleu Provence Receives Wine Spectator's Grand Award for the 11th Consecutive Year",
+    url: `${BLOG_URL}/bleu-provence-receives-wine-spectators-grand-award`,
+  },
+  {
+    name: "Father's Day Special | June 21, 2026",
+    url: `${BLOG_URL}/fathers-day`,
+  },
+  {
+    name: "States of Summer | A Culinary Journey Across America",
+    url: `${BLOG_URL}/states-of-summer`,
   },
   {
     name: "Chef Gaspard's Signature Dover Sole Meunière – Fridays This Season",
@@ -25,10 +69,6 @@ const blogItems = [
     url: `${BLOG_URL}/early-dining`,
   },
   {
-    name: "Chef Gaspard's Easter Menu | April 5, 2026",
-    url: `${BLOG_URL}/easter-menu`,
-  },
-  {
     name: "Mother's Day at Bleu Provence",
     url: `${BLOG_URL}/mothers-day`,
   },
@@ -37,12 +77,28 @@ const blogItems = [
     url: `${BLOG_URL}/since-1999-cariot-family-bleu-provence-crayton-cove`,
   },
   {
+    name: "Chef Gaspard's Easter Menu | April 5, 2026",
+    url: `${BLOG_URL}/easter-menu`,
+  },
+  {
     name: "The Three Pillars of Our Cuisine: Our Base Broths",
     url: `${BLOG_URL}/the-three-pillars-of-our-cuisine`,
   },
   {
+    name: "Bleu Provence Supports the Freedom Waters Foundation",
+    url: `${BLOG_URL}/bleu-provence-supports-freedom-waters-foundation`,
+  },
+  {
+    name: "A Valentine's Day Feast at Bleu Provence",
+    url: `${BLOG_URL}/valentines-day-specials`,
+  },
+  {
     name: "Experience the Sensation of Unique Sparkling Wines",
     url: `${BLOG_URL}/unique-sparkling-wines`,
+  },
+  {
+    name: "Christmas Eve's Specials",
+    url: `${BLOG_URL}/christmas-eves-specials`,
   },
   {
     name: "Discover the Poetry of the Menu: French Terms at Bleu Provence",
