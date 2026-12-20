@@ -69,6 +69,7 @@ const {
   frenchTermsArticleSchema,
   mediterraneanDietSchema,
   winePairingSchema,
+  cariotFamilyHistorySchema,
   wineSpectatorGrandAwardSchema,
   fiveProvencalIngredientsSchema,
   meetChefGaspardSchema,
@@ -99,6 +100,8 @@ const storedSchemas: Record<string, Record<string, any>> = {
   "french-culinary-terms-bleu-provence": frenchTermsArticleSchema,
   "the-secrets-of-the-mediterranean-diet": mediterraneanDietSchema,
   "food-wine-pairing": winePairingSchema,
+  "since-1999-cariot-family-bleu-provence-crayton-cove":
+    cariotFamilyHistorySchema,
   "bleu-provence-receives-wine-spectators-grand-award":
     wineSpectatorGrandAwardSchema,
   "five-provencal-ingredients": fiveProvencalIngredientsSchema,
