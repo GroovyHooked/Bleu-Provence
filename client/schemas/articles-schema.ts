@@ -569,8 +569,8 @@ export const cariotFamilyHistorySchema = {
     ),
     webpageSchema(
       "blog",
-      "Since 1999: How the Cariot Family Brought a Piece of Provence to Crayton Cove | Bleu Provence",
-      "Discover how Jacques and Lysielle Cariot founded Bleu Provence in Crayton Cove in 1999, and how Clément, Kevin, and Chef Gaspard carry the legacy forward.",
+      "Since 1999: How the Cariot Family Brought the Spirit of Provence to Crayton Cove | Bleu Provence",
+      "Discover how Jacques and Lysielle Cariot brought the spirit of Provence—joie de vivre, sunshine, the Mediterranean diet, and l’art de vivre—to Crayton Cove in 1999, and how their family carries the bistro legacy forward.",
       "since-1999-cariot-family-bleu-provence-crayton-cove",
       "article"
     ),
@@ -601,22 +601,26 @@ export const cariotFamilyHistorySchema = {
       "@type": "BlogPosting",
       "@id": `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove#article`,
       headline:
-        "Since 1999: How the Cariot Family Brought a Piece of Provence to Crayton Cove",
+        "Since 1999: How the Cariot Family Brought the Spirit of Provence to Crayton Cove",
       alternativeHeadline:
         "The Cariot Family Legacy at Bleu Provence in Old Naples",
       description:
-        "Discover how Jacques and Lysielle Cariot founded Bleu Provence in Crayton Cove in 1999, and how Clément, Kevin, and Chef Gaspard carry the legacy forward.",
+        "Discover how Jacques and Lysielle Cariot brought the spirit of Provence—joie de vivre, sunshine, the Mediterranean diet, and l’art de vivre—to Crayton Cove in 1999, and how their family carries the bistro legacy forward.",
       url: `${SITE_URL}/blog/since-1999-cariot-family-bleu-provence-crayton-cove`,
       inLanguage: "en-US",
       datePublished: "2026-12-18T00:00:00-05:00",
-      dateModified: "2026-12-18T00:00:00-05:00",
-      wordCount: 764,
+      dateModified: "2026-12-20T00:00:00-05:00",
+      wordCount: 1174,
       articleSection: "Our Story & Heritage",
       keywords: [
         "Bleu Provence",
         "Cariot Family",
         "Crayton Cove",
         "Old Naples French Restaurant",
+        "Bistrot Provençal",
+        "L'Art de Vivre Provençal",
+        "Joie de Vivre",
+        "Mediterranean Diet",
         "Jacques and Lysielle Cariot",
         "Clément and Kevin Cariot",
         "Chef Gaspard Toulouppe",
