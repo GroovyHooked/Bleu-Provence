@@ -2,7 +2,7 @@
 title: "Chef Gaspard's Easter Menu | April 5, 2026"
 startDate: "2026-04-05T23:59:00"
 endDate: "2026-04-05T23:59:00"
-excerpt: "Certain holidays call forth the timeless rhythms of renewal and family. On Sunday, April 5, 2026, Bleu Provence honors Easter with a limited three-course prix fixe menu — a refined celebration of Provençal spring traditions."
+excerpt: "Certain holidays call forth the timeless rhythms of renewal and family. On Sunday, April 5, 2026, Bleu Provence honors Easter with a limited three-course prix fixe menu: a refined celebration of Provençal spring traditions."
 image: "/images/blog/easter.webp"
 fallbackImg: "/images/blog/easter.jpg"
 author: "Bleu Provence Team"
@@ -11,159 +11,184 @@ class: "50% 75%"
 active: true
 ---
 
-import { buttonPrimary } from "@/constants/buttonStyles";
 import { Link } from "react-router-dom";
+import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Certain holidays invite more than celebration — they invite reflection, renewal, and the quiet joy of gathering. On <strong>Sunday, April 5, 2026</strong>, Bleu Provence honors Easter with a limited <strong>three-course prix fixe menu at $90</strong>, thoughtfully composed to reflect the elegance and spirit of a Provençal spring, and served during our <strong>exceptional Easter hours from 2:00 PM to 9:00 PM.</strong> Please note that Early Dining will not be available on April 5.</p>
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-8">Certain holidays invite more than celebration; they invite reflection, renewal, and the quiet joy of gathering. On <strong>Sunday, April 5, 2026</strong>, Bleu Provence honors Easter with a limited <strong>three-course prix fixe menu at $90</strong>, thoughtfully composed to reflect the elegance and spirit of a Provençal spring, and served during our <strong>exceptional Easter hours from 2:00 PM to 9:00 PM.</strong> Please note that Early Dining will not be available on April 5.</p>
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4"> 
-  Easter in the Provençal Tradition 
-</h2> 
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy">Easter, or <em>Pâques</em>, marks the awakening of the land — where tender lambs graze, green peas reach their first sweetness, and eggs symbolize life renewed. In Provence, these elements are not merely seasonal; they are cultural touchstones, expressed through a cuisine that is both simple and deeply meaningful.</p>
+<section aria-labelledby="easter-tradition">
+  <div className="w-full flex flex-col md:flex-row items-center gap-8 md:gap-10 my-4">
+    <div className="w-full md:w-1/2">
+      <h2 id="easter-tradition" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+        Easter in the Provençal Tradition
+      </h2>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">At Bleu Provence, Chef Gaspard interprets this heritage with restraint and precision — crafting a menu that evokes spring not through excess, but through balance, clarity, and quiet refinement.</p>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Easter, or <em>Pâques</em>, marks the awakening of the land, where tender lambs graze, green peas reach their first sweetness, and eggs symbolize life renewed. In Provence, these elements are not merely seasonal; they are cultural touchstones, expressed through a cuisine that is both simple and deeply meaningful.</p>
 
-<hr className="border-brand-gold mb-8" />
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">At Bleu Provence, Chef Gaspard interprets this heritage with restraint and precision, crafting a menu that evokes spring not through excess, but through balance, clarity, and quiet refinement.</p>
+    </div>
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-  Chef Gaspard's Easter Composition
-</h2>
+    <div className="w-full md:w-1/2 not-prose">
+      <div className="rounded-xl bg-brand-navy px-8 py-10 text-center shadow-md">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3">Sunday, April 5, 2026</p>
+        <p className="font-display text-3xl md:text-4xl font-bold text-white mb-3">Easter Menu</p>
+        <p className="text-2xl font-bold text-brand-gold mb-5">$90 <span className="text-base font-300 text-white/80">per person</span></p>
+        <div className="h-px w-20 bg-brand-gold mx-auto mb-5" />
+        <p className="text-base font-300 text-white mb-2">Three-Course Prix Fixe · 2:00 PM – 9:00 PM</p>
+        <p className="text-sm font-300 text-brand-gold italic">Early Dining not available on April 5</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h3 className="text-xl font-bold text-brand-navy mb-4">
-  The Architecture of Renewal
-</h3>
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-10">Each course has been carefully conceived to echo the symbols of Easter — light, growth, and renewal — expressed through seasonal ingredients and refined technique.</p>
+<section aria-labelledby="easter-composition">
+  <h2 id="easter-composition" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-2 font-display">
+    Chef Gaspard’s Easter Composition
+  </h2>
+  <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-6">
+    The Architecture of Renewal
+  </p>
 
-<p className="leading-relaxed font-bold text-bleuProvence-subtitle text-center text-2xl font-josefin mb-1">Appetizers</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">Each course has been carefully conceived to echo the symbols of Easter (light, growth, and renewal), expressed through seasonal ingredients and refined technique.</p>
 
-<ul className="text-[18px] leading-relaxed font-300 list-none text-center text-brand-navy mb-6">
-  <li className="text-xl">
-    <strong>Eggs en Cocotte with Smoked Salmon</strong>
-  </li>
-  <li className="mb-2">
-    Delicately finished with chives and Osetra caviar — a refined expression of Easter’s most enduring symbol
-  </li>
-  <li className="text-xl">
-    <strong>Chilled French Pea Soup *</strong>
-  </li>
-  <li className="mb-6">
-    With smoked duck breast julienne and pea-mint salsa — capturing the brightness of early spring harvests
-  </li>
-</ul>
+  <div className="space-y-6 not-prose">
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+      <h3 className="font-display text-2xl font-bold text-brand-navy text-center mb-5">Appetizers</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+        <div>
+          <p className="font-display text-lg font-bold text-brand-navy mb-1">Eggs en Cocotte with Smoked Salmon</p>
+          <p className="text-[16px] text-brand-navy/80">Delicately finished with chives and Osetra caviar: a refined expression of Easter’s most enduring symbol</p>
+        </div>
+        <div>
+          <p className="font-display text-lg font-bold text-brand-navy mb-1">Chilled French Pea Soup *</p>
+          <p className="text-[16px] text-brand-navy/80">With smoked duck breast julienne and pea-mint salsa, capturing the brightness of early spring harvests</p>
+        </div>
+      </div>
+    </div>
 
-<p className="leading-relaxed font-bold text-bleuProvence-subtitle text-center text-2xl font-josefin mb-1">Entrées</p>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+      <h3 className="font-display text-2xl font-bold text-brand-navy text-center mb-5">Entrées</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+        <div>
+          <p className="font-display text-lg font-bold text-brand-navy mb-1">Braised Lamb Shank *</p>
+          <p className="text-[16px] text-brand-navy/80">In apricot and honey jus, served with rosemary polenta, a tender homage to Provençal tradition</p>
+        </div>
+        <div>
+          <p className="font-display text-lg font-bold text-brand-navy mb-1">Ora King Salmon Oscar *</p>
+          <p className="text-[16px] text-brand-navy/80">Crowned with crab, béarnaise, and grilled asparagus: an elegant dialogue between sea and season</p>
+        </div>
+      </div>
+    </div>
 
-<ul className="text-[18px] leading-relaxed font-300 list-none text-center text-brand-navy mb-6">
-  <li className="text-xl">
-    <strong>Braised Lamb Shank *</strong> 
-  </li>
-  <li className="mb-2">
-    In apricot and honey jus, served with rosemary polenta — a tender homage to Provençal tradition
-  </li>
-  <li className="text-xl">
-    <strong>Ora King Salmon Oscar *</strong> 
-  </li>
-  <li className="mb-6">
-    Crowned with crab, béarnaise, and grilled asparagus — an elegant dialogue between sea and season
-  </li>
-</ul>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+      <h3 className="font-display text-2xl font-bold text-brand-navy text-center mb-5">Desserts</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+        <div>
+          <p className="font-display text-lg font-bold text-brand-navy mb-1">Chocolate and Strawberry Tart</p>
+          <p className="text-[16px] text-brand-navy/80">A delicate balance of richness and freshness</p>
+        </div>
+        <div>
+          <p className="font-display text-lg font-bold text-brand-navy mb-1">Walnuts Carrot Cake</p>
+          <p className="text-[16px] text-brand-navy/80">With cream cheese frosting: a comforting classic, elevated</p>
+        </div>
+      </div>
+      <p className="text-center text-sm italic text-brand-navy/70 mt-5 mb-0">* Gluten-free options</p>
+    </div>
+  </div>
 
-<p className="leading-relaxed font-bold text-bleuProvence-subtitle text-center text-2xl font-josefin mb-1">Desserts</p>
+  <div className="rounded-xl border border-brand-gold/25 bg-white/70 p-6 mt-8 not-prose">
+    <h3 className="font-display text-xl font-bold text-brand-navy mb-3">A Thoughtfully Composed Experience</h3>
+    <p className="text-[16px] text-brand-navy/80 mb-3">This $90 prix fixe menu unfolds as a seamless and elegant progression:</p>
+    <ul className="space-y-2 text-[16px] text-brand-navy/85 list-disc pl-5">
+      <li>One appetizer, one entrée, and one dessert, each prepared with precision and seasonality</li>
+      <li>Gluten-free options clearly marked (*) for a considered and inclusive experience</li>
+      <li>A limited offering, ensuring each plate receives the full attention it deserves</li>
+    </ul>
+  </div>
 
-<ul className="text-[18px] leading-relaxed font-300 list-none text-center text-brand-navy mb-6">
-  <li className="text-xl">
-    <strong>Chocolate and Strawberry Tart</strong> 
-  </li>
-  <li className="mb-2">
-    A delicate balance of richness and freshness
-  </li>
-  <li className="text-xl">
-    <strong>Walnuts Carrot Cake</strong> 
-  </li>
-  <li className="mb-6">
-    With cream cheese frosting — a comforting classic, elevated
-  </li>
-</ul>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mt-6 mb-0">Here, Easter is not simply observed; it is quietly experienced, through taste, texture, and memory.</p>
+</section>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-10">* Gluten-free options</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="text-xl font-bold text-brand-navy mb-4">A Thoughtfully Composed Experience</h3>
+<section aria-labelledby="easter-details">
+  <h2 id="easter-details" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+    April 5, 2026: A Moment to Be Reserved
+  </h2>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-2">This $90 prix fixe menu unfolds as a seamless and elegant progression:</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Offered for one evening only, this Easter menu reflects the philosophy of Bleu Provence: intimacy, precision, and authenticity. Seating remains intentionally limited, preserving the calm, refined atmosphere that defines the experience.</p>
 
-<ul className="text-[18px] leading-relaxed font-300 list-disc list-inside text-brand-navy mb-6">
-  <li>One appetizer, one entrée, and one dessert — each prepared with precision and seasonality</li>
-  <li>Gluten-free options clearly marked (*) for a considered and inclusive experience</li>
-  <li>A limited offering, ensuring each plate receives the full attention it deserves</li>
-</ul>
+  <div className="overflow-x-auto rounded-xl border border-brand-navy/15 bg-white/80 shadow-sm my-6 not-prose">
+    <table className="w-full text-[16px] leading-relaxed text-brand-navy border-collapse">
+      <thead>
+        <tr>
+          <th className="bg-brand-navy text-left text-white font-semibold px-5 py-3">Detail</th>
+          <th className="bg-brand-navy text-left text-white font-semibold px-5 py-3">Information</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-brand-navy/10">
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Date</td>
+          <td className="px-5 py-3">Sunday, April 5, 2026</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Service hours</td>
+          <td className="px-5 py-3">2:00 PM – 9:00 PM</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Early Dining</td>
+          <td className="px-5 py-3">Not available on April 5</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Price</td>
+          <td className="px-5 py-3">$90 per person (prix fixe)</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Availability</td>
+          <td className="px-5 py-3">Strictly limited; advance reservation strongly advised</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Reservations</td>
+          <td className="px-5 py-3">
+            <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className="underline decoration-brand-gold/70 underline-offset-4 font-medium text-brand-navy hover:text-brand-gold transition-colors">Reserve your table</a>
+            {" · "}
+            <a href="tel:2392618239" className="underline decoration-brand-gold/70 underline-offset-4 font-medium text-brand-navy hover:text-brand-gold transition-colors">(239) 261-8239</a>
+          </td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Location</td>
+          <td className="px-5 py-3">1234 8th Street South, Naples, FL 34102</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Here, Easter is not simply observed — it is quietly experienced, through taste, texture, and memory.</p>
+  <p className="text-[17px] leading-relaxed font-300 text-brand-navy/80 italic mb-0">Ideal for family gatherings, quiet reflections, or the simple pleasure of sharing a table in the spirit of spring.</p>
+</section>
 
-<hr className="border-brand-gold mb-8" />
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-    April 5, 2026 — A Moment to Be Reserved
-</h2>
+<section aria-labelledby="easter-note">
+  <p className="text-[17px] italic text-brand-navy/80 mb-3">A final note from Chef Gaspard:</p>
+  <blockquote className="my-4 rounded-r-xl border-l-4 border-brand-gold bg-white/75 px-6 py-5 text-[18px] italic leading-relaxed text-brand-navy shadow-sm not-prose">
+    “Easter at Bleu Provence is a return to essentials: fresh beginnings on the plate, savored in good company. I look forward to welcoming you on April 5.”
+  </blockquote>
+</section>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">Offered for one evening only, this Easter menu reflects the philosophy of Bleu Provence: intimacy, precision, and authenticity. Seating remains intentionally limited, preserving the calm, refined atmosphere that defines the experience.</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Everything You Need to Know</p>
-
-<div className="overflow-x-auto mb-4">
-<table className="text-[16px] leading-relaxed font-300 text-brand-navy border-collapse w-full">
-  <thead>
-    <tr>
-      <th className="border border-brand-navy/20 bg-brand-header text-left text-white px-4 py-1">Detail</th>
-      <th className="border border-brand-navy/20 bg-brand-header text-left text-white px-4 py-1">Information</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Date</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Sunday, April 5, 2026</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Service hours</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">2:00 PM – 9:00 PM</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Early Dining</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Not available on April 5</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Price</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">$90 per person (prix fixe)</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Availability</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Strictly limited — advance reservation strongly advised</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Reservations</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">
-        <p><a href="https://resy.com/cities/naples-fl/venues/bleu-provence" target="_blank" rel="noopener noreferrer" className="underline text-brand-header hover:text-brand-gold">Reserve your table</a> · <a href="tel:2392618239" className="underline text-brand-header hover:text-brand-gold">(239) 261-8239</a></p>
-      </td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Location</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">1234 8th Street South, Naples, FL 34102</td>
-    </tr>
-  </tbody>
-</table>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Book a Table Online
+    </a>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy/90 mb-8 italic">Ideal for family gatherings, quiet reflections, or the simple pleasure of sharing a table in the spirit of spring.</p>
-
-<hr className="border-brand-gold mb-8" />
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy"><em>A final note from Chef Gaspard</em>:</p>
-
-<blockquote className="text-[18px] border-l-4 border-brand-gold pl-4 italic text-brand-navy/90 my-8">
-  "Easter at Bleu Provence is a return to essentials — fresh beginnings on the plate, savored in good company. I look forward to welcoming you on April 5."
-</blockquote>
-
-<p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-12">Bleu Provence – Naples, Florida</p>
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row text-brand-navy"> <a href="https://resy.com/cities/naples-fl/venues/bleu-provence" target="_blank" rel="noopener noreferrer" className={buttonPrimary}> Book a Table Online </a> <Link to="/menu" className={buttonPrimary}> Check Our Menu </Link> </div>

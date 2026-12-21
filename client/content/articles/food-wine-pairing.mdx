@@ -8,110 +8,118 @@ author: "Sommelier Clément"
 class: "50% 29%"
 isArticle: true
 ---
+
 import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
+import { WINE_LIST_LINK } from "@/constants/contact";
 
-<p className="text-[18px] font-300 leading-relaxed">At <strong>Bleu Provence</strong>, the dining experience goes far beyond the pleasure of a meal. It becomes a <strong>sensory journey</strong> where every dish finds its <strong>ideal partner</strong> in the glass. Leading the restaurant, <strong>Kevin Cariot</strong> and <strong>Clément Cariot</strong>, <strong>Advanced Sommelier</strong>, combine their talents and shared passion for wine. Together, they share the essential principles of <strong>refined, balanced, and accessible</strong> food-and-wine pairing—rooted in <strong>passion, precision, and hospitality</strong>.</p>
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">At <strong>Bleu Provence</strong>, the dining experience goes far beyond the pleasure of a meal. It becomes a <strong>sensory journey</strong> where every dish finds its <strong>ideal partner</strong> in the glass. Leading the restaurant, <strong>Kevin Cariot</strong> and <strong>Clément Cariot</strong>, <strong>Advanced Sommelier</strong>, combine their talents and shared passion for wine. Together, they share the essential principles of <strong>refined, balanced, and accessible</strong> food-and-wine pairing, rooted in <strong>passion, precision, and hospitality</strong>.</p>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy">Why Food & Wine Pairing Matters</h2>
+<section aria-labelledby="why-pairing-matters">
+  <h2 id="why-pairing-matters" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+    Why Food &amp; Wine Pairing Matters
+  </h2>
 
-<br />
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">A great pairing <strong>elevates</strong> both the wine and the dish. <strong>Flavors align</strong>, <strong>textures resonate</strong>, and each bite becomes more <strong>expressive</strong>.</p>
 
-<p className="text-[18px] font-300 leading-relaxed">A great pairing <strong>elevates</strong> both the wine and the dish. <strong>Flavors align</strong>, <strong>textures resonate</strong>, and each bite becomes more <strong>expressive</strong>.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">Here are <strong>Clément</strong> and <strong>Kevin</strong>’s key guidelines.</p>
 
-<br />
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-6 not-prose">
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">1</span>
+        <h3 className="font-display text-xl font-bold text-brand-navy">Acidity: The Foundation of Balance</h3>
+      </div>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-4">A wine should always offer <strong>equal</strong> or <strong>higher acidity</strong> than the dish to avoid tasting flat.</p>
+      <div className="mt-auto rounded-lg bg-brand-cream/70 border border-brand-gold/20 px-4 py-3 text-sm text-brand-navy">
+        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-bleuProvence-subtitle mb-1">Example</span>
+        <strong>Ceviche, tartare, citrus → Sancerre, Chablis, Vermentino, Brut Champagne</strong>
+      </div>
+    </div>
 
-<p className="text-[18px] font-300 leading-relaxed">Here are <strong>Clément</strong> and <strong>Kevin</strong>’s key guidelines.</p>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">2</span>
+        <h3 className="font-display text-xl font-bold text-brand-navy">Power &amp; Weight: Matching Intensities</h3>
+      </div>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-4">Food and wine should share a <strong>similar level of intensity</strong> so neither dominates the other.</p>
+      <div className="mt-auto rounded-lg bg-brand-cream/70 border border-brand-gold/20 px-4 py-3 text-sm text-brand-navy">
+        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-bleuProvence-subtitle mb-1">Example</span>
+        <strong>Roasted lamb → Left-bank Bordeaux, Northern Rhône Syrah</strong>
+      </div>
+    </div>
 
-<br />
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">3</span>
+        <h3 className="font-display text-xl font-bold text-brand-navy">Flavors: Finding a Common Thread</h3>
+      </div>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-4">A successful pairing often involves a <strong>shared aroma or flavor</strong> component.</p>
+      <div className="mt-auto rounded-lg bg-brand-cream/70 border border-brand-gold/20 px-4 py-3 text-sm text-brand-navy space-y-1.5">
+        <p className="m-0"><strong>Butter → Meursault / Roast Chicken</strong></p>
+        <p className="m-0"><strong>Smoky notes → Côte-Rôtie / Duck Breast</strong></p>
+        <p className="m-0"><strong>Floral → Gewurztraminer / Gentle Asian cuisine</strong></p>
+      </div>
+    </div>
 
-<h3 className="text-[18px] font-bold text-brand-navy">1. Acidity: The Foundation of Balance</h3>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">4</span>
+        <h3 className="font-display text-xl font-bold text-brand-navy">Textures: Complement or Contrast</h3>
+      </div>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-4">Both approaches work (silky with <strong>silky</strong>, or <strong>crisp with rich</strong>), depending on the desired effect.</p>
+      <div className="mt-auto rounded-lg bg-brand-cream/70 border border-brand-gold/20 px-4 py-3 text-sm text-brand-navy">
+        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-bleuProvence-subtitle mb-1">Example</span>
+        <strong>Seared scallops → Mineral-driven white Burgundy</strong>
+      </div>
+    </div>
 
-<br />
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">5</span>
+        <h3 className="font-display text-xl font-bold text-brand-navy">Sweet &amp; Savory: Approach with Care</h3>
+      </div>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Mixing them too loosely can create <strong>metallic or sour notes</strong>. It’s best to <strong>keep them distinct</strong>.</p>
+    </div>
 
-<p className="text-[18px] font-300 leading-relaxed">A wine should always offer <strong>equal</strong> or <strong>higher acidity</strong> than the dish to avoid tasting flat.</p>
+    <div className="rounded-xl bg-brand-navy p-6 shadow-md flex flex-col">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-gold text-sm font-bold text-brand-navy">6</span>
+        <h3 className="font-display text-xl font-bold text-white">The Emergency Rule</h3>
+      </div>
+      <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-gold mb-3">Choose What You Love… or Choose Champagne</p>
+      <p className="text-[16px] leading-relaxed text-white/90 mb-0">If the <strong>perfect pairing</strong> is out of reach, follow your preference. And <strong>when in doubt, Champagne</strong>. Its <strong>versatility</strong> is unmatched, from <strong>sweet to savory, light to rich, refined to rustic, caviar to fried chicken.</strong></p>
+    </div>
+  </div>
+</section>
 
-<p className="text-[18px] font-300 leading-relaxed">Example:</p>
-<p className="text-[18px] font-bold leading-relaxed">Ceviche, tartare, citrus → Sancerre, Chablis, Vermentino, Brut Champagne</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<br />
+<section aria-labelledby="discover-experience">
+  <h2 id="discover-experience" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Discover the Bleu Provence Experience
+  </h2>
 
-<h3 className="text-[18px] font-bold text-brand-navy">2. Power & Weight: Matching Intensities</h3>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">As <strong>sommeliers</strong>, we work in close partnership with the kitchen to <strong>enhance each dish</strong> with a <strong>perfectly chosen wine</strong>. Whether you are <strong>celebrating a special occasion</strong> or simply enjoying a <strong>refined dinner</strong>, we are delighted to <strong>guide you</strong> to the <strong>perfect match</strong>.</p>
+</section>
 
-<br />
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-1">Clément Cariot</p>
+  <p className="text-[16px] text-brand-navy/75 mb-6">Bleu Provence – Naples, Florida</p>
 
-<p className="text-[18px] font-300 leading-relaxed">Food and wine should share a <strong>similar level of intensity</strong> so neither dominates the other.</p>
-<p className="text-[18px] font-300 leading-relaxed">Example:</p>
-<p className="text-[18px] font-bold leading-relaxed">Roasted lamb → Left-bank Bordeaux, Northern Rhône Syrah</p>
-
-<br />
-
-<h3 className="text-[18px] font-bold text-brand-navy">3. Flavors: Finding a Common Thread</h3>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">A successful pairing often involves a <strong>shared aroma or flavor</strong> component.</p>
-
-<br />
-
-<p className="text-[18px] font-bold leading-relaxed">Butter → Meursault / Roast Chicken</p>
-
-<p className="text-[18px] font-bold leading-relaxed">Smoky notes → Côte-Rôtie / Duck Breast</p>
-
-<p className="text-[18px] font-bold leading-relaxed">Floral → Gewurztraminer / Gentle Asian cuisine</p>
-
-<br />
-
-<h3 className="text-[18px] font-bold text-brand-navy">4. Textures: Complement or Contrast</h3>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Both approaches work—silky with <strong>silky</strong>, or <strong>crisp with rich</strong>—depending on the desired effect.</p>
-<p className="text-[18px] font-300 leading-relaxed">Example:</p>
-<p className="text-[18px] font-bold leading-relaxed">Seared scallops → Mineral-driven white Burgundy</p>
-
-<br />
-
-<h3 className="text-[18px] font-bold text-brand-navy">5. Sweet & Savory: Approach with Care</h3>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Mixing them too loosely can create <strong>metallic or sour notes</strong>. It’s best to <strong>keep them distinct</strong>.</p>
-
-<br />
-
-<h3 className="text-[18px] font-bold text-brand-navy">6. The Emergency Rule: Choose What You Love… or Choose Champagne</h3>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">If the <strong>perfect pairing</strong> is out of reach, follow your preference. And <strong>when in doubt, Champagne</strong>. Its <strong>versatility</strong> is unmatched—from <strong> sweet to savory, light to rich, refined to rustic, caviar to fried chicken.</strong></p>
-
-<br />
-<br />
-<hr />
-<br />
-
-<h2 className="text-2xl font-bold text-brand-navy">Discover the Bleu Provence Experience</h2>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">As <strong>sommeliers</strong>, we work in close partnership with the kitchen to <strong>enhance each dish</strong> with a <strong>perfectly chosen wine</strong>. Whether you are <strong>celebrating a special occasion</strong> or simply enjoying a <strong>refined dinner</strong>, we are delighted to <strong>guide you</strong> to the <strong>perfect match</strong>.</p>
-
-<br />
-
-<p className="text-[18px] font-bold leading-relaxed">Clement Cariot<br/>Bleu Provence – Naples, Florida</p>
-
-<br />
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<a href="https://siteinsider.com/wine-home" rel="noopener noreferrer" className={buttonPrimary}>
-    View Our Wine List
-</a>
-
-<br />
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a
+      href={WINE_LIST_LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={buttonPrimary}
+    >
+      View Our Wine List
+    </a>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>

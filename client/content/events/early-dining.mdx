@@ -11,99 +11,81 @@ class: "50% 10%"
 active: true
 ---
 
-import { buttonPrimary } from "@/constants/buttonStyles"
-import { Link } from "react-router-dom"
+import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-8">At Bleu Provence, we believe elegance doesn’t have to wait for late hours to express itself. That’s why we are delighted to offer you, every day, our <strong>Early Dining Experience</strong>: an exceptional <strong>20% discount on the entire menu</strong>, for any dinner started between <strong>5:00 PM and 5:30 PM</strong>.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">At Bleu Provence, we believe elegance doesn't have to wait for late hours to express itself. That's why we are delighted to offer you, every day, our Early Dining Experience: an exceptional 20% discount on the entire menu, for any dinner started between 5:00 PM and 5:30 PM.</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<hr className="border-brand-gold mb-8" />
-
-
-<div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10 mb-8 px-4 md:px-0">
-    <div className="w-full md:w-1/2 flex flex-col gap-6">
-        <h2 className="text-2xl font-bold text-brand-navy mb-2">
-            A Privileged Moment, Designed for You
-        </h2>
-
-        <p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-2">Imagine yourself settled in our intimate dining room, bathed in the soft glow of twilight, as the first aromas of our Provençal cuisine envelop you. Pan-Seared Grouper, Duck Leg Confit, perfectly cooked Wagyu Beef Sirloin… All our signature dishes, all our starters, all our desserts are offered at a 20% discount, without any exception.</p>
-
-        <p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">This exclusive time slot was designed for those who love to savor the tranquility of a dinner in the very early evening: natural light still present, particularly attentive service, and the certainty of fully enjoying every moment before the dining room fully comes to life.</p>
-    </div>
-
+<section aria-labelledby="early-dining-moment">
+  <div className="w-full flex flex-col md:flex-row items-center gap-8 md:gap-10 my-4">
     <div className="w-full md:w-1/2">
-        <div className="rounded-lg bg-brand-navy px-8 py-12 text-center shadow-sm">
-            <p className="text-lg font-300 uppercase tracking-[0.2em] text-brand-gold mb-4">Every Day • 5:00 PM – 5:30 PM</p>
-            <p className="text-4xl font-bold text-white mb-4">20% Off</p>
-            <p className="text-xl font-300 text-white mb-6">On the entire menu</p>
+      <h2 id="early-dining-moment" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+        A Privileged Moment, Designed for You
+      </h2>
 
-            <div className="h-px w-20 bg-brand-gold mx-auto mb-6"></div>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Imagine yourself settled in our intimate dining room, bathed in the soft glow of twilight, as the first aromas of our Provençal cuisine envelop you. Pan-Seared Grouper, Duck Leg Confit, perfectly cooked Wagyu Beef Sirloin… All our signature dishes, all our starters, all our desserts are offered at a 20% discount, without any exception.</p>
 
-            <p className="text-lg font-300 text-white">For any dinner started between 5:00 PM and 5:30 PM</p>
-        </div>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">This exclusive time slot was designed for those who love to savor the tranquility of a dinner in the very early evening: natural light still present, particularly attentive service, and the certainty of fully enjoying every moment before the dining room fully comes to life.</p>
     </div>
-</div>
 
-<hr className="border-brand-gold mb-8" />
+    <div className="w-full md:w-1/2 not-prose">
+      <div className="rounded-xl bg-brand-navy px-8 py-10 text-center shadow-md">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3">Every Day • 5:00 PM – 5:30 PM</p>
+        <p className="font-display text-4xl font-bold text-white mb-3">20% Off</p>
+        <p className="text-xl font-300 text-white mb-5">On the entire menu</p>
+        <div className="h-px w-20 bg-brand-gold mx-auto mb-5" />
+        <p className="text-base font-300 text-white">For any dinner started between 5:00 PM and 5:30 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
+<section aria-labelledby="early-dining-terms">
+  <h2 id="early-dining-terms" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
     Early Dining Offer Terms – Transparency and Elegance
-</h2>
+  </h2>
 
-<ul className="space-y-3 text-[18px] font-300 leading-relaxed text-brand-navy mb-8 list-disc pl-6">
-    <li>Reservation or arrival between <strong>5:00 PM and 5:30 PM</strong></li>
-    <li>The entire order must be placed <strong>before 5:15 PM</strong> (we want you to fully enjoy your evening without constraint)</li>
-    <li>Offer valid <strong>only for dine-in</strong></li>
-    <li><strong>Cannot be combined</strong> with any other discount or promotion</li>
-    <li><strong>Not valid on holidays</strong> and during certain <strong>special events</strong></li>
-</ul>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <ul className="space-y-3 text-[17px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+      <li>Reservation or arrival between <strong>5:00 PM and 5:30 PM</strong></li>
+      <li>The entire order must be placed <strong>before 5:15 PM</strong> (we want you to fully enjoy your evening without constraint)</li>
+      <li>Offer valid <strong>only for dine-in</strong></li>
+      <li><strong>Cannot be combined</strong> with any other discount or promotion</li>
+      <li><strong>Not valid on holidays</strong> and during certain <strong>special events</strong></li>
+    </ul>
+  </div>
+</section>
 
-<hr className="border-brand-gold mb-8" />
+<hr className="border-brand-gold/40 my-10" />
 
-
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
+<section aria-labelledby="early-dining-testimonial">
+  <h2 id="early-dining-testimonial" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
     Why Our Regulars Love Early Dining
-</h2>
+  </h2>
 
-<blockquote className="text-[18px] border-l-4 border-brand-gold pl-4 italic text-brand-navy/90 my-8">
+  <blockquote className="my-6 rounded-r-xl border-l-4 border-brand-gold bg-white/75 px-6 py-5 text-[18px] italic leading-relaxed text-brand-navy shadow-sm not-prose">
     “It has become our Wednesday ritual: we arrive at 5:00 PM, have an aperitif at the counter, then sit down to enjoy the full menu at a price rarely seen in a restaurant of this caliber. The service is even more personalized at that time.”
-    <span className="block not-italic text-base font-normal text-brand-navy mt-2">— Mr. & Mrs. Richard L., long-time members, Port Royal</span>
-</blockquote>
+    <span className="block not-italic text-sm font-semibold uppercase tracking-[0.12em] text-bleuProvence-subtitle mt-3">– Mr. &amp; Mrs. Richard L., long-time members, Port Royal</span>
+  </blockquote>
+</section>
 
-<hr className="border-brand-gold mb-8" />
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <h2 className="font-display text-2xl font-bold text-brand-navy mb-4">Reserve Your Early Dining Table</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-3">Reserve by Phone: <a href="tel:+12392618239" className="underline decoration-brand-gold/70 underline-offset-4 font-semibold text-brand-navy hover:text-brand-gold transition-colors">(239) 261-8239</a> – Open daily from 5:00 PM</p>
+  <p className="text-[17px] leading-relaxed font-300 text-brand-navy/80 mb-3">Offer valid every day, excluding holidays, until further notice.</p>
+  <p className="text-[17px] leading-relaxed font-300 text-brand-navy/80 mb-6">We look forward to welcoming you earlier for an even more intimate and generous Bleu Provence experience.</p>
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">The Bleu Provence Team</p>
 
-
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-    Reserve Your Early Dining Table
-</h2>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Reserve by Phone: <strong className="font-semibold">(239) 261-8239</strong> – Open daily from 5:00 PM</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">Offer valid every day, excluding holidays, until further notice.</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">We look forward to welcoming you earlier for an even more intimate and generous Bleu Provence experience.</p>
-
-<p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-12">The Bleu Provence Team</p>
-
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row text-brand-navy">
-    <a
-        href="https://resy.com/cities/naples-fl/venues/bleu-provence"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonPrimary}
-    >
-        Book a Table Online
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Book a Table Online
     </a>
-
-    <a
-        href="https://www.bleuprovencefinewines.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonPrimary}
-    >
-        Check Our Wine Store
+    <a href="https://www.bleuprovencefinewines.com" target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Check Our Wine Store
     </a>
+  </div>
 </div>
-

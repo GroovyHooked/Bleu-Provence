@@ -15,63 +15,90 @@ import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { RESY_LINK } from "@/constants/contact";
 
-<p className="text-brand-navy/80 leading-relaxed mb-10 text-[18px] font-300 leading-relaxed">Indulge in an evening of <strong className="font-700">timeless romance</strong> with our <strong>exclusive Valentine’s Day Special Menu</strong>, thoughtfully crafted to celebrate love through the artistry of <strong>Provençal cuisine</strong>. Offered <strong>exclusively on Saturday, February 14th</strong>, this <strong>$90 three-course prix fixe supplement</strong> to our classic menu draws upon <strong>farm-fresh ingredients</strong> and cherished family traditions—inviting couples to share <strong>intimate moments</strong> around the table.</p>
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-8">Indulge in an evening of <strong>timeless romance</strong> with our <strong>exclusive Valentine’s Day Special Menu</strong>, thoughtfully crafted to celebrate love through the artistry of <strong>Provençal cuisine</strong>. Offered <strong>exclusively on Saturday, February 14th</strong>, this <strong>$90 three-course prix fixe supplement</strong> to our classic menu draws upon <strong>farm-fresh ingredients</strong> and cherished family traditions, inviting couples to share <strong>intimate moments</strong> around the table.</p>
 
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy font-display mb-6">An Exceptional Opening for a Day of Love</h2>
-<p className="text-brand-navy/80 leading-relaxed mb-10 text-[18px] font-300 leading-relaxed">For this special occasion, <strong>Bleu Provence</strong> will open its doors exceptionally from <strong>1:00 PM to 10:00 PM</strong>, allowing guests to celebrate love at lunch or dinner. This rare daytime opening offers a unique opportunity to <strong>experience the charm and elegance of Bleu Provence bathed in afternoon light</strong>.</p>
+<section aria-labelledby="valentines-opening">
+  <div className="w-full flex flex-col md:flex-row items-center gap-8 md:gap-10 my-4">
+    <div className="w-full md:w-1/2">
+      <h2 id="valentines-opening" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+        An Exceptional Opening for a Day of Love
+      </h2>
 
-<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Exquisite Appetizers</h2>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">For this special occasion, <strong>Bleu Provence</strong> will open its doors exceptionally from <strong>1:00 PM to 10:00 PM</strong>, allowing guests to celebrate love at lunch or dinner. This rare daytime opening offers a unique opportunity to <strong>experience the charm and elegance of Bleu Provence bathed in afternoon light</strong>.</p>
+    </div>
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Smoked Duck Breast Slice*</h3>
-<p className="text-center text-brand-navy text-[18px] font-300 leading-relaxed">Paired with <strong>beetroot hummus</strong>, <strong>whipped goat cheese</strong>, and <strong>aged balsamic vinegar</strong> for a beautifully balanced expression of <strong>earthly refinement</strong>.</p>
+    <div className="w-full md:w-1/2 not-prose">
+      <div className="rounded-xl bg-brand-navy px-8 py-10 text-center shadow-md">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3">Saturday, February 14</p>
+        <p className="font-display text-3xl md:text-4xl font-bold text-white mb-3">Valentine’s Day Menu</p>
+        <p className="text-2xl font-bold text-brand-gold mb-5">$90 <span className="text-base font-300 text-white/80">prix fixe supplement</span></p>
+        <div className="h-px w-20 bg-brand-gold mx-auto mb-5" />
+        <p className="text-base font-300 text-white">Open 1:00 PM – 10:00 PM · Lunch &amp; Dinner</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<br/>
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Lobster Bisque with Langoustine Ravioli</h3>
-<p className="text-center text-brand-navy text-[18px] font-300 leading-relaxed">Enhanced with <strong>champagne espuma</strong>, and <strong>chives</strong>a graceful tribute to <strong>coastal elegance</strong> and the sea’s finest offerings.</p>
+<section aria-labelledby="valentines-menu" className="space-y-6 not-prose">
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+    <h2 id="valentines-menu" className="font-display text-2xl font-bold text-brand-navy text-center mb-5">Exquisite Appetizers</h2>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+      <div>
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-2">Smoked Duck Breast Slice *</h3>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Paired with <strong>beetroot hummus</strong>, <strong>whipped goat cheese</strong>, and <strong>aged balsamic vinegar</strong> for a beautifully balanced expression of <strong>earthly refinement</strong>.</p>
+      </div>
+      <div>
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-2">Lobster Bisque with Langoustine Ravioli</h3>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Enhanced with <strong>champagne espuma</strong> and <strong>chives</strong>, a graceful tribute to <strong>coastal elegance</strong> and the sea’s finest offerings.</p>
+      </div>
+    </div>
+  </div>
 
-<br/>
-<br/>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+    <h2 className="font-display text-2xl font-bold text-brand-navy text-center mb-5">Signature Entrées</h2>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+      <div>
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-2">Ora King Salmon Koulibiac</h3>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Delicately wrapped in <strong>puff pastry</strong> with <strong>spinach crêpes</strong> and <strong>white fish mousseline</strong>, served alongside sautéed spinach and a <strong>lemon-caper sauce</strong>.</p>
+      </div>
+      <div>
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-2">Lamb Chop Grilled *</h3>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Accompanied by <strong>rosemary jus</strong>, <strong>celeriac purée</strong>, <strong>glazed baby carrots</strong>, and <strong>mint oil</strong>, an expression of <strong>pure terroir</strong> inspired by our <strong>65-acre farm</strong>, where nature’s rhythms guide every harvest.</p>
+      </div>
+    </div>
+  </div>
 
-<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Signature Entrées</h2>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+    <h2 className="font-display text-2xl font-bold text-brand-navy text-center mb-5">Decadent Desserts</h2>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+      <div>
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-2">Vanilla Rice Pudding *</h3>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0"><strong>Fresh strawberries</strong> dipped in <strong>dark chocolate</strong>, evoking <strong>comforting nostalgia</strong> and indulgent <strong>sweetness</strong>.</p>
+      </div>
+      <div>
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-2">Citrus Carpaccio</h3>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Featuring <strong>orange crémeux, lemon sorbet, meringue, and almond crumble</strong>, a <strong>refreshing Provençal finale</strong> that lingers gracefully on the palate.</p>
+      </div>
+    </div>
+    <p className="text-center text-sm italic text-brand-navy/70 mt-5 mb-0">* Gluten free</p>
+  </div>
+</section>
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Ora King Salmon Koulibiac</h3>
-<p className="text-center text-brand-navy text-[18px] font-300 leading-relaxed">Delicately wrapped in <strong>puff pastry</strong> with <strong>spinach crêpes</strong> and <strong>white fish mousseline</strong>, served alongside sautéed spinach and a <strong>lemon-caper sauce</strong>.</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <h2 className="font-display text-2xl font-bold text-brand-navy mb-4">Reserve Your Valentine’s Day Celebration</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6"><strong>Reserve your table now</strong> for <strong>this limited Valentine’s Day celebration</strong>, where every dish tells a story of <strong>passion, authenticity</strong>, and the enduring spirit of <strong>Bleu Provence</strong>.</p>
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<br/>
-
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Lamb Chop Grilled *</h3>
-<p className="text-center text-brand-navy text-[18px] font-300 leading-relaxed">Accompanied by <strong>rosemary jus</strong>, <strong>celeriac purée</strong>, <strong>glazed baby carrots</strong> and <strong>mint oil</strong> an expression of <strong>pure terroir</strong> inspired by our <strong>65-acre farm</strong>, where nature’s rhythms guide every harvest.</p>
-
-<br/>
-<br/>
-
-<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Decadent Desserts</h2>
-
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Vanilla Rice Pudding *</h3>
-<p className="text-center text-brand-navy text-[18px] font-300 leading-relaxed"><strong>Fresh strawberries</strong> dipped in <strong>dark chocolate</strong>, evoking <strong>comforting nostalgia</strong> and indulgent <strong>sweetness</strong>.</p>
-
-<br/>
-
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Citrus Carpaccio</h3>
-<p className="text-center text-brand-navy text-[18px] font-300 leading-relaxed">Featuring <strong>orange crémeux, lemon sorbet, meringue, and almond crumble</strong>—a <strong>refreshing Provençal finale</strong> that lingers gracefully on the palate.</p>
-
-<br/>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-bold max-w-2xl"><span className="text-xl font-josefin" style={{ color: "#8B4513" }}>*</span> Gluten free</p>
-
-<h2 className="text-2xl font-bold text-brand-navy font-display mb-6">Reserve Your Valentine’s Day Celebration</h2>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300 max-w-2xl"><strong>Reserve your table now</strong> for <strong>this limited Valentine’s Day celebration</strong>, where every dish tells a story of <strong>passion, authenticity</strong>, and the enduring spirit of <strong>Bleu Provence</strong>.</p>
-
-<p className="text-[18px] font-bold opacity-75 mt-4">Bleu Provence – Naples, Florida</p>
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<a href={RESY_LINK} rel="noopener noreferrer" className={buttonPrimary}>
-    Book a Table
-</a>
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Book a Table
+    </a>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>

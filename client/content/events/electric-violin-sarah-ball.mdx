@@ -10,105 +10,133 @@ link: "https://resy.com/cities/naples-fl/venues/bleu-provence"
 class: "50% 35%"
 active: true
 ---
-import { buttonPrimary } from "@/constants/buttonStyles";
+
 import { Link } from "react-router-dom";
+import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-8">There are evenings shaped by cuisine, and there are evenings elevated by atmosphere. On <strong>Wednesday, September 16, 2026</strong>, Bleu Provence welcomes guests to a summer dinner service accompanied by <strong>Sarah Ball</strong>, who will present a <strong>solo electric violin performance from 6:00 PM to 9:00 PM</strong>. For one evening, the dining room will take on a different kind of glow: refined, musical, and quietly unforgettable.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">There are evenings shaped by cuisine, and there are evenings elevated by atmosphere. On <strong>Wednesday, September 16, 2026</strong>, Bleu Provence welcomes guests to a summer dinner service accompanied by <strong>Sarah Ball</strong>, who will present a <strong>solo electric violin performance from 6:00 PM to 9:00 PM</strong>. For one evening, the dining room will take on a different kind of glow — refined, musical, and quietly unforgettable.</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-  An Evening of Music and Elegance
-</h2>
+<section aria-labelledby="music-elegance">
+  <div className="w-full flex flex-col md:flex-row items-center gap-8 md:gap-10 my-4">
+    <div className="w-full md:w-1/2">
+      <h2 id="music-elegance" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+        An Evening of Music and Elegance
+      </h2>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Sarah Ball brings a distinctive blend of classical elegance and contemporary energy to the electric violin. As a featured performer with Jade Strings, she is known for creating an atmosphere that feels both sophisticated and inviting — perfectly suited to an evening of fine dining.</p>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Sarah Ball brings a distinctive blend of classical elegance and contemporary energy to the electric violin. As a featured performer with Jade Strings, she is known for creating an atmosphere that feels both sophisticated and inviting, perfectly suited to an evening of fine dining.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Guests interested in learning more about Sarah Ball's musical background and professional work may visit her profile with <a href="https://jadestrings.com/about" target="_blank" rel="noopener noreferrer" className="underline text-brand-header hover:text-brand-gold">Jade Strings</a>.</p>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Guests interested in learning more about Sarah Ball’s musical background and professional work may visit her profile with <a href="https://jadestrings.com/about" target="_blank" rel="noopener noreferrer" className="underline decoration-brand-gold/70 underline-offset-4 font-medium text-brand-navy hover:text-brand-gold transition-colors">Jade Strings</a>.</p>
+    </div>
 
-<hr className="border-brand-gold mb-8" />
+    <div className="w-full md:w-1/2 not-prose">
+      <div className="rounded-xl bg-brand-navy px-8 py-10 text-center shadow-md">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3">Wednesday, September 16, 2026</p>
+        <p className="font-display text-3xl md:text-4xl font-bold text-white mb-3">Sarah Ball</p>
+        <p className="text-xl font-300 text-white mb-5">Solo Electric Violin</p>
+        <div className="h-px w-20 bg-brand-gold mx-auto mb-5" />
+        <p className="text-base font-300 text-white mb-2">6:00 PM – 9:00 PM · Dinner Service</p>
+        <p className="text-sm font-300 text-brand-gold italic">Reservations strongly encouraged</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-  When Classical Meets Contemporary
-</h2>
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="text-xl font-bold text-brand-navy mb-4">
-  A Sound Designed for the Evening
-</h3>
+<section aria-labelledby="classical-contemporary">
+  <h2 id="classical-contemporary" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-2 font-display">
+    When Classical Meets Contemporary
+  </h2>
+  <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-6">
+    A Sound Designed for the Evening
+  </p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">With Sarah Ball, the violin moves effortlessly between timeless elegance and modern expression. Her electric violin brings a contemporary shimmer to the room while preserving the warmth and emotional depth that only live strings can offer.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">With Sarah Ball, the violin moves effortlessly between timeless elegance and modern expression. Her electric violin brings a contemporary shimmer to the room while preserving the warmth and emotional depth that only live strings can offer.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">The music is thoughtfully suited to a fine dining setting — enhancing conversation rather than interrupting it, complementing each course, and adding an extra layer of refinement to the evening.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">The music is thoughtfully suited to a fine dining setting: enhancing conversation rather than interrupting it, complementing each course, and adding an extra layer of refinement to the evening.</p>
 
-<blockquote className="text-[18px] border-l-4 border-brand-gold pl-4 italic text-brand-navy/90 my-8">
-  An evening where fine cuisine, exceptional wines, and live music come together in perfect harmony.
-</blockquote>
+  <blockquote className="my-8 rounded-r-xl border-l-4 border-brand-gold bg-white/75 px-6 py-5 text-[18px] italic leading-relaxed text-brand-navy shadow-sm not-prose">
+    An evening where fine cuisine, exceptional wines, and live music come together in perfect harmony.
+  </blockquote>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Paired with Chef Gaspard's seasonal cuisine and selections from Bleu Provence's award-winning wine cellar of more than 3,000 references, the performance promises a memorable summer evening in the heart of downtown Naples.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Paired with Chef Gaspard’s seasonal cuisine and selections from Bleu Provence’s award-winning wine cellar of more than 3,000 references, the performance promises a memorable summer evening in the heart of downtown Naples.</p>
+</section>
 
-<hr className="border-brand-gold mb-8" />
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-  September 16, 2026 — Event Details
-</h2>
+<section aria-labelledby="violin-details">
+  <h2 id="violin-details" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+    September 16, 2026: Event Details
+  </h2>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">This live musical evening will take place throughout dinner service and is designed for guests seeking something more memorable than an ordinary Wednesday night. Reservations are strongly encouraged.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">This live musical evening will take place throughout dinner service and is designed for guests seeking something more memorable than an ordinary Wednesday night. Reservations are strongly encouraged.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Everything You Need to Know</p>
+  <div className="overflow-x-auto rounded-xl border border-brand-navy/15 bg-white/80 shadow-sm my-6 not-prose">
+    <table className="w-full text-[16px] leading-relaxed text-brand-navy border-collapse">
+      <thead>
+        <tr>
+          <th className="bg-brand-navy text-left text-white font-semibold px-5 py-3">Detail</th>
+          <th className="bg-brand-navy text-left text-white font-semibold px-5 py-3">Information</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-brand-navy/10">
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Date</td>
+          <td className="px-5 py-3">Wednesday, September 16, 2026</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Performance Hours</td>
+          <td className="px-5 py-3">6:00 PM – 9:00 PM</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Format</td>
+          <td className="px-5 py-3">Live Solo Electric Violin During Dinner Service</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Artist</td>
+          <td className="px-5 py-3">Sarah Ball</td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Reservations</td>
+          <td className="px-5 py-3">
+            <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className="underline decoration-brand-gold/70 underline-offset-4 font-medium text-brand-navy hover:text-brand-gold transition-colors">Reserve your table</a>
+            {" · "}
+            <a href="tel:2392618239" className="underline decoration-brand-gold/70 underline-offset-4 font-medium text-brand-navy hover:text-brand-gold transition-colors">(239) 261-8239</a>
+          </td>
+        </tr>
+        <tr>
+          <td className="bg-brand-gold/10 font-semibold px-5 py-3">Location</td>
+          <td className="px-5 py-3">1234 8th Street South, Naples, FL 34102</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-<table className="text-[16px] leading-relaxed font-300 text-brand-navy mb-4 border-collapse">
-  <thead>
-    <tr>
-      <th className="border border-brand-navy/20 bg-brand-header text-left text-white px-4 py-1">Detail</th>
-      <th className="border border-brand-navy/20 bg-brand-header text-left text-white px-4 py-1">Information</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Date</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Wednesday, September 16, 2026</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Performance Hours</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">6:00 PM – 9:00 PM</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Format</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Live Solo Electric Violin During Dinner Service</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Artist</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Sarah Ball</td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Reservations</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">
-        <p><a href="https://resy.com/cities/naples-fl/venues/bleu-provence" target="_blank" rel="noopener noreferrer" className="underline text-brand-header hover:text-brand-gold">Reserve your table</a> · <a href="tel:2392618239" className="underline text-brand-header hover:text-brand-gold">(239) 261-8239</a></p>
-      </td>
-    </tr>
-    <tr>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">Location</td>
-      <td className="border border-brand-navy/20 text-left px-4 py-1">1234 8th Street South, Naples, FL 34102</td>
-    </tr>
-  </tbody>
-</table>
+  <p className="text-[17px] leading-relaxed font-300 text-brand-navy/80 italic mb-0">Ideal for a romantic dinner, a gathering with friends, or simply the pleasure of letting a beautiful meal unfold in the company of live music.</p>
+</section>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy/90 mb-8 italic">Ideal for a romantic dinner, a gathering with friends, or simply the pleasure of letting a beautiful meal unfold in the company of live music.</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<hr className="border-brand-gold mb-8" />
+<section aria-labelledby="wednesday-savor">
+  <h2 id="wednesday-savor" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    A Wednesday Evening to Savor
+  </h2>
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-  A Wednesday Evening to Savor
-</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">At Bleu Provence, hospitality has always been about more than what arrives on the plate. It is about rhythm, warmth, and the art of making time slow down. On September 16, live electric violin will lend the evening an added dimension, one that feels intimate, vibrant, and entirely in keeping with the spirit of the house.</p>
+</section>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">At Bleu Provence, hospitality has always been about more than what arrives on the plate. It is about rhythm, warmth, and the art of making time slow down. On September 16, live electric violin will lend the evening an added dimension — one that feels intimate, vibrant, and entirely in keeping with the spirit of the house.</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-12">Bleu Provence – Naples, Florida</p>
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row text-brand-navy">
-  <a href="https://resy.com/cities/naples-fl/venues/bleu-provence" target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
-    Book a Table Online
-  </a>
-  <Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-  </Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Book a Table Online
+    </a>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>
-

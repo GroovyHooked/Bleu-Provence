@@ -12,103 +12,156 @@ isArticle: true
 import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">There are few desserts as iconic, elegant, and quietly satisfying as a <strong>Crème Brûlée</strong>. With its delicate custard, glass-like caramelized sugar crust, and timeless French soul, it has long embodied the beauty of simplicity done with care. At <strong>Bleu Provence</strong>, this beloved classic takes on a subtle southern accent through the gentle perfume of lavender — a discreet homage to the landscapes and memories of Provence.</p>
-<br />
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">There are few desserts as iconic, elegant, and quietly satisfying as a <strong>Crème Brûlée</strong>. With its delicate custard, glass-like caramelized sugar crust, and timeless French soul, it has long embodied the beauty of simplicity done with care. At <strong>Bleu Provence</strong>, this beloved classic takes on a subtle southern accent through the gentle perfume of lavender, a discreet homage to the landscapes and memories of Provence.</p>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">For <strong>Lysielle Cariot</strong>, desserts have always been more than a sweet conclusion. They are moments of grace, of pause, of transmission. This Lavender Crème Brûlée reflects her sensibility perfectly: refined but never ostentatious, comforting yet precise, and rooted in a family tradition where every detail matters.</p>
-<br />
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">For <strong>Lysielle Cariot</strong>, desserts have always been more than a sweet conclusion. They are moments of grace, of pause, of transmission. This Lavender Crème Brûlée reflects her sensibility perfectly: refined but never ostentatious, comforting yet precise, and rooted in a family tradition where every detail matters.</p>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  The Spirit Behind the Recipe
-</h2>
+<div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-8 not-prose">
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">6</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Ramekins</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">35–45 min</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Bake Time (300°F)</p>
+  </div>
+  <div className="col-span-2 md:col-span-1 rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">4+ hrs</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Chill Time</p>
+  </div>
+</div>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">At <strong>Bleu Provence</strong>, the most memorable flavors often come from restraint. The secret of this dessert lies not in excess, but in balance — silky cream, golden egg yolks, fragrant vanilla, and just enough culinary lavender to evoke Provence without ever overwhelming the palate.</p>
+<section aria-labelledby="spirit-of-recipe">
+  <h2 id="spirit-of-recipe" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    The Spirit Behind the Recipe
+  </h2>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">The result is a custard that feels both luxurious and deeply familiar, finished with the irresistible crack of brûléed sugar. It is the kind of dessert that lingers in memory: soft, floral, and luminous, like the final light of an evening in the South of France.</p>
-<br />
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">At <strong>Bleu Provence</strong>, the most memorable flavors often come from restraint. The secret of this dessert lies not in excess, but in balance: silky cream, golden egg yolks, fragrant vanilla, and just enough culinary lavender to evoke Provence without ever overwhelming the palate.</p>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  Ingredients
-</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">The result is a custard that feels both luxurious and deeply familiar, finished with the irresistible crack of brûléed sugar. It is the kind of dessert that lingers in memory: soft, floral, and luminous, like the final light of an evening in the South of France.</p>
+</section>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>For the custard:</strong></p>
+<section aria-labelledby="ingredients">
+  <h2 id="ingredients" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Ingredients
+  </h2>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>2 cups</strong> heavy cream</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>5 large</strong> egg yolks</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1/2 cup</strong> granulated sugar</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1 tablespoon</strong> culinary dried lavender</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1</strong> vanilla bean, split and scraped, or <strong>2 teaspoons</strong> pure vanilla extract</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Pinch of fine sea salt</p>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose">
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+      <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For the custard</h3>
+      <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+        <li><strong>2 cups</strong> heavy cream</li>
+        <li><strong>5 large</strong> egg yolks</li>
+        <li><strong>1/2 cup</strong> granulated sugar</li>
+        <li><strong>1 tablespoon</strong> culinary dried lavender</li>
+        <li><strong>1</strong> vanilla bean, split and scraped, or <strong>2 teaspoons</strong> pure vanilla extract</li>
+        <li>Pinch of fine sea salt</li>
+      </ul>
+    </div>
 
-<br />
+    <div className="space-y-6">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For the brûléed topping</h3>
+        <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+          <li><strong>4 to 6 tablespoons</strong> superfine sugar</li>
+        </ul>
+      </div>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>For the brûléed topping:</strong></p>
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-4">Optional garnish</h3>
+        <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+          <li>A few fresh berries</li>
+          <li>A small lavender sprig</li>
+          <li>Delicate shortbread on the side</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>4 to 6 tablespoons</strong> superfine sugar</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<br />
+<section aria-labelledby="preparation">
+  <h2 id="preparation" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Preparation
+  </h2>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>Optional garnish:</strong></p>
+  <ol className="space-y-4 not-prose">
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">1</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Infuse the cream</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Preheat the oven to 300°F. In a saucepan, combine the heavy cream, vanilla, lavender, and a pinch of salt. Warm gently over medium-low heat until hot but not boiling, then remove from the heat and let the mixture steep for 10 minutes.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">2</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Prepare the custard base</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">In a mixing bowl, whisk the egg yolks and granulated sugar until smooth and pale. Slowly pour the warm infused cream into the yolk mixture, whisking constantly to create a silky custard.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">3</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Strain and fill</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Strain the custard through a fine sieve to remove the lavender buds and any solids. Divide evenly among six ramekins, then place the ramekins in a deep baking dish.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">4</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Bake gently</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Pour hot water into the baking dish until it reaches halfway up the sides of the ramekins. Bake for 35 to 45 minutes, until the edges are set but the centers still tremble slightly.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">5</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Chill completely</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Remove the ramekins from the water bath and allow them to cool to room temperature. Refrigerate for at least 4 hours, or preferably overnight, so the custard becomes perfectly smooth and firm.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">6</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Caramelize before serving</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Just before serving, sprinkle a thin, even layer of superfine sugar over each custard. Caramelize with a kitchen torch until the tops are deeply golden and crisp. Let rest for 1 to 2 minutes before serving.</p>
+      </div>
+    </li>
+  </ol>
+</section>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- A few fresh berries</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- A small lavender sprig</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Delicate shortbread on the side</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<br />
+<section aria-labelledby="serving-pairing">
+  <h2 id="serving-pairing" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Serving &amp; Wine Pairing
+  </h2>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  Preparation
-</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Serve well chilled, allowing the contrast between the cool custard and warm caramelized sugar to fully express itself. This recipe makes six elegant portions, ideal for a dinner party or a refined ending to a family meal.</p>
 
-<br />
+  <div className="rounded-xl bg-brand-navy px-6 py-6 md:px-8 text-white shadow-md my-6 not-prose">
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-2">Sommelier’s Recommendation</p>
+    <p className="text-[17px] leading-relaxed text-white/95 m-0">To accompany its floral delicacy and creamy texture, <strong>Clément Cariot</strong>, co-owner and sommelier of Bleu Provence, might suggest a lightly chilled <strong>Muscat de Beaumes-de-Venise</strong>, a refined <strong>Sauternes</strong>, or even a glass of <strong>Champagne Demi-Sec</strong>. Each brings freshness, perfume, and balance to the dessert without overshadowing its quiet Provençal charm.</p>
+  </div>
 
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">1. Infuse the cream</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4" >Preheat the oven to 300°F. In a saucepan, combine the heavy cream, vanilla, lavender, and a pinch of salt. Warm gently over medium-low heat until hot but not boiling, then remove from the heat and let the mixture steep for 10 minutes.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Visit <strong>Bleu Provence</strong> to discover French classics inspired by heritage, seasonality, and the enduring elegance of the family table.</p>
+</section>
 
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">2. Prepare the custard base</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4" >In a mixing bowl, whisk the egg yolks and granulated sugar until smooth and pale. Slowly pour the warm infused cream into the yolk mixture, whisking constantly to create a silky custard.</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">3. Strain and fill</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4" >Strain the custard through a fine sieve to remove the lavender buds and any solids. Divide evenly among six ramekins, then place the ramekins in a deep baking dish.</p>
-
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">4. Bake gently</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4" >Pour hot water into the baking dish until it reaches halfway up the sides of the ramekins. Bake for 35 to 45 minutes, until the edges are set but the centers still tremble slightly.</p>
-
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">5. Chill completely</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4" >Remove the ramekins from the water bath and allow them to cool to room temperature. Refrigerate for at least 4 hours, or preferably overnight, so the custard becomes perfectly smooth and firm.</p>
-
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">6. Caramelize before serving</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4" >Just before serving, sprinkle a thin, even layer of superfine sugar over each custard. Caramelize with a kitchen torch until the tops are deeply golden and crisp. Let rest for 1 to 2 minutes before serving.</p>
-
-<br />
-
-<h2 className="text-2xl font-bold text-brand-navy">
-  Serving & Wine Pairing
-</h2>
-
-<br />
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">Serve well chilled, allowing the contrast between the cool custard and warm caramelized sugar to fully express itself. This recipe makes six elegant portions, ideal for a dinner party or a refined ending to a family meal.</p>
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">To accompany its floral delicacy and creamy texture, <strong>Clément Cariot</strong> — co-owner and sommelier of Bleu Provence — might suggest a lightly chilled <strong>Muscat de Beaumes-de-Venise</strong>, a refined <strong>Sauternes</strong>, or even a glass of <strong>Champagne Demi-Sec</strong>. Each brings freshness, perfume, and balance to the dessert without overshadowing its quiet Provençal charm.</p>
-
-<br />
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">Visit <strong>Bleu Provence</strong> to discover French classics inspired by heritage, seasonality, and the enduring elegance of the family table.</p>
-<br />
-
-<p className="text-[18px] font-bold text-brand-navy leading-relaxed">Bleu Provence – Naples, Florida</p>
-<br />
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<Link to="/farm" className={buttonPrimary}>
-    Discover Our Farm
-</Link>
-
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <Link to="/farm" className={buttonPrimary}>
+      Discover Our Farm
+    </Link>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>

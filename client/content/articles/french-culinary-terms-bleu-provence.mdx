@@ -8,108 +8,97 @@ author: "Bleu Provence Team"
 class: "50% 40%"
 isArticle: true
 ---
+
 import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
-<p className="text-[18px] font-300 leading-relaxed">At <strong>Bleu Provence</strong> in <strong>Naples, Florida</strong>, we celebrate the living heritage of <strong>great French cuisine</strong> every single day. Behind every dish lies a story, an ancestral technique, and a precise vocabulary that forms the very richness of our craft.</p>
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">At <strong>Bleu Provence</strong> in <strong>Naples, Florida</strong>, we celebrate the living heritage of <strong>great French cuisine</strong> every single day. Behind every dish lies a story, an ancestral technique, and a precise vocabulary that forms the very richness of our craft.</p>
 
-<br />
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">To help you fully savor your experience, we have selected <strong>five essential terms</strong> from French gastronomy (those you will frequently encounter on our menu), and we explain them with the respect they deserve.</p>
 
-<p className="text-[18px] font-300 leading-relaxed">To help you fully savor your experience, we have selected <strong>five essential terms</strong> from French gastronomy—those you will frequently encounter on our menu—and we explain them with the respect they deserve.</p>
+<nav aria-label="In this story" className="my-8 rounded-xl border border-brand-gold/25 bg-white/70 px-6 py-5 not-prose">
+  <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-3">
+    Five Essential Terms
+  </p>
+  <ol className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 text-sm md:text-base text-brand-navy/85 list-decimal list-inside">
+    <li><a href="#a-la-plancha" className="hover:text-brand-gold transition-colors">À la Plancha</a></li>
+    <li><a href="#sauce-bearnaise" className="hover:text-brand-gold transition-colors">Sauce Béarnaise</a></li>
+    <li><a href="#beurre-blanc" className="hover:text-brand-gold transition-colors">Beurre Blanc</a></li>
+    <li><a href="#confit" className="hover:text-brand-gold transition-colors">Confit</a></li>
+    <li><a href="#tartare" className="hover:text-brand-gold transition-colors">Tartare</a></li>
+    <li><a href="#why-terms-matter" className="hover:text-brand-gold transition-colors">Why Do These Terms Matter?</a></li>
+  </ol>
+</nav>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-300 text-brand-navy">1. <strong>À la Plancha</strong> – “On the plate”</h2>
+<div className="space-y-6 my-6">
+  <section id="a-la-plancha" aria-labelledby="plancha-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Term 01 · “On the plate”</p>
+    <h2 id="plancha-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">À la Plancha</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Far from the high flames of an American grill, the <strong>plancha</strong> is a wide steel plate heated to a perfectly even temperature. It sears ingredients gently, preserves their natural juices, and delivers a delicate caramelization.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">At Bleu Provence, our <strong>Mediterranean red prawns</strong>, <strong>Galician octopus</strong>, or <strong>locally sourced market vegetables</strong> are often prepared <strong>“à la plancha”</strong>: a cooking method that intensifies flavors while maintaining <strong>exceptional tenderness.</strong></p>
+  </section>
 
-<br />
+  <section id="sauce-bearnaise" aria-labelledby="bearnaise-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Term 02 · The soul of the perfect steak</p>
+    <h2 id="bearnaise-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Sauce Béarnaise</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Born in the <strong>Béarn region</strong> in the 19th century, this <strong>“mother sauce”</strong> of <strong>haute cuisine</strong> is the historic companion to <strong>entrecôte</strong> or <strong>tournedos Rossini</strong>.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Clarified butter emulsified with egg yolks, white wine vinegar, gently cooked shallots, crushed peppercorns, fresh tarragon, and chervil: each component must be measured with a goldsmith’s precision to achieve that <strong>velvety texture</strong> and <strong>unmistakable fragrance</strong>.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Our <strong>maître saucier</strong> prepares it to order, exactly as tradition demands, to accompany our <strong>dry-aged Black Angus beef</strong> or <strong>milk-fed veal tenderloin</strong>.</p>
+  </section>
 
-<p className="text-[18px] font-300 leading-relaxed">Far from the high flames of an American grill, the <strong>plancha</strong> is a wide steel plate heated to a perfectly even temperature. It sears ingredients gently, preserves their natural juices, and delivers a delicate caramelization.</p>
+  <section id="beurre-blanc" aria-labelledby="beurre-blanc-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Term 03 · Nantais elegance personified</p>
+    <h2 id="beurre-blanc-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Beurre Blanc</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Originating along the banks of the <strong>Loire Valley</strong>, <strong>beurre blanc</strong> is a symphony of refined simplicity: finely diced shallots, white wine vinegar, and dry white wine reduced almost to a glaze, then progressively whisked with cold butter to create a <strong>pearlescent emulsion</strong>.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">One degree too high and the sauce splits; one degree too low and it becomes heavy. This is why we make it <strong>fresh for every order</strong>, draping our noble fish (<strong>Dover sole</strong>, <strong>wild turbot</strong>, or <strong>Breton langoustines</strong>) in airy creaminess balanced by a bright touch of acidity.</p>
+  </section>
 
-<br />
+  <section id="confit" aria-labelledby="confit-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Term 04 · Patience rewarded</p>
+    <h2 id="confit-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Confit</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4"><strong>Confit</strong> is the art of <strong>slow, gentle cooking</strong> in fat at a very low temperature. Duck from the Southwest, garlic, heirloom tomatoes, or even Menton lemons: each ingredient emerges with <strong>incomparable tenderness</strong> and <strong>depth of flavor</strong> after many hours of cooking.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Our <strong>house-made duck confit</strong>, served with <strong>sautéed cèpes</strong> and a <strong>red-wine reduction</strong>, remains one of the <strong>signature dishes</strong> that has brought our loyal guests back for more than two decades.</p>
+  </section>
 
-<p className="text-[18px] font-300 leading-relaxed">At Bleu Provence, our <strong>Mediterranean red prawns</strong>, <strong>Galician octopus</strong>, or <strong>locally sourced market vegetables</strong> are often prepared <strong>"à la plancha"</strong>: a cooking method that intensifies flavors while maintaining <strong>exceptional tenderness.</strong></p>
-
-<br />
-
-<h2 className="text-2xl font-300 text-brand-navy">2. <strong>Sauce Béarnaise</strong> – The soul of the perfect steak</h2>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Born in the <strong>Béarn region</strong> in the 19th century, this <strong>“mother sauce”</strong> of <strong>haute cuisine</strong> is the historic companion to <strong>entrecôte</strong> or <strong>tournedos Rossini</strong>.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Clarified butter emulsified with egg yolks, white wine vinegar, gently cooked shallots, crushed peppercorns, fresh tarragon, and chervil—each component must be measured with a goldsmith’s precision to achieve that <strong>velvety texture</strong> and <strong>unmistakable fragrance</strong>.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Our <strong>maître saucier</strong> prepares it to order, exactly as tradition demands, to accompany our <strong>dry-aged Black Angus beef</strong> or <strong>milk-fed veal tenderloin</strong>.</p>
-
-<br />
-
-<h2 className="text-2xl font-300 text-brand-navy">3. <strong>Beurre Blanc</strong> – Nantais elegance personified</h2>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Originating along the banks of the <strong>Loire Valley</strong>, <strong>beurre blanc</strong> is a symphony of refined simplicity: finely diced shallots, white wine vinegar, and dry white wine reduced almost to a glaze, then progressively whisked with cold butter to create a <strong>pearlescent emulsion</strong>.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">One degree too high and the sauce splits; one degree too low and it becomes heavy. This is why we make it <strong>fresh for every order</strong>, draping our noble fish—<strong>Dover sole</strong>, <strong>wild turbot</strong>, or <strong>Breton langoustines</strong>—in airy creaminess balanced by a bright touch of acidity.</p>
-
-<br />
-
-<h2 className="text-2xl font-300 text-brand-navy">4. <strong>Confit</strong> – Patience rewarded</h2>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed"><strong>Confit</strong> is the art of <strong>slow, gentle cooking</strong> in fat at a very low temperature. Duck from the Southwest, garlic, heirloom tomatoes, or even Menton lemons: each ingredient emerges with <strong>incomparable tenderness</strong> and <strong>depth of flavor</strong> after many hours of cooking.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Our <strong>house-made duck confit</strong>, served with <strong>sautéed cèpes</strong> and a <strong>red-wine reduction</strong>, remains one of the <strong>signature dishes</strong> that has brought our loyal guests back for more than two decades.</p>
-
-<br />
-
-<h2 className="text-2xl font-300 text-brand-navy">5. <strong>Tartare</strong> – The purity of the knife</h2>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">No machine, no heat—just the edge of a perfectly sharpened blade and <strong>absolute freshness</strong>.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Our <strong>Charolais beef tartare</strong> is <strong>hand-chopped</strong>, lightly seasoned with old-style mustard, capers, cornichons, shallot, and raw egg yolk, then plated with quiet elegance. A preparation that demands the very finest meat and unwavering control of the cold chain—two standards we never compromise.</p>
-
-<br />
-
-<h2 className="text-2xl font-bold text-brand-navy">Why do these terms matter?</h2>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Mastering this vocabulary is the first step into the <strong>Bleu Provence universe</strong>. It means understanding that behind every word lies a gesture, a region of France, a story spanning centuries.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">The next time you peruse our menu, you will know exactly what <strong>“à la plancha”</strong>, <strong>“béarnaise”</strong>, or <strong>“confit”</strong> truly mean… and, more importantly, what they promise to your palate.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed"><strong>Reserve your table</strong> and allow us to tell you—plate by plate—the most beautiful dictionary of French gastronomy.</p>
-
-<br />
-
-<p className="text-[18px] font-bold leading-relaxed">Bleu Provence – Naples, Florida</p>
-
-<br />
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<a href="https://resy.com/cities/naples-fl/venues/bleu-provence" rel="noopener noreferrer" className={buttonPrimary}>
-    Book a Table Online
-</a>
-
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <section id="tartare" aria-labelledby="tartare-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Term 05 · The purity of the knife</p>
+    <h2 id="tartare-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Tartare</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">No machine, no heat: just the edge of a perfectly sharpened blade and <strong>absolute freshness</strong>.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Our <strong>Charolais beef tartare</strong> is <strong>hand-chopped</strong>, lightly seasoned with old-style mustard, capers, cornichons, shallot, and raw egg yolk, then plated with quiet elegance. A preparation that demands the very finest meat and unwavering control of the cold chain, two standards we never compromise.</p>
+  </section>
 </div>
 
+<hr className="border-brand-gold/40 my-10" />
+
+<section id="why-terms-matter" aria-labelledby="why-terms-heading" className="scroll-mt-28">
+  <h2 id="why-terms-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Why Do These Terms Matter?
+  </h2>
+
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Mastering this vocabulary is the first step into the <strong>Bleu Provence universe</strong>. It means understanding that behind every word lies a gesture, a region of France, a story spanning centuries.</p>
+
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">The next time you peruse our menu, you will know exactly what <strong>“à la plancha”</strong>, <strong>“béarnaise”</strong>, or <strong>“confit”</strong> truly mean… and, more importantly, what they promise to your palate.</p>
+
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0"><strong>Reserve your table</strong> and allow us to tell you, plate by plate, the most beautiful dictionary of French gastronomy.</p>
+</section>
+
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
+
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a
+      href={RESY_LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={buttonPrimary}
+    >
+      Book a Table Online
+    </a>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
+</div>

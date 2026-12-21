@@ -12,113 +12,163 @@ isArticle: true
 import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">Some recipes capture the very essence of summer. This <strong>Chilled Tomato Soup with Avocado Coulis</strong>, created by <strong>Lysielle Cariot</strong>, is one of those timeless dishes that celebrates simplicity, freshness, and the vibrant flavors of Provence.</p>
-<br />
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">Some recipes capture the very essence of summer. This <strong>Chilled Tomato Soup with Avocado Coulis</strong>, created by <strong>Lysielle Cariot</strong>, is one of those timeless dishes that celebrates simplicity, freshness, and the vibrant flavors of Provence.</p>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">Long before Sanctuary Organic Farm became part of the Bleu Provence story, Lysielle was already guided by a deep respect for seasonal ingredients. Ripe tomatoes, fragrant herbs, olive oil, and patient preparation have always been at the heart of her cuisine. This refreshing soup reflects that philosophy perfectly: elegant, honest, and full of character.</p>
-<br />
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">Long before Sanctuary Organic Farm became part of the Bleu Provence story, Lysielle was already guided by a deep respect for seasonal ingredients. Ripe tomatoes, fragrant herbs, olive oil, and patient preparation have always been at the heart of her cuisine. This refreshing soup reflects that philosophy perfectly: elegant, honest, and full of character.</p>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  The Spirit Behind the Recipe
-</h2>
+<div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-8 not-prose">
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">4</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Servings</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">~2 hrs</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Slow Roast</p>
+  </div>
+  <div className="col-span-2 md:col-span-1 rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">Overnight</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Chill Time</p>
+  </div>
+</div>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">In Provence, summer cooking is often defined by restraint. When tomatoes reach their peak under the Mediterranean sun, very little is needed to reveal their beauty. A handful of herbs, excellent olive oil, and time are often enough.</p>
+<section aria-labelledby="spirit-of-recipe">
+  <h2 id="spirit-of-recipe" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    The Spirit Behind the Recipe
+  </h2>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">This chilled tomato soup transforms humble ingredients into something remarkably refined. Slow-roasted vegetables develop sweetness and depth, while the avocado coulis adds a silky richness that balances the bright acidity of the tomatoes. Served cold, it becomes a refreshing first course for warm evenings and elegant outdoor dining.</p>
-<br />
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">In Provence, summer cooking is often defined by restraint. When tomatoes reach their peak under the Mediterranean sun, very little is needed to reveal their beauty. A handful of herbs, excellent olive oil, and time are often enough.</p>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  Ingredients
-</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">This chilled tomato soup transforms humble ingredients into something remarkably refined. Slow-roasted vegetables develop sweetness and depth, while the avocado coulis adds a silky richness that balances the bright acidity of the tomatoes. Served cold, it becomes a refreshing first course for warm evenings and elegant outdoor dining.</p>
+</section>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>For the tomato soup:</strong></p>
+<section aria-labelledby="ingredients">
+  <h2 id="ingredients" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Ingredients
+  </h2>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>2 pounds</strong> ripe plum tomatoes</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1</strong> red bell pepper, diced</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1</strong> red onion, peeled and diced</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>5 cloves</strong> garlic, peeled and thinly sliced</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1 sprig</strong> fresh thyme</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1 sprig</strong> fresh rosemary</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1 sprig</strong> fresh basil</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1 teaspoon</strong> sugar</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1 cup</strong> extra virgin olive oil</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Fine sea salt and freshly ground pepper to taste</p>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose">
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+      <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For the tomato soup</h3>
+      <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+        <li><strong>2 pounds</strong> ripe plum tomatoes</li>
+        <li><strong>1</strong> red bell pepper, diced</li>
+        <li><strong>1</strong> red onion, peeled and diced</li>
+        <li><strong>5 cloves</strong> garlic, peeled and thinly sliced</li>
+        <li><strong>1 sprig</strong> fresh thyme</li>
+        <li><strong>1 sprig</strong> fresh rosemary</li>
+        <li><strong>1 sprig</strong> fresh basil</li>
+        <li><strong>1 teaspoon</strong> sugar</li>
+        <li><strong>1 cup</strong> extra virgin olive oil</li>
+        <li>Fine sea salt and freshly ground pepper to taste</li>
+      </ul>
+    </div>
 
-<br />
+    <div className="space-y-6">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For the avocado coulis</h3>
+        <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+          <li><strong>1</strong> ripe avocado, peeled and pitted</li>
+          <li>Juice of <strong>1</strong> lemon</li>
+          <li>Salt and pepper to taste</li>
+          <li><strong>2 tablespoons</strong> water</li>
+        </ul>
+      </div>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>For the avocado coulis:</strong></p>
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-4">Optional garnish</h3>
+        <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+          <li>Small basil leaves</li>
+          <li>A drizzle of extra virgin olive oil</li>
+          <li>Finely diced heirloom tomatoes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1</strong> ripe avocado, peeled and pitted</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Juice of <strong>1</strong> lemon</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Salt and pepper to taste</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>2 tablespoons</strong> water</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<br />
+<section aria-labelledby="preparation">
+  <h2 id="preparation" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Preparation
+  </h2>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>Optional garnish:</strong></p>
+  <ol className="space-y-4 not-prose">
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">1</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Roast the vegetables</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Preheat the oven to 350°F. Wash and roughly chop the tomatoes, leaving the skins on. Arrange the tomatoes, bell pepper, onion, three cloves of sliced garlic, and basil on a large baking tray. Sprinkle with sugar, salt, and pepper. Place the thyme and rosemary over the vegetables and generously drizzle with olive oil.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">2</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Slow cook until tender</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Cover the tray tightly with aluminum foil and bake for approximately 2 hours. The vegetables should become exceptionally soft and aromatic, releasing their natural juices and concentrating their flavors.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">3</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Chill overnight</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Remove the tray from the oven and allow the vegetables to cool completely. Transfer everything to the refrigerator and chill overnight. This resting period allows the flavors to deepen and harmonize beautifully.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">4</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Blend and strain</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Place the chilled vegetables into a blender and purée until smooth. Pass the mixture through a fine sieve or chinois for a silky texture. Taste and adjust seasoning if necessary. Return the soup to the refrigerator until thoroughly chilled.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">5</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Prepare the avocado coulis</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Combine the avocado, lemon juice, water, salt, and pepper in a blender. Process until smooth, creamy, and velvety. The consistency should be thick enough to create an elegant garnish while remaining easy to spoon.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">6</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Assemble and serve</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Place a spoonful of avocado coulis at the bottom of each serving glass or shallow bowl. Pour the chilled tomato soup over it and finish with an additional touch of coulis on top. Garnish as desired and serve immediately while perfectly cold.</p>
+      </div>
+    </li>
+  </ol>
+</section>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Small basil leaves</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- A drizzle of extra virgin olive oil</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Finely diced heirloom tomatoes</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<br />
+<section aria-labelledby="serving-pairing">
+  <h2 id="serving-pairing" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Serving &amp; Wine Pairing
+  </h2>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  Preparation
-</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">This recipe serves four and makes an elegant starter for a summer lunch, garden dinner, or warm evening gathering. The contrast between the bright tomato flavors and the creamy avocado creates a balance that feels both refreshing and indulgent.</p>
 
-<br />
+  <div className="rounded-xl bg-brand-navy px-6 py-6 md:px-8 text-white shadow-md my-6 not-prose">
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-2">Sommelier’s Recommendation</p>
+    <p className="text-[17px] leading-relaxed text-white/95 m-0">To accompany this Provençal-inspired dish, <strong>Clément Cariot</strong> might suggest a chilled glass of <strong>Cassis Blanc</strong>, a mineral-driven <strong>Bandol Rosé</strong>, or a crisp <strong>Sancerre</strong>. Their freshness and lively acidity beautifully complement the sweetness of the roasted tomatoes and the richness of the avocado coulis.</p>
+  </div>
 
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">1. Roast the vegetables</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">Preheat the oven to 350°F. Wash and roughly chop the tomatoes, leaving the skins on. Arrange the tomatoes, bell pepper, onion, three cloves of sliced garlic, and basil on a large baking tray. Sprinkle with sugar, salt, and pepper. Place the thyme and rosemary over the vegetables and generously drizzle with olive oil.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Simple ingredients, patient preparation, and respect for the seasons have always guided the cuisine of Bleu Provence. This refreshing summer recipe remains a beautiful example of that enduring philosophy.</p>
+</section>
 
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">2. Slow cook until tender</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">Cover the tray tightly with aluminum foil and bake for approximately 2 hours. The vegetables should become exceptionally soft and aromatic, releasing their natural juices and concentrating their flavors.</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">3. Chill overnight</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">Remove the tray from the oven and allow the vegetables to cool completely. Transfer everything to the refrigerator and chill overnight. This resting period allows the flavors to deepen and harmonize beautifully.</p>
-
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">4. Blend and strain</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">Place the chilled vegetables into a blender and purée until smooth. Pass the mixture through a fine sieve or chinois for a silky texture. Taste and adjust seasoning if necessary. Return the soup to the refrigerator until thoroughly chilled.</p>
-
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">5. Prepare the avocado coulis</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">Combine the avocado, lemon juice, water, salt, and pepper in a blender. Process until smooth, creamy, and velvety. The consistency should be thick enough to create an elegant garnish while remaining easy to spoon.</p>
-
-<h3 className="text-lg font-bold text-brand-navy leading-relaxed">6. Assemble and serve</h3>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">Place a spoonful of avocado coulis at the bottom of each serving glass or shallow bowl. Pour the chilled tomato soup over it and finish with an additional touch of coulis on top. Garnish as desired and serve immediately while perfectly cold.</p>
-
-<br />
-
-<h2 className="text-2xl font-bold text-brand-navy">
-  Serving & Wine Pairing
-</h2>
-
-<br />
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">This recipe serves four and makes an elegant starter for a summer lunch, garden dinner, or warm evening gathering. The contrast between the bright tomato flavors and the creamy avocado creates a balance that feels both refreshing and indulgent.</p>
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">To accompany this Provençal-inspired dish, <strong>Clément Cariot</strong> might suggest a chilled glass of <strong>Cassis Blanc</strong>, a mineral-driven <strong>Bandol Rosé</strong>, or a crisp <strong>Sancerre</strong>. Their freshness and lively acidity beautifully complement the sweetness of the roasted tomatoes and the richness of the avocado coulis.</p>
-
-<br />
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">Simple ingredients, patient preparation, and respect for the seasons have always guided the cuisine of Bleu Provence. This refreshing summer recipe remains a beautiful example of that enduring philosophy.</p>
-
-<br />
-
-<p className="text-[18px] font-bold text-brand-navy leading-relaxed">Bleu Provence – Naples, Florida</p>
-
-<br />
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<Link to="/farm" className={buttonPrimary}>
-    Discover Our Farm
-</Link>
-
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <Link to="/farm" className={buttonPrimary}>
+      Discover Our Farm
+    </Link>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>
