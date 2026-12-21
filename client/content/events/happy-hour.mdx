@@ -11,120 +11,110 @@ class: "50% 64%"
 active: true
 ---
 
-import { buttonPrimary } from "@/constants/buttonStyles"
-import { RESY_LINK } from "@/constants/contact"
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
+import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-8">At Bleu Provence, we believe life’s most refined pleasures deserve to be celebrated <strong>daily</strong>. It is in this spirit that we invite you to join our <strong>daily ritual: Happy Hour at the bar, from 5 PM to 6 PM</strong>, where <strong>French elegance</strong> meets <strong>warm and discreet conviviality</strong>.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">At Bleu Provence, we believe life's most refined pleasures deserve to be celebrated <strong>daily</strong>. It is in this spirit that we invite you to join our <strong>daily ritual: Happy Hour at the bar, from 5 PM to 6 PM</strong>, where <strong>French elegance</strong> meets <strong>warm and discreet conviviality</strong>.</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<hr className="border-brand-gold mb-8" />
-
-
-<div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10 mb-8 px-4 md:px-0">
-    <div className="w-full md:w-1/2 flex flex-col gap-6">
-        <h2 className="text-2xl font-bold text-brand-navy mb-2">
-            Bleu Provence Happy Hour – Daily from 5 PM to 6 PM
-        </h2>
-
-        <p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-2">Settle in at the counter and let yourself be enveloped by the <strong>intimate ambiance</strong> that has been the signature of our French house for <strong>over twenty years</strong>.</p>
-    </div>
-
+<section aria-labelledby="happy-hour-highlight">
+  <div className="w-full flex flex-col md:flex-row items-center gap-8 md:gap-10 my-4">
     <div className="w-full md:w-1/2">
-        <div className="rounded-lg bg-brand-navy px-8 py-12 text-center shadow-sm">
-            <p className="text-lg font-300 uppercase tracking-[0.2em] text-brand-gold mb-4">Every Day • 5:00 PM – 6:00 PM</p>
-            <p className="text-4xl font-bold text-white mb-4">Happy Hour</p>
-            <p className="text-xl font-300 text-white mb-6">Wines $10 • Cocktails $12</p>
+      <h2 id="happy-hour-highlight" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+        Bleu Provence Happy Hour – Daily from 5 PM to 6 PM
+      </h2>
 
-            <div className="h-px w-20 bg-brand-gold mx-auto mb-6"></div>
-
-            <p className="text-lg font-300 text-white">Bar bites from $8 to $13 • At the bar</p>
-        </div>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Settle in at the counter and let yourself be enveloped by the <strong>intimate ambiance</strong> that has been the signature of our French house for <strong>over twenty years</strong>.</p>
     </div>
-</div>
 
-<hr className="border-brand-gold mb-8" />
+    <div className="w-full md:w-1/2 not-prose">
+      <div className="rounded-xl bg-brand-navy px-8 py-10 text-center shadow-md">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3">Every Day • 5:00 PM – 6:00 PM</p>
+        <p className="font-display text-4xl font-bold text-white mb-3">Happy Hour</p>
+        <p className="text-xl font-300 text-white mb-5">Wines $10 • Cocktails $12</p>
+        <div className="h-px w-20 bg-brand-gold mx-auto mb-5" />
+        <p className="text-base font-300 text-white">Bar bites from $8 to $13 • At the bar</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
+<section aria-labelledby="bar-offer">
+  <h2 id="bar-offer" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
     Exclusive Offer at the Bar
-</h2>
+  </h2>
 
-<h3 className="text-xl font-bold text-brand-navy mb-2">
-    Glasses of Wine at $10
-</h3>
+  <div className="space-y-6 not-prose">
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h3 className="font-display text-xl md:text-2xl font-bold text-brand-navy">Glasses of Wine</h3>
+        <span className="rounded-full bg-brand-navy px-4 py-1 text-sm font-bold text-brand-gold">$10</span>
+      </div>
+      <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 mb-0">A curated selection including <strong>Rivarose Brut Rosé</strong>, <strong>Sommariva Prosecco di Conegliano-Valdobbiadene Superiore Brut N.V.</strong>, <strong>Honig Sauvignon Blanc 2023</strong>, <strong>Château Ducasse 2023</strong>, <strong>Alexander Valley Chardonnay 2023</strong>, <strong>Bonanza Cabernet Sauvignon</strong>, and <strong>Domaine Sanssouci Grenache-Syrah 2021</strong>.</p>
+    </div>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">A curated selection including <strong>Rivarose Brut Rosé</strong>, <strong>Sommariva Prosecco di Conegliano-Valdobbiadene Superiore Brut N.V.</strong>, <strong>Honig Sauvignon Blanc 2023</strong>, <strong>Château Ducasse 2023</strong>, <strong>Alexander Valley Chardonnay 2023</strong>, <strong>Bonanza Cabernet Sauvignon</strong>, and <strong>Domaine Sanssouci Grenache-Syrah 2021</strong>.</p>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 className="font-display text-xl md:text-2xl font-bold text-brand-navy">Signature Cocktails</h3>
+        <span className="rounded-full bg-brand-navy px-4 py-1 text-sm font-bold text-brand-gold">$12</span>
+      </div>
+      <ul className="space-y-2.5 text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+        <li><strong>Black Cherry Cosmo</strong> with black cherry infused vodka, Cointreau, cranberry, and lime</li>
+        <li><strong>Aperol Spritz</strong> with Aperol, Sommariva Prosecco, and club soda</li>
+        <li><strong>Lychee Margarita</strong> with tequila, Cointreau, lime, and JF Haden lychee liquor</li>
+        <li><strong>11even Vodka Martini</strong> straight-up or on-the-rocks</li>
+      </ul>
+    </div>
 
-<h3 className="text-xl font-bold text-brand-navy mb-2">
-    Signature Cocktails at $12
-</h3>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 className="font-display text-xl md:text-2xl font-bold text-brand-navy">Bar Bites</h3>
+        <span className="rounded-full bg-brand-navy px-4 py-1 text-sm font-bold text-brand-gold">$8 – $13</span>
+      </div>
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+        <li><strong>Cheese Plate</strong> with Fourme d’Ambert, Truffle Pecorino, Aged Comté, condiments, confit, and bread <strong>($13)</strong></li>
+        <li><strong>Lysielle’s Quiche Lorraine</strong> with bacon and Gruyère <strong>($10)</strong></li>
+        <li><strong>Escargots</strong> in white Burgundy, garlic, parsley butter <strong>($13)</strong></li>
+        <li><strong>Crispy Pistou Goat Cheese Salad</strong> with arugula, apple, snow peas, shallots, pancetta, almonds, honey mustard vinaigrette <strong>($12)</strong></li>
+        <li><strong>Mesclun Salad</strong> with cantaloupe, cucumbers, cherry tomatoes, shallots, Mediterranean olives, balsamic basil vinaigrette <strong>($8)</strong></li>
+        <li><strong>Pan-Grilled Mussels</strong> with lemon, garlic, parsley <strong>($12)</strong></li>
+        <li><strong>Parmesan Pomme Frites</strong> <strong>($8)</strong></li>
+        <li><strong>Truffle Fries</strong> <strong>($10)</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<ul className="space-y-3 text-[18px] font-300 leading-relaxed text-brand-navy mb-6 list-disc pl-6">
-    <li><strong>Black Cherry Cosmo</strong> with black cherry infused vodka, Cointreau, cranberry, and lime</li>
-    <li><strong>Aperol Spritz</strong> with Aperol, Sommariva Prosecco, and club soda</li>
-    <li><strong>Lychee Margarita</strong> with tequila, Cointreau, lime, and JF Haden lychee liquor</li>
-    <li><strong>11even Vodka Martini</strong> straight-up or on-the-rocks</li>
-</ul>
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="text-xl font-bold text-brand-navy mb-2">
-    Bar Bites from $8 to $13
-</h3>
+<section aria-labelledby="why-different">
+  <h2 id="why-different" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Why Is Our Happy Hour Different?
+  </h2>
 
-<ul className="space-y-3 text-[18px] font-300 leading-relaxed text-brand-navy mb-8 list-disc pl-6">
-    <li><strong>Cheese Plate</strong> with Fourme d'Ambert, Truffle Pecorino, Aged Comté, condiments, confit, and bread <strong>($13)</strong></li>
-    <li><strong>Lysielle's Quiche Lorraine</strong> with bacon and Gruyère <strong>($10)</strong></li>
-    <li><strong>Escargots</strong> in white Burgundy, garlic, parsley butter <strong>($13)</strong></li>
-    <li><strong>Crispy Pistou Goat Cheese Salad</strong> with arugula, apple, snow peas, shallots, pancetta, almonds, honey mustard vinaigrette <strong>($12)</strong></li>
-    <li><strong>Mesclun Salad</strong> with cantaloupe, cucumbers, cherry tomatoes, shallots, Mediterranean olives, balsamic basil vinaigrette <strong>($8)</strong></li>
-    <li><strong>Pan-Grilled Mussels</strong> with lemon, garlic, parsley <strong>($12)</strong></li>
-    <li><strong>Parmesan Pomme Frites</strong> <strong>($8)</strong></li>
-    <li><strong>Truffle Fries</strong> <strong>($10)</strong></li>
-</ul>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">At Bleu Provence, Happy Hour isn’t a noisy discount, but an <strong>elegant interlude</strong> designed for our <strong>regulars</strong> and <strong>visiting connoisseurs</strong>.</p>
 
-<hr className="border-brand-gold mb-8" />
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">It’s the hour when the sun sets over <strong>Naples</strong>, conversations gently come to life, and we savor the present moment with the same attention we give to each of our <strong>star-rated dishes</strong>.</p>
 
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Whether you’re finishing a day of shopping in <strong>Naples’ boutiques</strong>, meeting a long-time friend, or simply wishing to extend the sweetness of a <strong>Florida afternoon</strong>, our bar becomes <strong>your space for conviviality</strong>.</p>
+</section>
 
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-    Why is Our Happy Hour Different?
-</h2>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <h2 className="font-display text-2xl font-bold text-brand-navy mb-4">Reserve Your Moment of Joie de Vivre</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-3"><strong>No reservation is required</strong> for Happy Hour – simply push open the door and let yourself be guided.</p>
+  <p className="text-[17px] leading-relaxed font-300 text-brand-navy/80 mb-6">Come celebrate <strong>the most beautiful hour of the day</strong> with us. See you soon, over a drink.</p>
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">At Bleu Provence, Happy Hour isn't a noisy discount, but an <strong>elegant interlude</strong> designed for our <strong>regulars</strong> and <strong>visiting connoisseurs</strong>.</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">It's the hour when the sun sets over <strong>Naples</strong>, conversations gently come to life, and we savor the present moment with the same attention we give to each of our <strong>star-rated dishes</strong>.</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Whether you're finishing a day of shopping in <strong>Naples' boutiques</strong>, meeting a long-time friend, or simply wishing to extend the sweetness of a <strong>Florida afternoon</strong>, our bar becomes <strong>your space for conviviality</strong>.</p>
-
-<hr className="border-brand-gold mb-8" />
-
-
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-    Reserve Your Moment of Joie de Vivre
-</h2>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4"><strong>No reservation is required</strong> for Happy Hour – simply push open the door and let yourself be guided.</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Come celebrate <strong>the most beautiful hour of the day</strong> with us.</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">See you soon, over a drink.</p>
-
-<p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-12">Bleu Provence – Naples, Florida</p>
-
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row text-brand-navy">
-    <a
-        href={RESY_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonPrimary}
-    >
-        Book a Table
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Book a Table
     </a>
-
-    <Link
-        to="/menu"
-        className={buttonPrimary}
-    >
-        Check Our Menu
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
     </Link>
+  </div>
 </div>

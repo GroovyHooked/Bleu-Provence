@@ -12,59 +12,103 @@ active: true
 ---
 
 import { Link } from "react-router-dom";
-import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { buttonPrimary } from "@/constants/buttonStyles";
 import { RESY_LINK } from "@/constants/contact";
 
-<div className="relative flex justify-center items-center -mt-8 xs-sm:-mt-2">
-<ImageOptimized src="/images/blog/berry_pinecone.webp" width={300} height={300} alt="Christmas Eve's Specials" title="Christmas Berry Pinecone" className="md:absolute object-cover" style={{ top: "-100px", right: "0px",  width: "154px", height: "154px" }}/>
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">Celebrate <strong>Christmas Eve</strong> in Naples, Florida, with an unforgettable fine-dining experience at <strong>Bleu Provence</strong>, the city’s iconic French restaurant. For this most elegant evening of the year, <strong>Chef Gaspard</strong> has thoughtfully designed an exclusive selection of Christmas Eve specials, inspired by the <strong>timeless spirit of the holiday réveillon</strong> and elevated by the <strong>finest seasonal ingredients</strong>.</p>
+
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">This exclusive selection of <strong>Chef’s Specials</strong> is offered in addition to our regular menu and reflects the <strong>warmth, generosity, and refinement of Provençal gastronomy</strong>, perfect for sharing a memorable holiday moment with those you <strong>cherish</strong>.</p>
+
+<div className="rounded-xl bg-brand-navy px-8 py-10 text-center shadow-md my-8 not-prose">
+  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3">December 24, 2025 • Dinner</p>
+  <p className="font-display text-3xl md:text-4xl font-bold text-white mb-3">Chef Gaspard’s Christmas Eve Specials</p>
+  <p className="text-xl font-300 text-white mb-5">Joyeux Noël</p>
+  <div className="h-px w-20 bg-brand-gold mx-auto mb-5" />
+  <p className="text-base font-300 text-white mb-2">Appetizers • Main Course • Cheese</p>
+  <p className="text-sm font-300 text-brand-gold italic">*No substitutions · No additional discounts apply</p>
 </div>
-<h2 className="text-2xl md:text-3xl text-brand-navy mb-8 font-display" style={{ color: "#BF0114" }}>Chef <strong>Gaspard</strong>'s <strong>Christmas Eve</strong> Specials</h2>
 
-<p className="text-brand-navy/80 leading-relaxed mb-12 text-base">Celebrate <strong>Christmas Eve</strong> in Naples, Florida, with an unforgettable fine-dining experience at <strong>Bleu Provence</strong>, the city’s iconic French restaurant. For this most elegant evening of the year, <strong>Chef Gaspard</strong> has thoughtfully designed an exclusive selection of Christmas Eve specials, inspired by the <strong>timeless spirit of the holiday réveillon</strong> and elevated by the <strong>finest seasonal ingredients</strong>.</p>
-<p className="text-brand-navy/80 leading-relaxed mb-12 text-base">This exclusive selection of <strong>Chef’s Specials</strong> is offered inaddition to our regular menu and reflects the <strong>warmth, generosity, and refinement of Provençal gastronomy</strong>—perfect for sharing a memorable holiday moment with those you <strong>cherish</strong>.</p>
-<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Appetizer</h2>
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Herb Roasted Potatoes</h3>
-<p className="text-center text-brand-navy leading-relaxed">Served with Smoked Pancetta Cream, Onions Confits and Shaved Winter Black Truffle</p>
-<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$34.99</p>
+<section aria-labelledby="christmas-2025-menu" className="space-y-8 not-prose">
+  <div>
+    <h2 id="christmas-2025-menu" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy text-center mb-5 font-display">Appetizers</h2>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Herb Roasted Potatoes</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$34.99</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Served with Smoked Pancetta Cream, Onions Confits and Shaved Winter Black Truffle.</p>
+      </div>
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">6 Oysters Topped with Passion Fruit Mignonette</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$28.99</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Served with Champagne Espuma and Borage Flower.</p>
+      </div>
+    </div>
+  </div>
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>6 Oysters Topped with Passion Fruit Mignonette</h3>
-<p className="text-center text-brand-navy leading-relaxed">Served with Champagne Espuma and Borage Flower</p>
-<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$28.99</p>
+  <div>
+    <h2 className="text-2xl md:text-3xl font-bold text-brand-navy text-center mb-5 font-display">Main Courses</h2>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Beef Wellington, Prime Beef Tenderloin</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$73.99</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Wrapped in Wild Mushroom and Black Truffle Duxelles, Prosciutto encased in a golden Pastry, Served with Grilled Asparagus and Creamy Morel Mushroom Sauce.</p>
+      </div>
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm flex flex-col">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Pan-Seared Filet of Chilean Seabass</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$68.99</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Topped with Ossetra Caviar and Dieppoise Sauce, Served with Butter-Poached Baby Leeks and Confit Fennel.</p>
+      </div>
+    </div>
+  </div>
 
-<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Main Course</h2>
+  <div>
+    <h2 className="text-2xl md:text-3xl font-bold text-brand-navy text-center mb-5 font-display">Cheese</h2>
+    <div className="max-w-xl mx-auto">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Langres Cheese Flambéed with Marc de Bourgogne</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$28.99</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Served with warm Brioche and Candied Orange.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Beef Wellington, Prime Beef Tenderloin</h3>
-<p className="text-center text-brand-navy leading-relaxed">Wrapped in Wild Mushroom and Black Truffle Duxelles, Prosciutto encased in a golden Pastry, Served with Grilled Asparagus and Creamy Morel Mushroom Sauce</p>
-<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$73.99</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Pan-seared Filet of Chilean Seabass</h3>
-<p className="text-center text-brand-navy leading-relaxed">Topped with Ossetra Caviar and Dieppoise Sauce, Served with Butter-Poached Baby Leeks and Confit Fennel.</p>
-<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$68.99</p>
+<section aria-labelledby="christmas-2025-experience">
+  <h2 id="christmas-2025-experience" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    A Refined Christmas Eve Dining Experience
+  </h2>
 
-<h2 className="text-2xl font-bold text-brand-navy text-center mb-6">Cheese</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Set within the intimate ambiance of our elegant French bistro, <strong>Bleu Provence</strong> invites you to enjoy a Christmas Eve dinner defined by exceptional cuisine, attentive service, and timeless sophistication. From handcrafted dishes to carefully curated wines, every detail is designed to elevate your holiday celebration.</p>
 
-<h3 className="font-architects text-bleuProvence-subtitle text-center text-xl font-bold font-josefin" style={{ color: "#8B4513" }}>Langres Cheese Flambéed with Marc de Bourgogne</h3>
-<p className="text-center text-brand-navy leading-relaxed">Served with warm Brioche and Candied Orange.</p>
-<p className="text-center text-brand-navy font-bold mb-6 leading-relaxed">$28.99</p>
+  <p className="text-[16px] leading-relaxed font-300 text-brand-navy/75 italic mb-0">Please note: No substitutions. No additional discounts apply on Christmas Eve. In our unwavering commitment to the finest seasonal ingredients at their peak of freshness (sourced and selected with the utmost care), the pricing of those specials will be graciously confirmed in the final moments, once the day’s exceptional offerings have been secured.</p>
+</section>
 
-<h2 className="text-2xl font-bold text-brand-navy font-display mb-6">A Refined Christmas Eve Dining Experience</h2>
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-base max-w-2xl">Set within the intimate ambiance of our elegant French bistro, <strong>Bleu Provence</strong> invites you to enjoy a Christmas Eve dinner defined by exceptional cuisine, attentive service, and timeless sophistication. From handcrafted dishes to carefully curated wines, every detail is designed to elevate your holiday celebration.</p>
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-base max-w-2xl">Please note: *No substitutions. No additional discounts apply on Christmas Eve. In our unwavering commitment to the finest seasonal ingredients at their peak of freshness—sourced and selected with the utmost care—the pricing of those specials will be graciously confirmed in the final moments, once the day’s exceptional offerings have been secured.*</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <h2 className="font-display text-2xl font-bold text-brand-navy mb-4">Reserve Your Christmas Eve Dinner in Naples</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Christmas Eve is one of the most sought-after evenings of the year at Bleu Provence. <strong>Reservations are strongly recommended</strong>.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6"><strong>Join us this Christmas Eve</strong> and allow Chef Gaspard’s festive creations to transform your holiday into a truly memorable Provençal celebration.</p>
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<h2 className="text-xl font-bold text-brand-navy font-display mb-4">Reserve Your Christmas Eve Dinner in Naples</h2>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-base max-w-2xl">Christmas Eve is one of the most sought‑after evenings of the year at Bleu Provence. <strong>Reservations are strongly recommended</strong>.</p>
-<p className="leading-relaxed mb-8 text-base max-w-2xl"><strong>Join us this Christmas Eve</strong> and allow Chef Gaspard’s festive creations to transform your holiday into a truly memorable Provençal celebration.</p>
-
-<p className="text-sm opacity-75 mt-4">Bleu Provence – Naples, Florida</p>
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<a href={RESY_LINK} rel="noopener noreferrer" className={buttonPrimary}>
-    Book a Table
-</a>
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Book a Table
+    </a>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>

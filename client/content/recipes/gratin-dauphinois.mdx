@@ -9,122 +9,144 @@ class: "50% 50%"
 isArticle: true
 ---
 
-
 import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
 
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">There are few dishes more comforting, generous, or distinctly French than a beautifully prepared <strong>Gratin Dauphinois</strong>. Thinly sliced potatoes, slowly baked in cream with garlic and a touch of nutmeg, become tender and silky beneath a delicate golden crust.</p>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">There are few dishes more comforting, generous, or distinctly French than a beautifully prepared <strong>Gratin Dauphinois</strong>. Thinly sliced potatoes, slowly baked in cream with garlic and a touch of nutmeg, become tender and silky beneath a delicate golden crust.</p>
-<br />
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">Born in the Dauphiné region of southeastern France, this beloved classic reflects a philosophy that has always guided the cuisine of Bleu Provence: begin with honest ingredients, respect the passage of time, and allow simplicity to become something memorable.</p>
 
+<div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">6</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Servings</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">15 min</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Prep Time</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">55 min</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Cook Time</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">1h10</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Total Time</p>
+  </div>
+</div>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">Born in the Dauphiné region of southeastern France, this beloved classic reflects a philosophy that has always guided the cuisine of Bleu Provence: begin with honest ingredients, respect the passage of time, and allow simplicity to become something memorable.</p>
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
+<section aria-labelledby="spirit-of-recipe">
+  <h2 id="spirit-of-recipe" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    The Spirit Behind the Recipe
+  </h2>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  The Spirit Behind the Recipe
-</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">A proper gratin requires no unnecessary complication. The quality of the potatoes, the perfume of fresh garlic, and the patient warmth of the oven do nearly all the work. As the cream slowly cooks around each slice, the potatoes release their natural starch and create a rich, velvety texture without losing their character.</p>
 
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">At home, Gratin Dauphinois is a beautiful accompaniment to roasted chicken, lamb, duck, or a simply prepared fish. It also deserves its place at the center of a table, served with a crisp green salad and good bread for a quiet, deeply satisfying supper.</p>
+</section>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
+<section aria-labelledby="ingredients">
+  <h2 id="ingredients" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Ingredients
+  </h2>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">A proper gratin requires no unnecessary complication. The quality of the potatoes, the perfume of fresh garlic, and the patient warmth of the oven do nearly all the work. As the cream slowly cooks around each slice, the potatoes release their natural starch and create a rich, velvety texture without losing their character.</p>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For the gratin</h3>
+    <ul className="space-y-2.5 text-[17px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+      <li><strong>3 pounds</strong> Yukon Gold potatoes</li>
+      <li><strong>1 cup</strong> heavy cream</li>
+      <li><strong>2 ounces</strong> Gruyère cheese, finely grated</li>
+      <li><strong>2 tablespoons</strong> unsalted butter, softened, plus a few small cold pieces for finishing</li>
+      <li><strong>1</strong> garlic clove, peeled</li>
+      <li>Fine sea salt, to taste</li>
+      <li>Freshly ground black pepper, to taste</li>
+    </ul>
+  </div>
+</section>
 
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">At home, Gratin Dauphinois is a beautiful accompaniment to roasted chicken, lamb, duck, or a simply prepared fish. It also deserves its place at the center of a table, served with a crisp green salad and good bread for a quiet, deeply satisfying supper.</p>
-<br />
+<section aria-labelledby="preparation">
+  <h2 id="preparation" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Preparation
+  </h2>
 
+  <ol className="space-y-4 not-prose">
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">1</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Prepare the dish</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Preheat the oven to 400°F. Rub the inside of a medium gratin dish with the peeled garlic clove, allowing its fragrance to linger in every corner. Generously butter the dish.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">2</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Slice the potatoes</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Peel the potatoes and slice them into very thin, even rounds (about 1/8-inch thick), preferably using a mandoline. Do not rinse them after slicing; their natural starch will give the cream its lovely, velvety body.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">3</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Build the layers</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Arrange a first layer of potatoes in the prepared dish, overlapping the slices gently like roof tiles. Season lightly with salt and pepper, then scatter with grated Gruyère and drizzle with a little cream. Continue in this manner until all ingredients have been used, finishing with an even layer of potatoes topped with the remaining Gruyère.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">4</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Finish with butter</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Dot the surface with a few small pieces of cold butter. Press the potatoes down lightly so the cream settles evenly between the layers.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">5</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Bake until golden</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Bake for 50 minutes, until the potatoes are tender and the cream has begun to thicken around them. Raise the oven temperature to 465°F and bake for an additional 5 minutes, until the top turns deeply golden and beautifully crisp at the edges.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">6</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Serve without delay</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Let the gratin rest for just a few minutes before bringing it to the table. Serve while still warm and bubbling: a humble composition of potatoes, cream, garlic, and Gruyère transformed by patience into something quietly luxurious.</p>
+      </div>
+    </li>
+  </ol>
+</section>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  Ingredients
-</h2>
+<hr className="border-brand-gold/40 my-10" />
 
+<section aria-labelledby="serving-pairing">
+  <h2 id="serving-pairing" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Serving &amp; Wine Pairing
+  </h2>
 
-<br />
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">This recipe serves six as a side dish. Serve it alongside roast chicken with herbs, lamb chops, a perfectly cooked steak, or a seasonal green salad. Its quiet richness makes it especially welcome on a family table, during the holidays, or whenever the evening calls for the warmth of classic French cooking.</p>
 
+  <div className="rounded-xl bg-brand-navy px-6 py-6 md:px-8 text-white shadow-md my-6 not-prose">
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-2">Sommelier’s Recommendation</p>
+    <p className="text-[17px] leading-relaxed text-white/95 m-0">For the table, <strong>Clément Cariot</strong> might suggest a refined white Burgundy, such as a <strong>Meursault</strong> or <strong>Puligny-Montrachet</strong>, whose texture and subtle minerality echo the creaminess of the dish. With roasted meats, a graceful red from Burgundy, such as a <strong>Gevrey-Chambertin</strong> or a supple <strong>Pinot Noir</strong>, offers an equally beautiful pairing.</p>
+  </div>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>For the gratin:</strong></p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">A Gratin Dauphinois reminds us that French cuisine is often at its most moving when it remains close to the essential: good potatoes, good cream, patient cooking, and the pleasure of sharing a meal prepared with care.</p>
+</section>
 
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>3 pounds</strong> Yukon Gold potatoes</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1 cup</strong> heavy cream</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>2 ounces</strong> Gruyère cheese, finely grated</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>2 tablespoons</strong> unsalted butter, softened, plus a few small cold pieces for finishing</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- <strong>1</strong> garlic clove, peeled</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Fine sea salt, to taste</p>
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">- Freshly ground black pepper, to taste</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-
-<br />
-
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed"><strong>Total time: 1h10</strong> &nbsp;|&nbsp; Prep: 15 min &nbsp;|&nbsp; Cook: 55 min</p>
-
-
-<br />
-
-
-<h2 className="text-2xl font-bold text-brand-navy">
-  Preparation
-</h2>
-
-
-<br />
-
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">1. <strong>Prepare the dish</strong><br />Preheat the oven to 400°F. Rub the inside of a medium gratin dish with the peeled garlic clove, allowing its fragrance to linger in every corner. Generously butter the dish.</p>
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">2. <strong>Slice the potatoes</strong><br />Peel the potatoes and slice them into very thin, even rounds—about 1/8-inch thick—preferably using a mandoline. Do not rinse them after slicing; their natural starch will give the cream its lovely, velvety body.</p>
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">3. <strong>Build the layers</strong><br />Arrange a first layer of potatoes in the prepared dish, overlapping the slices gently like roof tiles. Season lightly with salt and pepper, then scatter with grated Gruyère and drizzle with a little cream. Continue in this manner until all ingredients have been used, finishing with an even layer of potatoes topped with the remaining Gruyère.</p>
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">4. <strong>Finish with butter</strong><br />Dot the surface with a few small pieces of cold butter. Press the potatoes down lightly so the cream settles evenly between the layers.</p>
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">5. <strong>Bake until golden</strong><br />Bake for 50 minutes, until the potatoes are tender and the cream has begun to thicken around them. Raise the oven temperature to 465°F and bake for an additional 5 minutes, until the top turns deeply golden and beautifully crisp at the edges.</p>
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed mb-4">6. <strong>Serve without delay</strong><br />Let the gratin rest for just a few minutes before bringing it to the table. Serve while still warm and bubbling—a humble composition of potatoes, cream, garlic, and Gruyère transformed by patience into something quietly luxurious.</p>
-
-
-<br />
-
-
-<h2 className="text-2xl font-bold text-brand-navy">
-  Serving & Wine Pairing
-</h2>
-
-
-<br />
-
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">This recipe serves six as a side dish. Serve it alongside roast chicken with herbs, lamb chops, a perfectly cooked steak, or a seasonal green salad. Its quiet richness makes it especially welcome on a family table, during the holidays, or whenever the evening calls for the warmth of classic French cooking.</p>
-
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">For the table, <strong>Clément Cariot</strong> might suggest a refined white Burgundy, such as a <strong>Meursault</strong> or <strong>Puligny-Montrachet</strong>, whose texture and subtle minerality echo the creaminess of the dish. With roasted meats, a graceful red from Burgundy, such as a <strong>Gevrey-Chambertin</strong> or a supple <strong>Pinot Noir</strong>, offers an equally beautiful pairing.</p>
-
-
-<br />
-
-
-<p className="text-[18px] font-300 text-brand-navy leading-relaxed">A Gratin Dauphinois reminds us that French cuisine is often at its most moving when it remains close to the essential: good potatoes, good cream, patient cooking, and the pleasure of sharing a meal prepared with care.</p>
-
-
-<br />
-
-
-<p className="text-[18px] font-bold text-brand-navy leading-relaxed">Bleu Provence – Naples, Florida</p>
-
-
-<br />
-
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<Link to="/farm" className={buttonPrimary}>
-    Discover Our Farm
-</Link>
-
-
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <Link to="/farm" className={buttonPrimary}>
+      Discover Our Farm
+    </Link>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>

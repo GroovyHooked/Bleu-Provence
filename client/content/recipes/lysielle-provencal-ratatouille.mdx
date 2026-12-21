@@ -12,98 +12,139 @@ isArticle: true
 import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
 
-<p className="text-[18px] font-300 leading-relaxed">At <strong>Bleu Provence</strong>, our 65-acre farm in Corkscrew Swamp is the beating heart of our cuisine. Here, under the Florida sun and guided by natural rhythms, we grow sun-ripened tomatoes, vibrant peppers, tender zucchini, and eggplants—free from chemicals and pesticides. Lysielle’s ratatouille celebrates this bounty, transforming simple, seasonal gifts into a timeless Provençal classic.</p>
-<br />
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-8">At <strong>Bleu Provence</strong>, our 65-acre farm in Corkscrew Swamp is the beating heart of our cuisine. Here, under the Florida sun and guided by natural rhythms, we grow sun-ripened tomatoes, vibrant peppers, tender zucchini, and eggplants, free from chemicals and pesticides. Lysielle’s ratatouille celebrates this bounty, transforming simple, seasonal gifts into a timeless Provençal classic.</p>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  A Celebration of Sun and Simplicity
-</h2>
+<div className="grid grid-cols-2 gap-4 my-8 max-w-md mx-auto not-prose">
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">4</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Servings</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">30–40 min</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Gentle Simmer</p>
+  </div>
+</div>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<p className="text-[18px] font-300 leading-relaxed">In Provence, few dishes capture the spirit of the Mediterranean quite like ratatouille. Bathed in olive oil and steeped with thyme, it brings together four treasures of the summer garden—tomatoes, eggplants, zucchini, and peppers—in a beautiful harmony of color and flavor.</p>
+<section aria-labelledby="sun-and-simplicity">
+  <h2 id="sun-and-simplicity" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    A Celebration of Sun and Simplicity
+  </h2>
 
-<p className="text-[18px] font-300 leading-relaxed">Lysielle’s version remains true to the soul of the South: fresh ingredients, patient cooking, and humble elegance. Each element is cooked with care before being brought together, allowing the flavors to deepen slowly and naturally. The result is a dish that tastes of sunshine and simplicity, whether enjoyed warm at the table or chilled with a drizzle of extra virgin olive oil.</p>
-<br />
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">In Provence, few dishes capture the spirit of the Mediterranean quite like ratatouille. Bathed in olive oil and steeped with thyme, it brings together four treasures of the summer garden (tomatoes, eggplants, zucchini, and peppers) in a beautiful harmony of color and flavor.</p>
 
-<h2 className="text-2xl font-bold text-brand-navy">
-  The Secret is in the Details
-</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Lysielle’s version remains true to the soul of the South: fresh ingredients, patient cooking, and humble elegance. Each element is cooked with care before being brought together, allowing the flavors to deepen slowly and naturally. The result is a dish that tastes of sunshine and simplicity, whether enjoyed warm at the table or chilled with a drizzle of extra virgin olive oil.</p>
 
-<br />
+  <blockquote className="my-8 rounded-r-xl border-l-4 border-brand-gold bg-white/75 px-6 py-5 text-[17px] leading-relaxed text-brand-navy shadow-sm not-prose">
+    <strong>The Secret is in the Details:</strong> Choosing the right tomatoes is essential. Varieties like Romaine or Cœur de Bœuf offer firm flesh and natural sweetness without excess seeds, ensuring a silky, balanced texture. And just as important is the art of uniform cutting: each piece identical in size to guarantee gentle, even cooking.
+  </blockquote>
+</section>
 
-<p className="text-[18px] font-300 leading-relaxed">Choosing the right tomatoes is essential. Varieties like Romaine or Cœur de Bœuf offer firm flesh and natural sweetness without excess seeds, ensuring a silky, balanced texture. And just as important is the art of uniform cutting—each piece identical in size to guarantee gentle, even cooking.</p>
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy">Ingredients (Serves 4)</h2>
+<section aria-labelledby="ingredients">
+  <h2 id="ingredients" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Ingredients (Serves 4)
+  </h2>
 
-<br />
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-[17px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+      <li><strong>4</strong> ripe tomatoes (from our farm when in season)</li>
+      <li><strong>2</strong> zucchini</li>
+      <li><strong>1</strong> eggplant</li>
+      <li><strong>1</strong> red bell pepper</li>
+      <li><strong>1</strong> green bell pepper</li>
+      <li><strong>2</strong> small sweet peppers (piments doux)</li>
+      <li><strong>1</strong> onion</li>
+      <li><strong>4</strong> cloves of garlic</li>
+      <li><strong>2</strong> sprigs of fresh thyme</li>
+      <li><strong>1</strong> bay leaf</li>
+      <li>Sea salt and freshly ground black pepper</li>
+      <li>Olive oil (as needed)</li>
+    </ul>
+  </div>
+</section>
 
-<p className="text-[18px] font-300 leading-relaxed">- <strong>4</strong> ripe tomatoes (from our farm when in season)</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>2</strong> zucchini</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>1</strong> eggplant</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>1</strong> red bell pepper</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>1</strong> green bell pepper</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>2</strong> small sweet peppers (piments doux)</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>1</strong> onion</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>4</strong> cloves of garlic</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>2</strong> sprigs of fresh thyme</p>
-<p className="text-[18px] font-300 leading-relaxed">- <strong>1</strong> bay leaf</p>
-<p className="text-[18px] font-300 leading-relaxed">- Sea salt and freshly ground black pepper</p>
-<p className="text-[18px] font-300 leading-relaxed">- Olive oil (as needed)</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<br />
+<section aria-labelledby="preparation">
+  <h2 id="preparation" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Preparation
+  </h2>
 
-<h2 className="text-2xl font-bold text-brand-navy">Preparation</h2>
+  <ol className="space-y-4 not-prose">
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">1</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Prepare the vegetables</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Wash everything carefully. Blanch the tomatoes for 30 seconds in boiling water, then refresh in ice water, peel, and cut into pieces. Set aside. Chop the onion finely, and dice the zucchini, peppers, and eggplant into 1 cm cubes, keeping their skins intact for flavor and color.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">2</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Cook patiently, one vegetable at a time</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 mb-2">In a large skillet, warm a generous drizzle of olive oil. Sauté the onion until lightly golden, then add the tomatoes and cook a few minutes. Transfer to a cocotte.</p>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">In the same pan, sauté the peppers until tender and caramelized; add them to the cocotte. Do the same with the zucchini, then the eggplant, adding olive oil as needed, as eggplant tends to absorb more.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">3</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Bring it all together</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Season with sea salt and pepper. Add the thyme, bay leaf, and crushed garlic cloves. Cover and let the ratatouille simmer gently over low heat for 30 to 40 minutes, allowing the flavors to mingle into a delicate, sun-kissed melody.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">4</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Serve and savor</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Ratatouille may be served warm as a side or chilled as a light appetizer. It’s even more flavorful when reheated the next day. Try it spooned over grilled country bread rubbed with garlic and drizzled with olive oil: <em>une vraie gourmandise provençale</em>.</p>
+      </div>
+    </li>
+  </ol>
+</section>
 
-<br />
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="text-2xl font-bold text-brand-navy text-lg">1. Prepare the vegetables</h3>
+<section aria-labelledby="variations">
+  <h2 id="variations" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Variations from the Mediterranean
+  </h2>
 
-<p className="text-[18px] font-300 leading-relaxed mb-4">Wash everything carefully. Blanch the tomatoes for 30 seconds in boiling water, then refresh in ice water, peel, and cut into pieces. Set aside. Chop the onion finely, and dice the zucchini, peppers, and eggplant into 1 cm cubes—keeping their skins intact for flavor and color.</p>
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-5 my-6 not-prose">
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+      <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Provence</p>
+      <h3 className="font-display text-xl font-bold text-brand-navy mb-2">La Bohémienne</h3>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 m-0">A silky Provençal cousin made solely of eggplants and tomatoes, slowly simmered with garlic, onions, and herbes de Provence.</p>
+    </div>
 
-<h3 className="text-2xl font-bold text-brand-navy text-lg">2. Cook patiently, one vegetable at a time</h3>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+      <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Basque Country</p>
+      <h3 className="font-display text-xl font-bold text-brand-navy mb-2">La Piperade</h3>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 m-0">A Basque specialty blending tomatoes, onions, and sweet peppers, often paired with ribbons of Bayonne ham.</p>
+    </div>
 
-<p className="text-[18px] font-300 leading-relaxed mb-4">In a large skillet, warm a generous drizzle of olive oil. Sauté the onion until lightly golden, then add the tomatoes and cook a few minutes. Transfer to a cocotte.</p>
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+      <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Sicily</p>
+      <h3 className="font-display text-xl font-bold text-brand-navy mb-2">La Caponata</h3>
+      <p className="text-[16px] leading-relaxed text-brand-navy/85 m-0">Sicily’s answer to ratatouille, with fried eggplant, tomatoes, pine nuts, raisins, and capers, best enjoyed on bruschetta.</p>
+    </div>
+  </div>
 
-<p className="text-[18px] font-300 leading-relaxed mb-4">In the same pan, sauté the peppers until tender and caramelized; add them to the cocotte. Do the same with the zucchini, then the eggplant—adding olive oil as needed, as eggplant tends to absorb more.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Each tells the same story of Mediterranean generosity, patience, and the beauty of simple ingredients raised by the sun.</p>
+</section>
 
-<h3 className="text-2xl font-bold text-brand-navy text-lg">3. Bring it all together</h3>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-<p className="text-[18px] font-300 leading-relaxed mb-4">Season with sea salt and pepper. Add the thyme, bay leaf, and crushed garlic cloves. Cover and let the ratatouille simmer gently over low heat for 30 to 40 minutes, allowing the flavors to mingle into a delicate, sun-kissed melody.</p>
-
-<h3 className="text-2xl font-bold text-brand-navy text-lg">4. Serve and savor</h3>
-
-<p className="text-[18px] font-300 leading-relaxed mb-4">Ratatouille may be served warm as a side or chilled as a light appetizer. It’s even more flavorful when reheated the next day. Try it spooned over grilled country bread rubbed with garlic and drizzled with olive oil—<em>une vraie gourmandise provençale</em>.</p>
-
-<br />
-
-<h2 className="text-2xl font-bold text-brand-navy">
-  Variations from the Mediterranean
-</h2>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">- <strong>La Bohémienne</strong> – A silky Provençal cousin made solely of eggplants and tomatoes, slowly simmered with garlic, onions, and herbes de Provence.</p>
-
-<p className="text-[18px] font-300 leading-relaxed">- <strong>La Piperade</strong> – A Basque specialty blending tomatoes, onions, and sweet peppers, often paired with ribbons of Bayonne ham.</p>
-
-<p className="text-[18px] font-300 leading-relaxed">- <strong>La Caponata</strong> – Sicily’s answer to ratatouille, with fried eggplant, tomatoes, pine nuts, raisins, and capers, best enjoyed on bruschetta.</p>
-
-<br />
-
-<p className="text-[18px] font-300 leading-relaxed">Each tells the same story—of Mediterranean generosity, patience, and the beauty of simple ingredients raised by the sun.</p>
-
-<br />
-<p className="text-[18px] font-bold leading-relaxed">Bleu Provence – Naples, Florida</p>
-<br />
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-<Link to="/farm" className={buttonPrimary}>
-    Discover Our Farm
-</Link>
-
-<Link to="/menu" className={buttonPrimary}>
-    Check Our Menu
-</Link>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <Link to="/farm" className={buttonPrimary}>
+      Discover Our Farm
+    </Link>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
 </div>

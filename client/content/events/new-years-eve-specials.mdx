@@ -11,137 +11,121 @@ class: "50% 70%"
 active: true
 ---
 
-import { buttonPrimary } from "@/constants/buttonStyles"
-import { RESY_LINK } from "@/constants/contact"
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
+import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-8">As the year draws to a close, Bleu Provence invites you to welcome the New Year with grace, flavor, and Champagne sparkle. On <strong>Thursday, December 31, 2026</strong>, we welcome you to Old Naples to celebrate <em>la Saint-Sylvestre</em> with an exclusive selection of <strong>New Year’s Eve Specials</strong> crafted by Chef Gaspard, an ode to Provençal artistry and seasonal excellence.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">As the year draws to a close, Bleu Provence invites you to welcome the New Year with grace, flavor, and Champagne sparkle. On <strong>Thursday, December 31, 2026</strong>, we welcome you to Old Naples to celebrate <em>la Saint-Sylvestre</em> with an exclusive selection of <strong>New Year’s Eve Specials</strong> crafted by Chef Gaspard, an ode to Provençal artistry and seasonal excellence.</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<hr className="border-brand-gold mb-8" />
-
-
-<div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10 mb-8 px-4 md:px-0">
-    <div className="w-full md:w-1/2 flex flex-col gap-6">
-        <h2 className="text-2xl font-bold text-brand-navy mb-2">
-            New Year’s Eve Specials - Thursday, December 31
-        </h2>
-
-        <p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-2">Offered for one memorable evening alongside the refined hospitality of Bleu Provence, our <strong>New Year’s Eve Specials</strong> bring together rich winter flavors, elegant seafood, and delicate patisserie for an unforgettable celebration.</p>
-    </div>
-
+<section aria-labelledby="nye-highlight">
+  <div className="w-full flex flex-col md:flex-row items-center gap-8 md:gap-10 my-4">
     <div className="w-full md:w-1/2">
-        <div className="rounded-lg bg-brand-navy px-8 py-12 text-center shadow-sm">
-            <p className="text-lg font-300 uppercase tracking-[0.2em] text-brand-gold mb-4">December 31, 2026 • Dinner</p>
-            <p className="text-4xl font-bold text-white mb-4">New Year’s Eve Specials</p>
-            <p className="text-xl font-300 text-white mb-6">Bonne Année</p>
+      <h2 id="nye-highlight" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">
+        New Year’s Eve Specials – Thursday, December 31
+      </h2>
 
-            <div className="h-px w-20 bg-brand-gold mx-auto mb-6"></div>
-
-            <p className="text-lg font-300 text-white mb-2">Appetizers • Main Courses • Dessert</p>
-            <p className="text-sm font-300 text-brand-gold italic">*No Substitutions - No discounts apply.</p>
-        </div>
+      <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Offered for one memorable evening alongside the refined hospitality of Bleu Provence, our <strong>New Year’s Eve Specials</strong> bring together rich winter flavors, elegant seafood, and delicate patisserie for an unforgettable celebration.</p>
     </div>
-</div>
 
-<hr className="border-brand-gold mb-8" />
+    <div className="w-full md:w-1/2 not-prose">
+      <div className="rounded-xl bg-brand-navy px-8 py-10 text-center shadow-md">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3">December 31, 2026 • Dinner</p>
+        <p className="font-display text-3xl md:text-4xl font-bold text-white mb-3">New Year’s Eve Specials</p>
+        <p className="text-xl font-300 text-white mb-5">Bonne Année</p>
+        <div className="h-px w-20 bg-brand-gold mx-auto mb-5" />
+        <p className="text-base font-300 text-white mb-2">Appetizers • Main Courses • Dessert</p>
+        <p className="text-sm font-300 text-brand-gold italic">*No Substitutions – No discounts apply.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-3xl font-display font-bold text-bleuProvence-gold pb-2 mb-4">
-    Appetizers
-</h2>
+<section aria-labelledby="nye-menu" className="space-y-8 not-prose">
+  <div>
+    <h2 id="nye-menu" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy text-center mb-3 font-display">Appetizers</h2>
+    <p className="text-center text-[17px] text-brand-navy/80 max-w-2xl mx-auto mb-6">Begin your New Year’s Eve celebration with two refined starters balancing indulgent French classics and delicate seasonal flavors:</p>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Foie Gras Mi-Cuit</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$28.99</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Silky foie gras served with a <strong>carrot compote with orange &amp; ginger</strong>, <strong>gingerbread crumble</strong>, and <strong>brioche</strong>.</p>
+      </div>
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Crawfish and Julienne Vegetables Cassolette</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$24.99</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">A warm, comforting cassolette of crawfish and julienne vegetables, <strong>topped with crispy puff pastry</strong>.</p>
+      </div>
+    </div>
+  </div>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">Begin your New Year’s Eve celebration with two refined starters balancing indulgent French classics and delicate seasonal flavors:</p>
+  <div>
+    <h2 className="text-2xl md:text-3xl font-bold text-brand-navy text-center mb-3 font-display">Main Courses</h2>
+    <p className="text-center text-[17px] text-brand-navy/80 max-w-2xl mx-auto mb-6">For the centerpiece of your festive dinner, Chef Gaspard presents two extraordinary entrées, offered at <strong>Market Price</strong>:</p>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Grilled Venison Filet</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">Market Price</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Tender venison filet served with a <strong>silky artichoke mousseline</strong>, <strong>confit potato</strong>, and <strong>sauce Périgourdine</strong>.</p>
+      </div>
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Pan-Seared Turbot Filet</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">Market Price</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Turbot filet pan-seared to perfection, accompanied by a <strong>vanilla bourbon infused parsnip purée</strong>, <strong>sautéed spinach</strong>, and <strong>Florida clam sauce</strong>.</p>
+      </div>
+    </div>
+  </div>
 
-<h3 className="text-xl font-bold text-bleuProvence-navy mb-2">
-    Foie Gras Mi-Cuit - <span className="text-bleuProvence-gold">$28.99</span>
-</h3>
+  <div>
+    <h2 className="text-2xl md:text-3xl font-bold text-brand-navy text-center mb-5 font-display">Dessert</h2>
+    <div className="max-w-xl mx-auto">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-bold text-brand-navy">Éclair Praliné</h3>
+          <span className="shrink-0 rounded-full bg-brand-navy px-3 py-1 text-sm font-bold text-brand-gold">$16.50</span>
+        </div>
+        <p className="text-[16px] leading-relaxed text-brand-navy/85 mb-0">Conclude your evening on a sweet note with our éclair praliné filled with <strong>pistachio pastry cream</strong> and topped with <strong>berries</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">Silky foie gras served with a <strong>carrot compote with orange &amp; ginger</strong>, <strong>gingerbread crumble</strong>, and <strong>brioche</strong>.</p>
+<hr className="border-brand-gold/40 my-10" />
 
-<h3 className="text-xl font-bold text-bleuProvence-navy mb-2">
-    Crawfish and Julienne Vegetables Cassolette - <span className="text-bleuProvence-gold">$24.99</span>
-</h3>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">A warm, comforting cassolette of crawfish and julienne vegetables, <strong>topped with crispy puff pastry</strong>.</p>
-
-<hr className="border-brand-gold mb-8" />
-
-
-<h2 className="text-3xl font-display font-bold text-bleuProvence-gold pb-2 mb-4">
-    Main Courses
-</h2>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">For the centerpiece of your festive dinner, Chef Gaspard presents two extraordinary entrées, offered at <strong>Market Price</strong>:</p>
-
-<h3 className="text-xl font-bold text-bleuProvence-navy mb-2">
-    Grilled Venison Filet - <span className="text-bleuProvence-gold">Market Price</span>
-</h3>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-6">Tender venison filet served with a <strong>silky artichoke mousseline</strong>, <strong>confit potato</strong>, and <strong>sauce Périgourdine</strong>.</p>
-
-<h3 className="text-xl font-bold text-bleuProvence-navy mb-2">
-    Pan-Seared Turbot Filet - <span className="text-bleuProvence-gold">Market Price</span>
-</h3>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Turbot filet pan-seared to perfection, accompanied by a <strong>vanilla bourbon infused parsnip purée</strong>, <strong>sautéed spinach</strong>, and <strong>Florida clam sauce</strong>.</p>
-
-<hr className="border-brand-gold mb-8" />
-
-
-<h2 className="text-3xl font-display font-bold text-bleuProvence-gold pb-2 mb-4">
-    Dessert
-</h2>
-
-<h3 className="text-xl font-bold text-bleuProvence-navy mb-2">
-    Éclair Praliné - <span className="text-bleuProvence-gold">$16.50</span>
-</h3>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Conclude your evening on a sweet note with our éclair praliné filled with <strong>pistachio pastry cream</strong> and topped with <strong>berries</strong>.</p>
-
-<hr className="border-brand-gold mb-8" />
-
-
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
+<section aria-labelledby="nye-experience">
+  <h2 id="nye-experience" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
     A Provençal New Year’s Eve in Old Naples
-</h2>
+  </h2>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Nestled in the timeless atmosphere of our elegant French bistro, Bleu Provence invites you to bid farewell to 2026 and embrace the promise of a new year in true Provençal style.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Nestled in the timeless atmosphere of our elegant French bistro, Bleu Provence invites you to bid farewell to 2026 and embrace the promise of a new year in true Provençal style.</p>
 
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Elevate your evening with a bottle from our world-renowned wine cellar, honored with the prestigious <em>Wine Spectator Grand Award</em>, and let our sommeliers guide you toward the ideal Champagne, Burgundy, or Provençal pairing.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Elevate your evening with a bottle from our world-renowned wine cellar, honored with the prestigious <em>Wine Spectator Grand Award</em>, and let our sommeliers guide you toward the ideal Champagne, Burgundy, or Provençal pairing.</p>
+</section>
 
-<hr className="border-brand-gold mb-8" />
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <h2 className="font-display text-2xl font-bold text-brand-navy mb-4">Reserve Your Table for New Year’s Eve</h2>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-3">Our <strong>New Year’s Eve Specials</strong> will be served exclusively on <strong>Thursday, December 31, 2026</strong>.</p>
+  <p className="text-[17px] leading-relaxed font-300 text-brand-navy/80 mb-3">As New Year’s Eve is one of the most sought-after evenings of the year in Naples, we strongly recommend reserving your table in advance.</p>
+  <p className="text-sm italic text-brand-navy/70 mb-4">*No Substitutions – No discounts apply.</p>
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bonne Année! · Bleu Provence – Naples, Florida</p>
 
-
-<h2 className="text-2xl font-bold text-brand-navy mb-4">
-    Reserve Your Table for New Year’s Eve
-</h2>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">Our <strong>New Year’s Eve Specials</strong> will be served exclusively on <strong>Thursday, December 31, 2026</strong>.</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4">As New Year’s Eve is one of the most sought-after evenings of the year in Naples, we strongly recommend reserving your table in advance.</p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-4"><em>*No Substitutions - No discounts apply.</em></p>
-
-<p className="text-[18px] leading-relaxed font-300 text-brand-navy mb-8">Bonne Année! We look forward to celebrating with you.</p>
-
-<p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-12">Bleu Provence - Naples, Florida</p>
-
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row text-brand-navy">
-    <a
-        href={RESY_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonPrimary}
-    >
-        Book a Table
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href={RESY_LINK} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Book a Table
     </a>
-
-    <Link
-        to="/menu"
-        className={buttonPrimary}
-    >
-        Check Our Menu
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
     </Link>
+  </div>
 </div>

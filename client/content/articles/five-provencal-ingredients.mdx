@@ -9,77 +9,98 @@ class: "50% 40%"
 isArticle: true
 ---
 
+import { Link } from "react-router-dom";
 import { buttonPrimary } from "@/constants/buttonStyles";
+import { RESY_LINK } from "@/constants/contact";
 
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">There are ingredients that simply season a dish. And then there are those that tell a story.</p>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">There are ingredients that simply season a dish.And then there are those that tell a story.</p>
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">In Provence, cooking has always begun with the essentials: what grows beneath the sun, what perfumes the air along a country path, what rests quietly in the pantry and asks only for a little time. There is no need for excess when the ingredients themselves are full of character.</p>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">In Provence, cooking has always begun with the essentials: what grows beneath the sun, what perfumes the air along a country path, what rests quietly in the pantry and asks only for a little time. There is no need for excess when the ingredients themselves are full of character.</p>
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">At <strong>Bleu Provence</strong>, our cuisine is guided by this same idea. A beautiful plate does not need to be complicated. It needs honesty, balance, and the patience to let each flavor speak in its own time.</p>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">At Bleu Provence, our cuisine is guided by this same idea. A beautiful plate does not need to be complicated. It needs honesty, balance, and the patience to let each flavor speak in its own time.</p>
+<nav aria-label="In this story" className="my-8 rounded-xl border border-brand-gold/25 bg-white/70 px-6 py-5 not-prose">
+  <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-3">
+    The Five Essentials
+  </p>
+  <ol className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 text-sm md:text-base text-brand-navy/85 list-decimal list-inside">
+    <li><a href="#olive-oil" className="hover:text-brand-gold transition-colors">Olive Oil</a></li>
+    <li><a href="#garlic" className="hover:text-brand-gold transition-colors">Garlic</a></li>
+    <li><a href="#thyme" className="hover:text-brand-gold transition-colors">Thyme</a></li>
+    <li><a href="#rosemary" className="hover:text-brand-gold transition-colors">Rosemary</a></li>
+    <li><a href="#saffron" className="hover:text-brand-gold transition-colors">Saffron</a></li>
+    <li><a href="#soul-of-kitchen" className="hover:text-brand-gold transition-colors">The Soul of a Provençal Kitchen</a></li>
+  </ol>
+</nav>
 
+<hr className="border-brand-gold/40 my-10" />
 
+<div className="space-y-6 my-6">
+  <section id="olive-oil" aria-labelledby="olive-oil-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Essential 01</p>
+    <h2 id="olive-oil-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Olive Oil: The Golden Beginning</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">In Provence, olive oil is more than an ingredient. It is the beginning of a conversation. Its fragrance can be green and peppery, soft and buttery, or rich with the warmth of ripe olives.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">A fine olive oil brings life to the simplest things: a tomato still warm from the sun, a piece of grilled fish, a few vegetables slowly cooked until tender. It becomes the quiet foundation of a vinaigrette, the finishing touch over a soup, or the gentle heat in which garlic and herbs begin to release their perfume.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Like wine, olive oil has its own personality. It speaks of soil, climate, harvest, and the hand of the producer. In a Provençal kitchen, it is never merely a substitute for butter. It is a flavor in its own right.</p>
+  </section>
 
-<h2 className="text-2xl font-bold text-brand-navy mb-6 font-display">Olive Oil: The Golden Beginning</h2>
+  <section id="garlic" aria-labelledby="garlic-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Essential 02</p>
+    <h2 id="garlic-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Garlic: Humble, Generous, Essential</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Garlic has always belonged to the southern French table. When treated carelessly, it can overwhelm. But cooked slowly and with attention, it becomes sweet, round, and almost delicate.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">It gives depth to sauces, warmth to vegetables, and an unmistakable sense of home to a dish of fish, lamb, or roasted chicken. In Provence, garlic is often the first aroma to rise from the pan, joined by olive oil and a sprig of thyme, and soon the kitchen begins to feel alive.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">There is a generosity to garlic. It asks for very little, yet gives so much back.</p>
+  </section>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">In Provence, olive oil is more than an ingredient. It is the beginning of a conversation. Its fragrance can be green and peppery, soft and buttery, or rich with the warmth of ripe olives.</p>
+  <section id="thyme" aria-labelledby="thyme-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Essential 03</p>
+    <h2 id="thyme-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Thyme: The Scent of the Hills</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">To walk through the Provençal countryside in summer is to understand thyme. It grows close to the earth, releasing its fragrance beneath the heat of the sun. Its aroma is dry, warm, and slightly floral.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Thyme brings clarity to a dish. It is beautiful with roasted vegetables, grilled meats, beans, tomatoes, and long-simmered sauces. It does not demand attention; it brings the other ingredients into focus. A few leaves are often enough.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">That is one of the quiet lessons of Provençal cooking: restraint can be as expressive as abundance.</p>
+  </section>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">A fine olive oil brings life to the simplest things: a tomato still warm from the sun, a piece of grilled fish, a few vegetables slowly cooked until tender. It becomes the quiet foundation of a vinaigrette, the finishing touch over a soup, or the gentle heat in which garlic and herbs begin to release their perfume.</p>
+  <section id="rosemary" aria-labelledby="rosemary-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Essential 04</p>
+    <h2 id="rosemary-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Rosemary: A Taste of the Mediterranean</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Rosemary has a more assertive voice. Its pine-like perfume and deep, resinous character bring strength to dishes that need structure: lamb, potatoes, beans, roasted fish, and vegetables cooked over a flame.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Used with care, it gives a dish a sense of place. One sprig tucked beneath a roast or infused in olive oil can change the entire atmosphere of the table. It is an ingredient that feels both rustic and elegant, exactly the balance we admire in the cuisine of Provence.</p>
+  </section>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Like wine, olive oil has its own personality. It speaks of soil, climate, harvest, and the hand of the producer. In a Provençal kitchen, it is never merely a substitute for butter. It is a flavor in its own right.</p>
+  <section id="saffron" aria-labelledby="saffron-heading" className="scroll-mt-28 rounded-xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 shadow-sm not-prose">
+    <p className="font-architects text-xs font-semibold uppercase tracking-[0.2em] text-bleuProvence-subtitle mb-2">Essential 05</p>
+    <h2 id="saffron-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-4 font-display">Saffron: A Thread of Sunlight</h2>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-4">Saffron is perhaps the most precious of these ingredients, yet its power lies in its subtlety. A few delicate threads lend a golden color, an earthy perfume, and a gentle bitterness to a broth, a sauce, or a dish of seafood.</p>
+    <p className="text-[17px] md:text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">Along the Mediterranean coast, saffron finds a natural home beside fish, shellfish, tomatoes, fennel, and garlic. It evokes the generous flavors of the South while retaining a certain mystery. It is not meant to dominate; its beauty is in the way it lingers: quietly present, difficult to define, impossible to forget.</p>
+  </section>
+</div>
 
+<hr className="border-brand-gold/40 my-10" />
 
-<h2 className="text-2xl font-bold text-brand-navy mb-6 font-display">Garlic: Humble, Generous, Essential</h2>
+<section id="soul-of-kitchen" aria-labelledby="soul-of-kitchen-heading" className="scroll-mt-28">
+  <h2 id="soul-of-kitchen-heading" className="text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    The Soul of a Provençal Kitchen
+  </h2>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Garlic has always belonged to the southern French table. When treated carelessly, it can overwhelm. But cooked slowly and with attention, it becomes sweet, round, and almost delicate.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Olive oil. Garlic. Thyme. Rosemary. Saffron. None of these ingredients is extravagant on its own, yet together they hold the warmth and memory of an entire region. They remind us that a beautiful meal begins not with complexity, but with respect: respect for the product, the season, and the time required to bring a flavor to its fullest expression.</p>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">It gives depth to sauces, warmth to vegetables, and an unmistakable sense of home to a dish of fish, lamb, or roasted chicken. In Provence, garlic is often the first aroma to rise from the pan, joined by olive oil and a sprig of thyme, and soon the kitchen begins to feel alive.</p>
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">This is the spirit we cherish at Bleu Provence. From our family table to yours, we invite you to discover the simple, enduring flavors of the South of France, where every herb, every aroma, and every shared meal has a story to tell.</p>
+</section>
 
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">There is a generosity to garlic. It asks for very little, yet gives so much back.</p>
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
 
-
-
-<h2 className="text-2xl font-bold text-brand-navy mb-6 font-display">Thyme: The Scent of the Hills</h2>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">To walk through the Provençal countryside in summer is to understand thyme. It grows close to the earth, releasing its fragrance beneath the heat of the sun. Its aroma is dry, warm, and slightly floral.</p>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Thyme brings clarity to a dish. It is beautiful with roasted vegetables, grilled meats, beans, tomatoes, and long-simmered sauces. It does not demand attention; it brings the other ingredients into focus. A few leaves are often enough.</p>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">That is one of the quiet lessons of Provençal cooking: restraint can be as expressive as abundance.</p>
-
-
-
-<h2 className="text-2xl font-bold text-brand-navy mb-6 font-display">Rosemary: A Taste of the Mediterranean</h2>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Rosemary has a more assertive voice. Its pine-like perfume and deep, resinous character bring strength to dishes that need structure: lamb, potatoes, beans, roasted fish, and vegetables cooked over a flame.</p>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Used with care, it gives a dish a sense of place. One sprig tucked beneath a roast or infused in olive oil can change the entire atmosphere of the table. It is an ingredient that feels both rustic and elegant—exactly the balance we admire in the cuisine of Provence.</p>
-
-
-
-<h2 className="text-2xl font-bold text-brand-navy mb-6 font-display">Saffron: A Thread of Sunlight</h2>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Saffron is perhaps the most precious of these ingredients, yet its power lies in its subtlety. A few delicate threads lend a golden color, an earthy perfume, and a gentle bitterness to a broth, a sauce, or a dish of seafood.</p>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Along the Mediterranean coast, saffron finds a natural home beside fish, shellfish, tomatoes, fennel, and garlic. It evokes the generous flavors of the South while retaining a certain mystery. It is not meant to dominate; its beauty is in the way it lingers—quietly present, difficult to define, impossible to forget.</p>
-
-
-
-<h2 className="text-2xl font-bold text-brand-navy mb-6 font-display">The Soul of a Provençal Kitchen</h2>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">Olive oil. Garlic. Thyme. Rosemary. Saffron. None of these ingredients is extravagant on its own, yet together they hold the warmth and memory of an entire region. They remind us that a beautiful meal begins not with complexity, but with respect: respect for the product, the season, and the time required to bring a flavor to its fullest expression.</p>
-
-<p className="text-brand-navy/80 leading-relaxed mb-8 text-[18px] font-300">This is the spirit we cherish at Bleu Provence. From our family table to yours, we invite you to discover the simple, enduring flavors of the South of France—where every herb, every aroma, and every shared meal has a story to tell.</p>
-
-
-
-<p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-12">Bleu Provence – Naples, Florida</p>
-
-<div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-  <a href="https://www.bleuprovencenaples.com/menu" className={buttonPrimary}>
-    Explore Our Menu
-  </a>
-  <a href="https://www.bleuprovencenaples.com/reservations" className={buttonPrimary}>
-    Reserve Your Table
-  </a>
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <Link to="/menu" className={buttonPrimary}>
+      Explore Our Menu
+    </Link>
+    <a
+      href={RESY_LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={buttonPrimary}
+    >
+      Reserve Your Table
+    </a>
+  </div>
 </div>
