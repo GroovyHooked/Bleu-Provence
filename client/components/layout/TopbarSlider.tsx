@@ -22,6 +22,8 @@ interface Slide {
 const SWIPE_THRESHOLD_PX = 40;
 /** Ignore tiny jitter so taps/clicks still activate links. */
 const DRAG_SLOP_PX = 8;
+/** Suppress synthetic click fired right after a completed drag. */
+const CLICK_SUPPRESS_MS = 400;
 const SLIDE_TRANSITION_MS = 700;
 
 const SLIDES: Slide[] = [
@@ -73,24 +75,35 @@ const SLIDES: Slide[] = [
 
 interface DragState {
   active: boolean;
-  pointerId: number | null;
+  source: "touch" | "pointer" | null;
+  id: number | null;
   startX: number;
-  /** Slide index captured at pointerdown — source of truth for the gesture. */
+  /** Slide index captured at gesture start — source of truth for the gesture. */
   startSlide: number;
   deltaX: number;
   didDrag: boolean;
-  suppressClick: boolean;
+  /** Timestamp (ms) until which synthetic clicks after a drag are suppressed. */
+  suppressClickUntil: number;
 }
 
 const initialDragState = (): DragState => ({
   active: false,
-  pointerId: null,
+  source: null,
+  id: null,
   startX: 0,
   startSlide: 0,
   deltaX: 0,
   didDrag: false,
-  suppressClick: false,
+  suppressClickUntil: 0,
 });
+
+function findTouchById(list: TouchList, id: number): Touch | null {
+  for (let i = 0; i < list.length; i++) {
+    const touch = list.item(i);
+    if (touch && touch.identifier === id) return touch;
+  }
+  return null;
+}
 
 function normalizeSlideIndex(index: number, length: number): number {
   if (length <= 0) return 0;
@@ -108,10 +121,12 @@ export const TopbarSlider = ({
   const [isDragging, setIsDragging] = useState(false);
   const { trackEvent } = useUmami();
 
+  const sliderRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState>(initialDragState());
   const currentSlideRef = useRef(0);
   const isDraggingRef = useRef(false);
+  const removeWindowPointerListenersRef = useRef<(() => void) | null>(null);
 
   /**
    * Single source of truth for the track transform.
@@ -161,30 +176,71 @@ export const TopbarSlider = ({
     return () => window.clearInterval(interval);
   }, [isDragging, isTopbarSliderVisible, currentSlide]);
 
-  const endDrag = useCallback(
-    (captureTarget?: EventTarget | null) => {
+  const detachWindowPointerListeners = useCallback(() => {
+    const cleanup = removeWindowPointerListenersRef.current;
+    if (cleanup) {
+      cleanup();
+      removeWindowPointerListenersRef.current = null;
+    }
+  }, []);
+
+  const startDrag = useCallback(
+    (source: "touch" | "pointer", id: number, clientX: number) => {
+      const startSlide = currentSlideRef.current;
       const drag = dragRef.current;
-      // Bail if already settled (also blocks re-entry from lostpointercapture).
+      drag.active = true;
+      drag.source = source;
+      drag.id = id;
+      drag.startX = clientX;
+      drag.startSlide = startSlide;
+      drag.deltaX = 0;
+      drag.didDrag = false;
+      drag.suppressClickUntil = 0;
+
+      // Cancel any running slide transition so the track responds immediately
+      // without delaying or hijacking simple taps/clicks on underlying links.
+      applyTransform(startSlide, 0, false);
+    },
+    [applyTransform],
+  );
+
+  const moveDrag = useCallback(
+    (clientX: number): boolean => {
+      const drag = dragRef.current;
+      const deltaX = clientX - drag.startX;
+      drag.deltaX = deltaX;
+
+      if (!drag.didDrag && Math.abs(deltaX) >= DRAG_SLOP_PX) {
+        drag.didDrag = true;
+        isDraggingRef.current = true;
+        setIsDragging(true);
+      }
+
+      // Visual feedback only after slop — keeps taps crisp.
+      if (drag.didDrag) {
+        applyTransform(drag.startSlide, deltaX, false);
+      }
+
+      return drag.didDrag;
+    },
+    [applyTransform],
+  );
+
+  const endDrag = useCallback(
+    (cancelled: boolean) => {
+      const drag = dragRef.current;
+      // Bail if already settled.
       if (!drag.active) return;
 
-      const pointerId = drag.pointerId;
-      const deltaX = drag.deltaX;
-      const didDrag = drag.didDrag;
+      const deltaX = cancelled ? 0 : drag.deltaX;
+      const didDrag = cancelled ? false : drag.didDrag;
       const startSlide = drag.startSlide;
 
-      // Mark inactive before releasePointerCapture so lostpointercapture is a no-op.
+      // Mark inactive and detach window listeners before committing state.
       drag.active = false;
-      drag.pointerId = null;
-
-      if (captureTarget instanceof HTMLElement && pointerId !== null) {
-        try {
-          if (captureTarget.hasPointerCapture(pointerId)) {
-            captureTarget.releasePointerCapture(pointerId);
-          }
-        } catch {
-          // Capture may already be released.
-        }
-      }
+      drag.source = null;
+      drag.id = null;
+      detachWindowPointerListeners();
 
       let nextIndex = startSlide;
       const didSwipe = didDrag && Math.abs(deltaX) >= SWIPE_THRESHOLD_PX;
@@ -221,107 +277,150 @@ export const TopbarSlider = ({
       drag.didDrag = false;
       drag.startX = 0;
       drag.startSlide = nextIndex;
-      drag.suppressClick = didDrag;
+      drag.suppressClickUntil = didDrag ? Date.now() + CLICK_SUPPRESS_MS : 0;
 
       isDraggingRef.current = false;
       setIsDragging(false);
     },
-    [applyTransform, trackEvent],
+    [applyTransform, detachWindowPointerListeners, trackEvent],
   );
+
+  // Use native touch listeners with `{ passive: false }` on touchmove so iOS
+  // Safari reliably delivers move/end events without cancelling the gesture or
+  // relying on deferred setPointerCapture (flaky in WebKit).
+  useEffect(() => {
+    const el = sliderRef.current;
+    if (!el) return;
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1 || dragRef.current.active) return;
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+      startDrag("touch", touch.identifier, touch.clientX);
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      const drag = dragRef.current;
+      if (!drag.active || drag.source !== "touch" || drag.id === null) return;
+      const touch =
+        findTouchById(event.touches, drag.id) ??
+        findTouchById(event.changedTouches, drag.id);
+      if (!touch) return;
+
+      const isDraggingNow = moveDrag(touch.clientX);
+      if (isDraggingNow && event.cancelable) {
+        event.preventDefault();
+      }
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      const drag = dragRef.current;
+      if (!drag.active || drag.source !== "touch" || drag.id === null) return;
+      if (!findTouchById(event.changedTouches, drag.id)) return;
+      endDrag(false);
+    };
+
+    const onTouchCancel = (event: TouchEvent) => {
+      const drag = dragRef.current;
+      if (!drag.active || drag.source !== "touch" || drag.id === null) return;
+      if (!findTouchById(event.changedTouches, drag.id)) return;
+      endDrag(true);
+    };
+
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", onTouchEnd, { passive: true });
+    el.addEventListener("touchcancel", onTouchCancel, { passive: true });
+
+    return () => {
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchCancel);
+    };
+  }, [startDrag, moveDrag, endDrag]);
+
+  // Clean up any active window pointer listeners on unmount.
+  useEffect(() => {
+    return () => {
+      detachWindowPointerListeners();
+    };
+  }, [detachWindowPointerListeners]);
 
   const handlePointerDown = useCallback(
     (event: JSX.TargetedPointerEvent<HTMLDivElement>) => {
-      // Only primary button (left click / touch / pen contact).
+      // Touch gestures are handled by the dedicated native touch listeners above
+      // for reliable cross-browser behavior (especially iOS Safari).
+      if (event.pointerType === "touch") return;
+      // Only primary button (left click / pen contact).
       if (event.button !== 0) return;
       if (event.pointerType === "mouse" && event.buttons !== 1) return;
+      if (dragRef.current.active) return;
 
-      const startSlide = currentSlideRef.current;
-      const drag = dragRef.current;
-      drag.active = true;
-      drag.pointerId = event.pointerId;
-      drag.startX = event.clientX;
-      drag.startSlide = startSlide;
-      drag.deltaX = 0;
-      drag.didDrag = false;
-      drag.suppressClick = false;
+      const pointerId = event.pointerId;
+      startDrag("pointer", pointerId, event.clientX);
 
-      // Do NOT capture the pointer or enter dragging state yet.
-      // Capture is deferred to handlePointerMove once the drag slop
-      // threshold is crossed.  This lets simple taps/clicks propagate
-      // naturally to the underlying <Link> / <a> elements.
-      applyTransform(startSlide, 0, false);
-    },
-    [applyTransform],
-  );
+      // Listen on window instead of calling setPointerCapture inside pointermove:
+      // keeps taps/clicks targeting underlying <Link> / <a> elements naturally
+      // and tracks drags cleanly even when the cursor leaves the 40px topbar.
+      detachWindowPointerListeners();
 
-  const handlePointerMove = useCallback(
-    (event: JSX.TargetedPointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current;
-      if (!drag.active || drag.pointerId !== event.pointerId) return;
-
-      const deltaX = event.clientX - drag.startX;
-      drag.deltaX = deltaX;
-
-      if (!drag.didDrag && Math.abs(deltaX) >= DRAG_SLOP_PX) {
-        drag.didDrag = true;
-
-        // Now that we know this is a real drag, capture the pointer so
-        // move/up events keep arriving even if the cursor leaves the element.
-        try {
-          event.currentTarget.setPointerCapture(event.pointerId);
-        } catch {
-          // Safari: capture can fail if the element is detached.
+      const onWindowPointerMove = (moveEvent: PointerEvent) => {
+        const drag = dragRef.current;
+        if (
+          !drag.active ||
+          drag.source !== "pointer" ||
+          drag.id !== moveEvent.pointerId
+        ) {
+          return;
         }
+        moveDrag(moveEvent.clientX);
+      };
 
-        isDraggingRef.current = true;
-        setIsDragging(true);
-      }
+      const onWindowPointerUp = (upEvent: PointerEvent) => {
+        const drag = dragRef.current;
+        if (
+          !drag.active ||
+          drag.source !== "pointer" ||
+          drag.id !== upEvent.pointerId
+        ) {
+          return;
+        }
+        endDrag(false);
+      };
 
-      // Visual feedback only after slop — keeps taps crisp.
-      if (drag.didDrag) {
-        applyTransform(drag.startSlide, deltaX, false);
-      }
+      const onWindowPointerCancel = (cancelEvent: PointerEvent) => {
+        const drag = dragRef.current;
+        if (
+          !drag.active ||
+          drag.source !== "pointer" ||
+          drag.id !== cancelEvent.pointerId
+        ) {
+          return;
+        }
+        endDrag(true);
+      };
+
+      window.addEventListener("pointermove", onWindowPointerMove);
+      window.addEventListener("pointerup", onWindowPointerUp);
+      window.addEventListener("pointercancel", onWindowPointerCancel);
+
+      removeWindowPointerListenersRef.current = () => {
+        window.removeEventListener("pointermove", onWindowPointerMove);
+        window.removeEventListener("pointerup", onWindowPointerUp);
+        window.removeEventListener("pointercancel", onWindowPointerCancel);
+      };
     },
-    [applyTransform],
-  );
-
-  const handlePointerUp = useCallback(
-    (event: JSX.TargetedPointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current;
-      if (!drag.active || drag.pointerId !== event.pointerId) return;
-      endDrag(event.currentTarget);
-    },
-    [endDrag],
-  );
-
-  const handlePointerCancel = useCallback(
-    (event: JSX.TargetedPointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current;
-      if (!drag.active || drag.pointerId !== event.pointerId) return;
-      // Cancel: snap back to the slide where the gesture started.
-      drag.deltaX = 0;
-      drag.didDrag = false;
-      endDrag(event.currentTarget);
-    },
-    [endDrag],
-  );
-
-  const handleLostPointerCapture = useCallback(
-    (event: JSX.TargetedPointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current;
-      if (!drag.active || drag.pointerId !== event.pointerId) return;
-      endDrag(event.currentTarget);
-    },
-    [endDrag],
+    [startDrag, moveDrag, endDrag, detachWindowPointerListeners],
   );
 
   // Block the synthetic click that follows a real drag so links don't fire.
   const handleClickCapture = useCallback(
     (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-      if (!dragRef.current.suppressClick) return;
+      if (Date.now() >= dragRef.current.suppressClickUntil) return;
       event.preventDefault();
       event.stopPropagation();
-      dragRef.current.suppressClick = false;
+      dragRef.current.suppressClickUntil = 0;
     },
     [],
   );
@@ -338,17 +437,16 @@ export const TopbarSlider = ({
       )}
     >
       <div
+        ref={sliderRef}
+        style={{ touchAction: "none" }}
         className={cn(
-          // select-none + no native image/link drag so desktop pointer gestures
-          // always move the slider instead of dragging slide text/URLs.
-          "relative h-8 touch-pan-y select-none [&_a]:[-webkit-user-drag:none] [&_span]:[-webkit-user-drag:none]",
+          // select-none + no callout/native drag so desktop mouse and iOS Safari
+          // touch gestures always move the slider instead of selecting text or
+          // triggering link previews/drag-and-drop.
+          "relative h-8 select-none [-webkit-touch-callout:none] [&_a]:[-webkit-user-drag:none] [&_a]:[-webkit-touch-callout:none] [&_span]:[-webkit-user-drag:none]",
           isDragging ? "cursor-grabbing" : "cursor-grab",
         )}
         onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
-        onLostPointerCapture={handleLostPointerCapture}
         onClickCapture={handleClickCapture}
         onDragStart={(event) => {
           event.preventDefault();
