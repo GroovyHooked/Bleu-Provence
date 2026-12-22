@@ -27,10 +27,10 @@
           "price": "$14.99"
         },
         {
-          "name": "Porcini Mushroom & Chestnut Velouté",
-          "nameFr": "Velouté de Champignons et de Châtaignes Garni Avec de l'Huile de Truffe Blanche",
+          "name": "Porcini Mushroom and Chestnut Soup",
+          "nameFr": "Soupe aux Champignons Porcini et Châtaignes, Garnie d'Huile de Truffe Blanche",
           "description": "Garnished with White Truffle Oil",
-          "price": "$15.99",
+          "price": "$16.99",
           "glutenFree": true
         },
         {
@@ -73,9 +73,9 @@
           "price": "$22.99"
         },
         {
-          "name": "Roasted Half Maine Lobster",
-          "nameFr": "Demi-Homard du Maine rôti, Houmous de pois chiches, crème froide d’épinards et de cresson, gel de yuzu",
-          "description": "Chickpea Hummus, Chilled Spinach-Watercress Cream and Yuzu Gel",
+          "name": "Roasted Octopus",
+          "nameFr": "Poulpe Rôti, Glaçage Soja et Miel, Houmous de Chou-Fleur, Taboulé de Brocoli et Grenade",
+          "description": "Soy and Honey Glaze, Cauliflower Hummus, Broccoli Tabbouleh and Pomegranate",
           "price": "$23.99",
           "glutenFree": true
         },
@@ -108,7 +108,7 @@
           "glutenFree": true
         },
         {
-          "name": "Lysielle's Lorraine",
+          "name": "Lysielle's Quiche Lorraine",
           "nameFr": "Quiche au Bacon et au Gruyère Accompagnée d’une Salade Mixte",
           "description": "Quiche with Bacon and Gruyere Cheese served with Mixed Salad",
           "price": "$19.99"
@@ -117,7 +117,7 @@
           "name": "Cheese Plate",
           "nameFr": "Plateau de Fromages : Fourme d'Ambert, Ossau-Iraty, Brillat-Savarin truffé, Noix grillées, condiments et pain",
           "description": "Fourme d'Ambert, Ossau-Iraty, Truffle Brillat-Savarin, Roasted Nuts, Condiments, Bread",
-          "price": "$22.99"
+          "price": "$23.99"
         },
         {
           "name": "Country Pâté",
@@ -163,19 +163,15 @@
           "name": "Wagyu Short Ribs Bourguignon",
           "nameFr": "Boeuf Bourguignon au Wagyu Braisé dans une Reduction de Vin Rouge, servi avec une Purée de Pommes de Terre et Champignons Sautés",
           "description": "Braised in a Red Wine Reduction, Served with Potato Purée and Sautéed Mushrooms",
-          "price": "$53.99"
+          "price": "$54.99",
+          "glutenFree": true
         },
         {
           "name": "Duck Leg Confit",
-          "nameFr": "Confit de Cuisse de Canard, Demi-Glace à l'Orange et aux Baies, Pommes de Terre Grenaille Rôties à la Graisse de Canard et Mousseline Orange-Carotte",
-          "description": "Orange and Berry Demi-Glace, Duck Fat Roasted Baby Potatoes with Orange-Carrot Mousseline",
-          "price": "$44.99"
-        },
-        {
-          "name": "Hot Honey Roasted Chicken Breast",
-          "nameFr": "Suprême de poulet rôti au miel pimenté, mousseline de maïs doux, haricots verts sautés, jus au miel et au thym",
-          "description": "Sweet Corn Mousseline, Sautéed Green Beans and Honey-Thyme Jus",
-          "price": "$42.99"
+          "nameFr": "Confit de Cuisse de Canard, Demi-Glace à l'Orange et aux Baies, Pommes de Terre Grenaille Rôties à la Graisse de Canard, Mousseline de Butternut et Brocoli",
+          "description": "Orange and Berry Demi-Glace, Duck Fat Roasted Baby Potatoes with Butternut Mousseline and Broccoli",
+          "price": "$45.99",
+          "glutenFree": true
         }
       ]
     },
@@ -186,15 +182,21 @@
       "items": [
         {
           "name": "Wagyu Filet Mignon (7oz)",
-          "nameFr": "Filet de bœuf Wagyu, gratin dauphinois, asperges grillées, sauce crémeuse aux morilles",
-          "description": "Served with Gratin Dauphinois, Grilled Asparagus and Creamy Morel Mushrooms Sauce",
-          "price": "$56.99",
+          "nameFr": "Filet de bœuf Wagyu, gratin dauphinois, asperges grillées, sauce crémeuse aux morilles. Supplément Foie Gras poêlé : $16",
+          "description": "Served with Gratin Dauphinois, Grilled Asparagus and Creamy Morel Mushrooms Sauce. Top with Seared Foie Gras $16",
+          "price": "$57.99",
           "glutenFree": true
         },
         {
           "name": "Steak Tartare",
           "nameFr": "Steak Tartare de Filet Mignon avec Câpres, Échalotes, Parmesan, Persil, Tomates Séchées, Pignons de Pin et Notre Sauce Signature servis avec des Frites",
-          "description": "Chopped Wagyu Filet Mignon with Capers, Shallots, Parmesan, Parsley, Sundried Tomato, Pinenuts and our Signature Sauce Served with French Fries",
+          "description": "Chopped Filet Mignon with Capers, Shallots, Parmesan, Parsley, Sundried Tomato, Pinenuts and our Signature Sauce Served with French Fries",
+          "price": "$43.99"
+        },
+        {
+          "name": "Hot Honey Roasted Chicken",
+          "nameFr": "Poulet rôti au miel pimenté, mousseline de maïs doux, haricots verts sautés, jus au miel et au thym",
+          "description": "Sweet Corn Mousseline, Green Beans Sautéed and Honey Thyme Jus",
           "price": "$42.99"
         }
       ]
@@ -250,8 +252,8 @@
       "title": "DESSERTS",
       "items": [
         {
-          "name": "Pumpkin Crème Brûlée",
-          "nameFr": "Crème Brûlée à la Citrouille",
+          "name": "Vanilla Bourbon Crème Brûlée",
+          "nameFr": "Crème Brûlée à la Vanille Bourbon",
           "description": "",
           "price": "$14.50",
           "glutenFree": true
@@ -285,13 +287,13 @@
           "name": "Cheese Plate",
           "nameFr": "Plateau de Fromages : Fourme d'Ambert, Ossau-Iraty, Brillat-Savarin à la Truffe, Fruits Secs Torréfiés, Condiments et Pain",
           "description": "Fourme d'Ambert, Ossau-Iraty, Truffle Brillat-Savarin, Roasted Nuts, Condiments, Bread",
-          "price": "$22.99"
+          "price": "$23.99"
         },
         {
-          "name": "Pecan Tart",
-          "nameFr": "Tarte aux Noix de Pécan, Compotée de Fruits Rouges et Gelato au Citron et au Romarin",
+          "name": "Warm Pecan Pie",
+          "nameFr": "Tarte Chaude aux Noix de Pécan, Compotée de Fruits Rouges et Gelato au Citron et au Romarin",
           "description": "Wild Berry Compotée and Rosemary Lemon Gelato",
-          "price": "$15.50"
+          "price": "$14.50"
         },
         {
           "name": "Basque Cheesecake",
