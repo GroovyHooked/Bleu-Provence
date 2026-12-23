@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from "preact/hooks";
 import type { JSX } from "preact";
 import { Link, useLocation } from "react-router-dom";
-import { X } from "lucide-react";
+import { Hand, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUmami } from "@/hooks/useUmami";
+import { useTopbarSliderHint } from "@/hooks/useTopbarSliderHint";
 
 interface TopbarSliderProps {
   isScrolled: boolean;
@@ -120,6 +121,9 @@ export const TopbarSlider = ({
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const { trackEvent } = useUmami();
+  const { isHintVisible, isNudging, dismissHint } = useTopbarSliderHint(
+    isTopbarSliderVisible,
+  );
 
   const sliderRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -165,16 +169,16 @@ export const TopbarSlider = ({
     applyTransform(0, 0, false);
   }, [applyTransform]);
 
-  // Autoplay — paused while dragging; timer resets when the slide changes.
+  // Autoplay — paused while dragging or running the onboarding nudge; timer resets when the slide changes.
   useEffect(() => {
-    if (isDragging || !isTopbarSliderVisible) return;
+    if (isDragging || isNudging || !isTopbarSliderVisible) return;
 
     const interval = window.setInterval(() => {
       setCurrentSlide((prev) => normalizeSlideIndex(prev + 1, SLIDES.length));
     }, 5000);
 
     return () => window.clearInterval(interval);
-  }, [isDragging, isTopbarSliderVisible, currentSlide]);
+  }, [isDragging, isNudging, isTopbarSliderVisible, currentSlide]);
 
   const detachWindowPointerListeners = useCallback(() => {
     const cleanup = removeWindowPointerListenersRef.current;
@@ -186,6 +190,7 @@ export const TopbarSlider = ({
 
   const startDrag = useCallback(
     (source: "touch" | "pointer", id: number, clientX: number) => {
+      dismissHint();
       const startSlide = currentSlideRef.current;
       const drag = dragRef.current;
       drag.active = true;
@@ -201,7 +206,7 @@ export const TopbarSlider = ({
       // without delaying or hijacking simple taps/clicks on underlying links.
       applyTransform(startSlide, 0, false);
     },
-    [applyTransform],
+    [applyTransform, dismissHint],
   );
 
   const moveDrag = useCallback(
@@ -417,12 +422,13 @@ export const TopbarSlider = ({
   // Block the synthetic click that follows a real drag so links don't fire.
   const handleClickCapture = useCallback(
     (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+      dismissHint();
       if (Date.now() >= dragRef.current.suppressClickUntil) return;
       event.preventDefault();
       event.stopPropagation();
       dragRef.current.suppressClickUntil = 0;
     },
-    [],
+    [dismissHint],
   );
 
   return (
@@ -431,7 +437,7 @@ export const TopbarSlider = ({
       aria-label="Announcements"
       data-nosnippet=""
       className={cn(
-        "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2 overflow-hidden",
+        "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2",
         isTopbarSliderVisible ? "fixed" : "hidden",
         !isScrolled && pathname === "/giftcard" && "bg-brand-header",
       )}
@@ -443,73 +449,102 @@ export const TopbarSlider = ({
           // select-none + no callout/native drag so desktop mouse and iOS Safari
           // touch gestures always move the slider instead of selecting text or
           // triggering link previews/drag-and-drop.
-          "relative h-8 select-none [-webkit-touch-callout:none] [&_a]:[-webkit-user-drag:none] [&_a]:[-webkit-touch-callout:none] [&_span]:[-webkit-user-drag:none]",
+          "relative h-8 overflow-hidden select-none [-webkit-touch-callout:none] [&_a]:[-webkit-user-drag:none] [&_a]:[-webkit-touch-callout:none] [&_span]:[-webkit-user-drag:none]",
           isDragging ? "cursor-grabbing" : "cursor-grab",
         )}
         onPointerDown={handlePointerDown}
         onClickCapture={handleClickCapture}
+        onWheel={dismissHint}
         onDragStart={(event) => {
           event.preventDefault();
         }}
       >
         <div
-          ref={trackRef}
-          className="absolute top-0 left-0 w-full flex will-change-transform"
+          className={cn(
+            "relative h-full w-full",
+            isNudging && "motion-safe:animate-topbar-nudge",
+          )}
         >
-          {SLIDES.map((slide, index) => (
-            <div key={index} className="flex-shrink-0 w-full text-center px-4">
-              {!slide.href ? (
-                <span
-                  className="text-sm font-800 font-josefin"
-                  draggable={false}
-                >
-                  {slide.text}
-                </span>
-              ) : slide.external ? (
-                <a
-                  href={slide.href}
-                  draggable={false}
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    trackEvent("ui_topbar_click_slide", {
-                      text: slide.text,
-                      href: slide.href,
-                    });
-                  }}
-                  rel="noopener noreferrer"
-                  className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
-                >
-                  {slide.text}
-                </a>
-              ) : (
-                <Link
-                  to={slide.href}
-                  draggable={false}
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    trackEvent("ui_topbar_click_slide", {
-                      text: slide.text,
-                      href: slide.href,
-                    });
-                  }}
-                  className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
-                >
-                  {slide.text}
-                </Link>
-              )}
-            </div>
-          ))}
+          <div
+            ref={trackRef}
+            className="absolute top-0 left-0 w-full flex will-change-transform"
+          >
+            {SLIDES.map((slide, index) => (
+              <div
+                key={index}
+                className="flex-shrink-0 w-full text-center px-4"
+              >
+                {!slide.href ? (
+                  <span
+                    className="text-sm font-800 font-josefin"
+                    draggable={false}
+                  >
+                    {slide.text}
+                  </span>
+                ) : slide.external ? (
+                  <a
+                    href={slide.href}
+                    draggable={false}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      trackEvent("ui_topbar_click_slide", {
+                        text: slide.text,
+                        href: slide.href,
+                      });
+                    }}
+                    rel="noopener noreferrer"
+                    className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
+                  >
+                    {slide.text}
+                  </a>
+                ) : (
+                  <Link
+                    to={slide.href}
+                    draggable={false}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      trackEvent("ui_topbar_click_slide", {
+                        text: slide.text,
+                        href: slide.href,
+                      });
+                    }}
+                    className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
+                  >
+                    {slide.text}
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       <div
         className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
         onClick={() => {
+          dismissHint();
           trackEvent("ui_topbar_click_close");
           setIsTopbarSliderVisible(false);
         }}
       >
         <X className="h-5 w-5 hover:text-brand-gold" />
       </div>
+      {isHintVisible && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50"
+        >
+          <div className="relative flex items-center gap-2 whitespace-nowrap rounded-full bg-brand-navy/95 px-4 py-1.5 text-[13px] font-josefin tracking-wide text-brand-cream border border-brand-gold/40 shadow-lg backdrop-blur-sm motion-safe:animate-topbar-hint">
+            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-2.5 w-2.5 rotate-45 bg-brand-navy/95 border-l border-t border-brand-gold/40" />
+            <Hand
+              className={cn(
+                "h-4 w-4 text-brand-gold shrink-0",
+                isNudging && "motion-safe:animate-topbar-hand-swipe",
+              )}
+            />
+            <span>Drag to browse</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
