@@ -718,3 +718,100 @@ export const gratinDauphinoisSchema = buildRecipeGraph({
     ],
   },
 });
+
+export const boeufBourguignonSchema = buildRecipeGraph({
+  slug: "boeuf-bourguignon",
+  pageTitle:
+    "Boeuf Bourguignon: A Classic French Red Wine Stew | Bleu Provence",
+  pageDescription:
+    "Tender beef slowly braised in Burgundy wine with heirloom vegetables, aromatic herbs, and patience.",
+  breadcrumbTitle: "Boeuf Bourguignon: A Classic French Red Wine Stew",
+  images: [
+    {
+      suffix: "primaryimage",
+      path: "/images/schema/boeuf-bourguignon/boeuf-bourguignon-16x9.jpg",
+      width: 640,
+      height: 360,
+      caption: "Boeuf Bourguignon at Bleu Provence",
+    },
+    {
+      suffix: "image1",
+      path: "/images/schema/boeuf-bourguignon/boeuf-bourguignon-4x3.jpg",
+      width: 569,
+      height: 427,
+      caption: "Boeuf Bourguignon at Bleu Provence",
+    },
+    {
+      suffix: "image2",
+      path: "/images/schema/boeuf-bourguignon/boeuf-bourguignon-1x1.jpg",
+      width: 427,
+      height: 427,
+      caption: "Boeuf Bourguignon at Bleu Provence",
+    },
+  ],
+  recipe: {
+    name: "Boeuf Bourguignon: A Classic French Red Wine Stew",
+    description:
+      "A classic French Boeuf Bourguignon of tender beef chuck slowly braised in red Burgundy wine with smoked lardons, carrots, pearl onions, mushrooms, garlic, and a fresh bouquet garni.",
+    datePublished: "2026-12-23",
+    prepTime: "PT30M",
+    cookTime: "PT3H",
+    totalTime: "PT3H30M",
+    recipeYield: "6 servings",
+    recipeCategory: "Main Course",
+    recipeCuisine: "French",
+    keywords:
+      "Boeuf Bourguignon, Beef Bourguignon, French beef stew, red wine braised beef, Burgundy wine stew",
+    recipeIngredient: [
+      "3 pounds beef chuck roast, trimmed and cut into generous 2-inch cubes",
+      "6 ounces thick-cut smoked bacon (lardons), diced",
+      "1 bottle (750 ml) dry red Burgundy wine (Pinot Noir)",
+      "2 cups rich beef stock",
+      "2 tablespoons all-purpose flour",
+      "1 tablespoon tomato paste",
+      "3 tablespoons extra-virgin olive oil, divided",
+      "3 tablespoons unsalted butter, divided",
+      "2 large carrots, peeled and cut into thick rounds",
+      "1 large yellow onion, thinly sliced",
+      "4 cloves garlic, peeled and crushed",
+      "1 bouquet garni (fresh thyme sprigs, 2 bay leaves, and parsley stems)",
+      "12 ounces fresh pearl onions, peeled",
+      "12 ounces cremini or button mushrooms, quartered",
+      "1 sprig fresh thyme",
+      "Small handful fresh flat-leaf parsley, finely chopped",
+      "Fine sea salt and freshly ground black pepper, to taste",
+    ],
+    recipeInstructions: [
+      {
+        "@type": "HowToStep",
+        name: "Crisp the lardons",
+        text: "Preheat the oven to 325°F. In a heavy cast-iron cocotte, warm 1 tablespoon of olive oil over medium heat and sauté the diced bacon until lightly browned and crisp, about 5 minutes. Transfer to a plate with a slotted spoon.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Sear the beef with patience",
+        text: "Pat the beef cubes thoroughly dry and season generously with sea salt and black pepper. Working in batches, sear the beef in the hot fat with the remaining olive oil and 1 tablespoon of butter until deeply browned on all sides. Set aside with the bacon.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Build the aromatic base",
+        text: "In the same pot, soften the sliced onion and carrots until golden at the edges, about 7 minutes. Stir in the crushed garlic and tomato paste for 1 minute. Return the beef and lardons, sprinkle with flour, toss to coat, and place uncovered in the oven for 5 minutes to lightly toast the flour.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Braise slowly in Burgundy",
+        text: "Return the cocotte to the stovetop and pour in the bottle of red wine and the beef stock, scraping up the savory bits from the bottom. Add the bouquet garni, bring to a gentle simmer, cover tightly, and braise in the oven for 2 1/2 to 3 hours until the beef is fork-tender.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Prepare the garnish",
+        text: "Warm 1 tablespoon of butter and olive oil in a skillet over medium heat. Sauté the pearl onions until tender and glossy, about 10 minutes, then set aside. Melt the remaining butter with a sprig of thyme and sauté the mushrooms until golden brown.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Rest, finish, and serve",
+        text: "Remove the bouquet garni and fold in the pearl onions and mushrooms. Adjust seasoning with salt and pepper, simmer gently uncovered if needed until glossy, scatter with fresh flat-leaf parsley, and serve hot.",
+      },
+    ],
+  },
+});

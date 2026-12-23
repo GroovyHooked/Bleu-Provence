@@ -1,0 +1,184 @@
+---
+title: "Boeuf Bourguignon: A Classic French Red Wine Stew"
+date: "2026-12-23"
+excerpt: "Tender beef slowly braised in Burgundy wine with heirloom vegetables, aromatic herbs, and patience"
+image: "/images/blog/boeuf-bourguignon.webp"
+fallbackImg: "/images/blog/boeuf-bourguignon.jpg"
+author: "Bleu Provence Team"
+class: "50% 60%"
+isArticle: true
+---
+
+import { Link } from "react-router-dom";
+import { buttonPrimary } from "@/constants/buttonStyles";
+
+<p className="text-[19px] md:text-[20px] leading-relaxed font-normal text-brand-navy mb-6">Few dishes embody the patience, generosity, and soul of French cooking quite like a traditional <strong>Boeuf Bourguignon</strong>. Tender cuts of beef gently braised in red Burgundy wine, sweet shallots, smoky lardons, and garden herbs transform humble ingredients into a deeply comforting masterpiece.</p>
+
+<p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-8">At <strong>Bleu Provence</strong>, this timeless classic resonates deeply with the philosophy established by <strong>Jacques and Lysielle Cariot</strong> in 1999: honor honest, unprocessed ingredients, respect the rhythm of slow cooking, and never rush what deserves time. Carried forward today by <strong>Chef Gaspard Toulouppe</strong> and the second generation, <strong>Clément and Kevin Cariot</strong>, it is a dish made to bring people together around the table—glasses raised and conversation lingering late into the evening.</p>
+
+<div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">6</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Servings</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">30 min</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Prep Time</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">3 hrs</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Slow Braise</p>
+  </div>
+  <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-4 text-center shadow-sm">
+    <p className="font-display text-2xl font-bold text-brand-navy">3h30</p>
+    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand-navy/70">Total Time</p>
+  </div>
+</div>
+
+<hr className="border-brand-gold/40 my-10" />
+
+<section aria-labelledby="spirit-of-recipe">
+  <h2 id="spirit-of-recipe" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    The Spirit Behind the Recipe
+  </h2>
+
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Though born in Burgundy rather than Provence, Boeuf Bourguignon shares the very same heart as our <em>bistrot provençal</em>: <strong>l’art de vivre</strong> through patience and simplicity. There are no shortcuts here—only the quiet alchemy of good meat, fresh aromatics harvested in season, and a bottle of red wine chosen with the same care you would bring to the table.</p>
+
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">A well-made bourguignon is never heavy or overly complicated. As the wine gently reduces alongside fresh thyme, bay leaf, garlic, and sweet carrots, it becomes a glossy, deeply aromatic sauce that coats every spoonful. It is pure <em>joie de vivre</em> in a <em>cocotte</em>—rustic enough for a Sunday family gathering, yet refined enough for the grandest cellar bottle.</p>
+
+  <blockquote className="my-8 rounded-r-xl border-l-4 border-brand-gold bg-white/75 px-6 py-5 text-[17px] leading-relaxed text-brand-navy shadow-sm not-prose">
+    <strong>The Secret is in the Wine—and the Rest:</strong> Always cook with a wine you would happily drink by the glass, such as a supple <strong>Bourgogne Pinot Noir</strong>. And like Lysielle’s ratatouille, Boeuf Bourguignon is even more extraordinary the next day, once the flavors have rested overnight and married harmoniously.
+  </blockquote>
+</section>
+
+<hr className="border-brand-gold/40 my-10" />
+
+<section aria-labelledby="ingredients">
+  <h2 id="ingredients" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Ingredients
+  </h2>
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose">
+    <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+      <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For the beef &amp; braise</h3>
+      <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+        <li><strong>3 pounds</strong> beef chuck roast, trimmed and cut into generous 2-inch cubes</li>
+        <li><strong>6 ounces</strong> thick-cut smoked bacon (<em>lardons</em>), diced</li>
+        <li><strong>1 bottle (750 ml)</strong> dry red Burgundy wine (Pinot Noir)</li>
+        <li><strong>2 cups</strong> rich beef stock</li>
+        <li><strong>2 tablespoons</strong> all-purpose flour</li>
+        <li><strong>1 tablespoon</strong> tomato paste</li>
+        <li><strong>2 tablespoons</strong> extra-virgin olive oil</li>
+        <li><strong>1 tablespoon</strong> unsalted butter</li>
+        <li><strong>2</strong> large carrots, peeled and cut into thick rounds</li>
+        <li><strong>1</strong> large yellow onion, thinly sliced</li>
+        <li><strong>4 cloves</strong> garlic, peeled and crushed</li>
+        <li><strong>1 bouquet garni</strong> (fresh thyme sprigs, 2 bay leaves, and parsley stems)</li>
+        <li>Fine sea salt and freshly ground black pepper, to taste</li>
+      </ul>
+    </div>
+
+    <div className="space-y-6">
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For the pearl onions &amp; mushrooms</h3>
+        <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+          <li><strong>12 ounces</strong> fresh pearl onions, peeled</li>
+          <li><strong>12 ounces</strong> cremini or button mushrooms, quartered</li>
+          <li><strong>2 tablespoons</strong> unsalted butter</li>
+          <li><strong>1 tablespoon</strong> extra-virgin olive oil</li>
+          <li>Pinch of sea salt and a sprig of fresh thyme</li>
+        </ul>
+      </div>
+
+      <div className="rounded-xl border border-brand-gold/30 bg-white/80 p-6 shadow-sm">
+        <h3 className="font-display text-xl font-bold text-brand-navy mb-4">For finishing</h3>
+        <ul className="space-y-2.5 text-[16px] leading-relaxed text-brand-navy/85 list-disc pl-5">
+          <li>A small handful of fresh flat-leaf parsley, finely chopped</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr className="border-brand-gold/40 my-10" />
+
+<section aria-labelledby="preparation">
+  <h2 id="preparation" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Preparation
+  </h2>
+
+  <ol className="space-y-4 not-prose">
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">1</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Crisp the lardons</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Preheat the oven to 325°F. In a heavy cast-iron <em>cocotte</em> (Dutch oven), warm 1 tablespoon of olive oil over medium heat. Sauté the diced bacon until lightly browned and crisp, about 5 minutes. Transfer the lardons to a plate with a slotted spoon, leaving the fragrant fat behind.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">2</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Sear the beef with patience</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Pat the beef cubes thoroughly dry with paper towels—this is essential for deep caramelization—and season generously with sea salt and black pepper. Working in batches so the pan is never crowded, sear the beef in the hot fat with the remaining olive oil and 1 tablespoon of butter until deeply browned on all sides. Set aside with the bacon.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">3</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Build the aromatic base</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">In the same pot, gently soften the sliced onion and carrots until golden at the edges, about 7 minutes. Stir in the crushed garlic and tomato paste, cooking for 1 minute to deepen their sweetness. Return the beef and lardons to the <em>cocotte</em>, sprinkle with the flour, and toss to coat evenly. Place uncovered in the oven for 5 minutes to lightly toast the flour.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">4</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Braise slowly in Burgundy</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Return the <em>cocotte</em> to the stovetop and pour in the entire bottle of red wine along with the beef stock, scraping up every savory bit from the bottom of the pot. Nestle in the <em>bouquet garni</em>. Bring to a gentle simmer, cover tightly, and transfer to the oven. Braise undisturbed for 2 ½ to 3 hours, until the beef yields effortlessly to the touch of a fork.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">5</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Prepare the garnish</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">While the beef finishes braising, warm 1 tablespoon of butter and the olive oil in a skillet over medium heat. Add the pearl onions and sauté until tender and glossy, about 10 minutes; set aside. In the same skillet, melt the remaining butter with a sprig of thyme and sauté the mushrooms until golden brown and lightly crisped at the edges.</p>
+      </div>
+    </li>
+    <li className="flex gap-4 rounded-xl border border-brand-gold/25 bg-white/80 p-5 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-brand-gold">6</span>
+      <div>
+        <h3 className="font-display text-lg font-bold text-brand-navy mb-1">Rest, finish, and serve</h3>
+        <p className="text-[16px] md:text-[17px] leading-relaxed text-brand-navy/85 m-0">Remove the <em>bouquet garni</em> and gently fold in the pearl onions and mushrooms. Adjust the seasoning with sea salt and freshly ground pepper. If the sauce feels slightly loose, simmer gently uncovered for a few minutes until velvety and glossy. Scatter with fresh flat-leaf parsley and bring the <em>cocotte</em> straight to the table.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<hr className="border-brand-gold/40 my-10" />
+
+<section aria-labelledby="serving-pairing">
+  <h2 id="serving-pairing" className="scroll-mt-28 text-2xl md:text-3xl font-bold text-brand-navy mb-6 font-display">
+    Serving &amp; Wine Pairing
+  </h2>
+
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-6">Serve this generous stew piping hot alongside a velvety <Link to="/recipes/gratin-dauphinois" className="underline decoration-brand-gold/70 underline-offset-4 font-medium text-brand-navy hover:text-brand-gold transition-colors">Gratin Dauphinois</Link>, buttered egg noodles, or thick slices of crusty country bread to gather every last drop of sauce.</p>
+
+  <div className="rounded-xl bg-brand-navy px-6 py-6 md:px-8 text-white shadow-md my-6 not-prose">
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-2">Sommelier’s Recommendation</p>
+    <p className="text-[17px] leading-relaxed text-white/95 m-0">For a dish rooted so deeply in wine, <strong>Clément Cariot</strong> recommends staying true to Burgundy with a refined <strong>Gevrey-Chambertin</strong>, a structured <strong>Pommard</strong>, or an expressive <strong>Bourgogne Pinot Noir</strong> from a family-run estate. Their silky tannins, bright acidity, and earthy notes lift the richness of the slow-braised beef without ever overpowering it. You can discover carefully curated bottles from our cellar at <strong>Bleu Provence Fine Wines</strong> next door or online.</p>
+  </div>
+
+  <p className="text-[18px] leading-relaxed font-300 text-brand-navy/85 mb-0">From seasonal herbs grown with care at <Link to="/farm" className="underline decoration-brand-gold/70 underline-offset-4 font-medium text-brand-navy hover:text-brand-gold transition-colors">Sanctuary Organic Farm</Link> to the timeless savoir-faire of our kitchen, every Bleu Provence recipe celebrates patience, authenticity, and the enduring joy of a shared table.</p>
+</section>
+
+<div className="my-10 rounded-2xl border border-brand-gold/30 bg-white/80 p-6 md:p-8 text-center shadow-sm">
+  <p className="text-[18px] font-bold leading-relaxed text-brand-navy mb-6">Bleu Provence – Naples, Florida</p>
+
+  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row not-prose">
+    <a href="https://www.bleuprovencefinewines.com" target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+      Check Our Wine Store
+    </a>
+    <Link to="/menu" className={buttonPrimary}>
+      Check Our Menu
+    </Link>
+  </div>
+</div>
