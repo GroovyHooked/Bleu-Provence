@@ -470,7 +470,10 @@ export const TopbarSlider = ({
             className="absolute top-0 left-0 w-full flex will-change-transform"
           >
             {SLIDES.map((slide, index) => (
-              <div key={index} className="flex-shrink-0 w-full text-center px-4">
+              <div
+                key={index}
+                className="flex-shrink-0 w-full text-center px-4"
+              >
                 {!slide.href ? (
                   <span
                     className="text-sm font-800 font-josefin"
@@ -528,11 +531,16 @@ export const TopbarSlider = ({
       {isHintVisible && (
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute top-full left-1/2 -translate-x-1/2 mt-1.5 z-50"
+          className="pointer-events-none select-none absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50"
         >
-          <div className="relative flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-navy/95 px-3 py-1 text-[11px] font-josefin tracking-wide text-brand-cream border border-brand-gold/40 shadow-md backdrop-blur-sm motion-safe:animate-topbar-hint">
-            <span className="absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rotate-45 bg-brand-navy/95 border-l border-t border-brand-gold/40" />
-            <Hand className="h-3.5 w-3.5 text-brand-gold shrink-0" />
+          <div className="relative flex items-center gap-2 whitespace-nowrap rounded-full bg-brand-navy/95 px-4 py-1.5 text-[13px] font-josefin tracking-wide text-brand-cream border border-brand-gold/40 shadow-lg backdrop-blur-sm motion-safe:animate-topbar-hint">
+            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-2.5 w-2.5 rotate-45 bg-brand-navy/95 border-l border-t border-brand-gold/40" />
+            <Hand
+              className={cn(
+                "h-4 w-4 text-brand-gold shrink-0",
+                isNudging && "motion-safe:animate-topbar-hand-swipe",
+              )}
+            />
             <span>Drag to browse</span>
           </div>
         </div>

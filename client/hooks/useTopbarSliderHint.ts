@@ -2,8 +2,8 @@ import { useState, useEffect, useRef, useCallback } from "preact/hooks";
 
 const HINT_STORAGE_KEY = "topbar_slider_hint_seen";
 const HINT_DELAY_MS = 700;
-const NUDGE_DURATION_MS = 1200;
-const HINT_DURATION_MS = 3200;
+const NUDGE_DURATION_MS = 2600;
+const HINT_DURATION_MS = 5000;
 
 function readHintSeen(): boolean {
   try {
