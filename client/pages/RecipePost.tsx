@@ -45,6 +45,7 @@ const {
   lavenderCremeBruleeSchema,
   chilledTomatoSoupSchema,
   gratinDauphinoisSchema,
+  boeufBourguignonSchema,
 } = recipesSchema;
 
 const storedSchemas: Record<string, Record<string, any>> = {
@@ -54,6 +55,7 @@ const storedSchemas: Record<string, Record<string, any>> = {
   "lysielle-lavender-creme-brulee": lavenderCremeBruleeSchema,
   "chilled-tomato-soup": chilledTomatoSoupSchema,
   "gratin-dauphinois": gratinDauphinoisSchema,
+  "boeuf-bourguignon": boeufBourguignonSchema,
 };
 
 function buildFallbackRecipeSchema(slug: string, meta: Post): Record<string, any> {
