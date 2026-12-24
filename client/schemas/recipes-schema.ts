@@ -815,3 +815,109 @@ export const boeufBourguignonSchema = buildRecipeGraph({
     ],
   },
 });
+
+export const coqAuVinSchema = buildRecipeGraph({
+  slug: "coq-au-vin",
+  pageTitle:
+    "Coq au Vin de la Maison: A Timeless French Bistro Classic | Bleu Provence",
+  pageDescription:
+    "Traditional French chicken braised in dry red wine with smoky lardons, pearl onions, mushrooms, and fresh garden herbs.",
+  breadcrumbTitle: "Coq au Vin de la Maison: A Timeless French Bistro Classic",
+  images: [
+    {
+      suffix: "primaryimage",
+      path: "/images/schema/coq-au-vin/coq-au-vin-16x9.jpg",
+      width: 640,
+      height: 360,
+      caption: "Coq au Vin de la Maison at Bleu Provence",
+    },
+    {
+      suffix: "image1",
+      path: "/images/schema/coq-au-vin/coq-au-vin-4x3.jpg",
+      width: 569,
+      height: 427,
+      caption: "Coq au Vin de la Maison at Bleu Provence",
+    },
+    {
+      suffix: "image2",
+      path: "/images/schema/coq-au-vin/coq-au-vin-1x1.jpg",
+      width: 427,
+      height: 427,
+      caption: "Coq au Vin de la Maison at Bleu Provence",
+    },
+  ],
+  recipe: {
+    name: "Coq au Vin de la Maison: A Timeless French Bistro Classic",
+    description:
+      "Classic French Coq au Vin with bone-in chicken slowly braised in dry red Burgundy or Cru Beaujolais wine, smoky lardons, carrots, pearl onions, mushrooms, and a fresh bouquet garni.",
+    datePublished: "2026-12-24",
+    prepTime: "PT35M",
+    cookTime: "PT1H45M",
+    totalTime: "PT2H20M",
+    recipeYield: "4 to 6 servings",
+    recipeCategory: "Main Course",
+    recipeCuisine: "French",
+    keywords:
+      "Coq au Vin, French chicken stew, red wine braised chicken, Burgundy recipe, Bleu Provence recipe",
+    recipeIngredient: [
+      "3 1/2 to 4 lbs bone-in, skin-on chicken thighs and drumsticks (or one whole chicken, cut into 8 pieces), patted dry",
+      "Fine sea salt and freshly cracked black pepper",
+      "6 oz thick-cut bacon or lardons, diced",
+      "2 tbsp extra-virgin olive oil (plus a knob of unsalted butter, if needed)",
+      "1 large yellow onion, finely diced",
+      "2 large carrots, peeled and cut into rustic rounds",
+      "3 cloves garlic, lightly crushed and minced",
+      "2 tbsp tomato paste",
+      "3 tbsp all-purpose flour (optional, for a traditional velvety finish)",
+      "1 bottle (750 ml) dry, full-bodied red wine (Burgundy Pinot Noir or Cru Beaujolais such as Morgon)",
+      "2 cups homemade or low-sodium chicken stock",
+      "1 bouquet garni (4 sprigs fresh thyme, 2 bay leaves, and 4 stems flat-leaf parsley)",
+      "12 oz cremini or button mushrooms, cleaned and halved (or quartered if large)",
+      "10 oz pearl onions, peeled",
+      "2 tbsp unsalted butter",
+      "2 tbsp fresh flat-leaf parsley, finely chopped, for serving",
+    ],
+    recipeInstructions: [
+      {
+        "@type": "HowToStep",
+        name: "Season & Sear the Chicken",
+        text: "Preheat your oven to 325°F (165°C). Pat the chicken dry thoroughly and season generously with sea salt and freshly cracked black pepper.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Render the Lardons",
+        text: "Set your Dutch oven over medium heat. Add the diced bacon and cook slowly until crisp and golden, about 8 minutes. Transfer to a plate with a slotted spoon, leaving the rendered fat in the pot.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Brown in Batches",
+        text: "Increase the heat to medium-high. Working in batches so the pot is never crowded, sear the chicken skin-side down until deeply browned, about 5 minutes per side. Transfer alongside the bacon.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Build the Aromatic Base",
+        text: "Lower the heat to medium and add the diced onion and carrots, stirring occasionally until softened and lightly caramelized, about 6 to 8 minutes. Add the garlic and tomato paste for 2 minutes. Sprinkle the flour evenly over the vegetables and stir well for 1 minute.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Deglaze with Wine",
+        text: "Slowly pour in the red wine, scraping up every caramelized bit (sucs) from the bottom of the pot. Stir in the chicken stock and nestle in the bouquet garni. Bring to a gentle simmer.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Slow-Braise in the Oven",
+        text: "Return the seared chicken and bacon with any accumulated juices to the Dutch oven. Cover tightly and braise in the oven undisturbed for 1 hour 15 minutes to 1 hour 30 minutes, until the chicken is effortlessly tender.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Glaze the Mushrooms & Pearl Onions",
+        text: "While the chicken finishes braising, melt the butter in a wide skillet over medium heat. Add the pearl onions and mushrooms with a pinch of salt and sauté undisturbed until deeply golden and caramelized, about 8 to 10 minutes.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Finish & Serve",
+        text: "Remove the Dutch oven from the oven and discard the bouquet garni. Fold in the sautéed mushrooms and pearl onions, simmering uncovered on the stovetop for 5 to 10 minutes until glossy. Taste, adjust seasoning, scatter with fresh flat-leaf parsley, and serve.",
+      },
+    ],
+  },
+});
