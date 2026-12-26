@@ -224,11 +224,13 @@ export const Header = ({
         ref={headerRef}
         aria-label="Site header"
         className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+          "fixed inset-x-0 z-40 transition-all duration-300",
           isSolidBar
             ? "bg-brand-header/95 backdrop-blur-md shadow-[0_6px_26px_-8px_rgba(28,42,74,0.28)] border-b border-white/15"
             : "bg-gradient-to-b from-brand-navy/55 to-transparent",
-          isTopbarSliderVisible && "mt-10",
+          isTopbarSliderVisible
+            ? "top-[calc(40px+env(safe-area-inset-top,0px))]"
+            : "top-[env(safe-area-inset-top,0px)]",
           isOnPage.giftcard &&
             !isScrolled &&
             "border-b border-brand-gold/30",
@@ -388,7 +390,9 @@ export const Header = ({
             <div
               className={cn(
                 "fixed z-[45] bg-brand-navy/55 backdrop-blur-[2px] md:block hidden transition-opacity duration-300",
-                isTopbarSliderVisible ? "top-10 inset-x-0 bottom-0" : "inset-0",
+                isTopbarSliderVisible
+                  ? "top-[calc(40px+env(safe-area-inset-top,0px))] inset-x-0 bottom-0"
+                  : "inset-0",
               )}
               role="presentation"
               onClick={closeMenu}

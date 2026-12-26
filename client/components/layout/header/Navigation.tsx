@@ -149,10 +149,10 @@ export const Navigation = ({
   const containerClasses = cn(
     isMobile
       ? isTopbarSliderVisible
-        ? "md:hidden h-[calc(100dvh-108px)]"
-        : "md:hidden h-[calc(100dvh-68px)]"
+        ? "md:hidden h-[calc(100dvh-108px-env(safe-area-inset-top,0px))]"
+        : "md:hidden h-[calc(100dvh-68px-env(safe-area-inset-top,0px))]"
       : isTopbarSliderVisible
-        ? "fixed top-10 left-0 bottom-0 z-[48] w-80 bg-brand-header border-r border-white/15 shadow-2xl hidden md:flex md:flex-col"
+        ? "fixed top-[calc(40px+env(safe-area-inset-top,0px))] left-0 bottom-0 z-[48] w-80 bg-brand-header border-r border-white/15 shadow-2xl hidden md:flex md:flex-col"
         : "fixed inset-0 z-[48] w-80 bg-brand-header border-r border-white/15 shadow-2xl hidden md:flex md:flex-col",
     transitionsEnabled &&
       (isMobile ? "transition-all duration-500" : "transition-transform duration-300 ease-out"),

@@ -431,110 +431,139 @@ export const TopbarSlider = ({
     [dismissHint],
   );
 
+  const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
+  const isGiftcardTop = !isScrolled && normalizedPathname === "/giftcard";
+
+  // Keep <meta name="theme-color"> synced for iOS 15-18 Safari, Chrome Android, and other browsers.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const themeColor = isTopbarSliderVisible
+      ? isGiftcardTop
+        ? "#5D83C6"
+        : "#1C284A"
+      : !isScrolled && normalizedPathname === "/"
+        ? "#1C284A"
+        : "#5D83C6";
+
+    let meta = document.head.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    );
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", themeColor);
+  }, [isTopbarSliderVisible, isGiftcardTop, isScrolled, normalizedPathname]);
+
   return (
     <div
       role="region"
       aria-label="Announcements"
       data-nosnippet=""
       className={cn(
-        "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy/95 backdrop-blur-md text-brand-cream border-b border-brand-gold/20 flex items-center",
+        // Opaque background without backdrop-filter so iOS Safari 26+ samples
+        // this fixed top bar to tint the Dynamic Island / status bar area to match.
+        "inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top,0px)] text-brand-cream border-b border-brand-gold/20",
         isTopbarSliderVisible ? "fixed" : "hidden",
-        !isScrolled && pathname === "/giftcard" && "bg-brand-header/95",
+        isGiftcardTop ? "bg-brand-header" : "bg-brand-navy",
       )}
     >
-      <div
-        ref={sliderRef}
-        style={{ touchAction: "none" }}
-        className={cn(
-          // select-none + no callout/native drag so desktop mouse and iOS Safari
-          // touch gestures always move the slider instead of selecting text or
-          // triggering link previews/drag-and-drop.
-          "relative h-full w-full overflow-hidden select-none [-webkit-touch-callout:none] [&_a]:[-webkit-user-drag:none] [&_a]:[-webkit-touch-callout:none] [&_span]:[-webkit-user-drag:none]",
-          isDragging ? "cursor-grabbing" : "cursor-grab",
-        )}
-        onPointerDown={handlePointerDown}
-        onClickCapture={handleClickCapture}
-        onWheel={dismissHint}
-        onDragStart={(event) => {
-          event.preventDefault();
-        }}
-      >
+      <div className="relative h-[40px] w-full flex items-center">
         <div
+          ref={sliderRef}
+          style={{ touchAction: "none" }}
           className={cn(
-            "relative h-full w-full flex items-center",
-            isNudging && "motion-safe:animate-topbar-nudge",
+            // select-none + no callout/native drag so desktop mouse and iOS Safari
+            // touch gestures always move the slider instead of selecting text or
+            // triggering link previews/drag-and-drop.
+            "relative h-full w-full overflow-hidden select-none [-webkit-touch-callout:none] [&_a]:[-webkit-user-drag:none] [&_a]:[-webkit-touch-callout:none] [&_span]:[-webkit-user-drag:none]",
+            isDragging ? "cursor-grabbing" : "cursor-grab",
           )}
+          onPointerDown={handlePointerDown}
+          onClickCapture={handleClickCapture}
+          onWheel={dismissHint}
+          onDragStart={(event) => {
+            event.preventDefault();
+          }}
         >
           <div
-            ref={trackRef}
-            className="absolute inset-0 w-full flex items-center will-change-transform"
+            className={cn(
+              "relative h-full w-full flex items-center",
+              isNudging && "motion-safe:animate-topbar-nudge",
+            )}
           >
-            {SLIDES.map((slide, index) => (
-              <div
-                key={index}
-                className="flex-shrink-0 w-full text-center px-12 truncate"
-              >
-                {!slide.href ? (
-                  <span
-                    className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95"
-                    draggable={false}
-                  >
-                    {slide.text}
-                  </span>
-                ) : slide.external ? (
-                  <a
-                    href={slide.href}
-                    draggable={false}
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      trackEvent("ui_topbar_click_slide", {
-                        text: slide.text,
-                        href: slide.href,
-                      });
-                    }}
-                    rel="noopener noreferrer"
-                    className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95 hover:text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:decoration-brand-gold transition-colors"
-                  >
-                    {slide.text}
-                  </a>
-                ) : (
-                  <Link
-                    to={slide.href}
-                    draggable={false}
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      trackEvent("ui_topbar_click_slide", {
-                        text: slide.text,
-                        href: slide.href,
-                      });
-                    }}
-                    className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95 hover:text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:decoration-brand-gold transition-colors"
-                  >
-                    {slide.text}
-                  </Link>
-                )}
-              </div>
-            ))}
+            <div
+              ref={trackRef}
+              className="absolute inset-0 w-full flex items-center will-change-transform"
+            >
+              {SLIDES.map((slide, index) => (
+                <div
+                  key={index}
+                  className="flex-shrink-0 w-full text-center px-12 truncate"
+                >
+                  {!slide.href ? (
+                    <span
+                      className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95"
+                      draggable={false}
+                    >
+                      {slide.text}
+                    </span>
+                  ) : slide.external ? (
+                    <a
+                      href={slide.href}
+                      draggable={false}
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        trackEvent("ui_topbar_click_slide", {
+                          text: slide.text,
+                          href: slide.href,
+                        });
+                      }}
+                      rel="noopener noreferrer"
+                      className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95 hover:text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:decoration-brand-gold transition-colors"
+                    >
+                      {slide.text}
+                    </a>
+                  ) : (
+                    <Link
+                      to={slide.href}
+                      draggable={false}
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        trackEvent("ui_topbar_click_slide", {
+                          text: slide.text,
+                          href: slide.href,
+                        });
+                      }}
+                      className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95 hover:text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:decoration-brand-gold transition-colors"
+                    >
+                      {slide.text}
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+        <button
+          type="button"
+          aria-label="Dismiss announcements"
+          className={cn(
+            "absolute top-0 right-0 flex items-center justify-end h-full pl-5 pr-3 text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer bg-gradient-to-l to-transparent",
+            isGiftcardTop
+              ? "from-brand-header via-brand-header"
+              : "from-brand-navy via-brand-navy",
+          )}
+          onClick={() => {
+            dismissHint();
+            trackEvent("ui_topbar_click_close");
+            setIsTopbarSliderVisible(false);
+          }}
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
-      <button
-        type="button"
-        aria-label="Dismiss announcements"
-        className={cn(
-          "absolute top-0 right-0 flex items-center justify-end h-full pl-5 pr-3 text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer bg-gradient-to-l to-transparent",
-          !isScrolled && pathname === "/giftcard"
-            ? "from-brand-header via-brand-header"
-            : "from-brand-navy via-brand-navy",
-        )}
-        onClick={() => {
-          dismissHint();
-          trackEvent("ui_topbar_click_close");
-          setIsTopbarSliderVisible(false);
-        }}
-      >
-        <X className="h-4 w-4" aria-hidden="true" />
-      </button>
       {isHintVisible && (
         <div
           aria-hidden="true"

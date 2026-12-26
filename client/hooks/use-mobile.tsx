@@ -11,37 +11,51 @@ type DeviceType = {
   isPortrait: boolean;
 };
 
+const SSR_DEFAULT_DEVICE: DeviceType = {
+  isMobile: false,
+  isTablet: false,
+  isDesktop: true,
+  isLandscape: true,
+  isPortrait: false,
+};
+
+let hasClientHydrated = false;
+
+function readDeviceType(): DeviceType {
+  if (typeof window === "undefined" || typeof navigator === "undefined") {
+    return SSR_DEFAULT_DEVICE;
+  }
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const ua = navigator.userAgent;
+
+  const isMobileUA = /Mobi|Android|iPhone/i.test(ua);
+  const isTabletUA = /Tablet|iPad/i.test(ua);
+
+  const isMobileWidth = width < MOBILE_BREAKPOINT;
+  const isTabletWidth =
+    width >= MOBILE_BREAKPOINT && width < TABLET_BREAKPOINT;
+
+  const isMobile = isMobileUA || isMobileWidth;
+  const isTablet = isTabletUA || (!isMobileUA && isTabletWidth);
+  const isDesktop = !isMobile && !isTablet;
+
+  const isLandscape = width > height;
+  const isPortrait = !isLandscape;
+
+  return { isMobile, isTablet, isDesktop, isLandscape, isPortrait };
+}
+
 export function useWhichDevice(): DeviceType {
-  const getDeviceType = (): DeviceType => {
-    if (typeof window === "undefined" || typeof navigator === "undefined") {
-      return { isMobile: false, isTablet: false, isDesktop: true, isLandscape: true, isPortrait: false };
-    }
-
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    const ua = navigator.userAgent;
-
-    const isMobileUA = /Mobi|Android|iPhone/i.test(ua);
-    const isTabletUA = /Tablet|iPad/i.test(ua);
-
-    const isMobileWidth = width < MOBILE_BREAKPOINT;
-    const isTabletWidth =
-      width >= MOBILE_BREAKPOINT && width < TABLET_BREAKPOINT;
-
-    const isMobile = isMobileUA || isMobileWidth;
-    const isTablet = isTabletUA || (!isMobileUA && isTabletWidth);
-    const isDesktop = !isMobile && !isTablet;
-
-    const isLandscape = width > height;
-    const isPortrait = !isLandscape;
-
-    return { isMobile, isTablet, isDesktop, isLandscape, isPortrait };
-  };
-
-  const [deviceType, setDeviceType] = useState<DeviceType>(getDeviceType);
+  const [deviceType, setDeviceType] = useState<DeviceType>(() =>
+    hasClientHydrated ? readDeviceType() : SSR_DEFAULT_DEVICE,
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+
+    hasClientHydrated = true;
 
     const mobileQuery = window.matchMedia(
       `(max-width: ${MOBILE_BREAKPOINT - 1}px)`,
@@ -53,7 +67,7 @@ export function useWhichDevice(): DeviceType {
       `(min-width: ${TABLET_BREAKPOINT}px)`,
     );
 
-    const handleChange = () => setDeviceType(getDeviceType());
+    const handleChange = () => setDeviceType(readDeviceType());
 
     handleChange(); // Ensure correct initial value
 

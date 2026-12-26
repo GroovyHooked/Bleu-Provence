@@ -76,9 +76,12 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
   };
 
   const padding = (): string | undefined => {
-    if (isOnPage.menu && isTopbarSliderVisible) return "pt-[105px]";
-    if (isOnPage.menu && !isTopbarSliderVisible) return "pt-[75px]";
-    if (isTopbarSliderVisible) return "pt-[40px]";
+    if (isOnPage.menu && isTopbarSliderVisible)
+      return "pt-[calc(105px+env(safe-area-inset-top,0px))]";
+    if (isOnPage.menu && !isTopbarSliderVisible)
+      return "pt-[calc(75px+env(safe-area-inset-top,0px))]";
+    if (isTopbarSliderVisible)
+      return "pt-[calc(40px+env(safe-area-inset-top,0px))]";
     if (!isTopbarSliderVisible) return "pt-0";
     return undefined;
   };
