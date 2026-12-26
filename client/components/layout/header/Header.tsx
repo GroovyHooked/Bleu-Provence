@@ -1,7 +1,7 @@
-import { useEffect, useCallback } from "preact/hooks";
+import { useEffect, useLayoutEffect, useCallback, useRef, useState } from "preact/hooks";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 
-import { Navigation } from "./Navigation";
+import { Navigation, type BurgerRect } from "./Navigation";
 import { cn } from "@/lib/utils";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { useWhichDevice, useIsMobile } from "@/hooks/use-mobile";
@@ -22,6 +22,34 @@ export const Header = ({
   const isMobile = useIsMobile();
   const deviceType = useWhichDevice();
   const { trackEvent } = useUmami();
+  const headerRef = useRef<HTMLElement>(null);
+  const desktopBurgerRef = useRef<HTMLButtonElement>(null);
+  const [burgerRect, setBurgerRect] = useState<BurgerRect | null>(null);
+
+  const updateBurgerRect = useCallback(() => {
+    const el = desktopBurgerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return;
+
+    setBurgerRect((prev) => {
+      if (
+        prev &&
+        Math.abs(prev.top - rect.top) < 0.5 &&
+        Math.abs(prev.left - rect.left) < 0.5 &&
+        Math.abs(prev.width - rect.width) < 0.5 &&
+        Math.abs(prev.height - rect.height) < 0.5
+      ) {
+        return prev;
+      }
+      return {
+        top: rect.top,
+        left: rect.left,
+        width: rect.width,
+        height: rect.height,
+      };
+    });
+  }, []);
 
   const { hash, pathname } = useLocation();
   const navigate = useNavigate();
@@ -115,10 +143,52 @@ export const Header = ({
     };
   }, [isMenuOpen]);
 
-  const toggleMenu = useCallback(
-    () => setIsMenuOpen((prev) => !prev),
-    [setIsMenuOpen],
-  );
+  useLayoutEffect(() => {
+    if (typeof window === "undefined") return;
+    updateBurgerRect();
+    const rafId = requestAnimationFrame(updateBurgerRect);
+    return () => cancelAnimationFrame(rafId);
+  }, [
+    updateBurgerRect,
+    isMenuOpen,
+    isTopbarSliderVisible,
+    isScrolled,
+    pathname,
+    deviceType.isDesktop,
+    deviceType.isTablet,
+  ]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleResize = () => updateBurgerRect();
+    window.addEventListener("resize", handleResize);
+
+    const headerEl = headerRef.current;
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === headerEl) {
+        updateBurgerRect();
+      }
+    };
+    headerEl?.addEventListener("transitionend", handleTransitionEnd);
+
+    let observer: ResizeObserver | null = null;
+    if (headerEl && typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(updateBurgerRect);
+      observer.observe(headerEl);
+    }
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      headerEl?.removeEventListener("transitionend", handleTransitionEnd);
+      observer?.disconnect();
+    };
+  }, [updateBurgerRect]);
+
+  const toggleMenu = useCallback(() => {
+    updateBurgerRect();
+    setIsMenuOpen((prev) => !prev);
+  }, [setIsMenuOpen, updateBurgerRect]);
   const closeMenu = useCallback(() => setIsMenuOpen(false), [setIsMenuOpen]);
 
   const isSolidBar =
@@ -133,6 +203,7 @@ export const Header = ({
   return (
     <>
       <header
+        ref={headerRef}
         aria-label="Site header"
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-all duration-300",
@@ -149,6 +220,7 @@ export const Header = ({
         <div className="flex items-center gap-2 md:gap-3">
           {/* Burger button for tablet/desktop */}
           <BurgerButton
+            buttonRef={desktopBurgerRef}
             isOpen={isMenuOpen}
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
@@ -291,6 +363,7 @@ export const Header = ({
             onClose={closeMenu}
             variant="sidebar"
             handleNav={handleNav}
+            burgerRect={burgerRect}
           />
 
           {isMenuOpen && (

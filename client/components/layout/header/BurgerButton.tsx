@@ -1,3 +1,4 @@
+import type { RefObject } from "preact";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUmami } from "@/hooks/useUmami";
@@ -7,13 +8,15 @@ interface BurgerButtonProps {
   onClick: () => void;
   className?: string;
   ariaLabel?: string;
+  buttonRef?: RefObject<HTMLButtonElement>;
 }
 
 export const BurgerButton = ({ 
   isOpen, 
   onClick, 
   className,
-  ariaLabel 
+  ariaLabel,
+  buttonRef,
 }: BurgerButtonProps) => {
   const { trackEvent } = useUmami();
 
@@ -24,6 +27,7 @@ export const BurgerButton = ({
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={handleClick}
       className={cn(

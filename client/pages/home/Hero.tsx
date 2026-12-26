@@ -1,10 +1,5 @@
-import { Link } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
-import { RESY_LINK } from "@/constants/contact";
-import { cn } from "@/lib/utils";
-import { useUmami } from "@/hooks/useUmami";
 import heroImage from "@/assets/images/home/Bouillabaisse.jpg";
 import heroImageWebp from "@/assets/images/home/Bouillabaisse.webp";
 import heroImage480 from "@/assets/images/home/Bouillabaisse-480.jpg";
@@ -22,8 +17,6 @@ import logoImage from "@/assets/images/home/logo_bleu_provence.png";
 import logoImageWebp from "@/assets/images/home/logo_bleu_provence.webp";
 
 export default function Hero() {
-  const { trackEvent } = useUmami();
-
   return (
     <section
       id="home"
@@ -73,33 +66,6 @@ export default function Hero() {
             Cariot Family · Since 1999
           </p>
           <span className="hidden xs-sm:block h-px w-10 bg-brand-gold/80" aria-hidden="true" />
-        </Reveal>
-
-        <Reveal className="mt-3">
-          <p className="text-xs md:text-sm uppercase tracking-[0.22em] text-brand-cream/90 [text-shadow:0_1px_12px_rgba(12,23,45,0.85)]">
-            Crayton Cove · Old Naples, Florida
-          </p>
-        </Reveal>
-
-        <Reveal className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-          <a
-            href={RESY_LINK}
-            rel="noopener noreferrer"
-            onClick={() => trackEvent("home_hero_click_book_table")}
-            className={cn(buttonPrimary, "min-w-[180px]")}
-          >
-            Book a Table
-          </a>
-          <Link
-            to="/menu"
-            onClick={() => trackEvent("home_hero_click_explore_menu")}
-            className={cn(
-              buttonSecondary,
-              "min-w-[180px] border-brand-cream/55 bg-brand-navy/25 backdrop-blur-sm text-brand-cream hover:border-brand-gold hover:bg-brand-gold/15 hover:text-white",
-            )}
-          >
-            Explore Menu
-          </Link>
         </Reveal>
       </div>
 
