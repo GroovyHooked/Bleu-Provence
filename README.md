@@ -42,7 +42,7 @@ It solves a critical challenge: presenting a luxury dining experience online wit
 ### 🔍 SEO-First Architecture
 
 - Canonical tags for duplicate prevention
-- XML sitemaps for search engine crawling
+- Automated XML sitemap generation (`dist/sitemap.xml`) at build time
 - Rich meta tags and Open Graph for social sharing
 - Structured data (JSON-LD) for restaurant schema markup
 - Mobile-first indexing compatibility
@@ -114,7 +114,9 @@ Bleu-Provence/
 │   ├── pages/               # Route pages
 │   ├── assets/              # Images, fonts, icons
 │   └── main.tsx            # App entry point
-├── public/                  # Static assets (favicon, robots.txt, sitemap.xml)
+├── public/                  # Static assets (favicon, robots.txt)
+├── scripts/
+│   └── prerender.mjs        # Prerendering & automated dist/sitemap.xml generation
 ├── vite.config.ts           # Vite configuration
 ├── tailwind.config.ts       # Tailwind CSS config
 ├── package.json
@@ -155,7 +157,7 @@ Bleu-Provence/
 
 1. Add a `.tsx` component in `src/pages/`
 2. Add route in your router config
-3. Update sitemap.xml
+3. Add the route to `CORE_ROUTES` in `scripts/prerender.mjs` (so `dist/sitemap.xml` updates automatically on build)
 4. Add canonical meta tag
 
 ### Adding Content
