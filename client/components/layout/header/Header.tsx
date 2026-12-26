@@ -69,8 +69,26 @@ export const Header = ({
   ] as const;
 
   const isHeaderLogoWhite = () => {
-    // Warm cream/white script logo reads cleanly across both deep navy hero imagery and the Provençal blue bar
-    return true;
+    if (
+      (isOnPage.giftcard || isOnPage.spaces || isOnPage.farm || isOnPage.wine) &&
+      !isScrolled &&
+      isMenuOpen
+    ) {
+      return false;
+    }
+    if (isOnPage.blog && !isScrolled && !isOnPage.notfound) {
+      return false;
+    }
+    if (isOnPage.recipes && !isScrolled && !isOnPage.notfound) {
+      return false;
+    }
+    if (isOnPage.faq && !isScrolled && !isOnPage.notfound) {
+      return false;
+    }
+    if (!isOnPage.menu && !isScrolled && !isOnPage.notfound) {
+      return true;
+    }
+    return false;
   };
 
   // Robust anchor scrolling: wait until element is present and laid out
