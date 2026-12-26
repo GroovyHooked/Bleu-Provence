@@ -14,6 +14,7 @@ const buildRecipeGraph = ({
   breadcrumbTitle,
   images,
   recipe,
+  author = authors.lysielleCariot,
 }: {
   slug: string;
   pageTitle: string;
@@ -27,6 +28,7 @@ const buildRecipeGraph = ({
     caption: string;
   }>;
   recipe: Record<string, unknown>;
+  author?: (typeof authors)[keyof typeof authors];
 }) => {
   const url = `${SITE_URL}/recipes/${slug}`;
   const imageObjects = images.map((img) => ({
@@ -44,7 +46,7 @@ const buildRecipeGraph = ({
     "@graph": [
       websiteRef,
       restaurantRef,
-      authors.lysielleCariot,
+      author,
       ...imageObjects,
       {
         "@type": "Recipe",
@@ -55,7 +57,7 @@ const buildRecipeGraph = ({
         },
         inLanguage: "en-US",
         author: {
-          "@id": `${SITE_URL}/#lysielle-cariot`,
+          "@id": author["@id"],
         },
         publisher: {
           "@id": `${SITE_URL}/#restaurant`,
@@ -850,7 +852,7 @@ export const coqAuVinSchema = buildRecipeGraph({
     name: "Coq au Vin de la Maison: A Timeless French Bistro Classic",
     description:
       "Classic French Coq au Vin with bone-in chicken slowly braised in dry red Burgundy or Cru Beaujolais wine, smoky lardons, carrots, pearl onions, mushrooms, and a fresh bouquet garni.",
-    datePublished: "2026-12-26",
+    datePublished: "2026-12-24",
     prepTime: "PT35M",
     cookTime: "PT1H45M",
     totalTime: "PT2H20M",
@@ -917,6 +919,97 @@ export const coqAuVinSchema = buildRecipeGraph({
         "@type": "HowToStep",
         name: "Finish & Serve",
         text: "Remove the Dutch oven from the oven and discard the bouquet garni. Fold in the sautéed mushrooms and pearl onions, simmering uncovered on the stovetop for 5 to 10 minutes until glossy. Taste, adjust seasoning, scatter with fresh flat-leaf parsley, and serve.",
+      },
+    ],
+  },
+});
+
+export const rougetTapenadeSauceViergeSchema = buildRecipeGraph({
+  slug: "rouget-black-olive-tapenade-sauce-vierge",
+  author: authors.jacquesCariot,
+  pageTitle:
+    "Rouget with Black Olive Tapenade, Crushed Potatoes & Sauce Vierge | Bleu Provence",
+  pageDescription:
+    "Delicate red mullet fillets baked with Provençal black olive tapenade, served over rustic olive-cream crushed potatoes and bright tomato sauce vierge.",
+  breadcrumbTitle:
+    "Rouget with Black Olive Tapenade, Crushed Potatoes & Sauce Vierge",
+  images: [
+    {
+      suffix: "primaryimage",
+      path: "/images/schema/rouget-black-olive-tapenade-sauce-vierge/rouget-black-olive-tapenade-sauce-vierge-16x9.jpg",
+      width: 1200,
+      height: 675,
+      caption:
+        "Rouget with Black Olive Tapenade, Crushed Potatoes & Sauce Vierge at Bleu Provence",
+    },
+    {
+      suffix: "image1",
+      path: "/images/schema/rouget-black-olive-tapenade-sauce-vierge/rouget-black-olive-tapenade-sauce-vierge-4x3.jpg",
+      width: 1200,
+      height: 900,
+      caption:
+        "Rouget with Black Olive Tapenade, Crushed Potatoes & Sauce Vierge at Bleu Provence",
+    },
+    {
+      suffix: "image2",
+      path: "/images/schema/rouget-black-olive-tapenade-sauce-vierge/rouget-black-olive-tapenade-sauce-vierge-1x1.jpg",
+      width: 900,
+      height: 900,
+      caption:
+        "Rouget with Black Olive Tapenade, Crushed Potatoes & Sauce Vierge at Bleu Provence",
+    },
+  ],
+  recipe: {
+    name: "Rouget with Black Olive Tapenade, Crushed Potatoes & Sauce Vierge",
+    description:
+      "Provençal rouget (red mullet) fillets baked with savory black olive tapenade, served over warm olive-cream crushed potatoes and topped with a bright tomato, basil, and white balsamic sauce vierge. Paired with Clos Ste.-Magdeleine Cassis Rosé 2017.",
+    datePublished: "2026-12-26",
+    prepTime: "PT20M",
+    cookTime: "PT20M",
+    totalTime: "PT40M",
+    recipeYield: "4 servings",
+    recipeCategory: "Main Course",
+    recipeCuisine: "French",
+    keywords:
+      "rouget, red mullet, black olive tapenade, sauce vierge, crushed potatoes, Provençal fish recipe, Cassis rosé pairing, Bleu Provence recipe",
+    recipeIngredient: [
+      "Four 5- to 8-ounce rouget (red mullet) fillets, 1 1/4 to 2 pounds total",
+      "10 ounces potatoes",
+      "3 medium tomatoes",
+      "3/4 cup pitted black olives (divided use)",
+      "1/3 cup basil leaves",
+      "1 medium yellow onion",
+      "2 tablespoons white balsamic vinegar",
+      "4 teaspoons extra-virgin olive oil, plus more",
+      "Salt and pepper",
+      "1/2 cup store-bought black olive tapenade",
+      "Scant 1/2 cup heavy cream",
+    ],
+    recipeInstructions: [
+      {
+        "@type": "HowToStep",
+        name: "Boil the Potatoes",
+        text: "Peel and wash the potatoes, then place them in a saucepan. Cover with cold water, cover the pot and bring to a boil. When the water is boiling, add the coarse salt. Cook until just tender, about 15 minutes depending on the size of the potatoes. Set aside without draining.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Prepare the Sauce Vierge",
+        text: "Preheat the oven to 450°F. Peel and quarter the tomatoes, and remove and discard the seeds. Cut into small dice and set aside. Thinly slice the black olives, then finely chop the basil and onion. In a medium bowl, combine the tomatoes, 1/2 cup of the olives, basil and onion. Add the vinegar and olive oil, stirring to combine. Season the sauce vierge with salt and pepper and set aside.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Bake the Rouget with Tapenade",
+        text: "Spread the fillets with the olive tapenade and transfer to the oven. Bake until a cake tester inserted into the thickest part of a fillet is warm to the touch, about 4 minutes.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Crush the Potatoes with Cream & Olives",
+        text: "While the fish is cooking, pour the heavy cream into a small saucepot and heat over medium-low heat until just heated through, taking care not to let it scald. Set aside. Drain the boiled potatoes and place in a large bowl. Add the hot cream. Crush the potatoes roughly with a whisk and add a drizzle of olive oil and the remaining 1/4 cup olives. Mix well and season to taste.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Plate & Serve",
+        text: "On each of 4 dinner plates, spread a quarter of the potato mixture. Place a fillet on top and spoon some sauce vierge over. Serves 4.",
       },
     ],
   },
