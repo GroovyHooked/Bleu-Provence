@@ -850,7 +850,7 @@ export const coqAuVinSchema = buildRecipeGraph({
     name: "Coq au Vin de la Maison: A Timeless French Bistro Classic",
     description:
       "Classic French Coq au Vin with bone-in chicken slowly braised in dry red Burgundy or Cru Beaujolais wine, smoky lardons, carrots, pearl onions, mushrooms, and a fresh bouquet garni.",
-    datePublished: "2026-12-24",
+    datePublished: "2026-12-26",
     prepTime: "PT35M",
     cookTime: "PT1H45M",
     totalTime: "PT2H20M",
