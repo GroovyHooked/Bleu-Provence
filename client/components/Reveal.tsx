@@ -30,7 +30,15 @@ export const Reveal = <T extends ElementType = "div">({
 
     const rect = element.getBoundingClientRect();
     // Keep above-the-fold and already-visible elements immediately visible (protects LCP)
-    if (rect.top < window.innerHeight * 0.95) {
+    if (rect.top < window.innerHeight * 0.96) {
+      return;
+    }
+
+    // Respect reduced motion preference immediately
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
@@ -45,7 +53,7 @@ export const Reveal = <T extends ElementType = "div">({
           }
         });
       },
-      { threshold: 0.15 },
+      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" },
     );
 
     observer.observe(element);
@@ -58,9 +66,9 @@ export const Reveal = <T extends ElementType = "div">({
       ref={ref as never}
       className={cn(
         state === "hidden" &&
-          "opacity-0 translate-y-6 transition duration-700 ease-out will-change-transform",
+          "opacity-0 translate-y-4 transition-[opacity,transform] duration-500 ease-out will-change-transform",
         state === "visible" &&
-          "opacity-100 translate-y-0 transition duration-700 ease-out animate-fade-up",
+          "opacity-100 translate-y-0 transition-[opacity,transform] duration-500 ease-out",
         className,
       )}
       {...props}

@@ -20,44 +20,43 @@ export default function WineSection() {
     <section
       id="wine"
       className={cn(
-        "bg-brand-navy py-24 md:py-30 text-brand-cream",
+        "bg-brand-navy py-24 md:py-32 text-brand-cream",
         isTopbarSliderVisible
           ? "scroll-mt-[110px] md:scroll-mt-[65px]"
           : "scroll-mt-[70px] md:scroll-mt-[45px]",
       )}
     >
       <div className="mx-auto max-w-6xl px-4 md:px-8">
-        <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 md:grid-cols-2 md:px-8 md:gap-20">
-          <Reveal className="flex flex-col justify-around space-y-6 h-full order-1 md:order-2">
+        <div className="grid grid-cols-1 items-center gap-14 md:grid-cols-2 md:gap-20">
+          <Reveal className="flex flex-col space-y-6 order-1 md:order-2">
             <ImageOptimized
               src={fineWinesLogoWebp}
               fallbackSrc={fineWinesLogo}
               alt="Bleu Provence Fine Wines logo"
               title="Bleu Provence Fine Wines"
-              className="-mt-14 md:-mb-10 mx-auto md:scale-[0.7]"
+              className="w-[210px] md:w-[225px] mx-auto md:mx-0 brightness-0 invert opacity-95"
               width={396}
               height={204}
               loading="lazy"
             />
-            <h2 className="text-3xl md:text-4xl font-light">
-              Our <strong className="font-extrabold">passion</strong> for{" "}
-              <strong className="font-extrabold">wine</strong> honors{" "}
-              <strong className="font-extrabold">artisan</strong> winemakers and{" "}
-              <strong className="font-extrabold">terroir</strong> distinctions
+            <h2 className="editorial-heading text-3xl font-normal leading-[1.18] text-brand-cream md:text-[2.6rem]">
+              Our <strong>passion</strong> for <strong>wine</strong> honors{" "}
+              <strong>artisan</strong> winemakers and <strong>terroir</strong>{" "}
+              distinctions
             </h2>
-            <p className="text-lg leading-relaxed text-brand-cream/80">
+            <p className="text-[17px] leading-[1.82] text-brand-cream/80">
               Our wine list features over{" "}
-              <strong className="text-brand-cream">
+              <strong className="font-semibold text-brand-cream">
                 3,000 carefully selected references
               </strong>
               . A tribute to artisan winemakers, devoted to their craft and
               their land.{" "}
-              <strong className="text-brand-cream">
+              <strong className="font-semibold text-brand-cream">
                 Authentic terroir wines
               </strong>
               , chosen to elevate every dish and every moment.
             </p>
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-center md-lg:justify-around">
+            <div className="flex flex-col gap-3.5 pt-1 sm:flex-row sm:items-center">
               <a
                 href={WINE_LIST_LINK}
                 target="_blank"
@@ -65,10 +64,10 @@ export default function WineSection() {
                 onClick={() => trackEvent("ui_home_click_check_wine_list")}
                 className={cn(
                   buttonSecondary,
-                  "text-brand-gold border-brand-gold text-center md:px-4 lg:px-6",
+                  "text-brand-cream border-brand-gold/80 hover:text-brand-gold text-center px-6",
                 )}
               >
-                <p className="text-nowrap">Check Our Wine List</p>
+                <span className="whitespace-nowrap">Check Our Wine List</span>
               </a>
               <a
                 href="https://www.bleuprovencefinewines.com/"
@@ -77,76 +76,89 @@ export default function WineSection() {
                 onClick={() => trackEvent("ui_home_click_shop_wine_online")}
                 className={cn(
                   buttonSecondary,
-                  "text-brand-gold border-brand-gold text-center px-8 md:px-4 lg:px-6",
+                  "text-brand-cream border-brand-cream/40 hover:border-brand-gold hover:text-brand-gold text-center px-6",
                 )}
               >
-                <p className="text-nowrap">Shop Wine Online</p>
+                <span className="whitespace-nowrap">Shop Wine Online</span>
               </a>
             </div>
             <div className="text-center md:text-left">
               <Link
                 to="/wine"
                 onClick={() => trackEvent("ui_home_click_explore_wine_cellar")}
-                className="inline-flex items-center gap-2 text-base font-medium text-brand-gold underline-offset-4 transition-colors hover:text-brand-cream hover:underline"
+                className="group inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.14em] text-brand-gold transition-colors hover:text-brand-cream"
               >
-                Explore Our Wine Cellar
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>Explore Our Wine Cellar</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <Reveal className="rounded-3xl bg-white/5 p-6 min-w-[150px] lg:min-w-[200px]">
+            <div className="grid gap-4 pt-2 sm:grid-cols-2">
+              <div className="rounded-2xl border border-brand-gold/20 bg-white/[0.04] p-5 transition-colors hover:border-brand-gold/40">
                 <div className="flex items-center gap-4">
                   <Wine
-                    className="h-10 w-10 text-brand-gold md:hidden lg:block"
+                    className="h-7 w-7 shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-2xl font-semibold text-brand-gold">
+                    <p className="font-display text-2xl font-medium text-brand-gold">
                       3,000+
                     </p>
-                    <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
+                    <p className="text-xs uppercase tracking-[0.18em] text-brand-cream/70">
                       Wine references
                     </p>
                   </div>
                 </div>
-              </Reveal>
+              </div>
 
-              <Reveal className="rounded-3xl bg-white/5 p-6 min-w-[150px] lg:min-w-[200px]">
+              <div className="rounded-2xl border border-brand-gold/20 bg-white/[0.04] p-5 transition-colors hover:border-brand-gold/40">
                 <div className="flex items-center gap-4">
                   <Sparkles
-                    className="h-10 w-10 text-brand-gold md:hidden lg:block"
+                    className="h-7 w-7 shrink-0 text-brand-gold"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-2xl font-semibold text-brand-gold">
-                      Artisan Domaines
+                    <p className="font-display text-2xl font-medium text-brand-gold">
+                      Artisan
                     </p>
-                    <p className="text-sm uppercase tracking-[0.2em] text-brand-cream/70">
-                      Curated terroirs
+                    <p className="text-xs uppercase tracking-[0.18em] text-brand-cream/70">
+                      Curated domaines
                     </p>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </Reveal>
-          <div className="flex flex-col-reverse md:flex-col gap-10 h-full w-full justify-center order-2 md:order-1">
-            <Reveal>
-              <ImageOptimized
-                src={jacquesAndWineImageWebp}
-                fallbackSrc={jacquesAndWineImage}
-                alt="Jacques Cariot showcasing Bleu Provence wines"
-                title="Jacques Cariot in the Wine Cellar"
-                className="w-full max-h-[700px] md:max-h-[450px] rounded-[2rem] object-cover shadow-2xl aspect-[3/4]"
-                width={1200}
-                height={1600}
-                loading="lazy"
+
+          <div className="flex flex-col-reverse md:flex-col gap-8 w-full justify-center order-2 md:order-1">
+            <Reveal className="relative">
+              <div
+                className="absolute -inset-3 -left-4 -top-4 hidden rounded-[1.4rem] border border-brand-gold/30 md:block"
+                aria-hidden="true"
               />
+              <div className="relative overflow-hidden rounded-2xl shadow-2xl">
+                <ImageOptimized
+                  src={jacquesAndWineImageWebp}
+                  fallbackSrc={jacquesAndWineImage}
+                  alt="Jacques Cariot showcasing Bleu Provence wines"
+                  title="Jacques Cariot in the Wine Cellar"
+                  className="w-full max-h-[560px] md:max-h-[440px] object-cover aspect-[3/4] transition-transform duration-700 ease-out hover:scale-[1.02]"
+                  width={1200}
+                  height={1600}
+                  loading="lazy"
+                />
+              </div>
             </Reveal>
-            <Reveal className="rounded-3xl bg-white/10 p-8 shadow-2xl backdrop-blur">
-              <h3 className="text-3xl font-semibold text-brand-gold">
+            <Reveal className="rounded-2xl border border-brand-gold/25 bg-white/[0.05] p-7 backdrop-blur-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold/90">
+                Since 2005
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-medium text-brand-cream">
                 Wine Award Legacy
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-brand-cream/80">
+              <p className="mt-3 text-[15px] leading-[1.78] text-brand-cream/80">
                 For 20 years since 2005, our restaurant has been honored with
                 prestigious wine awards, celebrating our curated selection of
                 rare vintages and organic Provence wines. Our sommeliers craft

@@ -33,27 +33,16 @@ export const Header = ({
     return true;
   };
 
+  const desktopQuickLinks = [
+    { label: "Menu", href: "/menu" },
+    { label: "Wine", href: "/wine" },
+    { label: "Farm", href: "/farm" },
+    { label: "Spaces", href: "/spaces" },
+  ] as const;
+
   const isHeaderLogoWhite = () => {
-    if (
-      (isOnPage.giftcard || isOnPage.spaces || isOnPage.farm || isOnPage.wine) &&
-      !isScrolled &&
-      isMenuOpen
-    ) {
-      return false;
-    }
-    if (isOnPage.blog && !isScrolled && !isOnPage.notfound) {
-      return false;
-    }
-    if (isOnPage.recipes && !isScrolled && !isOnPage.notfound) {
-      return false;
-    }
-    if (isOnPage.faq && !isScrolled && !isOnPage.notfound) {
-      return false;
-    }
-    if (!isOnPage.menu && !isScrolled && !isOnPage.notfound) {
-      return true;
-    }
-    return false;
+    // Warm cream/white script logo reads cleanly across both deep navy hero imagery and the Provençal blue bar
+    return true;
   };
 
   // Robust anchor scrolling: wait until element is present and laid out
@@ -132,29 +121,31 @@ export const Header = ({
   );
   const closeMenu = useCallback(() => setIsMenuOpen(false), [setIsMenuOpen]);
 
+  const isSolidBar =
+    isScrolled ||
+    (isMenuOpen && isMobile) ||
+    isOnPage.menu ||
+    isOnPage.blog ||
+    isOnPage.notfound ||
+    isOnPage.recipes ||
+    isOnPage.faq;
+
   return (
     <header
       aria-label="Site header"
       className={cn(
-        isScrolled
-          ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
-          : isMenuOpen && isMobile
-            ? "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-brand-header opacity-100 visible"
-            : "fixed inset-x-0 top-0 z-50 transition-all duration-200 bg-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        isSolidBar
+          ? "bg-brand-header/95 backdrop-blur-md shadow-[0_6px_26px_-8px_rgba(28,42,74,0.28)] border-b border-white/15"
+          : "bg-gradient-to-b from-brand-navy/55 to-transparent",
         isTopbarSliderVisible && "mt-10",
-        (isOnPage.menu ||
-          isOnPage.blog ||
-          isOnPage.notfound ||
-          isOnPage.recipes ||
-          isOnPage.faq) &&
-          "bg-brand-header",
         isOnPage.giftcard &&
           !isScrolled &&
-          "border-b-[0.5px] border-brand-gold",
+          "border-b border-brand-gold/30",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
-        <div className="flex items-center gap-[6px] sm-sm:gap-2 md:gap-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8 md:py-3.5">
+        <div className="flex items-center gap-2 md:gap-3">
           {/* Burger button for tablet/desktop */}
           <BurgerButton
             isOpen={isMenuOpen}
@@ -190,7 +181,7 @@ export const Header = ({
               }
               trackEvent("ui_header_click_logo");
             }}
-            className="font-[900] font-display text-xl xs:text-2xl tracking-wide "
+            className="font-[900] font-display text-xl xs:text-2xl tracking-wide"
             aria-label="Back to home page"
           >
             {isLogoDisplayed() && (
@@ -200,7 +191,7 @@ export const Header = ({
                 alt="Bleu Provence Logo"
                 title="Bleu Provence Logo"
                 className={cn(
-                  "h-8 xs-xs:h-10 md:h-12 w-auto md:-translate-y-1",
+                  "h-8 xs-xs:h-9 md:h-11 w-auto md:-translate-y-0.5 transition-opacity duration-200 hover:opacity-90",
                   isHeaderLogoWhite() &&
                     "invert-[.97] sepia-[.1] saturate-[.02] hue-rotate-[49deg] brightness-[1.14] contrast-100",
                 )}
@@ -214,13 +205,37 @@ export const Header = ({
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 lg:gap-3">
+        {/* Subtle minimalist quick navigation on desktop */}
+        <nav
+          aria-label="Primary sections"
+          className="hidden lg:flex items-center gap-7"
+        >
+          {desktopQuickLinks.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                className={cn(
+                  "relative py-1 text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-200",
+                  isActive
+                    ? "text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-brand-gold"
+                    : "text-brand-cream/85 hover:text-white",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2 lg:gap-2.5">
           <a
             href={RESY_LINK}
             rel="noopener noreferrer"
             className={cn(
               buttonBase,
-              "text-xs px-[10px] xs-xs:text-sm md:text-base xs-xs:px-4 h-full gap-1 bg-brand-button hover:bg-brand-buttonHover border border-brand-buttonHover text-brand-navy shadow-lg shadow-brand-button/30 hover:-translate-y-0.5 hover:text-white",
+              "text-xs px-3 py-2 xs-xs:text-[13px] md:text-sm xs-xs:px-4 gap-1 bg-brand-button hover:bg-brand-buttonHover border border-brand-buttonHover/70 text-brand-navy shadow-sm hover:-translate-y-0.5 hover:text-white",
             )}
           >
             Book a Table
@@ -232,7 +247,7 @@ export const Header = ({
             onClick={() => trackEvent("ui_header_click_shop_wine")}
             className={cn(
               buttonBase,
-              "hidden sm-sm:flex text-sm md:text-base gap-1 border border-brand-gold bg-transparent text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
+              "hidden sm-sm:flex text-[13px] md:text-sm px-4 py-2 gap-1 border border-brand-cream/45 bg-white/[0.06] text-brand-cream backdrop-blur-sm hover:-translate-y-0.5 hover:border-brand-gold hover:bg-brand-gold/15 hover:text-white md:shrink-0",
             )}
           >
             Shop Wine
@@ -244,14 +259,7 @@ export const Header = ({
               onClick={() => trackEvent("ui_header_click_giftcard")}
               className={cn(
                 buttonBase,
-                "text-xs xs-xs:text-sm md:text-base hidden sm:flex gap-1 border border-brand-gold bg-brand-navy text-brand-cream hover:-translate-y-0.5 hover:bg-brand-gold/10 md:shrink-0",
-                !isScrolled &&
-                  (isOnPage.home ||
-                    isOnPage.farm ||
-                    isOnPage.wine ||
-                    isOnPage.spaces ||
-                    isOnPage.newsletter) &&
-                  "bg-transparent",
+                "text-xs xs-xs:text-[13px] md:text-sm px-4 py-2 hidden sm:flex gap-1 border border-brand-cream/45 bg-white/[0.06] text-brand-cream backdrop-blur-sm hover:-translate-y-0.5 hover:border-brand-gold hover:bg-brand-gold/15 hover:text-white md:shrink-0",
                 !isScrolled && isOnPage.home && "flex",
               )}
             >
@@ -286,7 +294,7 @@ export const Header = ({
       {isMenuOpen && (deviceType.isDesktop || deviceType.isTablet) && (
         <div
           className={cn(
-            "fixed z-30 bg-black/50 md:block hidden",
+            "fixed z-30 bg-brand-navy/55 backdrop-blur-[2px] md:block hidden transition-opacity duration-300",
             isTopbarSliderVisible ? "top-10 inset-x-0 bottom-0" : "inset-0",
           )}
           role="presentation"

@@ -75,25 +75,27 @@ export default function Farm() {
               height={1667}
               fetchPriority="high"
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
+            <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/85 via-brand-navy/65 to-brand-navy/80" />
           </div>
-          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
-              <p className="font-architects text-base font-semibold">
+          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
+            <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.26em] text-brand-gold md:mb-4">
+              <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
+              <p className="font-architects text-sm md:text-base font-semibold">
                 Our Sustainable Farm
               </p>
+              <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
             </Reveal>
-            <Reveal as="h1" className="mt-4 text-4xl leading-tight md:text-6xl">
+            <Reveal as="h1" className="mt-4 text-4xl font-normal leading-[1.15] text-balance md:text-[3.5rem]">
               Where Our Flavors Grow
             </Reveal>
-            <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
+            <Reveal className="mt-6 max-w-2xl text-lg leading-[1.75] text-brand-cream/85 md:text-xl">
               Nestled in the heart of Corkscrew Swamp, our 65-acre farm offers a
               serene retreat where the chef visits to gather inspiration from
               the harvest at his leisure. Each occasional yield subtly
               influences the day's special and our seasonal menus.
             </Reveal>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/35 to-transparent" />
         </section>
 
         {/* Farm Story Section */}
@@ -135,17 +137,19 @@ export default function Farm() {
               </p>
             </Reveal>
             <Reveal className="relative">
-              <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-              <ImageOptimized
-                src={chefBasketWepb}
-                fallbackSrc={chefBasket}
-                alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
-                title="Chef with Fresh Harvest"
-                className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-full aspect-[3/4]"
-                width={1200}
-                height={1600}
-                loading="lazy"
-              />
+              <div className="absolute -inset-3 -left-4 -top-4 hidden rounded-[1.4rem] border border-brand-gold/35 md:block" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-2xl shadow-editorial">
+                <ImageOptimized
+                  src={chefBasketWepb}
+                  fallbackSrc={chefBasket}
+                  alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
+                  title="Chef with Fresh Harvest"
+                  className="w-full h-full aspect-[3/4] object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
+                  width={1200}
+                  height={1600}
+                  loading="lazy"
+                />
+              </div>
             </Reveal>
           </div>
         </section>

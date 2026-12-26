@@ -122,27 +122,28 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
     background-image:
       radial-gradient(
         circle at top left,
-        hsla(var(--brand-cream), 0.4),
-        transparent 45%
+        hsla(var(--brand-cream), 0.45),
+        transparent 48%
       ),
       radial-gradient(
         circle at bottom right,
-        hsla(var(--brand-beige), 0.45),
-        transparent 50%
+        hsla(var(--brand-beige), 0.38),
+        transparent 52%
       );
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display;
+    @apply font-display tracking-[-0.015em];
   }
 
   a {
-    @apply text-primary transition-colors;
+    @apply text-primary transition-colors duration-200;
   }
 
   a:hover {
@@ -153,6 +154,16 @@
     background-color: hsl(var(--brand-gold));
     color: hsl(var(--primary-foreground));
   }
+}
+
+/* Minimalist editorial heading emphasis: preserves semantic <strong> while styling gracefully */
+.editorial-heading strong {
+  font-weight: 500;
+  font-style: italic;
+}
+
+.text-balance {
+  text-wrap: balance;
 }
 
 /* FAQ native <details> accordion styling & progressive slide animation */

@@ -84,25 +84,26 @@ export default function Spaces() {
             height={1667}
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/85 via-brand-navy/65 to-brand-navy/80" />
         </div>
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-          <Reveal className="flex items-center gap-3 font-architects text-base font-semibold uppercase tracking-[0.25em] text-brand-gold/90 md:mb-4">
-            Private Events & Spaces
+        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
+          <Reveal className="flex items-center gap-3 font-architects text-sm md:text-base font-semibold uppercase tracking-[0.26em] text-brand-gold md:mb-4">
+            <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
+            Private Events &amp; Spaces
+            <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
           </Reveal>
-          <Reveal as="h1" className="mt-4 text-4xl leading-tight md:text-6xl">
+          <Reveal as="h1" className="mt-4 text-4xl font-normal leading-[1.15] text-balance md:text-[3.5rem]">
             Elegant Spaces for
             <br />
             Memorable Events
           </Reveal>
-          <Reveal className="mt-6 text-lg text-brand-cream/90 md:text-xl">
+          <Reveal className="mt-6 max-w-2xl text-lg leading-[1.75] text-brand-cream/85 md:text-xl">
             Discover our three distinct venues, each offering a unique
-            atmosphere
-            <br />
-            perfect for weddings, corporate events, and special celebrations.
+            atmosphere perfect for weddings, corporate events, and special
+            celebrations.
           </Reveal>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/35 to-transparent" />
       </section>
 
       {/* Spaces Section */}
@@ -139,14 +140,16 @@ export default function Spaces() {
             </h2>
           </Reveal>
           <Reveal className="mt-12">
-            <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
               {(spaceData.eventTypes ?? []).map((eventType) => (
                 <div
                   key={eventType}
-                  className="rounded-3xl border border-white/20 bg-white/5 p-6 text-center backdrop-blur transition duration-300 hover:bg-white/10"
+                  className="rounded-2xl border border-brand-gold/20 bg-white/[0.05] p-6 text-center backdrop-blur-sm transition-all duration-300 hover:border-brand-gold/45 hover:bg-white/[0.09]"
                 >
-                  <Calendar className="mx-auto h-8 w-8 text-brand-gold" />
-                  <h3 className="mt-4 font-semibold">{eventType}</h3>
+                  <Calendar className="mx-auto h-7 w-7 text-brand-gold" />
+                  <h3 className="mt-4 font-display text-lg font-medium text-brand-cream">
+                    {eventType}
+                  </h3>
                 </div>
               ))}
             </div>

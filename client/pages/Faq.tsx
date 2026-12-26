@@ -52,16 +52,18 @@ export default function Faq() {
       <div className="pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
-            <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
+            <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
+              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
               Plan Your Visit
+              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
             </p>
             <h1
               id="faq-heading"
-              className="mt-4 font-display font-semibold text-4xl text-brand-navy md:text-5xl"
+              className="mt-4 font-display font-normal text-4xl leading-[1.16] text-brand-navy md:text-5xl"
             >
               Frequently Asked Questions
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
+            <p className="mt-5 text-[17px] leading-[1.8] text-brand-navy/80">
               Everything you need to know about dining with us, from dinner hours
               and reservations to our Wine Spectator Grand Award cellar and
               Provençal cuisine.

@@ -437,9 +437,9 @@ export const TopbarSlider = ({
       aria-label="Announcements"
       data-nosnippet=""
       className={cn(
-        "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy text-white py-2",
+        "inset-x-0 top-0 h-[40px] z-50 bg-brand-navy/95 backdrop-blur-md text-brand-cream border-b border-brand-gold/20 flex items-center",
         isTopbarSliderVisible ? "fixed" : "hidden",
-        !isScrolled && pathname === "/giftcard" && "bg-brand-header",
+        !isScrolled && pathname === "/giftcard" && "bg-brand-header/95",
       )}
     >
       <div
@@ -449,7 +449,7 @@ export const TopbarSlider = ({
           // select-none + no callout/native drag so desktop mouse and iOS Safari
           // touch gestures always move the slider instead of selecting text or
           // triggering link previews/drag-and-drop.
-          "relative h-8 overflow-hidden select-none [-webkit-touch-callout:none] [&_a]:[-webkit-user-drag:none] [&_a]:[-webkit-touch-callout:none] [&_span]:[-webkit-user-drag:none]",
+          "relative h-full w-full overflow-hidden select-none [-webkit-touch-callout:none] [&_a]:[-webkit-user-drag:none] [&_a]:[-webkit-touch-callout:none] [&_span]:[-webkit-user-drag:none]",
           isDragging ? "cursor-grabbing" : "cursor-grab",
         )}
         onPointerDown={handlePointerDown}
@@ -461,22 +461,22 @@ export const TopbarSlider = ({
       >
         <div
           className={cn(
-            "relative h-full w-full",
+            "relative h-full w-full flex items-center",
             isNudging && "motion-safe:animate-topbar-nudge",
           )}
         >
           <div
             ref={trackRef}
-            className="absolute top-0 left-0 w-full flex will-change-transform"
+            className="absolute inset-0 w-full flex items-center will-change-transform"
           >
             {SLIDES.map((slide, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 w-full text-center px-4"
+                className="flex-shrink-0 w-full text-center px-12 truncate"
               >
                 {!slide.href ? (
                   <span
-                    className="text-sm font-800 font-josefin"
+                    className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95"
                     draggable={false}
                   >
                     {slide.text}
@@ -493,7 +493,7 @@ export const TopbarSlider = ({
                       });
                     }}
                     rel="noopener noreferrer"
-                    className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
+                    className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95 hover:text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:decoration-brand-gold transition-colors"
                   >
                     {slide.text}
                   </a>
@@ -508,7 +508,7 @@ export const TopbarSlider = ({
                         href: slide.href,
                       });
                     }}
-                    className="text-sm font-800 font-josefin text-brand-cream hover:text-brand-gold underline"
+                    className="text-xs md:text-[13px] font-semibold tracking-[0.12em] uppercase font-josefin text-brand-cream/95 hover:text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:decoration-brand-gold transition-colors"
                   >
                     {slide.text}
                   </Link>
@@ -518,16 +518,23 @@ export const TopbarSlider = ({
           </div>
         </div>
       </div>
-      <div
-        className="absolute top-0 right-0 flex items-center h-full w-[40px] px-2 cursor-pointer"
+      <button
+        type="button"
+        aria-label="Dismiss announcements"
+        className={cn(
+          "absolute top-0 right-0 flex items-center justify-end h-full pl-5 pr-3 text-brand-cream/75 hover:text-brand-gold transition-colors cursor-pointer bg-gradient-to-l to-transparent",
+          !isScrolled && pathname === "/giftcard"
+            ? "from-brand-header via-brand-header"
+            : "from-brand-navy via-brand-navy",
+        )}
         onClick={() => {
           dismissHint();
           trackEvent("ui_topbar_click_close");
           setIsTopbarSliderVisible(false);
         }}
       >
-        <X className="h-5 w-5 hover:text-brand-gold" />
-      </div>
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
       {isHintVisible && (
         <div
           aria-hidden="true"

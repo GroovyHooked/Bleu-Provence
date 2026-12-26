@@ -117,25 +117,30 @@ export default function Wine() {
             height={1667}
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/70 to-brand-navy/35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/85 via-brand-navy/68 to-brand-navy/80" />
         </div>
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-          <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-brand-gold/90 md:mb-4 md:mt-[-50px]">
-            <p className="font-architects text-base font-semibold">
+        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
+          <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.26em] text-brand-gold md:mb-4">
+            <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
+            <p className="font-architects text-sm md:text-base font-semibold">
               Wine Spectator Grand Award Cellar
             </p>
+            <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
           </Reveal>
-          <Reveal as="h1" className="mt-4 text-4xl leading-tight md:text-6xl">
+          <Reveal
+            as="h1"
+            className="mt-4 text-4xl font-normal leading-[1.15] text-balance md:text-[3.5rem]"
+          >
             A Wine Cellar Rooted in Terroir &amp; Tradition in Naples, FL
           </Reveal>
-          <Reveal className="mt-6 max-w-3xl text-lg text-brand-cream/90 md:text-xl">
+          <Reveal className="mt-6 max-w-2xl text-lg leading-[1.75] text-brand-cream/85 md:text-xl">
             Curated by the Cariot family since 1999 in the heart of Old Naples,
             our cellar brings together more than 3,000 references devoted to
             artisan winemakers, organic Provençal estates, and cellar-worthy
             vintages from the world's most storied regions.
           </Reveal>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 md:bg-gradient-to-t md:from-background/95 md:to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/35 to-transparent" />
       </section>
 
       {/* Section 1: The Wine Spectator Grand Award Legacy */}
@@ -204,17 +209,19 @@ export default function Wine() {
             </div>
           </Reveal>
           <Reveal className="relative">
-            <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-            <ImageOptimized
-              src={clementCellarWebp}
-              fallbackSrc={clementCellar}
-              alt="Clément Cariot inspecting bottles in the Bleu Provence wine cellar"
-              title="Clément Cariot in the Bleu Provence Wine Cellar"
-              className="relative mt-8 w-full rounded-[2rem] object-cover shadow-2xl aspect-[3/4] md:mt-0"
-              width={1200}
-              height={1600}
-              loading="lazy"
-            />
+            <div className="absolute -inset-3 -left-4 -top-4 hidden rounded-[1.4rem] border border-brand-gold/35 md:block" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-2xl shadow-editorial">
+              <ImageOptimized
+                src={clementCellarWebp}
+                fallbackSrc={clementCellar}
+                alt="Clément Cariot inspecting bottles in the Bleu Provence wine cellar"
+                title="Clément Cariot in the Bleu Provence Wine Cellar"
+                className="w-full object-cover aspect-[3/4] transition-transform duration-700 ease-out hover:scale-[1.02]"
+                width={1200}
+                height={1600}
+                loading="lazy"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -254,16 +261,16 @@ export default function Wine() {
             {CELLAR_REGIONS.map((item) => (
               <div
                 key={item.title}
-                className="rounded-3xl border border-white/20 bg-white/5 p-6 backdrop-blur transition duration-300 hover:bg-white/10"
+                className="rounded-2xl border border-brand-gold/20 bg-white/[0.05] p-6 backdrop-blur-sm transition-all duration-300 hover:border-brand-gold/45 hover:bg-white/[0.09]"
               >
                 <Sparkles
-                  className="h-6 w-6 text-brand-gold"
+                  className="h-5 w-5 text-brand-gold"
                   aria-hidden="true"
                 />
-                <h3 className="mt-4 font-display text-xl font-semibold text-brand-gold">
+                <h3 className="mt-4 font-display text-xl font-medium text-brand-cream">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-brand-cream/80">
+                <p className="mt-3 text-[15px] leading-relaxed text-brand-cream/80">
                   {item.description}
                 </p>
               </div>
@@ -301,17 +308,19 @@ export default function Wine() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-2 md:gap-20 md:px-8">
           <Reveal className="relative order-2 md:order-1">
-            <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-            <ImageOptimized
-              src={jacquesCellarWebp}
-              fallbackSrc={jacquesCellar}
-              alt="Jacques Cariot presenting curated French bottles in the Bleu Provence Wine Cellar"
-              title="Private Wine Tastings at Bleu Provence"
-              className="relative mt-8 w-full rounded-[2rem] object-cover shadow-2xl aspect-[3/4] md:mt-0"
-              width={1200}
-              height={1600}
-              loading="lazy"
-            />
+            <div className="absolute -inset-3 -left-4 -top-4 hidden rounded-[1.4rem] border border-brand-gold/35 md:block" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-2xl shadow-editorial">
+              <ImageOptimized
+                src={jacquesCellarWebp}
+                fallbackSrc={jacquesCellar}
+                alt="Jacques Cariot presenting curated French bottles in the Bleu Provence Wine Cellar"
+                title="Private Wine Tastings at Bleu Provence"
+                className="w-full object-cover aspect-[3/4] transition-transform duration-700 ease-out hover:scale-[1.02]"
+                width={1200}
+                height={1600}
+                loading="lazy"
+              />
+            </div>
           </Reveal>
           <Reveal className="space-y-6 order-1 md:order-2">
             <p className="font-architects inline-flex items-center gap-2 text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">

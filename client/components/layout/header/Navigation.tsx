@@ -138,13 +138,13 @@ export const Navigation = ({
   const containerClasses = cn(
     isMobile
       ? isTopbarSliderVisible
-        ? "md:hidden h-[calc(100dvh-112px)]"
-        : "md:hidden h-[calc(100dvh-72px)]"
+        ? "md:hidden h-[calc(100dvh-108px)]"
+        : "md:hidden h-[calc(100dvh-68px)]"
       : isTopbarSliderVisible
-        ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header md:block hidden"
-        : "fixed inset-0 z-40 w-80 bg-brand-header md:block hidden",
+        ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header border-r border-white/15 shadow-2xl md:block hidden"
+        : "fixed inset-0 z-40 w-80 bg-brand-header border-r border-white/15 shadow-2xl md:block hidden",
     transitionsEnabled &&
-      (isMobile ? "transition-all duration-700" : "transition-transform duration-300"),
+      (isMobile ? "transition-all duration-500" : "transition-transform duration-300 ease-out"),
     isOpen
       ? isMobile
         ? "opacity-100 visible"
@@ -156,25 +156,26 @@ export const Navigation = ({
 
   const contentClasses = cn(
     isMobile
-      ? "flex flex-col justify-between bg-brand-header/98 px-6 pb-10 text-brand-cream transition duration-500 bg-brand-header overflow-auto h-full"
+      ? "flex flex-col justify-between bg-brand-header/98 px-6 pb-10 text-brand-cream overflow-auto h-full"
       : "flex h-full flex-col overflow-auto",
   );
 
   const navClasses = cn(
-    isMobile ? "flex flex-col space-y-4 pt-2 text-lg" : "flex-1 p-6",
+    isMobile ? "flex flex-col pt-4 text-lg" : "flex-1 px-6 py-5",
   );
 
   // Base link classes to avoid duplication
-  const baseLinkClasses = "transition duration-300 text-white font-normal";
-  const mobileLinkClasses = "text-xl";
-  const desktopLinkClasses = "block text-lg hover:text-brand-gold text-white";
+  const baseLinkClasses =
+    "group flex items-center gap-3 transition-all duration-200 text-brand-cream/90 hover:text-white hover:translate-x-1 font-normal";
+  const mobileLinkClasses = "text-lg py-2";
+  const desktopLinkClasses = "text-[16px] py-1.5 tracking-[0.02em]";
 
   const buttonContainerClasses = cn(
-    isMobile ? "flex flex-col gap-3 pt-6" : "p-6 border-t border-white/10",
+    isMobile ? "flex flex-col gap-3 pt-6 border-t border-white/15" : "p-6 border-t border-white/15",
   );
 
   const buttonWrapperClasses = cn(
-    isMobile ? "flex flex-col gap-3" : "space-y-3",
+    isMobile ? "flex flex-col gap-2.5" : "space-y-2.5",
   );
 
   return (
@@ -188,20 +189,20 @@ export const Navigation = ({
         {!isMobile && (
           <div
             className={cn(
-              "flex xl:flex-row-reverse items-center justify-between p-6 px-7 border-b border-white/10 h-[75px]",
+              "flex xl:flex-row-reverse items-center justify-between px-7 border-b border-white/15 h-[68px]",
             )}
           >
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full bg-white/10 p-2 text-brand-cream transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+              className="rounded-full border border-white/15 bg-white/10 p-2 text-brand-cream transition-all duration-200 hover:border-brand-gold/60 hover:bg-white/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
               aria-label="Close menu"
             >
-              <X className="h-6 w-6 hover:text-brand-gold" />
+              <X className="h-5 w-5" />
             </button>
 
-            <div className="font-[900] font-display text-2xl text-brand-cream">
-              Menu
+            <div className="font-display text-xl font-medium tracking-wide text-brand-cream">
+              Navigation
             </div>
           </div>
         )}
@@ -210,14 +211,23 @@ export const Navigation = ({
         <nav aria-label="Main navigation" className={cn(navClasses)}>
           <ul
             className={cn(
-              "duration-700 overflow-hidden transition-all",
-              isMobile ? "flex flex-col" : "space-y-4",
+              "overflow-hidden",
+              isMobile ? "flex flex-col divide-y divide-white/10" : "space-y-1",
             )}
           >
-            {navItems.map((item, index) =>
-              !item.external ? (
+            {navItems.map((item, index) => {
+              const isActive =
+                !item.external &&
+                (item.href === location.pathname ||
+                  (item.href === "/#home" && location.pathname === "/" && !location.hash));
+              const addGroupDivider = !isMobile && (index === 4 || index === 9);
+
+              return !item.external ? (
                 <li
-                  className={cn("duration-700", isMobile && "py-3 z-20")}
+                  className={cn(
+                    isMobile && "py-1 z-20",
+                    addGroupDivider && "mt-3 pt-3 border-t border-white/15",
+                  )}
                   key={item.href}
                 >
                   <Link
@@ -234,23 +244,28 @@ export const Navigation = ({
                       });
                     }}
                     className={cn(
-                      "py-1 ml-2",
+                      "px-2",
                       baseLinkClasses,
                       isMobile ? mobileLinkClasses : desktopLinkClasses,
+                      isActive && "text-white font-medium",
                     )}
-                    style={
-                      {
-                        transitionDelay: `${index * 80}ms`,
-                      } as React.CSSProperties
-                    }
                   >
-                    {item.label}
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full transition-colors duration-200",
+                        isActive
+                          ? "bg-brand-gold"
+                          : "bg-transparent group-hover:bg-brand-gold/70",
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               ) : (
                 <li
                   key={item.href}
-                  className={cn("duration-700", isMobile && "py-2 z-20")}
+                  className={cn(isMobile && "py-1 z-20")}
                 >
                   <a
                     href={item.href}
@@ -263,16 +278,20 @@ export const Navigation = ({
                       })
                     }
                     className={cn(
-                      "py-1 ml-2",
+                      "px-2",
                       baseLinkClasses,
                       isMobile ? mobileLinkClasses : desktopLinkClasses,
                     )}
                   >
-                    {item.label}
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-transparent group-hover:bg-brand-gold/70 transition-colors duration-200"
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
                   </a>
                 </li>
-              ),
-            )}
+              );
+            })}
           </ul>
         </nav>
 
@@ -290,11 +309,8 @@ export const Navigation = ({
                 });
               }}
               className={cn(
-                "duration-700",
                 buttonBase,
-                isMobile
-                  ? "gap-2 bg-brand-button border border-brand-buttonHover hover:bg-brand-buttonHover text-brand-navy hover:text-white"
-                  : "gap-2 bg-brand-button border border-brand-buttonHover hover:bg-brand-buttonHover text-brand-navy hover:text-white w-full justify-center",
+                "gap-2 bg-brand-button border border-brand-buttonHover/70 hover:bg-brand-buttonHover text-brand-navy hover:text-white w-full justify-center shadow-sm",
               )}
             >
               Book a Table
@@ -310,11 +326,8 @@ export const Navigation = ({
                 });
               }}
               className={cn(
-                "duration-700",
                 buttonBase,
-                isMobile
-                  ? "gap-2 border border-brand-gold text-brand-cream"
-                  : "gap-2 border border-brand-gold text-brand-cream hover:bg-brand-gold/10 w-full justify-center",
+                "gap-2 border border-brand-cream/45 bg-white/[0.06] text-brand-cream hover:border-brand-gold hover:bg-brand-gold/15 hover:text-white w-full justify-center",
               )}
             >
               Shop Wine Online
@@ -331,10 +344,7 @@ export const Navigation = ({
               }}
               className={cn(
                 buttonBase,
-                "bg-brand-navy duration-700",
-                isMobile
-                  ? "gap-2 border bg-brand-navy border-white text-brand-cream"
-                  : "gap-2 border bg-brand-navy border-white text-brand-cream hover:bg-brand-gold/10 w-full justify-center",
+                "gap-2 border border-brand-cream/45 bg-white/[0.06] text-brand-cream hover:border-brand-gold hover:bg-brand-gold/15 hover:text-white w-full justify-center",
               )}
             >
               Buy A Gift Card

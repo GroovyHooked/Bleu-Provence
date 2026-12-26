@@ -23,7 +23,7 @@ const MenuNavigation = memo(() => {
           <Link
             key={section.id}
             to={`#${section.id}`}
-            className="inline-flex items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-base font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+            className="inline-flex items-center shrink-0 rounded-full border border-brand-navy/15 bg-white/85 px-4 py-2 text-sm font-medium tracking-[0.02em] text-brand-navy shadow-sm transition-all duration-200 hover:border-brand-navy hover:bg-brand-navy hover:text-brand-cream"
             onClick={(e) => {
               e.preventDefault();
               document.getElementById(section.id)?.scrollIntoView({
@@ -39,7 +39,7 @@ const MenuNavigation = memo(() => {
             href={section.href}
             rel="noopener noreferrer"
             onClick={() => trackEvent("ui_menu_click_book_table")}
-            className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1.5 md:px-4 md:py-2 text-base font-medium text-brand-navy transition hover:bg-brand-gold/10 hover:text-brand-gold"
+            className="inline-flex gap-2 items-center shrink-0 rounded-full border border-brand-gold/50 bg-brand-gold/10 px-4 py-2 text-sm font-medium tracking-[0.02em] text-brand-navy shadow-sm transition-all duration-200 hover:border-brand-gold hover:bg-brand-gold hover:text-white"
           >
             {section.name}
           </a>
@@ -93,13 +93,15 @@ export default function Menu() {
       >
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-16">
-            <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
+            <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
+              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
               Culinary Excellence
+              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
             </p>
-            <h2 className="mt-4 font-display font-semibold text-3xl text-brand-navy md:text-4xl">
-              A Taste of Provence in Every Dish
+            <h2 className="mt-4 font-display font-normal text-3xl leading-[1.18] text-brand-navy md:text-[2.75rem]">
+              A Taste of Provence in <em className="italic">Every Dish</em>
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
+            <p className="mt-5 text-[17px] leading-[1.8] text-brand-navy/80">
               Our menu celebrates the rich culinary traditions of Provence,
               featuring fresh seafood, locally-sourced ingredients, and
               authentic French techniques passed down through generations.
@@ -123,22 +125,23 @@ export default function Menu() {
           </Reveal>
           {memoizedSections}
           {/* Menu Footer */}
-          <Reveal className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl bg-brand-cream/90 p-8 text-center text-brand-navy shadow-inner shadow-brand-gold/10 md:flex-row md:text-left">
-            <div className="max-w-xl space-y-3">
-              <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
+          <Reveal className="mt-16 flex flex-col items-center justify-between gap-6 rounded-2xl border border-brand-gold/25 bg-white/80 p-8 text-center text-brand-navy shadow-editorial md:flex-row md:text-left">
+            <div className="max-w-xl space-y-2.5">
+              <p className="font-architects inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
+                <span className="hidden md:inline-block h-px w-6 bg-brand-gold/80" aria-hidden="true" />
                 Culinary Experience
               </p>
-              <p className="text-lg font-medium text-brand-navy">
+              <p className="font-display text-xl font-normal text-brand-navy">
                 Our menu changes seasonally to showcase the freshest ingredients
               </p>
-              <p className="text-base leading-relaxed text-brand-navy/70">
+              <p className="text-[15px] leading-relaxed text-brand-navy/70">
                 For special dietary requirements or allergies, please inform
                 your server.
               </p>
             </div>
-            <div className="flex items-center gap-4 rounded-full border border-brand-gold/30 bg-white/70 px-6 py-3 text-base font-semibold text-brand-navy">
+            <div className="flex items-center gap-3 rounded-full border border-brand-gold/35 bg-brand-cream/80 px-6 py-3 text-sm font-semibold tracking-wide text-brand-navy">
               <Utensils
-                className="h-5 w-5 text-brand-gold"
+                className="h-4 w-4 text-bleuProvence-goldAccessible"
                 aria-hidden="true"
               />
               Bon Appétit!
