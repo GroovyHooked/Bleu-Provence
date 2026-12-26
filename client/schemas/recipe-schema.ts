@@ -44,6 +44,12 @@ const recipeItems = [
     name: "Artisanal Black Olive Provençal Tapenade",
     url: `${RECIPES_URL}/artisanal-black-olive-provencal-tapenade`,
   },
+  {
+    "@type": "ListItem",
+    position: 7,
+    name: "Rouget with Black Olive Tapenade, Crushed Potatoes & Sauce Vierge",
+    url: `${RECIPES_URL}/rouget-black-olive-tapenade-sauce-vierge`,
+  },
 ];
 
 export const recipesSchema = {
