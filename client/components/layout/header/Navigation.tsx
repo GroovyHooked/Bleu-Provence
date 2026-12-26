@@ -141,8 +141,8 @@ export const Navigation = ({
         ? "md:hidden h-[calc(100dvh-108px)]"
         : "md:hidden h-[calc(100dvh-68px)]"
       : isTopbarSliderVisible
-        ? "fixed top-10 left-0 bottom-0 z-40 w-80 bg-brand-header border-r border-white/15 shadow-2xl md:block hidden"
-        : "fixed inset-0 z-40 w-80 bg-brand-header border-r border-white/15 shadow-2xl md:block hidden",
+        ? "fixed top-10 left-0 bottom-0 z-[48] w-80 bg-brand-header border-r border-white/15 shadow-2xl md:block hidden"
+        : "fixed inset-0 z-[48] w-80 bg-brand-header border-r border-white/15 shadow-2xl md:block hidden",
     transitionsEnabled &&
       (isMobile ? "transition-all duration-500" : "transition-transform duration-300 ease-out"),
     isOpen

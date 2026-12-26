@@ -131,19 +131,20 @@ export const Header = ({
     isOnPage.faq;
 
   return (
-    <header
-      aria-label="Site header"
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        isSolidBar
-          ? "bg-brand-header/95 backdrop-blur-md shadow-[0_6px_26px_-8px_rgba(28,42,74,0.28)] border-b border-white/15"
-          : "bg-gradient-to-b from-brand-navy/55 to-transparent",
-        isTopbarSliderVisible && "mt-10",
-        isOnPage.giftcard &&
-          !isScrolled &&
-          "border-b border-brand-gold/30",
-      )}
-    >
+    <>
+      <header
+        aria-label="Site header"
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+          isSolidBar
+            ? "bg-brand-header/95 backdrop-blur-md shadow-[0_6px_26px_-8px_rgba(28,42,74,0.28)] border-b border-white/15"
+            : "bg-gradient-to-b from-brand-navy/55 to-transparent",
+          isTopbarSliderVisible && "mt-10",
+          isOnPage.giftcard &&
+            !isScrolled &&
+            "border-b border-brand-gold/30",
+        )}
+      >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8 md:py-3.5">
         <div className="flex items-center gap-2 md:gap-3">
           {/* Burger button for tablet/desktop */}
@@ -269,17 +270,8 @@ export const Header = ({
         </div>
       </div>
 
-      {/* Navigation - only mount the relevant variant for current viewport */}
-      {deviceType.isDesktop || deviceType.isTablet ? (
-        <Navigation
-          isTopbarSliderVisible={isTopbarSliderVisible}
-          isOpen={isMenuOpen}
-          onClose={closeMenu}
-          variant="sidebar"
-          handleNav={handleNav}
-        />
-      ) : (
-        isMenuOpen && (
+        {/* Mobile navigation stays inside header flow */}
+        {!(deviceType.isDesktop || deviceType.isTablet) && isMenuOpen && (
           <Navigation
             isTopbarSliderVisible={isTopbarSliderVisible}
             isOpen={isMenuOpen}
@@ -287,20 +279,32 @@ export const Header = ({
             variant="mobile"
             handleNav={handleNav}
           />
-        )
-      )}
+        )}
+      </header>
 
-      {/* Overlay to close the sidebar when clicking outside */}
-      {isMenuOpen && (deviceType.isDesktop || deviceType.isTablet) && (
-        <div
-          className={cn(
-            "fixed z-30 bg-brand-navy/55 backdrop-blur-[2px] md:block hidden transition-opacity duration-300",
-            isTopbarSliderVisible ? "top-10 inset-x-0 bottom-0" : "inset-0",
+      {/* Desktop/tablet sidebar & overlay rendered outside <header> so backdrop-blur on <header> never traps fixed positioning */}
+      {(deviceType.isDesktop || deviceType.isTablet) && (
+        <>
+          <Navigation
+            isTopbarSliderVisible={isTopbarSliderVisible}
+            isOpen={isMenuOpen}
+            onClose={closeMenu}
+            variant="sidebar"
+            handleNav={handleNav}
+          />
+
+          {isMenuOpen && (
+            <div
+              className={cn(
+                "fixed z-[45] bg-brand-navy/55 backdrop-blur-[2px] md:block hidden transition-opacity duration-300",
+                isTopbarSliderVisible ? "top-10 inset-x-0 bottom-0" : "inset-0",
+              )}
+              role="presentation"
+              onClick={closeMenu}
+            />
           )}
-          role="presentation"
-          onClick={closeMenu}
-        />
+        </>
       )}
-    </header>
+    </>
   );
 };
