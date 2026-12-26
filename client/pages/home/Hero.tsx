@@ -80,7 +80,14 @@ export default function Hero() {
       <h1 className="sr-only">
         Authentic French Bistro &amp; Award-Winning Wine Cellar in Naples, FL
       </h1>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/35 to-transparent" />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 md:h-52"
+        style={{
+          background:
+            "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0.85) 14%, hsl(var(--background) / 0.6) 30%, hsl(var(--background) / 0.34) 48%, hsl(var(--background) / 0.14) 66%, hsl(var(--background) / 0.04) 84%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      />
     </section>
   );
 }
