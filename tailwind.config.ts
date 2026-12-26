@@ -100,10 +100,16 @@ export default {
         bleuProvence: {
           navy: "#1E3A8A",
           gold: "#B8860B",
+          goldAccessible: "#9A6B16",
           beige: "#F5F0E6",
           cream: "#FAF9F7",
           subtitle: "#99664c",
         },
+      },
+
+      boxShadow: {
+        editorial: "0 10px 34px -10px rgba(28, 42, 74, 0.08)",
+        "editorial-hover": "0 18px 42px -12px rgba(28, 42, 74, 0.14)",
       },
 
       // ✨ Styles de texte personnalisés
@@ -155,6 +161,12 @@ export default {
           "90%": { opacity: "1", transform: "translateY(0)" },
           "100%": { opacity: "0", transform: "translateY(-4px)" },
         },
+        "scroll-line": {
+          "0%": { transform: "scaleY(0)", transformOrigin: "top", opacity: "0.2" },
+          "45%": { transform: "scaleY(1)", transformOrigin: "top", opacity: "0.9" },
+          "55%": { transform: "scaleY(1)", transformOrigin: "bottom", opacity: "0.9" },
+          "100%": { transform: "scaleY(0)", transformOrigin: "bottom", opacity: "0.2" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -164,6 +176,7 @@ export default {
         "topbar-nudge": "topbar-nudge 2.6s ease-in-out 1",
         "topbar-hand-swipe": "topbar-hand-swipe 2.6s ease-in-out 1",
         "topbar-hint": "topbar-hint 5s ease-in-out forwards",
+        "scroll-line": "scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite",
       },
     },
   },

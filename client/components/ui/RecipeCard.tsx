@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Clock, User } from "lucide-react";
+import { ArrowRight, Clock, User } from "lucide-react";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ export function RecipeCard({
   return (
     <Reveal
       className={cn(
-        "group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:shadow-md border border-brand-gold/10",
+        "group flex flex-col overflow-hidden rounded-2xl bg-white/90 shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-editorial-hover border border-brand-gold/20 hover:border-brand-gold/45",
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function RecipeCard({
           fallbackSrc={recipe.fallbackImg}
           alt={recipe.title}
           title={recipe.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading={loading}
           decoding={decoding}
           fetchPriority={fetchPriority}
@@ -59,17 +59,17 @@ export function RecipeCard({
         />
       </Link>
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 flex items-center gap-4 text-sm text-brand-navy/60">
-          <div className="flex items-center gap-1">
-            <Clock className="h-3 w-3" />
+        <div className="mb-3 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.12em] text-brand-navy/60">
+          <div className="flex items-center gap-1.5">
+            <Clock className="h-3.5 w-3.5 text-brand-gold" />
             {new Date(recipe.date).toLocaleDateString("en-US", {
               year: "numeric",
-              month: "long",
+              month: "short",
               day: "numeric",
             })}
           </div>
-          <div className="flex items-center gap-1">
-            <User className="h-3 w-3" />
+          <div className="flex items-center gap-1.5">
+            <User className="h-3.5 w-3.5 text-brand-gold" />
             {recipe.author}
           </div>
         </div>
@@ -79,11 +79,11 @@ export function RecipeCard({
             trackEvent("recipes_click_recipe", { recipe_title: recipe.title })
           }
         >
-          <h3 className="mb-3 font-display text-xl font-bold text-brand-navy transition-colors group-hover:text-brand-gold">
+          <h3 className="mb-3 font-display text-xl font-medium leading-snug text-brand-navy transition-colors group-hover:text-bleuProvence-goldAccessible">
             {recipe.title}
           </h3>
         </Link>
-        <p className="mb-6 line-clamp-3 flex-1 text-base leading-relaxed text-brand-navy/70">
+        <p className="mb-6 line-clamp-3 flex-1 text-[15px] leading-relaxed text-brand-navy/75">
           {recipe.excerpt}
         </p>
         <Link
@@ -91,9 +91,10 @@ export function RecipeCard({
           onClick={() =>
             trackEvent("recipes_click_recipe", { recipe_title: recipe.title })
           }
-          className="mt-auto inline-flex items-center text-base font-semibold text-brand-gold transition-colors hover:text-brand-navy"
+          className="mt-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-bleuProvence-goldAccessible transition-colors hover:text-brand-navy"
         >
-          Read Recipe
+          <span>Read Recipe</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       </div>
     </Reveal>

@@ -99,13 +99,15 @@ export default function Blog() {
         <section className="pt-32 pb-16 md:pt-40 md:pb-24">
           <div className="container mx-auto px-4">
             <Reveal className="mx-auto max-w-3xl text-center mb-16">
-              <p className="font-architects text-base font-semibold uppercase tracking-[0.25em] text-bleuProvence-subtitle">
+              <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
+                <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
                 Stay Connected
+                <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
               </p>
-              <h1 className="mt-4 font-display font-semibold text-4xl text-brand-navy md:text-5xl">
-                News & Events
+              <h1 className="mt-4 font-display font-normal text-4xl leading-[1.16] text-brand-navy md:text-5xl">
+                News &amp; Events
               </h1>
-              <p className="mt-6 text-lg leading-relaxed text-brand-navy/80">
+              <p className="mt-5 text-[17px] leading-[1.8] text-brand-navy/80">
                 Discover our latest culinary creations, upcoming wine tastings,
                 and special events.
               </p>

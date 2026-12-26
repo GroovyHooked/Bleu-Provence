@@ -84,17 +84,22 @@ export const SpaceSections = () => {
               <div
                 className={cn("relative", index % 2 === 1 && "md:col-start-1")}
               >
-                <div className="absolute -inset-4 -left-6 -top-8 hidden rounded-[2.5rem] border border-brand-gold/40 md:block" />
-                <ImageOptimized
-                  src={spaceImageWepb}
-                  fallbackSrc={spaceImage}
-                  alt={space?.name}
-                  title={space?.name}
-                  className="relative mt-14 rounded-[2rem] object-cover shadow-2xl md:mt-0 w-full h-80 md:h-96"
-                  width={1200}
-                  height={800}
-                  loading="lazy"
+                <div
+                  className="absolute -inset-3 -left-4 -top-4 hidden rounded-[1.4rem] border border-brand-gold/35 md:block"
+                  aria-hidden="true"
                 />
+                <div className="relative overflow-hidden rounded-2xl shadow-editorial">
+                  <ImageOptimized
+                    src={spaceImageWepb}
+                    fallbackSrc={spaceImage}
+                    alt={space?.name}
+                    title={space?.name}
+                    className="w-full h-80 md:h-96 object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </div>
           </Reveal>

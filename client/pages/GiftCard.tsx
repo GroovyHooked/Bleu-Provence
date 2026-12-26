@@ -72,19 +72,19 @@ export default function GiftCard() {
                   </Reveal>
                 ))}
               </div>
-              <Reveal className="text-lg leading-relaxed text-brand-cream/85 bg-white/5 rounded-2xl p-4">
+              <Reveal className="text-base leading-relaxed text-brand-cream/85 border border-brand-gold/20 bg-white/[0.05] rounded-2xl p-5">
                 Get Started: Click below to buy a Digital Gift Card or reach out
                 to us at{" "}
                 <a
                   href={`tel:${CONTACT_INFO.phoneRaw}`}
-                  className="text-header hover:text-brand-gold"
+                  className="text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:text-brand-cream"
                 >
                   {CONTACT_INFO.phoneFormatted}
                 </a>{" "}
                 or via{" "}
                 <a
                   href="mailto:bleuprovencenaples@hotmail.com"
-                  className="text-header hover:text-brand-gold"
+                  className="text-brand-gold underline underline-offset-4 decoration-brand-gold/50 hover:text-brand-cream"
                 >
                   {CONTACT_INFO.email}
                 </a>{" "}
@@ -171,17 +171,17 @@ export default function GiftCard() {
                 return (
                   <Reveal
                     key={title}
-                    className="flex h-full flex-col gap-4 rounded-3xl border border-brand-gold/25 bg-white/70 p-6 text-brand-navy shadow-md"
+                    className="flex h-full flex-col gap-4 rounded-2xl border border-brand-gold/25 bg-white/85 p-7 text-brand-navy shadow-editorial transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-gold/50 hover:shadow-editorial-hover"
                   >
-                    <div className="flex items-center gap-3 text-brand-gold">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/20">
-                        <IconComponent className="h-6 w-6" aria-hidden="true" />
+                    <div className="flex items-center gap-3 text-bleuProvence-goldAccessible">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gold/15">
+                        <IconComponent className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <span className="text-sm font-semibold uppercase tracking-[0.2em]">
+                      <span className="text-xs font-semibold uppercase tracking-[0.2em]">
                         {title}
                       </span>
                     </div>
-                    <p className="text-base leading-relaxed text-brand-navy/80">
+                    <p className="text-[15px] leading-relaxed text-brand-navy/80">
                       {description}
                     </p>
                   </Reveal>
