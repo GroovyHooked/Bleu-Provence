@@ -3,9 +3,16 @@ export const CONTACT_INFO = {
   phoneFormatted: "+1 (239) 261-8239",
   location: {
     address: "1234 8th Street South, Naples, FL 34102",
-    mapLink: 'https://maps.app.goo.gl/s5diN6osfNMWTeUb9'
+    mapLink: "https://maps.app.goo.gl/s5diN6osfNMWTeUb9",
   },
-  email: "bleuprovencenaples@hotmail.com"
+  email: "bleuprovencenaples@hotmail.com",
+} as const;
+
+export const BUSINESS_HOURS = {
+  weekdayLabel: "Sunday – Thursday: 5pm – 9pm",
+  weekendLabel: "Friday – Saturday: 5pm – 10pm",
+  seasonalNote: "Open 7 days a week in season; closed Mondays during the summer season",
+  shortSeasonalNote: "Monday closures during summer season",
 } as const;
 
 export const RESY_LINK = "https://resy.com/cities/naples-fl/venues/bleu-provence" as const;

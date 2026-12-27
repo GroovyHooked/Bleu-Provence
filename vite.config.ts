@@ -4,7 +4,6 @@ import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { visualizer } from "rollup-plugin-visualizer";
 import { adapter, analyzer } from "vite-bundle-analyzer";
 import compression from "vite-plugin-compression";
-import dynamicLcpPlugin from "./vite-plugin-lcp-preload.js";
 import webfontDownload from "vite-plugin-webfont-dl";
 import preact from "@preact/preset-vite";
 import path from "path";
@@ -42,28 +41,28 @@ function postBuildTransformHtml(
           );
         }
 
-        // Find the main Vite script and add a modulepreload link
+        // Find the main Vite script and add a modulepreload link if not already present
         const match = html.match(
           /<script type="module"[^>]*src="([^"]+index-[^"]+\.js)"[^>]*><\/script>/,
         );
 
         if (match && match[1]) {
           const jsPath = match[1];
-          html = html.replace(
-            match[0],
-            `<link rel="modulepreload" href="${jsPath}" crossorigin>\n${match[0]}`,
-          );
+          if (!html.includes(`rel="modulepreload"`) || !html.includes(`href="${jsPath}"`)) {
+            html = html.replace(
+              match[0],
+              `<link rel="modulepreload" href="${jsPath}" crossorigin>\n${match[0]}`,
+            );
+          }
         } else {
           console.warn("⚠️ Aucun fichier JS principal trouvé dans index.html");
         }
 
-        // Ajouter modulepreload statiques pour chunks critiques home (réduit chaîne LCP)
+        // Ensure critical shared chunks have a single modulepreload (without duplicating Vite's own tags)
         const manifestPath = path.resolve(__dirname, "dist/.vite/manifest.json");
         if (fs.existsSync(manifestPath)) {
           const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
           const criticalPatterns = [
-            "page-index",
-            "components-home",
             "components-shared",
             "vendor-ui-core",
             "vendor-preact",
@@ -72,14 +71,16 @@ function postBuildTransformHtml(
           criticalPatterns.forEach((pattern) => {
             Object.values(manifest).forEach((entry: any) => {
               if (entry.file && entry.file.includes(pattern)) {
-                const preloadLink = `<link rel="modulepreload" href="/${entry.file}" crossorigin>`;
-                if (!html.includes(preloadLink)) {
-                  html = html.replace(/<\/head>/, `${preloadLink}\n</head>`);
+                const href = `/${entry.file}`;
+                if (!html.includes(`href="${href}"`)) {
+                  html = html.replace(
+                    /<\/head>/,
+                    `<link rel="modulepreload" href="${href}" crossorigin>\n</head>`,
+                  );
                 }
               }
             });
           });
-          console.log("✅ Ajouté modulepreload pour chunks critiques LCP");
         }
 
         // Replace build timestamp placeholder for cache debugging
@@ -144,12 +145,8 @@ export default defineConfig(({ mode, isSsrBuild }) => {
       ext: ".gz",
     }),
     webfontDownload([
-      "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:wght@600;700&family=Architects+Daughter&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Josefin+Sans:wght@600&family=Architects+Daughter&display=swap",
     ]),
-    dynamicLcpPlugin({
-      configPath: "./lcp.config.json",
-      manifestPath: "dist/.vite/manifest.json",
-    }),
     postBuildTransformHtml({ isProduction: mode === "production" }),
     visualizer({
       open: false,

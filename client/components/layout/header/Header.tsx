@@ -76,13 +76,15 @@ export const Header = ({
     ) {
       return false;
     }
-    if (isOnPage.blog && !isScrolled && !isOnPage.notfound) {
-      return false;
-    }
-    if (isOnPage.recipes && !isScrolled && !isOnPage.notfound) {
-      return false;
-    }
-    if (isOnPage.faq && !isScrolled && !isOnPage.notfound) {
+    if (
+      (isOnPage.blog ||
+        isOnPage.blogPost ||
+        isOnPage.recipes ||
+        isOnPage.recipePost ||
+        isOnPage.faq) &&
+      !isScrolled &&
+      !isOnPage.notfound
+    ) {
       return false;
     }
     if (!isOnPage.menu && !isScrolled && !isOnPage.notfound) {
@@ -214,8 +216,10 @@ export const Header = ({
     (isMenuOpen && isMobile) ||
     isOnPage.menu ||
     isOnPage.blog ||
+    isOnPage.blogPost ||
     isOnPage.notfound ||
     isOnPage.recipes ||
+    isOnPage.recipePost ||
     isOnPage.faq;
 
   return (
@@ -346,9 +350,8 @@ export const Header = ({
             Shop Wine
           </a>
           {pathname !== "/giftcard" && (
-            <a
-              href="https://www.toasttab.com/bleu-provence/giftcards"
-              rel="noopener noreferrer"
+            <Link
+              to="/giftcard"
               onClick={() => trackEvent("ui_header_click_giftcard")}
               className={cn(
                 buttonBase,
@@ -357,7 +360,7 @@ export const Header = ({
               )}
             >
               Gift Card
-            </a>
+            </Link>
           )}
         </div>
       </div>

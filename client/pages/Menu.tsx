@@ -80,10 +80,6 @@ export default function Menu() {
 
   return (
     <PageLayout mainClassName="bg-brand-cream/70">
-      <h1 className="sr-only">
-        French Dinner Menu in Old Naples, FL — Bleu Provence
-      </h1>
-
       {/* Menu Content */}
       <section
         className={cn(
@@ -95,12 +91,13 @@ export default function Menu() {
           <Reveal className="mx-auto max-w-3xl text-center mb-16">
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
               <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
-              Culinary Excellence
+              French Dinner Menu · Old Naples
               <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
             </p>
-            <h2 className="mt-4 font-display font-normal text-3xl leading-[1.18] text-brand-navy md:text-[2.75rem]">
-              A Taste of Provence in <em className="italic">Every Dish</em>
-            </h2>
+            <h1 className="mt-4 font-display font-normal text-3xl leading-[1.18] text-brand-navy md:text-[2.75rem]">
+              French Dinner Menu: A Taste of Provence in{" "}
+              <em className="italic">Every Dish</em>
+            </h1>
             <p className="mt-5 text-[17px] leading-[1.8] text-brand-navy/80">
               Our menu celebrates the rich culinary traditions of Provence,
               featuring fresh seafood, locally-sourced ingredients, and

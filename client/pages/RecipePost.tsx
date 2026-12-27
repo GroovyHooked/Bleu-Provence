@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "preact/hooks";
-import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowLeft, Calendar, User } from "lucide-react";
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { PageLayout } from "@/components/layout/PageLayout";
@@ -9,110 +9,30 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
 import {
   getCachedRecipePost,
+  getCachedRecipeSchema,
   preloadRecipePost,
+  ensureRecipeSchemaLoaded,
   type MdxPostModule,
 } from "@/lib/content";
-import * as recipesSchema from "@/schemas/recipes-schema";
 import {
-  SITE_URL,
-  websiteRef,
-  restaurantRef,
-  authors,
-  createBreadcrumbSchema,
-  createWebPageSchema,
-} from "@/schemas/schema-constants";
+  buildFallbackRecipeSchema,
+  extractPrimaryImageFromSchema,
+} from "@/schemas/post-schema-loader";
+import { RELATED_RECIPES, pickRelatedEntries } from "@/data/related-content";
+import NotFound from "@/pages/NotFound";
 
-interface CommonPost {
+interface Recipe {
   title: string;
+  seoTitle?: string;
   excerpt: string;
+  seoDescription?: string;
   image: string;
   fallbackImg: string;
-}
-
-interface Recipe extends CommonPost {
   date: string;
+  updatedAt?: string;
   author: string;
   class: string;
   isArticle: boolean;
-}
-
-type Post = Recipe;
-
-const {
-  tapenadeSchema,
-  quicheSchema,
-  ratatouilleSchema,
-  lavenderCremeBruleeSchema,
-  chilledTomatoSoupSchema,
-  gratinDauphinoisSchema,
-  boeufBourguignonSchema,
-  coqAuVinSchema,
-  rougetTapenadeSauceViergeSchema,
-} = recipesSchema;
-
-const storedSchemas: Record<string, Record<string, any>> = {
-  "artisanal-black-olive-provencal-tapenade": tapenadeSchema,
-  "lysielle-classic-quiche-lorraine": quicheSchema,
-  "lysielle-provencal-ratatouille": ratatouilleSchema,
-  "lysielle-lavender-creme-brulee": lavenderCremeBruleeSchema,
-  "chilled-tomato-soup": chilledTomatoSoupSchema,
-  "gratin-dauphinois": gratinDauphinoisSchema,
-  "boeuf-bourguignon": boeufBourguignonSchema,
-  "coq-au-vin": coqAuVinSchema,
-  "rouget-black-olive-tapenade-sauce-vierge": rougetTapenadeSauceViergeSchema,
-};
-
-function buildFallbackRecipeSchema(slug: string, meta: Post): Record<string, any> {
-  const url = `${SITE_URL}/recipes/${slug}`;
-  const imagePath = meta.fallbackImg || meta.image;
-  const imageUrl = imagePath
-    ? imagePath.startsWith("http")
-      ? imagePath
-      : `${SITE_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`
-    : `${SITE_URL}/og-image.jpg`;
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      websiteRef,
-      restaurantRef,
-      authors.lysielleCariot,
-      createBreadcrumbSchema(`${url}#breadcrumb`, [
-        { name: "Home", item: `${SITE_URL}/` },
-        { name: "Recipes", item: `${SITE_URL}/recipes` },
-        { name: meta.title, item: url },
-      ]),
-      createWebPageSchema({
-        url,
-        name: `${meta.title} | Bleu Provence`,
-        description: meta.excerpt,
-        mainEntityId: `${url}#recipe`,
-        breadcrumbId: `${url}#breadcrumb`,
-        primaryImageId: `${url}#primaryimage`,
-      }),
-      {
-        "@type": "ImageObject",
-        "@id": `${url}#primaryimage`,
-        url: imageUrl,
-        contentUrl: imageUrl,
-        caption: meta.title,
-      },
-      {
-        "@type": "Recipe",
-        "@id": `${url}#recipe`,
-        name: meta.title,
-        description: meta.excerpt,
-        url,
-        inLanguage: "en-US",
-        ...(meta.date ? { datePublished: meta.date } : {}),
-        recipeCuisine: "French, Provençal",
-        author: { "@id": `${SITE_URL}/#lysielle-cariot` },
-        publisher: { "@id": `${SITE_URL}/#restaurant` },
-        mainEntityOfPage: { "@id": `${url}#webpage` },
-        image: { "@id": `${url}#primaryimage` },
-      },
-    ],
-  };
 }
 
 function formatRecipeDate(dateStr?: string): string {
@@ -145,6 +65,14 @@ export default function RecipePost() {
     error: initialMod === null,
   }));
 
+  const [loadedSchema, setLoadedSchema] = useState<{
+    slug: string | undefined;
+    schema: Record<string, any> | null | undefined;
+  }>(() => ({
+    slug,
+    schema: getCachedRecipeSchema(slug),
+  }));
+
   useEffect(() => {
     let cancelled = false;
     if (!slug) return;
@@ -157,26 +85,48 @@ export default function RecipePost() {
         loading: false,
         error: cached === null,
       });
-      return;
+    } else {
+      setPostState({ slug, mod: null, loading: true, error: false });
+
+      preloadRecipePost(slug)
+        .then((mod) => {
+          if (cancelled) return;
+          setPostState({
+            slug,
+            mod,
+            loading: false,
+            error: mod === null,
+          });
+        })
+        .catch((e) => {
+          if (cancelled) return;
+          console.error("Error loading recipe:", e);
+          setPostState({ slug, mod: null, loading: false, error: true });
+        });
     }
 
-    setPostState({ slug, mod: null, loading: true, error: false });
+    const cachedSchema = getCachedRecipeSchema(slug);
+    if (cachedSchema !== undefined) {
+      setLoadedSchema({ slug, schema: cachedSchema });
+    } else {
+      const hasPrerenderedSchema =
+        typeof document !== "undefined" &&
+        Boolean(
+          document.head
+            .querySelector('script[type="application/ld+json"]')
+            ?.textContent?.includes(`/recipes/${slug}`),
+        );
 
-    preloadRecipePost(slug)
-      .then((mod) => {
-        if (cancelled) return;
-        setPostState({
-          slug,
-          mod,
-          loading: false,
-          error: mod === null,
-        });
-      })
-      .catch((e) => {
-        if (cancelled) return;
-        console.error("Error loading recipe:", e);
-        setPostState({ slug, mod: null, loading: false, error: true });
-      });
+      if (!hasPrerenderedSchema) {
+        ensureRecipeSchemaLoaded(slug)
+          .then((s) => {
+            if (!cancelled) setLoadedSchema({ slug, schema: s });
+          })
+          .catch(() => {
+            if (!cancelled) setLoadedSchema({ slug, schema: null });
+          });
+      }
+    }
 
     return () => {
       cancelled = true;
@@ -184,7 +134,9 @@ export default function RecipePost() {
   }, [slug]);
 
   const activeMod =
-    postState.slug === slug ? postState.mod : (getCachedRecipePost(slug) ?? null);
+    postState.slug === slug
+      ? postState.mod
+      : (getCachedRecipePost(slug) ?? null);
   const loading =
     postState.slug === slug
       ? postState.loading
@@ -195,25 +147,53 @@ export default function RecipePost() {
       : getCachedRecipePost(slug) === null;
 
   const Content = activeMod?.default ?? null;
-  const meta = (activeMod?.frontmatter as Post | undefined) ?? null;
+  const meta = (activeMod?.frontmatter as Recipe | undefined) ?? null;
 
-  const schema = useMemo(() => {
-    if (!slug) return null;
-    if (storedSchemas[slug]) return storedSchemas[slug];
-    if (meta) return buildFallbackRecipeSchema(slug, meta);
-    return null;
-  }, [slug, meta]);
+  const activeSchema =
+    loadedSchema.slug === slug
+      ? loadedSchema.schema
+      : getCachedRecipeSchema(slug);
+
+  const resolvedSchema = useMemo(() => {
+    if (!slug || !meta) return undefined;
+    if (activeSchema) return activeSchema;
+    if (activeSchema === null) return buildFallbackRecipeSchema(slug, meta);
+    return undefined;
+  }, [slug, meta, activeSchema]);
+
+  const primarySchemaImage = useMemo(
+    () => extractPrimaryImageFromSchema(resolvedSchema),
+    [resolvedSchema],
+  );
+
+  const pageTitle = meta
+    ? meta.seoTitle || `${meta.title} | Bleu Provence`
+    : "Recipes | Bleu Provence";
+  const pageDescription =
+    meta?.seoDescription ||
+    meta?.excerpt ||
+    "Explore our exclusive Provençal recipes, culinary tips, and signature dishes from Bleu Provence.";
+
+  const relatedRecipes = useMemo(
+    () => pickRelatedEntries(RELATED_RECIPES, slug, 3),
+    [slug],
+  );
 
   useDocumentHead({
-    title: meta ? `${meta.title} | Bleu Provence` : "Recipes | Bleu Provence",
-    description:
-      meta?.excerpt ||
-      "Explore our exclusive Provençal recipes, culinary tips, and signature dishes from Bleu Provence.",
-    canonical: slug ? `/recipes/${slug}` : "/recipes",
-    jsonLd: schema,
+    title: pageTitle,
+    description: pageDescription,
+    canonical: slug && !error ? `/recipes/${slug}` : null,
+    robots: error ? "noindex, nofollow" : undefined,
+    jsonLd: error ? null : resolvedSchema,
     ogType: "article",
-    ogImage: meta?.fallbackImg || meta?.image,
-    ogImageAlt: meta?.title,
+    ogImage: primarySchemaImage?.url || meta?.fallbackImg || meta?.image,
+    ogImageWidth: primarySchemaImage?.width,
+    ogImageHeight: primarySchemaImage?.height,
+    ogImageAlt: primarySchemaImage?.caption || meta?.title,
+    articlePublishedTime: meta?.date,
+    articleModifiedTime: meta?.updatedAt || meta?.date,
+    articleAuthor: meta?.author,
+    lcpImage: meta?.image,
   });
 
   if (loading) {
@@ -232,8 +212,6 @@ export default function RecipePost() {
               <div className="h-4 w-full bg-brand-navy/10 rounded animate-pulse" />
               <div className="h-4 w-5/6 bg-brand-navy/10 rounded animate-pulse" />
               <div className="h-4 w-4/5 bg-brand-navy/10 rounded animate-pulse" />
-              <div className="h-4 w-full bg-brand-navy/10 rounded animate-pulse" />
-              <div className="h-4 w-3/4 bg-brand-navy/10 rounded animate-pulse" />
             </div>
           </div>
         </article>
@@ -242,7 +220,7 @@ export default function RecipePost() {
   }
 
   if (error || !meta || !Content) {
-    return <Navigate to="/recipes" replace />;
+    return <NotFound />;
   }
 
   return (
@@ -270,7 +248,7 @@ export default function RecipePost() {
                 className={cn("h-full w-full object-cover object-bottom")}
                 loading="eager"
                 decoding="async"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 896px) 100vw, 896px"
                 width={1200}
                 height={514}
                 fetchPriority="high"
@@ -280,12 +258,12 @@ export default function RecipePost() {
             <div className="flex flex-wrap gap-6 text-base font-medium text-brand-navy/60 mb-6">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-brand-gold" />
-                {formatRecipeDate((meta as Recipe).date)}
+                {formatRecipeDate(meta.date)}
               </div>
 
               <div className="flex items-center gap-2">
                 <User className="h-4 w-4 text-brand-gold" />
-                {(meta as Recipe).author}
+                {meta.author}
               </div>
             </div>
 
@@ -312,6 +290,80 @@ export default function RecipePost() {
           >
             <Content />
           </div>
+
+          {/* Contextual Internal Linking & Related Recipes */}
+          <aside
+            aria-labelledby="related-recipes-heading"
+            className="mt-16 border-t border-brand-gold/25 pt-12"
+          >
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+              <div>
+                <p className="font-architects text-xs font-semibold uppercase tracking-[0.22em] text-bleuProvence-subtitle">
+                  From Our Provençal Kitchen
+                </p>
+                <h2
+                  id="related-recipes-heading"
+                  className="mt-1 font-display text-2xl font-semibold text-brand-navy"
+                >
+                  More Recipes to Try at Home
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-[0.14em]">
+                <Link
+                  to="/menu"
+                  className="text-brand-navy underline decoration-brand-gold/60 underline-offset-4 hover:text-bleuProvence-goldAccessible"
+                >
+                  Dinner Menu
+                </Link>
+                <Link
+                  to="/wine"
+                  className="text-brand-navy underline decoration-brand-gold/60 underline-offset-4 hover:text-bleuProvence-goldAccessible"
+                >
+                  Wine Cellar
+                </Link>
+                <Link
+                  to="/farm"
+                  className="text-brand-navy underline decoration-brand-gold/60 underline-offset-4 hover:text-bleuProvence-goldAccessible"
+                >
+                  Our Farm
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-3">
+              {relatedRecipes.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`/recipes/${item.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-brand-gold/20 bg-white/85 shadow-editorial transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-gold/45 hover:shadow-editorial-hover"
+                >
+                  <div className="aspect-[3/2] overflow-hidden">
+                    <ImageOptimized
+                      src={item.image}
+                      fallbackSrc={item.fallbackImg}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      width={400}
+                      height={267}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bleuProvence-subtitle">
+                      {item.category}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-base font-medium leading-snug text-brand-navy group-hover:text-bleuProvence-goldAccessible">
+                      {item.title}
+                    </h3>
+                    <span className="mt-auto pt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bleuProvence-goldAccessible">
+                      Read recipe
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </aside>
         </div>
       </article>
       <BackToTopButton />

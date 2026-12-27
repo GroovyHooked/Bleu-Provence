@@ -9,15 +9,69 @@ const SSR_DIR = path.join(ROOT_DIR, "dist-ssr");
 const SITE_URL = "https://www.bleuprovencenaples.com";
 
 const CORE_ROUTES = [
-  { route: "/", sourceFile: "client/pages/Index.tsx", changefreq: "weekly", priority: "1.0" },
-  { route: "/menu", sourceFile: "client/pages/Menu.tsx", changefreq: "weekly", priority: "0.9" },
-  { route: "/wine", sourceFile: "client/pages/Wine.tsx", changefreq: "monthly", priority: "0.8" },
-  { route: "/farm", sourceFile: "client/pages/Farm.tsx", changefreq: "monthly", priority: "0.8" },
-  { route: "/spaces", sourceFile: "client/pages/Spaces.tsx", changefreq: "monthly", priority: "0.8" },
-  { route: "/recipes", sourceFile: "client/pages/Recipes.tsx", changefreq: "weekly", priority: "0.8" },
-  { route: "/giftcard", sourceFile: "client/pages/GiftCard.tsx", changefreq: "monthly", priority: "0.8" },
-  { route: "/blog", sourceFile: "client/pages/Blog.tsx", changefreq: "weekly", priority: "0.8" },
-  { route: "/faq", sourceFile: "client/pages/Faq.tsx", changefreq: "monthly", priority: "0.7" },
+  {
+    route: "/",
+    sourceFile: "client/pages/Index.tsx",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "weekly",
+    priority: "1.0",
+  },
+  {
+    route: "/menu",
+    sourceFile: "client/data/menu.json",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "weekly",
+    priority: "0.9",
+  },
+  {
+    route: "/wine",
+    sourceFile: "client/pages/Wine.tsx",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "monthly",
+    priority: "0.8",
+  },
+  {
+    route: "/farm",
+    sourceFile: "client/pages/Farm.tsx",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "monthly",
+    priority: "0.8",
+  },
+  {
+    route: "/spaces",
+    sourceFile: "client/pages/Spaces.tsx",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "monthly",
+    priority: "0.8",
+  },
+  {
+    route: "/recipes",
+    sourceFile: "client/pages/Recipes.tsx",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "weekly",
+    priority: "0.8",
+  },
+  {
+    route: "/giftcard",
+    sourceFile: "client/pages/GiftCard.tsx",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "monthly",
+    priority: "0.8",
+  },
+  {
+    route: "/blog",
+    sourceFile: "client/pages/Blog.tsx",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "weekly",
+    priority: "0.8",
+  },
+  {
+    route: "/faq",
+    sourceFile: "client/data/faq.json",
+    fallbackLastmod: "2026-12-27",
+    changefreq: "monthly",
+    priority: "0.7",
+  },
 ];
 
 const ROUTE_PAGE_ENTRY = {
@@ -30,6 +84,81 @@ const ROUTE_PAGE_ENTRY = {
   "/giftcard": "client/pages/GiftCard.tsx",
   "/blog": "client/pages/Blog.tsx",
   "/faq": "client/pages/Faq.tsx",
+  "/404": "client/pages/NotFound.tsx",
+};
+
+/**
+ * Static LCP hero image preload definitions per route.
+ * Injected directly into prerendered <head> so the browser's HTML preload
+ * scanner discovers the hero image immediately without waiting for JS.
+ */
+const ROUTE_LCP_PRELOADS = {
+  "/": [
+    {
+      responsive: [
+        { src: "client/assets/images/home/Bouillabaisse-480.webp", w: 480 },
+        { src: "client/assets/images/home/Bouillabaisse-768.webp", w: 768 },
+        { src: "client/assets/images/home/Bouillabaisse-1024.webp", w: 1024 },
+        { src: "client/assets/images/home/Bouillabaisse-1440.webp", w: 1440 },
+        { src: "client/assets/images/home/Bouillabaisse-1920.webp", w: 1920 },
+        { src: "client/assets/images/home/Bouillabaisse.webp", w: 2500 },
+      ],
+      sizes: "100vw",
+      type: "image/webp",
+    },
+    {
+      src: "client/assets/images/home/logo_bleu_provence.webp",
+      type: "image/webp",
+    },
+  ],
+  "/wine": [
+    {
+      responsive: [
+        { src: "client/assets/images/spaces/wine-room-480.webp", w: 480 },
+        { src: "client/assets/images/spaces/wine-room-768.webp", w: 768 },
+        { src: "client/assets/images/spaces/wine-room-1024.webp", w: 1024 },
+        { src: "client/assets/images/spaces/wine-room-1440.webp", w: 1440 },
+        { src: "client/assets/images/spaces/wine-room-1920.webp", w: 1920 },
+        { src: "client/assets/images/spaces/wine-room.webp", w: 2500 },
+      ],
+      sizes: "100vw",
+      type: "image/webp",
+    },
+  ],
+  "/farm": [
+    {
+      responsive: [
+        { src: "client/assets/images/farm/CariotFamily-480.webp", w: 480 },
+        { src: "client/assets/images/farm/CariotFamily-768.webp", w: 768 },
+        { src: "client/assets/images/farm/CariotFamily-1024.webp", w: 1024 },
+        { src: "client/assets/images/farm/CariotFamily-1440.webp", w: 1440 },
+        { src: "client/assets/images/farm/CariotFamily-1920.webp", w: 1920 },
+        { src: "client/assets/images/farm/CariotFamily.webp", w: 2500 },
+      ],
+      sizes: "100vw",
+      type: "image/webp",
+    },
+  ],
+  "/spaces": [
+    {
+      responsive: [
+        { src: "client/assets/images/spaces/main-dining-room-480.webp", w: 480 },
+        { src: "client/assets/images/spaces/main-dining-room-768.webp", w: 768 },
+        { src: "client/assets/images/spaces/main-dining-room-1024.webp", w: 1024 },
+        { src: "client/assets/images/spaces/main-dining-room-1440.webp", w: 1440 },
+        { src: "client/assets/images/spaces/main-dining-room-1920.webp", w: 1920 },
+        { src: "client/assets/images/spaces/main-dining-room.webp", w: 2500 },
+      ],
+      sizes: "100vw",
+      type: "image/webp",
+    },
+  ],
+  "/giftcard": [
+    {
+      src: "client/assets/images/giftcard/gift-card.webp",
+      type: "image/webp",
+    },
+  ],
 };
 
 function escapeHtmlAttr(value) {
@@ -63,25 +192,39 @@ function replaceOrInsertTag(html, regex, replacement) {
   return html.replace("</head>", () => `    ${replacement}\n  </head>`);
 }
 
+function removeTag(html, regex) {
+  return html.replace(regex, "");
+}
+
 function getTodayIsoDate() {
   return new Date().toISOString().slice(0, 10);
 }
 
-function getGitLastModDate(relativeFilePath) {
+function getGitLastModDate(relativeFilePath, fallbackDate) {
   try {
-    const out = execSync(`git log -1 --format=%cs -- "${relativeFilePath}"`, {
+    // Check if shallow repo (e.g. Vercel CI shallow clone) where git log can be misleading
+    const isShallow = execSync("git rev-parse --is-shallow-repository", {
       cwd: ROOT_DIR,
       stdio: ["ignore", "pipe", "ignore"],
     })
       .toString()
       .trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) {
-      return out;
+
+    if (isShallow !== "true") {
+      const out = execSync(`git log -1 --format=%cs -- "${relativeFilePath}"`, {
+        cwd: ROOT_DIR,
+        stdio: ["ignore", "pipe", "ignore"],
+      })
+        .toString()
+        .trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(out)) {
+        return out;
+      }
     }
   } catch {
-    // Fallback when git history is unavailable (e.g. shallow CI build)
+    // Fallback when git history is unavailable
   }
-  return getTodayIsoDate();
+  return fallbackDate || getTodayIsoDate();
 }
 
 function extractMdxFrontmatterDate(mdxFilePath) {
@@ -91,6 +234,7 @@ function extractMdxFrontmatterDate(mdxFilePath) {
     if (!fmMatch) return null;
     const fm = fmMatch[1];
     const dateMatch =
+      fm.match(/^\s*updatedAt:\s*["']?(\d{4}-\d{2}-\d{2})/m) ||
       fm.match(/^\s*date:\s*["']?(\d{4}-\d{2}-\d{2})/m) ||
       fm.match(/^\s*startDate:\s*["']?(\d{4}-\d{2}-\d{2})/m);
     if (dateMatch && dateMatch[1] <= getTodayIsoDate()) {
@@ -103,7 +247,6 @@ function extractMdxFrontmatterDate(mdxFilePath) {
 }
 
 function buildManifestAssetIndex(manifest) {
-  // Maps normalized stem+ext (without hash) -> actual built "/assets/..." path
   const byStemAndExt = new Map();
   const byExactPath = new Set();
 
@@ -113,7 +256,6 @@ function buildManifestAssetIndex(manifest) {
     byExactPath.add(builtUrl);
 
     const base = path.basename(entry.file);
-    // Vite hashes look like: name-HASH.ext (where HASH is 8+ base64url/alnum chars)
     const stripped = base.replace(/-[A-Za-z0-9_-]{6,}(\.[^.]+)$/, "$1");
     if (!byStemAndExt.has(stripped)) {
       byStemAndExt.set(stripped, builtUrl);
@@ -121,6 +263,61 @@ function buildManifestAssetIndex(manifest) {
   }
 
   return { byStemAndExt, byExactPath };
+}
+
+function resolveManifestAssetUrl(sourcePath, manifest, assetIndex) {
+  if (!sourcePath) return null;
+  if (manifest[sourcePath]?.file) {
+    return `/${manifest[sourcePath].file}`;
+  }
+  const base = path.basename(sourcePath);
+  if (assetIndex.byStemAndExt.has(base)) {
+    return assetIndex.byStemAndExt.get(base);
+  }
+  if (sourcePath.startsWith("/")) return sourcePath;
+  return null;
+}
+
+function buildLcpPreloadTags(route, head, manifest, assetIndex) {
+  const tags = [];
+  const defs = ROUTE_LCP_PRELOADS[route];
+
+  if (defs) {
+    for (const def of defs) {
+      if (def.responsive) {
+        const parts = def.responsive
+          .map((item) => {
+            const url = resolveManifestAssetUrl(item.src, manifest, assetIndex);
+            return url ? `${url} ${item.w}w` : null;
+          })
+          .filter(Boolean);
+        if (parts.length > 0) {
+          tags.push(
+            `<link rel="preload" as="image" type="${escapeHtmlAttr(def.type)}" imagesrcset="${escapeHtmlAttr(parts.join(", "))}" imagesizes="${escapeHtmlAttr(def.sizes || "100vw")}" fetchpriority="high" />`,
+          );
+        }
+      } else if (def.src) {
+        const url = resolveManifestAssetUrl(def.src, manifest, assetIndex);
+        if (url) {
+          tags.push(
+            `<link rel="preload" as="image" type="${escapeHtmlAttr(def.type)}" href="${escapeHtmlAttr(url)}" fetchpriority="high" />`,
+          );
+        }
+      }
+    }
+  } else if (head?.lcpImage) {
+    const clean = head.lcpImage.split(/[?#]/)[0].toLowerCase();
+    const mime = clean.endsWith(".webp")
+      ? "image/webp"
+      : clean.endsWith(".png")
+        ? "image/png"
+        : "image/jpeg";
+    tags.push(
+      `<link rel="preload" as="image" type="${mime}" href="${escapeHtmlAttr(head.lcpImage)}" fetchpriority="high" />`,
+    );
+  }
+
+  return tags;
 }
 
 function reconcileAssetUrls(html, assetIndex) {
@@ -163,17 +360,28 @@ function getRouteExtraStylesheets(route, manifest) {
   return entry.css.map((cssFile) => `/${cssFile}`);
 }
 
-function injectRouteHtml(template, appHtml, head, route, extraStylesheets) {
+function injectRouteHtml(
+  template,
+  appHtml,
+  head,
+  route,
+  extraStylesheets,
+  lcpPreloadTags,
+) {
   let html = template;
 
   if (head) {
     const safeTitle = escapeHtmlText(head.title);
     const safeAttrTitle = escapeHtmlAttr(head.title);
     const safeDesc = escapeHtmlAttr(head.description);
-    const safeCanonical = escapeHtmlAttr(head.canonical);
+    const safeRobots = escapeHtmlAttr(
+      head.robots ||
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    );
     const safeOgType = escapeHtmlAttr(head.ogType || "website");
     const safeOgImage = escapeHtmlAttr(head.ogImage);
     const safeOgAlt = escapeHtmlAttr(head.ogImageAlt || head.title);
+    const safeOgTypeMime = escapeHtmlAttr(head.ogImageType || "image/jpeg");
 
     html = replaceOrInsertTag(
       html,
@@ -189,9 +397,26 @@ function injectRouteHtml(template, appHtml, head, route, extraStylesheets) {
 
     html = replaceOrInsertTag(
       html,
-      /<link\s+rel="canonical"[^>]*>/i,
-      `<link rel="canonical" href="${safeCanonical}" />`,
+      /<meta\s+name="robots"[^>]*>/i,
+      `<meta name="robots" content="${safeRobots}" />`,
     );
+
+    if (head.canonical) {
+      const safeCanonical = escapeHtmlAttr(head.canonical);
+      html = replaceOrInsertTag(
+        html,
+        /<link\s+rel="canonical"[^>]*>/i,
+        `<link rel="canonical" href="${safeCanonical}" />`,
+      );
+      html = replaceOrInsertTag(
+        html,
+        /<meta\s+property="og:url"[^>]*>/i,
+        `<meta property="og:url" content="${safeCanonical}" />`,
+      );
+    } else {
+      html = removeTag(html, /\s*<link\s+rel="canonical"[^>]*>\s*/i);
+      html = removeTag(html, /\s*<meta\s+property="og:url"[^>]*>\s*/i);
+    }
 
     // Open Graph
     html = replaceOrInsertTag(
@@ -211,11 +436,6 @@ function injectRouteHtml(template, appHtml, head, route, extraStylesheets) {
     );
     html = replaceOrInsertTag(
       html,
-      /<meta\s+property="og:url"[^>]*>/i,
-      `<meta property="og:url" content="${safeCanonical}" />`,
-    );
-    html = replaceOrInsertTag(
-      html,
       /<meta\s+property="og:image"[^>]*>/i,
       `<meta property="og:image" content="${safeOgImage}" />`,
     );
@@ -229,6 +449,50 @@ function injectRouteHtml(template, appHtml, head, route, extraStylesheets) {
       /<meta\s+property="og:image:alt"[^>]*>/i,
       `<meta property="og:image:alt" content="${safeOgAlt}" />`,
     );
+    html = replaceOrInsertTag(
+      html,
+      /<meta\s+property="og:image:type"[^>]*>/i,
+      `<meta property="og:image:type" content="${safeOgTypeMime}" />`,
+    );
+
+    if (head.ogImageWidth && head.ogImageHeight) {
+      html = replaceOrInsertTag(
+        html,
+        /<meta\s+property="og:image:width"[^>]*>/i,
+        `<meta property="og:image:width" content="${escapeHtmlAttr(head.ogImageWidth)}" />`,
+      );
+      html = replaceOrInsertTag(
+        html,
+        /<meta\s+property="og:image:height"[^>]*>/i,
+        `<meta property="og:image:height" content="${escapeHtmlAttr(head.ogImageHeight)}" />`,
+      );
+    } else {
+      html = removeTag(html, /\s*<meta\s+property="og:image:width"[^>]*>\s*/i);
+      html = removeTag(html, /\s*<meta\s+property="og:image:height"[^>]*>\s*/i);
+    }
+
+    // Article metadata
+    if (head.ogType === "article" && head.articlePublishedTime) {
+      html = replaceOrInsertTag(
+        html,
+        /<meta\s+property="article:published_time"[^>]*>/i,
+        `<meta property="article:published_time" content="${escapeHtmlAttr(head.articlePublishedTime)}" />`,
+      );
+    }
+    if (head.ogType === "article" && head.articleModifiedTime) {
+      html = replaceOrInsertTag(
+        html,
+        /<meta\s+property="article:modified_time"[^>]*>/i,
+        `<meta property="article:modified_time" content="${escapeHtmlAttr(head.articleModifiedTime)}" />`,
+      );
+    }
+    if (head.ogType === "article" && head.articleAuthor) {
+      html = replaceOrInsertTag(
+        html,
+        /<meta\s+property="article:author"[^>]*>/i,
+        `<meta property="article:author" content="${escapeHtmlAttr(head.articleAuthor)}" />`,
+      );
+    }
 
     // Twitter Cards
     html = replaceOrInsertTag(
@@ -254,7 +518,10 @@ function injectRouteHtml(template, appHtml, head, route, extraStylesheets) {
 
     // JSON-LD structured data
     if (head.jsonLd) {
-      const safeJsonLd = JSON.stringify(head.jsonLd).replace(/<\/script/gi, "<\\/script");
+      const safeJsonLd = JSON.stringify(head.jsonLd).replace(
+        /<\/script/gi,
+        "<\\/script",
+      );
       html = replaceOrInsertTag(
         html,
         /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
@@ -265,6 +532,13 @@ function injectRouteHtml(template, appHtml, head, route, extraStylesheets) {
         /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/i,
         "",
       );
+    }
+  }
+
+  // Inject route-specific LCP image preloads
+  for (const tag of lcpPreloadTags) {
+    if (!html.includes(tag)) {
+      html = html.replace("</head>", () => `    ${tag}\n  </head>`);
     }
   }
 
@@ -281,7 +555,9 @@ function injectRouteHtml(template, appHtml, head, route, extraStylesheets) {
   // Replace root container contents with prerendered DOM
   const rootRegex = /<div\s+id="root">[\s\S]*?<\/div>\s*(?=<\/body>)/i;
   if (!rootRegex.test(html)) {
-    throw new Error(`Could not find <div id="root"> container in template for ${route}`);
+    throw new Error(
+      `Could not find <div id="root"> container in template for ${route}`,
+    );
   }
   html = html.replace(rootRegex, () => `<div id="root">${appHtml}</div>\n  `);
 
@@ -333,9 +609,10 @@ async function main() {
     ...CORE_ROUTES.map((r) => r.route),
     ...blogSlugs.map((slug) => `/blog/${slug}`),
     ...recipeSlugs.map((slug) => `/recipes/${slug}`),
+    "/404",
   ];
 
-  console.log(`\n🚀 Prerendering ${allRoutes.length} routes...`);
+  console.log(`\n🚀 Prerendering ${allRoutes.length} routes (including /404)...`);
 
   const allMissingAssets = new Set();
 
@@ -363,18 +640,22 @@ async function main() {
     }
 
     const extraStylesheets = getRouteExtraStylesheets(route, manifest);
+    const lcpPreloadTags = buildLcpPreloadTags(route, head, manifest, assetIndex);
     const finalHtml = injectRouteHtml(
       template,
       appHtml,
       head,
       route,
       extraStylesheets,
+      lcpPreloadTags,
     );
 
     const outFile =
       route === "/"
         ? path.join(DIST_DIR, "index.html")
-        : path.join(DIST_DIR, route.slice(1), "index.html");
+        : route === "/404"
+          ? path.join(DIST_DIR, "404.html")
+          : path.join(DIST_DIR, route.slice(1), "index.html");
 
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, finalHtml, "utf-8");
@@ -391,14 +672,14 @@ async function main() {
     throw new Error("Aborting prerender due to unresolved asset URLs.");
   }
 
-  // Generate automated dist/sitemap.xml
+  // Generate automated dist/sitemap.xml (excluding /404)
   const sitemapEntries = [];
 
   for (const item of CORE_ROUTES) {
     const loc = item.route === "/" ? `${SITE_URL}/` : `${SITE_URL}${item.route}`;
     sitemapEntries.push({
       loc,
-      lastmod: getGitLastModDate(item.sourceFile),
+      lastmod: getGitLastModDate(item.sourceFile, item.fallbackLastmod),
       changefreq: item.changefreq,
       priority: item.priority,
     });

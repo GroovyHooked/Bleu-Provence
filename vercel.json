@@ -14,17 +14,17 @@
     },
     {
       "source": "/wine-club",
-      "destination": "/#wine",
+      "destination": "/wine",
       "permanent": true
     },
     {
       "source": "/mothers-day",
-      "destination": "/blog",
+      "destination": "/blog/mothers-day",
       "permanent": true
     },
     {
       "source": "/valentines-day",
-      "destination": "/blog",
+      "destination": "/blog/valentines-day-specials",
       "permanent": true
     },
     {
@@ -34,12 +34,12 @@
     },
     {
       "source": "/wine-store",
-      "destination": "/#wine",
+      "destination": "/wine",
       "permanent": true
     },
     {
       "source": "/wine-list",
-      "destination": "/#wine",
+      "destination": "/wine",
       "permanent": true
     },
     {
@@ -81,12 +81,21 @@
       "source": "/reservations",
       "destination": "/",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|assets/|images/|.*\\.[a-zA-Z0-9]+$).*)",
-      "destination": "/index.html"
+      "source": "/blog/christmas-eves-specials",
+      "destination": "/blog/christmas-eve-specials",
+      "permanent": true
+    },
+    {
+      "source": "/blog/christmas-eve-specials-2026",
+      "destination": "/blog/christmas-eve-specials",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sizzle-dining-2026-menus",
+      "destination": "/blog/sizzle-dining-menus",
+      "permanent": true
     }
   ],
   "headers": [

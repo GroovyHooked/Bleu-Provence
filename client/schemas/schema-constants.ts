@@ -297,7 +297,7 @@ export const restaurantSchema = {
       height: 291,
       caption: "Bleu Provence Fine Wines Logo",
     },
-    telephone: "+12392618239",
+    telephone: "+1-239-261-8239",
     image: [
       {
         "@type": "ImageObject",

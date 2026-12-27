@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 
+declare const __BUILD_TIMESTAMP__: string;
+
 declare module '*.mdx' {
     import { JSX } from 'preact';
     export const frontmatter: any;

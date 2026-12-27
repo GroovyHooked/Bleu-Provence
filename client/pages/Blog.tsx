@@ -4,9 +4,10 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { PAGE_SEO } from "@/constants/seo";
 import { EventCard } from "@/components/ui/EventCard";
 import { ArticleCard } from "@/components/ui/ArticleCard";
-import { blogSchema } from "@/schemas/blog-schema";
+import { generateBlogSchema } from "@/schemas/blog-schema";
 
 interface CommonPost {
   title: string;
@@ -32,30 +33,55 @@ interface Event extends CommonPost {
   active: boolean;
 }
 
+function getBuildReferenceDate(): Date {
+  const ref =
+    typeof __BUILD_TIMESTAMP__ !== "undefined"
+      ? __BUILD_TIMESTAMP__
+      : new Date().toISOString();
+  const parsed = new Date(ref);
+  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+}
+
 export default function Blog() {
-  const activeEvents = useMemo(() => {
+  const { activeEvents, pastEvents } = useMemo(() => {
     const eventModules = import.meta.glob("/client/content/events/*.mdx", {
       eager: true,
     });
-    const now = new Date();
+    const refDate = getBuildReferenceDate();
 
-    return Object.entries(eventModules)
-      .map(([path, mod]: [string, any]) => {
+    const allEvents = Object.entries(eventModules).map(
+      ([path, mod]: [string, any]) => {
         const slug = path.split("/").pop()?.replace(".mdx", "") || "";
         return {
           id: slug,
           slug,
           ...mod.frontmatter,
         } as Event;
-      })
-      .filter((event) => {
-        const endDate = new Date(event.endDate);
-        return event.active && endDate >= now;
-      })
-      .sort(
-        (a, b) =>
-          new Date(a.endDate).getTime() - new Date(b.endDate).getTime(),
-      );
+      },
+    );
+
+    const active: Event[] = [];
+    const past: Event[] = [];
+
+    for (const event of allEvents) {
+      const endDate = new Date(event.endDate);
+      if (event.active && !Number.isNaN(endDate.getTime()) && endDate >= refDate) {
+        active.push(event);
+      } else {
+        past.push(event);
+      }
+    }
+
+    active.sort(
+      (a, b) => new Date(a.endDate).getTime() - new Date(b.endDate).getTime(),
+    );
+    past.sort(
+      (a, b) =>
+        new Date(b.endDate || b.startDate).getTime() -
+        new Date(a.endDate || a.startDate).getTime(),
+    );
+
+    return { activeEvents: active, pastEvents: past };
   }, []);
 
   const articles = useMemo(() => {
@@ -75,19 +101,19 @@ export default function Blog() {
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, []);
 
-  const featuredEntry = activeEvents[0] ?? articles[0] ?? null;
-  const jsonLd = useMemo(() => blogSchema, []);
+  const jsonLd = useMemo(
+    () =>
+      generateBlogSchema([
+        ...activeEvents.map((e) => ({ name: e.title, slug: e.slug })),
+        ...articles.map((a) => ({ name: a.title, slug: a.slug })),
+        ...pastEvents.map((e) => ({ name: e.title, slug: e.slug })),
+      ]),
+    [activeEvents, articles, pastEvents],
+  );
 
   useDocumentHead({
-    title: "News, Events & Culinary Journal | Bleu Provence Naples",
-    description:
-      "Explore upcoming events, seasonal holiday menus, wine tastings, and French culinary stories from Bleu Provence in Crayton Cove, Old Naples, FL.",
-    canonical: "/blog",
+    ...PAGE_SEO.blog,
     jsonLd,
-    ogImage: featuredEntry?.fallbackImg || featuredEntry?.image,
-    ogImageAlt:
-      featuredEntry?.title ||
-      "News, upcoming events, and French culinary stories from Bleu Provence in Naples, FL",
   });
 
   useEffect(() => {
@@ -184,7 +210,7 @@ export default function Blog() {
       {/* Events & Articles Content */}
       <section className="pt-6 pb-16 md:pt-8 md:pb-24">
         <div className="container mx-auto px-4">
-          {/* Events Section */}
+          {/* Active Events Section */}
           {activeEvents.length > 0 && (
             <div className="mb-20">
               <Reveal>
@@ -207,7 +233,7 @@ export default function Blog() {
           )}
 
           {/* Articles Section */}
-          <div>
+          <div className="mb-20">
             {activeEvents.length > 0 ? (
               <Reveal>
                 <h2 className="mb-8 border-b border-brand-gold/20 pb-4 font-display text-2xl font-semibold text-brand-navy md:text-3xl">
@@ -232,6 +258,32 @@ export default function Blog() {
               ))}
             </div>
           </div>
+
+          {/* Past Events Archive */}
+          {pastEvents.length > 0 && (
+            <div id="past-events">
+              <Reveal>
+                <h2 className="mb-3 border-b border-brand-gold/20 pb-4 font-display text-2xl font-semibold text-brand-navy md:text-3xl">
+                  Past Events &amp; Seasonal Highlights
+                </h2>
+                <p className="mb-8 text-[15.5px] leading-relaxed text-brand-navy/75">
+                  Revisit our annual holiday menus, summer tastings, and special
+                  evenings in Old Naples.
+                </p>
+              </Reveal>
+              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {pastEvents.map((event) => (
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    isPast
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

@@ -52,7 +52,7 @@ export const spacesSchema = {
       "@id": `${SPACES_URL}#venue`,
       name: "Bleu Provence Private Event Spaces",
       url: SPACES_URL,
-      telephone: "+12392618239",
+      telephone: "+1-239-261-8239",
       address: restaurantAddress,
       geo: restaurantGeo,
       mainEntityOfPage: {
@@ -215,7 +215,7 @@ export const spacesSchema = {
         serviceUrl: SPACES_URL,
         servicePhone: {
           "@type": "ContactPoint",
-          telephone: "+12392618239",
+          telephone: "+1-239-261-8239",
           contactType: "reservations",
           availableLanguage: ["English", "French"],
         },
@@ -233,7 +233,12 @@ export const spacesSchema = {
       description:
         "Full buyout, partial buyout, or private room reservation for events at Bleu Provence. Custom pricing available upon request.",
       url: SPACES_URL,
-      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "USD",
+        description:
+          "Custom food and beverage minimum based on event date and guest count.",
+      },
       availability: "https://schema.org/LimitedAvailability",
       itemOffered: {
         "@id": `${SPACES_URL}#event-service`,

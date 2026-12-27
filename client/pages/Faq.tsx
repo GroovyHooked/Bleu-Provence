@@ -4,6 +4,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { PAGE_SEO } from "@/constants/seo";
 import { useUmami } from "@/hooks/useUmami";
 import { CONTACT_INFO, RESY_LINK } from "@/constants/contact";
 import { buttonPrimary } from "@/constants/buttonStyles";
@@ -18,10 +19,7 @@ export default function Faq() {
   const [allExpanded, setAllExpanded] = useState(false);
 
   useDocumentHead({
-    title: "Frequently Asked Questions | Bleu Provence Naples",
-    description:
-      "Find answers to common questions about dinner hours, reservations, early dining specials, our award-winning wine list, dietary options, takeout, and accessibility at Bleu Provence in Naples, FL.",
-    canonical: "/faq",
+    ...PAGE_SEO.faq,
     jsonLd,
   });
 

@@ -2,7 +2,12 @@ import { CircleParking, MapPin, Clock, Phone, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
-import { CONTACT_INFO, RESY_LINK, WINE_LIST_LINK } from "@/constants/contact";
+import {
+  CONTACT_INFO,
+  BUSINESS_HOURS,
+  RESY_LINK,
+  WINE_LIST_LINK,
+} from "@/constants/contact";
 import { useUmami } from "@/hooks/useUmami";
 
 export default function Reservation() {
@@ -85,13 +90,13 @@ export default function Reservation() {
                 aria-hidden="true"
               />
               <span>
-                Sunday – Thursday: 5pm – 9pm
+                {BUSINESS_HOURS.weekdayLabel}
                 <br />
-                Friday – Saturday: 5pm – 10pm
+                {BUSINESS_HOURS.weekendLabel}
               </span>
             </p>
             <p className="pl-[26px] text-sm leading-relaxed text-brand-navy/65">
-              Monday closures during summer season
+              {BUSINESS_HOURS.shortSeasonalNote}
             </p>
           </div>
           <div className="space-y-4 rounded-2xl border border-brand-gold/25 bg-white/85 p-7 shadow-editorial transition-all duration-300 hover:border-brand-gold/50 hover:shadow-editorial-hover">
