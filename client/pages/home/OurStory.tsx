@@ -21,7 +21,7 @@ export default function OurStory() {
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-2 md:gap-20 md:px-8">
         <Reveal className="space-y-6">
           <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
-            <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
+            <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
             Our Story
           </p>
           <h2 className="editorial-heading text-3xl font-normal leading-[1.18] text-brand-navy md:text-[2.6rem]">

@@ -42,7 +42,7 @@ export default function Philosophy() {
           </Reveal>
           <Reveal className="space-y-6 order-1 md:order-2">
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-brand-gold">
-              <span className="h-px w-8 bg-brand-gold/75" aria-hidden="true" />
+              <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
               Our Philosophy
             </p>
             <h2 className="editorial-heading text-3xl font-normal leading-[1.18] text-brand-cream md:text-[2.6rem]">
@@ -94,9 +94,9 @@ export default function Philosophy() {
 
         <Reveal className="mx-auto max-w-3xl border-t border-brand-gold/25 pt-14 text-center">
           <p className="font-architects inline-flex items-center gap-3 text-xs md:text-sm font-semibold uppercase tracking-[0.26em] text-brand-gold">
-            <span className="h-px w-6 bg-brand-gold/60" aria-hidden="true" />
+            <span className="hidden xs-sm:block h-px w-6 bg-brand-gold/60" aria-hidden="true" />
             From the Kitchen
-            <span className="h-px w-6 bg-brand-gold/60" aria-hidden="true" />
+            <span className="hidden xs-sm:block h-px w-6 bg-brand-gold/60" aria-hidden="true" />
           </p>
           <p className="mt-5 text-[17px] leading-[1.85] text-brand-cream/85">
             Each evening, our kitchen honors classic Provençal{" "}

@@ -147,12 +147,12 @@ export default function Recipes() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
               <span
-                className="h-px w-8 bg-brand-gold/80"
+                className="hidden xs-sm:block h-px w-8 bg-brand-gold/80"
                 aria-hidden="true"
               />
               From Our Provençal Kitchen
               <span
-                className="h-px w-8 bg-brand-gold/80"
+                className="hidden xs-sm:block h-px w-8 bg-brand-gold/80"
                 aria-hidden="true"
               />
             </p>

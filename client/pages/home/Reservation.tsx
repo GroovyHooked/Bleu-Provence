@@ -12,9 +12,9 @@ export default function Reservation() {
       <div className="mx-auto max-w-5xl px-4 text-center md:px-8">
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-4">
           <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
-            <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
+            <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
             Reservation
-            <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
+            <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
           </p>
           <h2 className="text-3xl font-normal leading-[1.18] text-brand-navy md:text-[2.6rem] text-balance">
             Ready to Experience Bleu Provence?

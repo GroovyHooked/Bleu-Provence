@@ -94,9 +94,9 @@ export default function Menu() {
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-16">
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
-              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
+              <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
               Culinary Excellence
-              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
+              <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
             </p>
             <h2 className="mt-4 font-display font-normal text-3xl leading-[1.18] text-brand-navy md:text-[2.75rem]">
               A Taste of Provence in <em className="italic">Every Dish</em>
