@@ -37,10 +37,6 @@ const SLIDES: Slide[] = [
     href: "/blog/happy-hour",
   },
   {
-    text: "Christmas Eve Specials",
-    href: "/blog/christmas-eve-specials-2026",
-  },
-  {
     text: "New Year’s Eve Specials",
     href: "/blog/new-years-eve-specials",
   },
