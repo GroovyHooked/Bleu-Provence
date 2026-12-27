@@ -1,7 +1,27 @@
 {
-  "bulletPoints": [
-    "Digital Gift Card: Purchase online and instantly email a thoughtful gift to your recipient with just a click.",
-    "Physical Gift Card: Prefer a tangible gift? Contact us to have beautifully packaged card mailed directly to your recipient."
+  "options": [
+    {
+      "id": "digital",
+      "badge": "Instant Delivery",
+      "title": "Digital Gift Card",
+      "description": "Purchase online and instantly email a thoughtful gift to your recipient with just a click—ideal for effortless, last-minute celebrations.",
+      "highlights": [
+        "Delivered immediately by email or scheduled for a special date",
+        "Choose any amount between $5 and $500",
+        "Never expires and redeemable year-round"
+      ]
+    },
+    {
+      "id": "physical",
+      "badge": "Signature Presentation",
+      "title": "Physical Gift Card",
+      "description": "Prefer a tangible gesture? Contact our team to have a beautifully packaged card mailed directly to your recipient or prepared for pickup.",
+      "highlights": [
+        "Presented in our signature Bleu Provence gift sleeve",
+        "Complimentary mailing or in-restaurant pickup in Old Naples",
+        "Never expires and redeemable year-round"
+      ]
+    }
   ],
   "highlightCard": [
     {
@@ -11,7 +31,7 @@
     },
     {
       "title": "Flexible scheduling",
-      "description": "Plan an intimate dinner or a future getaway—our gift card never expire and are redeemable year-round.",
+      "description": "Plan an intimate dinner or a future getaway—our gift cards never expire and are redeemable year-round.",
       "icon": "Clock"
     },
     {
