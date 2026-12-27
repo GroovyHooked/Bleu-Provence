@@ -1,3 +1,4 @@
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -21,9 +22,8 @@ export const giftCardSchema = {
     restaurantRef,
     createWebPageSchema({
       url: GIFTCARD_URL,
-      name: "Bleu Provence | Gift Card",
-      description:
-        "Bleu Provence gift cards capture the spirit of Provence with flexible digital and physical options for every celebration.",
+      name: PAGE_SEO.giftcard.title,
+      description: PAGE_SEO.giftcard.description,
       mainEntityId: `${GIFTCARD_URL}#product`,
       breadcrumbId: `${GIFTCARD_URL}#breadcrumb`,
       primaryImageId: `${GIFTCARD_URL}#gift-card-16x9`,
@@ -92,7 +92,7 @@ export const giftCardSchema = {
             name: "Digital Gift Card",
             description:
               "Delivered instantly via email. Redeemable at Bleu Provence. No expiration date.",
-            url: "https://order.toasttab.com/egiftcards/bleu-provence",
+            url: "https://www.toasttab.com/bleu-provence/giftcards",
             price: 5,
             priceCurrency: "USD",
             priceSpecification: {

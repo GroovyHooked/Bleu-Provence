@@ -3,7 +3,9 @@ import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Reveal } from "@/components/Reveal";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
+import { PAGE_SEO } from "@/constants/seo";
 import { useUmami } from "@/hooks/useUmami";
 import { CONTACT_INFO, RESY_LINK } from "@/constants/contact";
 import { buttonPrimary } from "@/constants/buttonStyles";
@@ -18,10 +20,7 @@ export default function Faq() {
   const [allExpanded, setAllExpanded] = useState(false);
 
   useDocumentHead({
-    title: "Frequently Asked Questions | Bleu Provence Naples",
-    description:
-      "Find answers to common questions about dinner hours, reservations, early dining specials, our award-winning wine list, dietary options, takeout, and accessibility at Bleu Provence in Naples, FL.",
-    canonical: "/faq",
+    ...PAGE_SEO.faq,
     jsonLd,
   });
 
@@ -52,6 +51,10 @@ export default function Faq() {
       <div className="pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
+            <Breadcrumb
+              className="flex justify-center"
+              items={[{ label: "Home", to: "/" }, { label: "FAQ" }]}
+            />
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
               <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
               Plan Your Visit

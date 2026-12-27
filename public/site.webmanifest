@@ -1,0 +1,21 @@
+{
+  "name": "Bleu Provence — French Restaurant & Wine Cellar",
+  "short_name": "Bleu Provence",
+  "description": "Authentic Provençal French restaurant and Wine Spectator Grand Award wine cellar in Crayton Cove, Old Naples, FL.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FBF7F0",
+  "theme_color": "#1C284A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

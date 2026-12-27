@@ -28,7 +28,7 @@ export default function Hero() {
           srcSet={`${heroImageWebp480} 480w, ${heroImageWebp768} 768w, ${heroImageWebp1024} 1024w, ${heroImageWebp1440} 1440w, ${heroImageWebp1920} 1920w, ${heroImageWebp} 2500w`}
           fallbackSrc={heroImage1024}
           srcSetFallback={`${heroImage480} 480w, ${heroImage768} 768w, ${heroImage1024} 1024w, ${heroImage1440} 1440w, ${heroImage1920} 1920w, ${heroImage} 2500w`}
-          alt="Elegant dining room at Bleu Provence with warm lighting"
+          alt="Authentic Provençal bouillabaisse served at Bleu Provence in Old Naples, FL"
           title="Bouillabaisse at Bleu Provence"
           className="h-full w-full object-cover scale-[1.01]"
           loading="eager"

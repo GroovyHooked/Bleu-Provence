@@ -29,7 +29,7 @@ export default function NewsletterPopup({ onClose }: NewsletterPopupProps) {
                 onClose();
               }}
               className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-brand-navy/85 backdrop-blur-sm border border-brand-gold/40 flex items-center justify-center text-brand-cream hover:text-brand-gold hover:border-brand-gold transition-all duration-200 text-lg font-medium"
-              aria-label="Fermer"
+              aria-label="Close newsletter popup"
             >
               ×
             </button>

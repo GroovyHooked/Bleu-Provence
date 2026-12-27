@@ -1,4 +1,5 @@
 import faqItems from "@/data/faq.json";
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -21,9 +22,8 @@ export const faqSchema = {
       "@type": "FAQPage",
       "@id": `${FAQ_URL}#webpage`,
       url: FAQ_URL,
-      name: "Frequently Asked Questions | Bleu Provence Naples",
-      description:
-        "Find answers to common questions about dinner hours, reservations, early dining specials, our award-winning wine list, dietary options, takeout, and accessibility at Bleu Provence in Naples, FL.",
+      name: PAGE_SEO.faq.title,
+      description: PAGE_SEO.faq.description,
       inLanguage: "en-US",
       isPartOf: {
         "@id": `${SITE_URL}/#website`,

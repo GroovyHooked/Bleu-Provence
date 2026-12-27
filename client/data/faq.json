@@ -2,7 +2,7 @@
   {
     "id": "dinner-hours",
     "question": "What are your dinner hours, and are you open on Mondays?",
-    "answer": "We serve dinner Tuesday through Thursday and Sunday from 5:00 PM to 9:00 PM, and Friday and Saturday from 5:00 PM to 10:00 PM. We are closed on Mondays to rest and tend to our farm."
+    "answer": "We serve dinner Sunday through Thursday from 5:00 PM to 9:00 PM, and Friday and Saturday from 5:00 PM to 10:00 PM. We are open 7 days a week during season, with Monday closures during the summer season."
   },
   {
     "id": "reservations",

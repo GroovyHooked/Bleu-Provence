@@ -62,6 +62,9 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     };
   }, [onScroll, onResize]);
 
+  const isBlogPost = /^\/blog\/[^/]+$/.test(pathname);
+  const isRecipePost = /^\/recipes\/[^/]+$/.test(pathname);
+
   const isOnPage = {
     home: pathname === "/",
     menu: pathname === "/menu",
@@ -70,9 +73,12 @@ export const PageLayout = ({ children, mainClassName }: PageLayoutProps) => {
     spaces: pathname === "/spaces",
     farm: pathname === "/farm",
     blog: pathname === "/blog",
+    blogPost: isBlogPost,
     recipes: pathname === "/recipes",
+    recipePost: isRecipePost,
     faq: pathname === "/faq",
-    notfound: !knownPaths.includes(pathname as any),
+    notfound:
+      !knownPaths.includes(pathname as any) && !isBlogPost && !isRecipePost,
   };
 
   const padding = (): string | undefined => {

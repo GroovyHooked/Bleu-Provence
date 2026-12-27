@@ -628,6 +628,15 @@ export const chilledTomatoSoupSchema = buildRecipeGraph({
         text: "Place a spoonful of avocado coulis at the bottom of each serving glass or shallow bowl. Pour the chilled tomato soup over it, finish with an additional touch of coulis on top, garnish as desired, and serve immediately while cold.",
       },
     ],
+    nutrition: {
+      "@type": "NutritionInformation",
+      servingSize: "1 bowl (approx. 300 g)",
+      calories: "245 calories",
+      fatContent: "18 grams",
+      carbohydrateContent: "18 grams",
+      fiberContent: "6 grams",
+      proteinContent: "4 grams",
+    },
   },
 });
 
@@ -718,6 +727,15 @@ export const gratinDauphinoisSchema = buildRecipeGraph({
         text: "Let the gratin rest for a few minutes before bringing it to the table, and serve while warm and bubbling.",
       },
     ],
+    nutrition: {
+      "@type": "NutritionInformation",
+      servingSize: "1 serving (1/6 of dish)",
+      calories: "365 calories",
+      fatContent: "22 grams",
+      carbohydrateContent: "36 grams",
+      fiberContent: "3 grams",
+      proteinContent: "6 grams",
+    },
   },
 });
 
@@ -815,6 +833,15 @@ export const boeufBourguignonSchema = buildRecipeGraph({
         text: "Remove the bouquet garni and fold in the pearl onions and mushrooms. Adjust seasoning with salt and pepper, simmer gently uncovered if needed until glossy, scatter with fresh flat-leaf parsley, and serve hot.",
       },
     ],
+    nutrition: {
+      "@type": "NutritionInformation",
+      servingSize: "1 serving (1/6 of pot)",
+      calories: "580 calories",
+      fatContent: "28 grams",
+      carbohydrateContent: "18 grams",
+      fiberContent: "3 grams",
+      proteinContent: "48 grams",
+    },
   },
 });
 
@@ -921,6 +948,15 @@ export const coqAuVinSchema = buildRecipeGraph({
         text: "Remove the Dutch oven from the oven and discard the bouquet garni. Fold in the sautéed mushrooms and pearl onions, simmering uncovered on the stovetop for 5 to 10 minutes until glossy. Taste, adjust seasoning, scatter with fresh flat-leaf parsley, and serve.",
       },
     ],
+    nutrition: {
+      "@type": "NutritionInformation",
+      servingSize: "1 serving (1/6 of pot)",
+      calories: "520 calories",
+      fatContent: "26 grams",
+      carbohydrateContent: "15 grams",
+      fiberContent: "3 grams",
+      proteinContent: "42 grams",
+    },
   },
 });
 
@@ -1012,5 +1048,14 @@ export const rougetTapenadeSauceViergeSchema = buildRecipeGraph({
         text: "On each of 4 dinner plates, spread a quarter of the potato mixture. Place a fillet on top and spoon some sauce vierge over. Serves 4.",
       },
     ],
+    nutrition: {
+      "@type": "NutritionInformation",
+      servingSize: "1 plated fillet with potatoes & sauce vierge",
+      calories: "540 calories",
+      fatContent: "34 grams",
+      carbohydrateContent: "28 grams",
+      fiberContent: "4 grams",
+      proteinContent: "31 grams",
+    },
   },
 });

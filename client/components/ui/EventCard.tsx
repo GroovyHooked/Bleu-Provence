@@ -22,6 +22,7 @@ interface EventCardProps {
   loading?: "lazy" | "eager";
   decoding?: "async" | "sync" | "auto";
   fetchPriority?: "high" | "low" | "auto";
+  isPast?: boolean;
 }
 
 export function EventCard({
@@ -30,6 +31,7 @@ export function EventCard({
   loading = "lazy",
   decoding = "async",
   fetchPriority = "auto",
+  isPast = false,
 }: EventCardProps) {
   const { trackEvent } = useUmami();
 
@@ -54,7 +56,8 @@ export function EventCard({
         }
         className={cn(
           "aspect-[3/2] overflow-hidden block",
-          event.id === "sizzle-dining-2026-menus" &&
+          (event.id === "sizzle-dining-menus" ||
+            event.id === "sizzle-dining-2026-menus") &&
             "border-b border-brand-gold/30",
         )}
       >
@@ -71,8 +74,15 @@ export function EventCard({
           fetchPriority={fetchPriority}
         />
       </Link>
-      <div className="absolute top-4 left-4 rounded-full bg-brand-navy/90 border border-brand-gold/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-cream backdrop-blur-sm shadow-sm">
-        Event
+      <div
+        className={cn(
+          "absolute top-4 left-4 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-sm shadow-sm",
+          isPast
+            ? "bg-brand-navy/75 border-brand-cream/30 text-brand-cream/85"
+            : "bg-brand-navy/90 border-brand-gold/50 text-brand-cream",
+        )}
+      >
+        {isPast ? "Seasonal Archive" : "Event"}
       </div>
 
       <div className="flex flex-1 flex-col p-6">

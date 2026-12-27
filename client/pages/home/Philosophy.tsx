@@ -31,7 +31,7 @@ export default function Philosophy() {
               <ImageOptimized
                 src={coqAuVinWebp}
                 fallbackSrc={coqAuVin}
-                alt="Fresh pate dish showcasing Bleu Provence's culinary artistry"
+                alt="Traditional French Coq au Vin braised in red wine at Bleu Provence"
                 title="Coq au Vin - Traditional French Cuisine"
                 className="w-full h-full aspect-[4/5] object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
                 width={1200}

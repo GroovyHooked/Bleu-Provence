@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { usePrefetch } from "@/hooks/usePrefetch";
 import { useUmami } from "@/hooks/useUmami";
 import { Mail, MapPin, Newspaper, Phone, Clock } from "lucide-react";
-import { CONTACT_INFO, CONSTANT_CONTACT_LINK } from "@/constants/contact";
+import { CONTACT_INFO, BUSINESS_HOURS, CONSTANT_CONTACT_LINK } from "@/constants/contact";
 import { XLogo } from "../ui/XSvg";
 import { Linkedin } from "../ui/LinkedinSvg";
 import { Facebook } from "../ui/FacebookSvg";
@@ -259,9 +259,13 @@ export const Footer = () => {
                   aria-hidden="true"
                 />
                 <span>
-                  Sunday – Thursday : 5pm – 9pm
+                  {BUSINESS_HOURS.weekdayLabel}
                   <br />
-                  Friday – Saturday : 5pm – 10pm
+                  {BUSINESS_HOURS.weekendLabel}
+                  <br />
+                  <span className="text-xs text-brand-cream/60">
+                    {BUSINESS_HOURS.shortSeasonalNote}
+                  </span>
                 </span>
               </p>
             </div>

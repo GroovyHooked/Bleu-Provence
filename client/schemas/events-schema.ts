@@ -830,7 +830,7 @@ export const freedomWatersEventSchema = {
   ],
 };
 
-export const christmasEve2026Schema = {
+export const christmasEveSchema = {
   "@context": "https://schema.org",
   "@graph": [
     websiteRef,
@@ -838,17 +838,17 @@ export const christmasEve2026Schema = {
     authors.thomasCariot,
     authors.gaspardToulouppe,
     breadcrumbSchema(
-      "christmas-eve-specials-2026",
+      "christmas-eve-specials",
       "Christmas Eve Specials: Celebrate Le Réveillon de Noël at Bleu Provence"
     ),
     webpageSchema(
       "blog",
       "Christmas Eve Specials: Celebrate Le Réveillon de Noël at Bleu Provence | Bleu Provence",
       "Celebrate Christmas Eve on Thursday, December 24, 2026, at Bleu Provence in Naples. Discover Chef Gaspard's festive holiday specials featuring Scallop Tataki, Beef Wellington, Butter-Poached Whole Maine Lobster, and Macarons.",
-      "christmas-eve-specials-2026",
+      "christmas-eve-specials",
       "event"
     ),
-    ...createEventImages("christmas-eve-specials-2026", [
+    ...createEventImages("christmas-eve-specials", [
       {
         path: "/images/schema/christmas-eves-specials/christmas-eves-specials-16x9.jpg",
         width: 640,
@@ -870,11 +870,11 @@ export const christmasEve2026Schema = {
     ]),
     {
       "@type": "BlogPosting",
-      "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#article`,
-      url: `${SITE_URL}/blog/christmas-eve-specials-2026`,
+      "@id": `${SITE_URL}/blog/christmas-eve-specials#article`,
+      url: `${SITE_URL}/blog/christmas-eve-specials`,
       isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
       mainEntityOfPage: {
-        "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#webpage`,
+        "@id": `${SITE_URL}/blog/christmas-eve-specials#webpage`,
       },
       headline:
         "Christmas Eve Specials: Celebrate Le Réveillon de Noël at Bleu Provence",
@@ -883,9 +883,9 @@ export const christmasEve2026Schema = {
       description:
         "Celebrate Christmas Eve on Thursday, December 24, 2026, at Bleu Provence in Naples with Chef Gaspard's holiday specials: Scallop Tataki, Pear & Foie Gras Tart, Beef Wellington, Butter-Poached Whole Maine Lobster, and Macarons.",
       image: [
-        { "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#primaryimage` },
-        { "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#image1` },
-        { "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#image2` },
+        { "@id": `${SITE_URL}/blog/christmas-eve-specials#primaryimage` },
+        { "@id": `${SITE_URL}/blog/christmas-eve-specials#image1` },
+        { "@id": `${SITE_URL}/blog/christmas-eve-specials#image2` },
       ],
       about: {
         "@type": "Thing",
@@ -902,17 +902,17 @@ export const christmasEve2026Schema = {
     },
     {
       "@type": "FoodEvent",
-      "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#event`,
+      "@id": `${SITE_URL}/blog/christmas-eve-specials#event`,
       name: "Christmas Eve Specials – Le Réveillon de Noël 2026",
       description:
         "Festive Christmas Eve dinner specials crafted by Chef Gaspard on Thursday, December 24, 2026 at Bleu Provence in Naples, FL.",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
-      url: `${SITE_URL}/blog/christmas-eve-specials-2026`,
+      url: `${SITE_URL}/blog/christmas-eve-specials`,
       image: [
-        { "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#primaryimage` },
-        { "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#image1` },
-        { "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#image2` },
+        { "@id": `${SITE_URL}/blog/christmas-eve-specials#primaryimage` },
+        { "@id": `${SITE_URL}/blog/christmas-eve-specials#image1` },
+        { "@id": `${SITE_URL}/blog/christmas-eve-specials#image2` },
       ],
       startDate: "2026-12-24T17:00:00-05:00",
       endDate: "2026-12-24T22:00:00-05:00",
@@ -929,108 +929,8 @@ export const christmasEve2026Schema = {
         url: RESY_URL,
       },
       subjectOf: {
-        "@id": `${SITE_URL}/blog/christmas-eve-specials-2026#article`,
+        "@id": `${SITE_URL}/blog/christmas-eve-specials#article`,
       },
-      inLanguage: "en-US",
-    },
-  ],
-};
-
-export const christmasEve2025Schema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    websiteRef,
-    restaurantRef,
-    authors.thomasCariot,
-    authors.gaspardToulouppe,
-    breadcrumbSchema("christmas-eves-specials", "Christmas Eve's Specials"),
-    webpageSchema(
-      "blog",
-      "Christmas Eve's Specials | Bleu Provence",
-      "Celebrate Christmas Eve at Bleu Provence in Naples, FL. Enjoy Chef Gaspard's holiday specials & award-winning wine list.",
-      "christmas-eves-specials",
-      "event"
-    ),
-    ...createEventImages("christmas-eves-specials", [
-      {
-        path: "/images/schema/christmas-eves-specials/christmas-eves-specials-16x9.jpg",
-        width: 640,
-        height: 360,
-        caption: "Christmas Eve's Specials at Bleu Provence",
-      },
-      {
-        path: "/images/schema/christmas-eves-specials/christmas-eves-specials-4x3.jpg",
-        width: 569,
-        height: 427,
-        caption: "Christmas Eve's Specials at Bleu Provence",
-      },
-      {
-        path: "/images/schema/christmas-eves-specials/christmas-eves-specials-1x1.jpg",
-        width: 427,
-        height: 427,
-        caption: "Christmas Eve's Specials at Bleu Provence",
-      },
-    ]),
-    {
-      "@type": "BlogPosting",
-      "@id": `${SITE_URL}/blog/christmas-eves-specials#article`,
-      url: `${SITE_URL}/blog/christmas-eves-specials`,
-      isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
-      mainEntityOfPage: {
-        "@id": `${SITE_URL}/blog/christmas-eves-specials#webpage`,
-      },
-      headline: "Christmas Eve's Specials",
-      alternativeHeadline: "Chef Gaspard's Christmas Eve Specials 2025",
-      description:
-        "Celebrate Christmas Eve at Bleu Provence in Naples, FL with Chef Gaspard's holiday specials featuring Herb Roasted Potatoes with Black Truffle, Oysters, Beef Wellington, Chilean Seabass, and Langres Cheese.",
-      image: [
-        { "@id": `${SITE_URL}/blog/christmas-eves-specials#primaryimage` },
-        { "@id": `${SITE_URL}/blog/christmas-eves-specials#image1` },
-        { "@id": `${SITE_URL}/blog/christmas-eves-specials#image2` },
-      ],
-      about: {
-        "@type": "Thing",
-        name: "Christmas Eve",
-        sameAs: "https://en.wikipedia.org/wiki/Christmas_Eve",
-      },
-      author: { "@id": `${SITE_URL}/#thomas-cariot` },
-      publisher: { "@id": `${SITE_URL}/#restaurant` },
-      datePublished: "2025-12-10T12:00:00-05:00",
-      dateModified: "2025-12-10T12:00:00-05:00",
-      inLanguage: "en-US",
-      wordCount: 366,
-      articleSection: "Events",
-    },
-    {
-      "@type": "FoodEvent",
-      "@id": `${SITE_URL}/blog/christmas-eves-specials#event`,
-      name: "Chef Gaspard's Christmas Eve Specials 2025",
-      description:
-        "Exclusive Christmas Eve dinner specials crafted by Chef Gaspard on December 24, 2025 at Bleu Provence in Naples, FL.",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      eventStatus: "https://schema.org/EventScheduled",
-      url: `${SITE_URL}/blog/christmas-eves-specials`,
-      image: [
-        { "@id": `${SITE_URL}/blog/christmas-eves-specials#primaryimage` },
-        { "@id": `${SITE_URL}/blog/christmas-eves-specials#image1` },
-        { "@id": `${SITE_URL}/blog/christmas-eves-specials#image2` },
-      ],
-      startDate: "2025-12-24T17:00:00-05:00",
-      endDate: "2025-12-24T22:00:00-05:00",
-      organizer: { "@id": `${SITE_URL}/#restaurant` },
-      performer: { "@id": `${SITE_URL}/#gaspard-toulouppe` },
-      location: { "@id": `${SITE_URL}/#restaurant` },
-      offers: {
-        "@type": "AggregateOffer",
-        lowPrice: 28.99,
-        highPrice: 73.99,
-        priceCurrency: "USD",
-        availability: "https://schema.org/SoldOut",
-        validFrom: "2025-12-10",
-        validThrough: "2025-12-24",
-        url: RESY_URL,
-      },
-      subjectOf: { "@id": `${SITE_URL}/blog/christmas-eves-specials#article` },
       inLanguage: "en-US",
     },
   ],
@@ -1449,7 +1349,7 @@ export const newYearsEve2026Schema = {
   ],
 };
 
-export const sizzleDining2026Schema = {
+export const sizzleDiningSchema = {
   "@context": "https://schema.org",
   "@graph": [
     websiteRef,
@@ -1457,17 +1357,17 @@ export const sizzleDining2026Schema = {
     authors.thomasCariot,
     authors.gaspardToulouppe,
     breadcrumbSchema(
-      "sizzle-dining-2026-menus",
+      "sizzle-dining-menus",
       "Sizzle Dining 2026: Our September Menus"
     ),
     webpageSchema(
       "blog",
       "Sizzle Dining 2026: Our September Menus | Bleu Provence",
       "Throughout September, Chef Gaspard presents two $49 three-course Sizzle Dining menus at Bleu Provence — first the classics of Provence, then an autumn table — with $1 from every meal given to Blessings in a Backpack.",
-      "sizzle-dining-2026-menus",
+      "sizzle-dining-menus",
       "event"
     ),
-    ...createEventImages("sizzle-dining-2026-menus", [
+    ...createEventImages("sizzle-dining-menus", [
       {
         path: "/images/schema/sizzle-dining-2026-menus/sizzle-dining-16x9.jpg",
         width: 640,
@@ -1489,11 +1389,11 @@ export const sizzleDining2026Schema = {
     ]),
     {
       "@type": "BlogPosting",
-      "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#article`,
-      url: `${SITE_URL}/blog/sizzle-dining-2026-menus`,
+      "@id": `${SITE_URL}/blog/sizzle-dining-menus#article`,
+      url: `${SITE_URL}/blog/sizzle-dining-menus`,
       isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
       mainEntityOfPage: {
-        "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#webpage`,
+        "@id": `${SITE_URL}/blog/sizzle-dining-menus#webpage`,
       },
       headline: "Sizzle Dining 2026: Our September Menus",
       alternativeHeadline:
@@ -1501,9 +1401,9 @@ export const sizzleDining2026Schema = {
       description:
         "Throughout September 2026, Chef Gaspard presents two $49 three-course Sizzle Dining menus at Bleu Provence — A Table of Provence (Sept 1–13) and An Autumn Table (Sept 15–30) — benefiting Blessings in a Backpack of Southwest Florida.",
       image: [
-        { "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#primaryimage` },
-        { "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#image1` },
-        { "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#image2` },
+        { "@id": `${SITE_URL}/blog/sizzle-dining-menus#primaryimage` },
+        { "@id": `${SITE_URL}/blog/sizzle-dining-menus#image1` },
+        { "@id": `${SITE_URL}/blog/sizzle-dining-menus#image2` },
       ],
       about: {
         "@type": "Thing",
@@ -1520,17 +1420,17 @@ export const sizzleDining2026Schema = {
     },
     {
       "@type": "FoodEvent",
-      "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#event`,
+      "@id": `${SITE_URL}/blog/sizzle-dining-menus#event`,
       name: "Sizzle Dining 2026 at Bleu Provence",
       description:
         "Month-long culinary celebration featuring two $49 three-course dinner menus by Chef Gaspard throughout September 2026, with $1 per meal donated to Blessings in a Backpack SWFL.",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
-      url: `${SITE_URL}/blog/sizzle-dining-2026-menus`,
+      url: `${SITE_URL}/blog/sizzle-dining-menus`,
       image: [
-        { "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#primaryimage` },
-        { "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#image1` },
-        { "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#image2` },
+        { "@id": `${SITE_URL}/blog/sizzle-dining-menus#primaryimage` },
+        { "@id": `${SITE_URL}/blog/sizzle-dining-menus#image1` },
+        { "@id": `${SITE_URL}/blog/sizzle-dining-menus#image2` },
       ],
       startDate: "2026-09-01T17:00:00-04:00",
       endDate: "2026-09-30T21:00:00-04:00",
@@ -1546,7 +1446,7 @@ export const sizzleDining2026Schema = {
         validThrough: "2026-09-30",
         url: RESY_URL,
       },
-      subjectOf: { "@id": `${SITE_URL}/blog/sizzle-dining-2026-menus#article` },
+      subjectOf: { "@id": `${SITE_URL}/blog/sizzle-dining-menus#article` },
       inLanguage: "en-US",
     },
   ],
