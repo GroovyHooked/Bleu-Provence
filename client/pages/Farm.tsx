@@ -12,7 +12,6 @@ import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { background } from "@/constants/background";
 import chefBasket from "@/assets/images/farm/chef-basket.jpg";
 import chefBasketWepb from "@/assets/images/farm/chef-basket.webp";
@@ -79,11 +78,6 @@ export default function Farm() {
             <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/85 via-brand-navy/65 to-brand-navy/80" />
           </div>
           <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 text-center text-brand-cream md:px-8">
-            <Breadcrumb
-              tone="dark"
-              className="mb-4 flex justify-center"
-              items={[{ label: "Home", to: "/" }, { label: "Our Farm" }]}
-            />
             <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.26em] text-brand-gold md:mb-4">
               <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/75" aria-hidden="true" />
               <p className="font-architects text-sm md:text-base font-semibold">

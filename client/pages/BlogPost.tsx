@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { useUmami } from "@/hooks/useUmami";
 import {
@@ -253,14 +252,6 @@ export default function BlogPost() {
       <article className="pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="mb-8">
-            <Breadcrumb
-              items={[
-                { label: "Home", to: "/" },
-                { label: "News & Events", to: "/blog" },
-                { label: meta.title },
-              ]}
-            />
-
             <Link
               to="/blog"
               onClick={() => trackEvent("blog_click_back_to_list")}

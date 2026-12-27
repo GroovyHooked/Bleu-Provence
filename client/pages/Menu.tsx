@@ -8,7 +8,6 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { PAGE_SEO } from "@/constants/seo";
 import { MenuSection } from "@/components/layout/MenuSection";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import menuData from "@/data/menu.json";
 import "@/menu-styles.css";
 import { useUmami } from "@/hooks/useUmami";
@@ -90,10 +89,6 @@ export default function Menu() {
       >
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-16">
-            <Breadcrumb
-              className="flex justify-center"
-              items={[{ label: "Home", to: "/" }, { label: "Menu" }]}
-            />
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
               <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
               French Dinner Menu · Old Naples

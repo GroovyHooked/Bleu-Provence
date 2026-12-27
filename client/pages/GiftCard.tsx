@@ -15,7 +15,6 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { PAGE_SEO } from "@/constants/seo";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { buttonPrimary, buttonSecondary } from "@/constants/buttonStyles";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { CONTACT_INFO, RESY_LINK } from "@/constants/contact";
@@ -79,11 +78,6 @@ export default function GiftCard() {
           <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
             {/* Editorial Copy & Primary Actions */}
             <div className="flex flex-col items-center space-y-7 text-center lg:items-start lg:text-left">
-              <Breadcrumb
-                tone="dark"
-                className="mb-0"
-                items={[{ label: "Home", to: "/" }, { label: "Gift Cards" }]}
-              />
               <Reveal className="flex items-center gap-3 text-sm uppercase tracking-[0.26em] text-brand-gold">
                 <span
                   className="hidden h-px w-8 bg-brand-gold/75 xs-sm:block"

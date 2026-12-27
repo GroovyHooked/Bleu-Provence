@@ -2,7 +2,6 @@ import { useMemo, useEffect } from "preact/hooks";
 import { BookOpen, UtensilsCrossed, Wine } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { PAGE_SEO } from "@/constants/seo";
 import { RecipeCard } from "@/components/ui/RecipeCard";
@@ -139,10 +138,6 @@ export default function Recipes() {
 
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <Breadcrumb
-              className="flex justify-center"
-              items={[{ label: "Home", to: "/" }, { label: "Recipes" }]}
-            />
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
               <span
                 className="hidden xs-sm:block h-px w-8 bg-brand-gold/80"
