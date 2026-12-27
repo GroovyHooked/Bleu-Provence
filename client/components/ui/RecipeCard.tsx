@@ -15,6 +15,9 @@ interface RecipeCardProps {
     image: string;
     fallbackImg: string;
     author: string;
+    class?: string;
+    category?: string;
+    totalTime?: string;
   };
   className?: string;
   loading?: "lazy" | "eager";
@@ -50,6 +53,7 @@ export function RecipeCard({
           fallbackSrc={recipe.fallbackImg}
           alt={recipe.title}
           title={recipe.title}
+          style={recipe.class ? { objectPosition: recipe.class } : undefined}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading={loading}
           decoding={decoding}
@@ -59,18 +63,21 @@ export function RecipeCard({
         />
       </Link>
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.12em] text-brand-navy/60">
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs uppercase tracking-[0.12em] text-brand-navy/60">
+          {recipe.category && (
+            <span className="font-semibold text-bleuProvence-subtitle">
+              {recipe.category}
+            </span>
+          )}
+          {recipe.totalTime && (
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-brand-gold" aria-hidden="true" />
+              <span>{recipe.totalTime}</span>
+            </div>
+          )}
           <div className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-brand-gold" />
-            {new Date(recipe.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })}
-          </div>
-          <div className="flex items-center gap-1.5">
-            <User className="h-3.5 w-3.5 text-brand-gold" />
-            {recipe.author}
+            <User className="h-3.5 w-3.5 text-brand-gold" aria-hidden="true" />
+            <span>{recipe.author}</span>
           </div>
         </div>
         <Link
