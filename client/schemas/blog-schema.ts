@@ -127,9 +127,9 @@ export const blogSchema = {
       "@type": ["CollectionPage", "Blog"],
       "@id": `${BLOG_URL}#webpage`,
       url: BLOG_URL,
-      name: "News & Events | Bleu Provence Naples",
+      name: "News, Events & Culinary Journal | Bleu Provence Naples",
       description:
-        "Stay updated with the latest news, upcoming events, and culinary articles from Bleu Provence.",
+        "Explore upcoming events, seasonal holiday menus, wine tastings, and French culinary stories from Bleu Provence in Crayton Cove, Old Naples, FL.",
       inLanguage: "en-US",
       isPartOf: {
         "@id": `${SITE_URL}/#website`,
