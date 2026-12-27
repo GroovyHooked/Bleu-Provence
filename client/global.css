@@ -206,3 +206,24 @@
     transition-behavior: allow-discrete;
   }
 }
+
+/* Safari iOS 26+ Dynamic Island / status bar tint matching the header blue (#5D83C6)
+   once the announcement topbar is dismissed. Scoped to iOS WebKit so desktop layouts stay untouched. */
+.ios-header-status-tint {
+  display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .ios-header-status-tint {
+    display: block;
+    position: fixed;
+    top: -7px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: calc(12px + env(safe-area-inset-top, 0px));
+    background-color: #5d83c6;
+    z-index: 50;
+    pointer-events: none;
+  }
+}

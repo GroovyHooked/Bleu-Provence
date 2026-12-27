@@ -164,10 +164,11 @@ export const TopbarSlider = ({
     applyTransform(currentSlide, 0, true);
   }, [currentSlide, applyTransform]);
 
-  // Mount: place track without animation.
+  // Mount / re-show: place track without animation.
   useEffect(() => {
-    applyTransform(0, 0, false);
-  }, [applyTransform]);
+    if (!isTopbarSliderVisible) return;
+    applyTransform(currentSlideRef.current, 0, false);
+  }, [applyTransform, isTopbarSliderVisible]);
 
   // Autoplay — paused while dragging or running the onboarding nudge; timer resets when the slide changes.
   useEffect(() => {
@@ -343,7 +344,7 @@ export const TopbarSlider = ({
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchCancel);
     };
-  }, [startDrag, moveDrag, endDrag]);
+  }, [startDrag, moveDrag, endDrag, isTopbarSliderVisible]);
 
   // Clean up any active window pointer listeners on unmount.
   useEffect(() => {
@@ -441,9 +442,7 @@ export const TopbarSlider = ({
       ? isGiftcardTop
         ? "#5D83C6"
         : "#1C284A"
-      : !isScrolled && normalizedPathname === "/"
-        ? "#1C284A"
-        : "#5D83C6";
+      : "#5D83C6";
 
     let meta = document.head.querySelector<HTMLMetaElement>(
       'meta[name="theme-color"]',
@@ -454,18 +453,28 @@ export const TopbarSlider = ({
       document.head.appendChild(meta);
     }
     meta.setAttribute("content", themeColor);
-  }, [isTopbarSliderVisible, isGiftcardTop, isScrolled, normalizedPathname]);
+  }, [isTopbarSliderVisible, isGiftcardTop]);
+
+  if (!isTopbarSliderVisible) {
+    return (
+      <div
+        key="topbar-status-tint"
+        aria-hidden="true"
+        className="ios-header-status-tint"
+      />
+    );
+  }
 
   return (
     <div
+      key="topbar-slider"
       role="region"
       aria-label="Announcements"
       data-nosnippet=""
       className={cn(
         // Opaque background without backdrop-filter so iOS Safari 26+ samples
         // this fixed top bar to tint the Dynamic Island / status bar area to match.
-        "inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top,0px)] text-brand-cream border-b border-brand-gold/20",
-        isTopbarSliderVisible ? "fixed" : "hidden",
+        "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top,0px)] text-brand-cream border-b border-brand-gold/20",
         isGiftcardTop ? "bg-brand-header" : "bg-brand-navy",
       )}
     >
