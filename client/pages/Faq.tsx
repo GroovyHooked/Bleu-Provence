@@ -53,9 +53,9 @@ export default function Faq() {
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Reveal className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
             <p className="font-architects inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.26em] text-bleuProvence-subtitle">
-              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
+              <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
               Plan Your Visit
-              <span className="h-px w-8 bg-brand-gold/80" aria-hidden="true" />
+              <span className="hidden xs-sm:block h-px w-8 bg-brand-gold/80" aria-hidden="true" />
             </p>
             <h1
               id="faq-heading"

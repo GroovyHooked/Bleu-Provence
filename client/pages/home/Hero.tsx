@@ -60,12 +60,10 @@ export default function Hero() {
           />
         </Reveal>
 
-        <Reveal className="mt-1 flex items-center gap-4 text-brand-cream">
-          <span className="hidden xs-sm:block h-px w-10 bg-brand-gold/80" aria-hidden="true" />
+        <Reveal className="mt-1 text-brand-cream">
           <p className="font-architects text-xs md:text-sm font-medium uppercase tracking-[0.28em] text-brand-cream [text-shadow:0_1px_12px_rgba(12,23,45,0.85)]">
             Cariot Family · Since 1999
           </p>
-          <span className="hidden xs-sm:block h-px w-10 bg-brand-gold/80" aria-hidden="true" />
         </Reveal>
       </div>
 
