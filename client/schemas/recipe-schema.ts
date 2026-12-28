@@ -1,3 +1,4 @@
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -70,11 +71,19 @@ export const recipesSchema = {
     websiteRef,
     restaurantRef,
     {
+      "@type": "ImageObject",
+      "@id": `${RECIPES_URL}#primaryimage`,
+      url: `${SITE_URL}${PAGE_SEO.recipes.ogImage}`,
+      contentUrl: `${SITE_URL}${PAGE_SEO.recipes.ogImage}`,
+      width: PAGE_SEO.recipes.ogImageWidth,
+      height: PAGE_SEO.recipes.ogImageHeight,
+      caption: PAGE_SEO.recipes.ogImageAlt,
+    },
+    {
       "@type": "CollectionPage",
       "@id": `${RECIPES_URL}#webpage`,
-      name: "French & Provençal Recipes | Bleu Provence Naples",
-      description:
-        "Cook authentic French & Provençal recipes from Bleu Provence in Naples, FL—from Boeuf Bourguignon and Coq au Vin to Ratatouille, Tapenade, and Lavender Crème Brûlée.",
+      name: PAGE_SEO.recipes.title,
+      description: PAGE_SEO.recipes.description,
       url: RECIPES_URL,
       inLanguage: "en-US",
       isPartOf: {
@@ -82,6 +91,12 @@ export const recipesSchema = {
       },
       about: {
         "@id": `${SITE_URL}/#restaurant`,
+      },
+      primaryImageOfPage: {
+        "@id": `${RECIPES_URL}#primaryimage`,
+      },
+      image: {
+        "@id": `${RECIPES_URL}#primaryimage`,
       },
       breadcrumb: {
         "@id": `${RECIPES_URL}#breadcrumb`,

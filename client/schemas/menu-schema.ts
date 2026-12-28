@@ -164,13 +164,22 @@ export function generateMenuSchema(menuData: MenuData | null | undefined) {
           "@id": `${MENU_URL}#menu`,
         },
       },
+      {
+        "@type": "ImageObject",
+        "@id": `${MENU_URL}#primaryimage`,
+        url: `${SITE_URL}/images/schema/hero/hero-16x9.webp`,
+        contentUrl: `${SITE_URL}/images/schema/hero/hero-16x9.webp`,
+        width: 1920,
+        height: 1080,
+        caption: PAGE_SEO.menu.ogImageAlt,
+      },
       createWebPageSchema({
         url: MENU_URL,
         name: PAGE_SEO.menu.title,
         description: PAGE_SEO.menu.description,
         mainEntityId: `${MENU_URL}#menu`,
         breadcrumbId: `${MENU_URL}#breadcrumb`,
-        primaryImageId: `${SITE_URL}/#image-hero-16x9`,
+        primaryImageId: `${MENU_URL}#primaryimage`,
       }),
       {
         "@type": "Menu",
@@ -180,6 +189,9 @@ export function generateMenuSchema(menuData: MenuData | null | undefined) {
           "Authentic French and Provençal dinner menu featuring soups, salads, appetizers, seafood, slow-cooked and grilled meats, vegetarian creations, desserts, and our Wine Spectator Grand Award wine list.",
         url: MENU_URL,
         inLanguage: "en-US",
+        image: {
+          "@id": `${MENU_URL}#primaryimage`,
+        },
         mainEntityOfPage: {
           "@id": `${MENU_URL}#webpage`,
         },

@@ -14,6 +14,15 @@ export const faqSchema = {
   "@graph": [
     websiteRef,
     restaurantRef,
+    {
+      "@type": "ImageObject",
+      "@id": `${FAQ_URL}#primaryimage`,
+      url: `${SITE_URL}${PAGE_SEO.faq.ogImage}`,
+      contentUrl: `${SITE_URL}${PAGE_SEO.faq.ogImage}`,
+      width: PAGE_SEO.faq.ogImageWidth,
+      height: PAGE_SEO.faq.ogImageHeight,
+      caption: PAGE_SEO.faq.ogImageAlt,
+    },
     createBreadcrumbSchema(`${FAQ_URL}#breadcrumb`, [
       { name: "Home", item: `${SITE_URL}/` },
       { name: "FAQ", item: FAQ_URL },
@@ -30,6 +39,12 @@ export const faqSchema = {
       },
       about: {
         "@id": `${SITE_URL}/#restaurant`,
+      },
+      primaryImageOfPage: {
+        "@id": `${FAQ_URL}#primaryimage`,
+      },
+      image: {
+        "@id": `${FAQ_URL}#primaryimage`,
       },
       breadcrumb: {
         "@id": `${FAQ_URL}#breadcrumb`,

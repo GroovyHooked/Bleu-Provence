@@ -1,3 +1,4 @@
+import { PAGE_SEO } from "@/constants/seo";
 import {
   SITE_URL,
   websiteRef,
@@ -23,6 +24,15 @@ export function generateBlogSchema(items: BlogSchemaItem[]) {
     "@graph": [
       websiteRef,
       restaurantRef,
+      {
+        "@type": "ImageObject",
+        "@id": `${BLOG_URL}#primaryimage`,
+        url: `${SITE_URL}${PAGE_SEO.blog.ogImage}`,
+        contentUrl: `${SITE_URL}${PAGE_SEO.blog.ogImage}`,
+        width: PAGE_SEO.blog.ogImageWidth,
+        height: PAGE_SEO.blog.ogImageHeight,
+        caption: PAGE_SEO.blog.ogImageAlt,
+      },
       createBreadcrumbSchema(`${BLOG_URL}#breadcrumb`, [
         { name: "Home", item: `${SITE_URL}/` },
         { name: "News & Events", item: BLOG_URL },
@@ -31,15 +41,20 @@ export function generateBlogSchema(items: BlogSchemaItem[]) {
         "@type": ["CollectionPage", "Blog"],
         "@id": `${BLOG_URL}#webpage`,
         url: BLOG_URL,
-        name: "News, Events & Culinary Journal | Bleu Provence Naples",
-        description:
-          "Explore upcoming events, seasonal holiday menus, wine tastings, and French culinary stories from Bleu Provence in Crayton Cove, Old Naples, FL.",
+        name: PAGE_SEO.blog.title,
+        description: PAGE_SEO.blog.description,
         inLanguage: "en-US",
         isPartOf: {
           "@id": `${SITE_URL}/#website`,
         },
         publisher: {
           "@id": `${SITE_URL}/#restaurant`,
+        },
+        primaryImageOfPage: {
+          "@id": `${BLOG_URL}#primaryimage`,
+        },
+        image: {
+          "@id": `${BLOG_URL}#primaryimage`,
         },
         breadcrumb: {
           "@id": `${BLOG_URL}#breadcrumb`,

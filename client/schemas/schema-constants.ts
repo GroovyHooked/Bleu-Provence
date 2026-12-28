@@ -396,5 +396,4 @@ export const restaurantRef = {
   address: restaurantAddress,
   geo: restaurantGeo,
   servesCuisine: "French",
-  image: heroImages,
 };

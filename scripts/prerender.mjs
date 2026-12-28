@@ -566,18 +566,22 @@ function injectRouteHtml(
 
 function generateSitemapXml(entries) {
   const urlBlocks = entries
-    .map(
-      ({ loc, lastmod, changefreq, priority }) => `  <url>
+    .map(({ loc, lastmod, changefreq, priority, imageUrl }) => {
+      const imageBlock = imageUrl
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n    </image:image>`
+        : "";
+      return `  <url>
     <loc>${escapeXml(loc)}</loc>
     <lastmod>${escapeXml(lastmod)}</lastmod>
     <changefreq>${escapeXml(changefreq)}</changefreq>
-    <priority>${escapeXml(priority)}</priority>
-  </url>`,
-    )
+    <priority>${escapeXml(priority)}</priority>${imageBlock}
+  </url>`;
+    })
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urlBlocks}
 </urlset>
 `;
@@ -615,9 +619,13 @@ async function main() {
   console.log(`\n🚀 Prerendering ${allRoutes.length} routes (including /404)...`);
 
   const allMissingAssets = new Set();
+  const routeImages = new Map();
 
   for (const route of allRoutes) {
     const { html: rawAppHtml, head } = await renderRoute(route);
+    if (head?.ogImage) {
+      routeImages.set(route, head.ogImage);
+    }
     const { html: appHtml, missingAssets } = reconcileAssetUrls(
       rawAppHtml,
       assetIndex,
@@ -682,6 +690,7 @@ async function main() {
       lastmod: getGitLastModDate(item.sourceFile, item.fallbackLastmod),
       changefreq: item.changefreq,
       priority: item.priority,
+      imageUrl: routeImages.get(item.route) || null,
     });
   }
 
@@ -699,6 +708,7 @@ async function main() {
       lastmod,
       changefreq: "monthly",
       priority: isArticle ? "0.7" : "0.6",
+      imageUrl: routeImages.get(`/blog/${slug}`) || null,
     });
   }
 
@@ -713,6 +723,7 @@ async function main() {
       lastmod,
       changefreq: "monthly",
       priority: "0.7",
+      imageUrl: routeImages.get(`/recipes/${slug}`) || null,
     });
   }
 
