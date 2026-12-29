@@ -13,8 +13,8 @@ import { ImageOptimized } from "@/components/ui/ImageOptimized";
 import { FarmingPhilosophy, Ingredients } from "@/components/layout/Farming";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { background } from "@/constants/background";
-import chefBasket from "@/assets/images/farm/chef-basket.jpg";
-import chefBasketWepb from "@/assets/images/farm/chef-basket.webp";
+import farmHarvest from "@/assets/images/farm/farm-harvest-utv.jpg";
+import farmHarvestWebp from "@/assets/images/farm/farm-harvest-utv.webp";
 import vegetables from "@/assets/images/farm/vegetables.jpg";
 import vegetablesWebp from "@/assets/images/farm/vegetables.webp";
 import cariotFamily from "@/assets/images/farm/CariotFamily.jpg";
@@ -140,13 +140,13 @@ export default function Farm() {
               <div className="absolute -inset-3 -left-4 -top-4 hidden rounded-[1.4rem] border border-brand-gold/35 md:block" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-2xl shadow-editorial">
                 <ImageOptimized
-                  src={chefBasketWepb}
-                  fallbackSrc={chefBasket}
-                  alt="Restaurant chef holding a basket of fresh fruits and vegetables harvested from the restaurant's farm"
-                  title="Chef with Fresh Harvest"
-                  className="w-full h-full aspect-[3/4] object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
-                  width={1200}
-                  height={1600}
+                  src={farmHarvestWebp}
+                  fallbackSrc={farmHarvest}
+                  alt="Chef Gaspard Toulouppe with baskets of fresh organic herbs and vegetables harvested at Sanctuary Organic Farm"
+                  title="Fresh Harvest at Sanctuary Organic Farm"
+                  className="w-full h-full aspect-[3/4] object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.02]"
+                  width={960}
+                  height={1280}
                   loading="lazy"
                 />
               </div>
