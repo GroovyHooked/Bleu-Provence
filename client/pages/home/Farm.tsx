@@ -4,8 +4,8 @@ import { buttonSecondary } from "@/constants/buttonStyles";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { ImageOptimized } from "@/components/ui/ImageOptimized";
-import lime from "@/assets/images/home/lime.jpg";
-import limeWebp from "@/assets/images/home/lime.webp";
+import chefFarm from "@/assets/images/home/chef-gaspard-pineapples.jpg";
+import chefFarmWebp from "@/assets/images/home/chef-gaspard-pineapples.webp";
 import farmLogo from "@/assets/images/home/farm_logo_2L.png";
 import farmLogoWebp from "@/assets/images/home/farm_logo_2L.webp";
 import { useUmami } from "@/hooks/useUmami";
@@ -33,13 +33,13 @@ export default function Farm() {
             />
             <div className="relative overflow-hidden rounded-2xl shadow-editorial">
               <ImageOptimized
-                src={limeWebp}
-                fallbackSrc={lime}
-                alt="Fresh organic citrus harvested at Sanctuary Organic Farm"
-                title="Fresh organic fruits from Sanctuary Organic Farm"
-                className="w-full h-full aspect-[4/5] object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
-                width={1200}
-                height={1600}
+                src={chefFarmWebp}
+                fallbackSrc={chefFarm}
+                alt="Chef Gaspard Toulouppe holding two fresh organic pineapples from Sanctuary Organic Farm"
+                title="Chef Gaspard Toulouppe with fresh organic pineapples from Sanctuary Organic Farm"
+                className="w-full h-full aspect-[4/5] object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.02]"
+                width={960}
+                height={1200}
                 loading="lazy"
               />
             </div>
