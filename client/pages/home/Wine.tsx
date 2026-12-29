@@ -34,7 +34,7 @@ export default function WineSection() {
               fallbackSrc={fineWinesLogo}
               alt="Bleu Provence Fine Wines logo"
               title="Bleu Provence Fine Wines"
-              className="w-[210px] md:w-[225px] mx-auto md:mx-0 brightness-0 invert opacity-95"
+              className="w-[255px] md:w-[270px] mx-auto md:mx-0 md:-ml-2 md:-mb-1 brightness-0 invert opacity-95"
               width={396}
               height={204}
               loading="lazy"
