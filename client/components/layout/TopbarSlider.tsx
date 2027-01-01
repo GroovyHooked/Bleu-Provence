@@ -37,10 +37,6 @@ const SLIDES: Slide[] = [
     href: "/blog/happy-hour",
   },
   {
-    text: "New Year’s Eve Specials",
-    href: "/blog/new-years-eve-specials",
-  },
-  {
     text: "Wagyu Monday: Wagyu Steak Frites for $34.99",
     href: "/blog/wagyu-monday",
   },
